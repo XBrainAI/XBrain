@@ -2,19 +2,23 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 子站：余荫山房 · 七星岗 · 紫泥堂 一日游（2026-11-28 周六）
+  XBrain · 四季景点 子站：余荫山房 · 七星岗 · 紫泥堂 一日游（原定 2026-11-28 周六，实际 2026-12-05 周六出行）
   ----------------------------------------------------------------------------
   骨架来源：home/src/site-template.html（攻略 / 规划型模板，已同步媒体显示三规则的版本）。
-  取舍：一日游无酒店节；行程未执行，无游记实录与美食发现节（项目知识 §14.6.1 规则 7）。
-  内容：通用版，取自《四季景点/待出行方案/余荫山房七星岗紫泥堂一日游完整行程（2026-11-28）.md》。
-  配图：仅七星岗 6 张在库实景图（花城〔广州日报全媒体〕2020-06-02 报道）；其余点位出行后补实拍。
-  规格：SPEC-029-余荫山房七星岗紫泥堂子站页面与模板同步-261125-170836.3335
+  取舍：一日游无酒店节、无美食发现节；行程已于 2026-12-05 执行，页尾增「游记」节
+        （单列纵向时间线；游记门控脚本自模板取回，方案 A 按钮 data-executed="true"）。
+  攻略内容：通用版，取自《四季景点/待出行方案/余荫山房七星岗紫泥堂一日游完整行程（2026-11-28）.md》；
+        页面标题、页首、行程速览按「原定 11-28 · 实际 12-05 出行」双日期口径标注，方案表与天气评估仍针对原定日。
+  配图：七星岗 6 张在库实景图（花城〔广州日报全媒体〕2020-06-02 报道；该站实际未去）；
+        游记节 116 件实拍（100 图＋16 视频，压缩件归档 游记/01-*/ … 15-*/，逐件归属见 游记/素材时间线映射表.md）。
+  规格：SPEC-029-余荫山房七星岗紫泥堂子站页面与模板同步-261125-170836.3335（页面）；
+        SPEC-033-余荫山房紫泥堂游记与实拍媒体入库-261206-144755.9738（游记节、印章、日期口径、门控脚本取回）
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>余荫山房 · 七星岗 · 紫泥堂 一日游（2026-11-28）· XBrain</title>
+  <title>余荫山房 · 七星岗 · 紫泥堂 一日游（原定 2026-11-28 · 实际 2026-12-05 出行）· XBrain</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -183,8 +187,13 @@
     .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
     .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
     .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
-    /* 已执行方案：红色圆形邮戳（含执行日期，req#7） */
-    .plan-btn[data-executed="true"] { padding-right: 4.8rem; }
+    /* 已执行方案：红色圆形邮戳（含执行日期，req#7）
+       右内边距由模板的 4.8rem 加到 5.9rem（SPEC-033 实测）：邮戳 72px 旋转后占位约 87px，4.8rem 时方案名与描述贴着邮戳边缘，
+       320px 宽下「推荐」二字顶到戳上；5.9rem 让文字区完整让出邮戳的占位 */
+    .plan-btn[data-executed="true"] { padding-right: 5.9rem; }
+    /* 最窄一档（≤380px）：方案名只在空格处断行。按字断会把「（推荐）」拆成「（推／荐）」、「推」字孤零零贴着邮戳；
+       改后在「·」后断成两行（「方案 A ·」／「七星岗居中（推荐）」） */
+    @media (max-width: 380px) { .plan-btn .plan-name { word-break: keep-all; } }
     .plan-btn .plan-stamp {
       position: absolute; top: .5rem; right: .5rem;
       width: 72px; height: 72px; border-radius: 50%;
@@ -280,6 +289,38 @@
     .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
     /* === END 记录核心模块 CSS ============================================== */
 
+    /* ===== 游记实录（SPEC-033 · 单列纵向时间线；实现同惠东子站 SPEC-025 v3）=====
+       时间轴导轨(.log-timeline::before) + 节点圆点(.log-entry::before) + 时刻徽标(.log-time)；
+       带「约」的徽标用虚线框，表示按微信序号推定的近似时刻。 */
+    .log-day-label { font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline { position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(126,207,168,.16); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.6; font-weight: 700; }
+    .log-time { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .log-time.approx { border-style: dashed; color: var(--accent2); }
+    .log-entry .log-summary { font-size: .88rem; color: var(--text-dim); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap, .log-entry .log-note, .log-dev, .log-src { max-width: 660px; }
+    .log-video { width: 100%; border-radius: 12px; margin: .6rem 0 .2rem; background: #000; display: block; border: 1px solid var(--accent-border); }
+    /* 竖屏视频不按宽度铺满：限高，免得一条目里并排几个比屏幕还高的播放器 */
+    .log-video.portrait { width: auto; max-width: 100%; height: min(62vh, 620px); }
+    .log-video-cap { font-size: .74rem; color: var(--text-hint); margin: .8rem 0 .2rem; }
+    .log-note { background: rgba(126,207,168,.06); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: .75rem 1rem; margin: .7rem 0 .2rem; font-size: .85rem; color: var(--text-dim); line-height: 1.75; }
+    .log-note b { color: var(--accent); }
+    .log-dev, .log-src { margin: 1.2rem 0 .4rem; }
+    .log-dev-foot { font-size: .78rem; color: var(--text-hint); margin-top: .5rem; }
+    .log-src a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+    .log-src a:hover { color: var(--accent2); }
+    .date-note { color: var(--accent); font-weight: 700; }
+    /* 执行说明条（方案 A 内容顶部）：印章之外的文字注记 + 「看完整游记」按钮 */
+    .exec-note { background: var(--accent-glow); border: 1px solid var(--accent-border); border-radius: 10px; padding: .85rem 1rem; margin-bottom: 1rem; font-size: .85rem; color: var(--text-dim); line-height: 1.65; }
+    .exec-note b { color: var(--accent); }
+    .exec-note .btn-tolog { margin: .6rem 0 0; padding: .5rem 1rem; font-size: .85rem; }
+    .plan-btn .plan-stamp .stamp-sub { font-size: 8px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 2px; }
+    /* 游记节被门控隐藏时整节不占位（模板以 hidden 属性控制） */
+    #log[hidden] { display: none; }
+
     /* ===== 全屏灯箱（§14.13 图文子站默认要求；参考实现：清远佛冈子站，2026-11-01 同步入模板）=====
        守 project-context §14 六条铁律：不锁 body 滚动（遮罩自抗穿透）/ 遮罩显式满幅 / 箭头≥48px 恒在屏内 /
        触控横滑 >45px 切图 / 安全区避让 / 只信 touch 与 :active。行为契约见 §14.13。 */
@@ -333,6 +374,25 @@
       .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
       .plan-selector { grid-template-columns: 1fr; }
       .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    /* ===== 顶部导航在窄桌面宽度下的适配（SPEC-033 实测补充；模板断点仍为 640px）=====
+       导航加到 10 项后，桌面导航条在 641–1000px 宽时一行放不下——768px 实测「实用贴士」被截断、新增的「游记」整项不可见，
+       且滚动条隐藏、读者无从察觉还有后续项。两段处理：
+       ① 761–1000px：收紧链接内边距与字号，10 项一行放得下；
+       ② 641–760px：提前改用汉堡菜单（与 ≤640px 的移动导航同款），不留半截导航条。 */
+    @media (min-width: 641px) and (max-width: 1000px) {
+      .top-nav { padding-left: 138px; padding-right: .6rem; }   /* 左留白 130→138：内边距收紧后「返回」的箭头会探到左上角标志底下 */
+      .top-nav a { padding: 6px 5px; font-size: 12px; }
+    }
+    @media (min-width: 641px) and (max-width: 760px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }   /* 左上角标志随 48px 导航条收小，与 ≤640px 同款 */
       .xbrain-brand svg { width: 26px; height: 26px; }
       .xbrain-brand .xbrain-text { font-size: 13px; }
     }
@@ -397,6 +457,7 @@
       <a href="#hours">营业时间</a>
       <a href="#weather">天气评估</a>
       <a href="#tips">实用贴士</a>
+      <a href="#log">游记</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -411,17 +472,18 @@
       <a href="#hours">营业时间 & 行程复核</a>
       <a href="#weather">天气影响评估</a>
       <a href="#tips">实用贴士</a>
+      <a href="#log">游记 · 实拍时间线</a>
     </div>
   </nav>
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="top">
-    <span class="hero-tag">11月28日（周六）· 一日往返 · 自驾</span>
+    <span class="hero-tag">原定 11月28日 · 实际 12月5日（周六）出行 · 一日往返 · 自驾</span>
     <h1 class="hero-title"><span class="nb">余荫山房</span> · <span class="nb">七星岗</span> · <span class="nb">紫泥堂</span><span>一日游</span></h1>
     <p class="hero-subtitle">上午看岭南园林，午前读一段六千年前的海岸，午后在老糖厂吃午饭看江景</p>
     <div class="hero-line"></div>
     <div class="hero-quick">
-      <span>📅 2026-11-28 周六</span><span>🚗 全程约 118 公里</span><span>🌤️ 多云 12–25℃</span><span>💰 四人约 ¥460–530</span>
+      <span>📅 原定 2026-11-28 · 实际 2026-12-05 周六出行</span><span>🚗 全程约 118 公里</span><span>🌤️ 原定日预报 多云 12–25℃</span><span>💰 四人约 ¥460–530</span><span>✅ 已出行：余荫山房＋紫泥堂，七星岗未去</span>
     </div>
   </section>
 
@@ -431,11 +493,11 @@
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
       行程速览
     </h2>
-    <p class="section-desc">一条线串起三种完全不同的风景：岭南园林、古海岸遗址、旧糖厂文创园；清早先到里仁洞吃一盘拉肠再出发。全程约 118 公里，三个游览点两个免费、一个门票 18 元。</p>
+    <p class="section-desc"><b class="date-note">原定 2026-11-28（周六），实际于 2026-12-05（周六）出行</b>——余荫山房、紫泥堂两站走完，七星岗按止损线舍去，实拍见文末<a class="in-doc-link" href="#log">游记</a>；以下攻略按原定计划编写。一条线串起三种完全不同的风景：岭南园林、古海岸遗址、旧糖厂文创园；清早先到里仁洞吃一盘拉肠再出发。全程约 118 公里，三个游览点两个免费、一个门票 18 元。</p>
     <div class="info-grid">
       <div class="info-card"><h4>路线总览</h4><p>荔湾出发 → 里仁洞早餐 → <a class="in-doc-link" href="#spot-yuyin">余荫山房</a> → <a class="in-doc-link" href="#spot-qixingang">七星岗</a> → <a class="in-doc-link" href="#spot-zinitang">紫泥堂</a>（午餐＋散步）→ 东新高速回家，约 15:00 到家。另有一个把七星岗放在最后的走法，见<a class="in-doc-link" href="#plans">行程方案</a>。</p></div>
       <div class="info-card"><h4>核心看点</h4><p>余荫山房的「四季窗」与孔雀亭旁的簕杜鹃；七星岗同在一处的海蚀崖、海蚀平台、海蚀洞，和纪念亭里的三方手迹碑；紫泥堂的苏式文化街与临江的万吨仓。</p></div>
-      <div class="info-card"><h4>天气提醒</h4><p>11-28 多云、12–25℃、无雨；早晚温差 13℃，每人带一件薄外套。逐段影响与降雨预案见<a class="in-doc-link" href="#weather">天气影响评估</a>。</p></div>
+      <div class="info-card"><h4>天气提醒</h4><p>行前预报（针对原定日）：11-28 多云、12–25℃、无雨；早晚温差 13℃，每人带一件薄外套。逐段影响与降雨预案见<a class="in-doc-link" href="#weather">天气影响评估</a>。</p></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
@@ -446,7 +508,7 @@
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       景点 & 餐厅总览
     </h2>
-    <p class="section-desc">按行程顺序排列。只有七星岗配了实景图（花城〔广州日报全媒体〕2020-06-02 报道中的照片，仅作出行参考，以实地为准）；其余三处出行后补实拍。</p>
+    <p class="section-desc">按行程顺序排列。只有七星岗配了实景图（花城〔广州日报全媒体〕2020-06-02 报道中的照片，仅作出行参考，以实地为准）；其余三处 2026-12-05 出行的实拍收在文末<a class="in-doc-link" href="#log">游记</a>，七星岗当日未去、暂无实拍。</p>
     <div class="spots-grid">
       <div class="spot-card" id="spot-breakfast">
         <div class="spot-card-header"><h4>① 里仁洞本地肠粉</h4><span class="spot-card-dist">番禺 · 金山大道西与新光快速出口交叉口北 140 米</span></div>
@@ -499,9 +561,10 @@
     <p class="section-desc">两个方案走的是同样的三个点，区别只在「七星岗放在哪」。方案 A 把七星岗排在余荫山房之后、紫泥堂之前，最后一程全程上东新高速，到家更早（推荐）；方案 B 以七星岗收尾，午餐更准点。点选切换，地址栏可分享。</p>
 
     <div class="plan-selector">
-      <button class="plan-btn active" onclick="switchPlan('planA')">
+      <button class="plan-btn active" data-executed="true" onclick="switchPlan('planA')">
         <span class="plan-name">方案 A · 七星岗居中（推荐）</span>
         <span class="plan-desc">早餐 → 余荫山房 → 七星岗 → 紫泥堂午餐 → 回家，约 15:00 到家</span>
+        <span class="plan-stamp"><span class="stamp-main">已完成</span><span class="stamp-date">2026.12.05</span><span class="stamp-sub">七星岗未去</span></span>
       </button>
       <button class="plan-btn" onclick="switchPlan('planB')">
         <span class="plan-name">方案 B · 七星岗收尾</span>
@@ -510,8 +573,12 @@
     </div>
 
     <div class="plan-content active" id="planA">
+      <div class="exec-note">
+        <b>已于 2026-12-05（周六）出行。</b>实际走法是方案 A 触发止损线后的形态：余荫山房 12:07 才出园，七星岗未去，直接去紫泥堂午餐并多留了一下午，晚饭加了方案外的一顿。下方行程表保留原计划，实拍时间线见文末游记。
+        <br><button class="btn-tolog" type="button" onclick="goToLog()">📖 看完整游记 ↓</button>
+      </div>
       <div class="plan-summary">
-        <div class="day-label">DAY 1 · 周六 11-28</div>
+        <div class="day-label">DAY 1 · 周六 11-28（原定）</div>
         <div class="table-scroll">
           <table class="plan-summary-table">
             <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
@@ -615,7 +682,7 @@
 
     <div class="plan-content" id="planB">
       <div class="plan-summary">
-        <div class="day-label">DAY 1 · 周六 11-28</div>
+        <div class="day-label">DAY 1 · 周六 11-28（原定）</div>
         <div class="table-scroll">
           <table class="plan-summary-table">
             <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
@@ -775,7 +842,7 @@
       <div class="tips-box-title">行程复核结论</div>
       <ul>
         <li>行程表已对齐真实开放时间：余荫山房 8:00 开园（09:15 到即入）；七星岗 9:00 开园（11:15 到）；为食蒸 11:30 开市（12:40 到，14:00 停业前时间充裕）。</li>
-        <li>闭园日核对：11-28 是周六，七星岗（周二闭园）、工业历史博物馆（周一闭馆）都不撞。</li>
+        <li>闭园日核对（原定日）：11-28 是周六，七星岗（周二闭园）、工业历史博物馆（周一闭馆）都不撞。</li>
         <li>余荫山房半票适用对象：6–18 周岁未成年人（凭身份证）、1.3–1.5 米儿童、全日制本科及以下学生。</li>
         <li>待现场确认：早餐店营业时间；七星岗园区是否有自有停车场（地图上只查到 40 米外的智通创意工业园停车场）；紫泥堂停车免费时长（有「前 2 小时」「前 3 小时」两种说法）。</li>
         <li>里程与车程不含实时路况，以当日导航为准。</li>
@@ -790,7 +857,7 @@
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
       天气影响评估
     </h2>
-    <p class="section-desc">预报核实于 2026-11-25，中国天气网与中央气象台两源一致；距出行 3 天，出发前一晚须再查一次临近预报与预警。</p>
+    <p class="section-desc">以下评估针对原定日 2026-11-28，是出行前所作（实际出行日为 2026-12-05）。预报核实于 2026-11-25，中国天气网与中央气象台两源一致；距出行 3 天，出发前一晚须再查一次临近预报与预警。</p>
     <div class="info-grid">
       <div class="info-card"><h4>11-28（周六）天气</h4><p>多云，12–25℃，微风，无雨——可出行。早晚温差 13℃，每人带一件薄外套，中午可短袖。备用日 11-29（周日）多云 14–23℃。</p></div>
       <div class="info-card"><h4>逐段影响</h4><p>清早出发：气温低，且前两天有雨、路面可能未干，留神驾驶。余荫山房：无影响。七星岗：全户外、无遮挡，排在午餐前正合适。紫泥堂：散步段可随时缩进茶馆。</p></div>
@@ -808,12 +875,12 @@
     <p class="section-desc">出发前一晚要办的事、路上遇到情况怎么办、要带什么、大概花多少。</p>
 
     <div class="tips-box">
-      <div class="tips-box-title">出行前一晚待办（11-27 周五）</div>
+      <div class="tips-box-title">出行前一晚待办（原定 11-27 周五）</div>
       <ul>
         <li>「余荫山房」公众号为全员预约（周六上午场）。</li>
         <li>确认里仁洞本地肠粉营业；备胎丰江源拉肠 07:00 开门，电话 185-0209-96063。</li>
         <li>为食蒸问是否需要订位：136-3145-3360（报「约 12:40 到」）。</li>
-        <li>再查一次 11-28 的天气与预警。</li>
+        <li>再查一次出行日（原定 11-28）的天气与预警。</li>
         <li>导航收藏：里仁洞本地肠粉、余荫山房、七星岗古海岸遗址科学公园（停车：智通创意工业园-地上停车场）、紫泥堂（餐厅：为食蒸·顺德料理）、回家路线。</li>
         <li>加满油；薄外套、水、防晒帽装车。</li>
       </ul>
@@ -863,11 +930,357 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
+  <!-- ===== 游记（2026-12-05 实际出行 · SPEC-033 单列纵向时间线；门控：仅已执行的方案 A 激活时显示）===== -->
+  <section class="section" id="log">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      游记 · 2026-12-05 实拍
+    </h2>
+    <p class="section-desc">原定 2026-11-28，实际于 2026-12-05（周六）出行：余荫山房、紫泥堂两站走完，七星岗按止损线舍去。116 件实拍素材（100 张图＋16 段视频）按拍摄时刻排成一条时间线；时刻徽标带「约」的是按微信序号推定的近似时刻，不带的是照片自己记录的拍摄时刻。点任意图或视频可全屏查看，左右箭头或横滑切换。</p>
+    <div class="tips-box log-dev">
+      <div class="tips-box-title">与方案的偏差（如实记录）</div>
+      <ul>
+        <li>出发 07:27（计划 07:30）；里仁洞早餐 08:10–09:01，与计划一致。</li>
+        <li>余荫山房 09:28–12:07，停留 2 小时 39 分钟（计划 90 分钟）。</li>
+        <li>七星岗未去：12:07 才出园，触发行程文稿的止损线——「11:00 前出不了余荫山房，就舍掉七星岗，直接去紫泥堂」。</li>
+        <li>午餐 12:59 到店（计划 12:40）；返程 16:27（计划 14:10），在紫泥堂多留了一下午。</li>
+        <li>晚餐为方案外新增：悦汇城·遇见小面。</li>
+      </ul>
+      <p class="log-dev-foot">实际走法＝方案 A 触发止损线后的形态；方案内容保留原计划，上方方案 A 按钮已盖「已完成」邮戳。</p>
+    </div>
+    <div class="log-day-label">12-05（周六）· 一日时间线</div>
+    <div class="log-timeline">
+      <div class="log-entry">
+        <h4><span class="log-time">07:27</span>出发 · 713 与当天的行车记录</h4>
+        <p class="log-summary">07:27，713 从荔湾出发。妈在车里拍下一张前挡视角，天还没亮透；爸留了一张当日行车记录的截图——五段行程从早到晚一段不落，这一天的时间骨架全在上面（办公楼名已打码）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/01-出发-713/出发-713-约IMG_20261205_0745.jpg" alt="车内前挡视角，天色未亮透（约 07:45）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/01-出发-713/出发-713-约IMG_20261205_0745.jpg" alt="车内前挡视角，天色未亮透（约 07:45）" loading="lazy" decoding="async">
+            <img src="游记/01-出发-713/713行车记录-20261205.jpg" alt="713 当日行车记录截图（07:27–17:37，办公楼名已打码）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">08:10</span>里仁洞 · 一碟本地肠粉</h4>
+        <p class="log-summary">08:10 到里仁洞，行程文稿里的「本地肠粉」是一家街坊店。哥先站到调味台前，手里拎着一瓶酱料；接着是弟，给一碗白粥认真加料，34 秒还没收手。09:01 上车，10.3 公里去余荫山房。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约IMG_20261205_0845.jpg" alt="早餐桌上，爸、弟、哥与满桌肠粉（约 08:45）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约IMG_20261205_0845.jpg" alt="早餐桌上，爸、弟、哥与满桌肠粉（约 08:45）" loading="lazy" decoding="async">
+            <img src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-兄弟-约IMG_20261205_0820.jpg" alt="早餐桌上，哥与弟，蒸笼与调味瓶（约 08:20）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 番禺里仁洞肠粉（约 08:30·4 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约VID_20261205_0830.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 番禺里仁洞肠粉（约 08:45·34 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约VID_20261205_0845.mp4" type="video/mp4"></video>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">09:28</span>余荫山房 · 门楼与灯笼</h4>
+        <p class="log-summary">09:28 到余荫山房，地图把这片地标叫「余荫叠翠」。09:37 爸仰拍门楼屋脊；09:39 妈撑着伞走向正门，同一分钟妈也给哥和弟在门前留了影。砖雕小楼、百叶窗与阳台还是旧样子；09:44 的两张「灯笼氛围」里，骑楼下一串彩色灯笼；09:46 一棵大树与身后的楼阁（「楼阁与树状」）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/03-余荫山房-门楼与灯笼/余荫山房-灯笼氛围-IMG_20261205_094411.jpg" alt="红灯笼与灰砖墙（09:44:11）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-灯笼氛围-IMG_20261205_094411.jpg" alt="红灯笼与灰砖墙（09:44:11）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-门楼屋脊-IMG_20261205_093717.jpg" alt="门楼屋脊（09:37:17）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-正门与撑伞的妈-IMG_20261205_093906.jpg" alt="妈撑伞走向正门（09:39:06）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-兄弟-约IMG_20261205_0939.jpg" alt="哥与弟在正门前，身后有游客走过（约 09:39）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-砖雕小楼与百叶窗-IMG_20261205_093939.jpg" alt="砖雕小楼、百叶窗与阳台（09:39:39）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-灯笼氛围-IMG_20261205_094435.jpg" alt="红灯笼与灰砖墙（09:44:35）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-楼阁与树状-IMG_20261205_094601.jpg" alt="水榭楼阁与一棵造型树（09:46:01）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>园名藏在对联里。余荫山房是园主邬彬的宅园，二门的名联由园主自己撰句、陈允恭书写：「余地三弓红雨足，荫天一角绿云深」。两句头一个字连起来就是「余荫」；「弓」是丈量单位，三弓约莫三百步——园子只有 1598 平方米，却把桥、廊、亭、榭全装了进去。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 09:42</span>文昌苑与瑜园 · 彩绘廊下的长凳</h4>
+        <p class="log-summary">妈的镜头从门楼往里走：弟站在砖雕门楼前，「文昌苑」门楼下探身在门洞里，水那头是八角形的文昌阁。约 09:52 走到一条彩绘廊，弟一屁股坐上长凳，妈连拍两张；10:08 爸又拍到同一张长凳上的哥和弟（「兄弟与凉亭」）。再往前是石桌、许愿树上的红绸带、白墙上的圆窗花格；爸在「玉凳」上落座，兄弟俩和爸在露台栏杆前、百叶窗前、巷道门洞里各留了影。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-文昌阁-约IMG_20261205_0950.jpg" alt="池对岸的文昌阁（约 09:50）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-文昌阁-约IMG_20261205_0950.jpg" alt="池对岸的文昌阁（约 09:50）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-弟-约IMG_20261205_0942.jpg" alt="弟站在砖雕门楼前（约 09:42）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-文昌苑门楼-约IMG_20261205_0944.jpg" alt="「文昌苑」门楼，弟在门洞里（约 09:44）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-桥廊亭-约IMG_20261205_0946.jpg" alt="水上的桥廊亭（约 09:46）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-彩绘廊-弟-约IMG_20261205_0952.jpg" alt="彩绘廊下，弟坐在长凳上（约 09:52）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-彩绘廊-弟-约IMG_20261205_0954.jpg" alt="彩绘廊下，弟坐在长凳上（另一张）（约 09:54）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-兄弟爸-约IMG_20261205_0956.jpg" alt="哥与爸坐在石桌旁（约 09:56）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-许愿树-约IMG_20261205_0959.jpg" alt="挂满红绸带的许愿树（约 09:59）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-圆窗花格-约IMG_20261205_1001.jpg" alt="白墙上的圆形花格窗（约 10:01）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-楼梯与红对联板-约IMG_20261205_1005.jpg" alt="弟在楼梯口，柱上挂红对联板（约 10:05）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-玉凳-约IMG_20261205_1007.jpg" alt="石高背椅（玉凳）上的爸（约 10:07）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-兄弟与凉亭-IMG_20261205_100858.jpg" alt="哥与弟坐在彩绘廊的长凳上（10:08:58）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-露台远眺-约IMG_20261205_1009.jpg" alt="露台上望出去的屋面与水榭（约 10:09）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-百叶窗前的弟-约IMG_20261205_1011.jpg" alt="弟站在百叶窗前（约 10:11）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-兄弟爸-约IMG_20261205_1013.jpg" alt="露台栏杆前的哥、弟与爸（约 10:13）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-兄弟爸-约IMG_20261205_1019.jpg" alt="巷道门洞里的哥、弟与爸（约 10:19）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>文昌阁高 15.4 米，外观呈八角形，看着像四层，其实只有三层。瑜园是 1922 年园主第四代孙邬仲瑜添建的，以船厅为中心，二楼设书房、居室，可以俯瞰全园。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 10:27</span>古宅咖啡与善言邬公祠</h4>
+        <p class="log-summary">约 10:27，「古宅咖啡」的木牌进了镜头，接着是窗边的一杯咖啡。哥和弟并肩走在巷道里，石缸旁摆着铜凳；爸站在一件旧木器边——妈给这张起了名「身外物」。厅堂里有人靠着长凳歇脚（「厅堂小憩」），睡莲池被石栏围了一圈。10:55 爸拍下祠堂正堂：梁下悬着金字的「均安堂」匾，文件名里家人只写了两个字：「气场」。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-气场-IMG_20261205_105545.jpg" alt="厅堂内景，匾额「均安堂」（10:55:45）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-气场-IMG_20261205_105545.jpg" alt="厅堂内景，匾额「均安堂」（10:55:45）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-咖啡-约IMG_20261205_1027.jpg" alt="「古宅咖啡」木牌（约 10:27）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-咖啡-约IMG_20261205_1029.jpg" alt="窗边手里的一杯咖啡（约 10:29）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-兄弟-约IMG_20261205_1036.jpg" alt="巷道里的哥与弟（约 10:36）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-兄弟-约IMG_20261205_1040.jpg" alt="石缸与铜凳旁的哥与弟（约 10:40）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-身外物-约IMG_20261205_1042.jpg" alt="旧木柜旁的爸（约 10:42）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-厅堂小憩-约IMG_20261205_1048.jpg" alt="厅堂长凳上坐着歇脚的人（约 10:48）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-天井石墩与灯笼-约IMG_20261205_1054.jpg" alt="天井里的石墩、石槽与红灯笼（约 10:54）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-睡莲池-约IMG_20261205_1056.jpg" alt="石栏围着的睡莲池（约 10:56）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-盆景-约IMG_20261205_1058.jpg" alt="窗前的盆景（约 10:58）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>善言邬公祠是余荫山房三大部分之一（另两部分是余荫园和瑜园）。祠堂中的匾额与楹联，如「均安堂」，追本溯源，彰显着邬氏家族的荣耀与传承；享堂里陈列着清咸丰皇帝诰封邬彬及其父、祖为通奉大夫（从二品）的三道圣旨木刻匾。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 11:00</span>深柳堂前 · 「武侠」一家与「印月」圆窗</h4>
+        <p class="log-summary">约 11:00，深柳堂的花窗墙前，一家人轮番摆开架势：先是大哥（「武侠哥」），再是「武侠弟」，最后连爸也上了（「武侠爸」）。11:13 爸拍下一扇圆窗，匾上是「印月」二字，哥和弟从窗后探出头——家人记作「阅映·月印·近似谐音」。约 11:19，弟站在一台老缝纫机旁（「衣车弟」）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-武侠弟-约IMG_20261205_1104.jpg" alt="花窗墙前摆武侠架势的弟（约 11:04）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-武侠弟-约IMG_20261205_1104.jpg" alt="花窗墙前摆武侠架势的弟（约 11:04）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-武侠哥-约IMG_20261205_1100.jpg" alt="花窗墙前摆武侠架势的哥（约 11:00）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-武侠爸-约IMG_20261205_1106.jpg" alt="花窗墙前摆武侠架势的爸（约 11:06）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-弟-约IMG_20261205_1109.jpg" alt="假山旁的弟（约 11:09）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-爸-约IMG_20261205_1111.jpg" alt="假山旁的爸（约 11:11）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-阅映-月印-近似谐音-IMG_20261205_111315.jpg" alt="「印月」圆窗，哥与弟在窗后探头（11:13:15）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-衣车弟-约IMG_20261205_1119.jpg" alt="老缝纫机（衣车）旁的弟（约 11:19）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>深柳堂的名字取自唐诗「闲门向山路，深柳读书堂」。花窗墙前的柱联是：「鸿爪为谁忙，忍抛故里园林，春花几度，秋花几度；蜗居容我寄，愿集名流笠屐，旧雨同来，今雨同来。」</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 11:18</span>听雨轩 · 书法与钢琴</h4>
+        <p class="log-summary">约 11:18，兄弟俩先在书法桌前蘸墨运笔；约 11:20，哥坐上钢琴，弟挤在旁边看。</p>
+        <p class="log-video-cap">▶ 余荫山房-书法兄弟（约 11:18·14 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-书法兄弟-约VID_20261205_1118.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-钢琴兄弟（约 11:20·18 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-钢琴兄弟-约VID_20261205_1120.mp4" type="video/mp4"></video>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">11:22</span>浣红跨绿 · 拱桥与露台</h4>
+        <p class="log-summary">11:22 爸抽身去拍了浣红跨绿的拱桥与壁画（「小桥流水」），11:24 是露台花槽里的花与一丛竹。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-小桥流水-IMG_20261205_112253.jpg" alt="浣红跨绿桥廊的拱桥与壁画（11:22:53）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-小桥流水-IMG_20261205_112253.jpg" alt="浣红跨绿桥廊的拱桥与壁画（11:22:53）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-露台花槽与修竹-IMG_20261205_112414.jpg" alt="露台花槽里的花与一丛竹（11:24:14）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>浣红跨绿桥廊全长只有 20 米，把桥、廊、亭、栏组合在一起，一座桥把园子分成东西两半。玲珑水榭的对联里也有「印月」二字：「静对明漪印月，亦足莹神」。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 11:25</span>听雨轩 · 古筝</h4>
+        <p class="log-summary">约 11:25 回到厅堂：哥手把手带弟认古筝的弦；11:26:24 爸按下录像，哥独奏了 23 秒；约 11:27 换弟弹钢琴，爸站在他身后。之后哥又连弹了四段古筝（约 11:28–11:31），妈拍下「古筝·兄弟爸」。这间厅堂的匾额，照片里能读出三个字：「聽雨軒」。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-兄弟-约IMG_20261205_1125.jpg" alt="哥带着弟在古筝前（约 11:25）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-兄弟-约IMG_20261205_1125.jpg" alt="哥带着弟在古筝前（约 11:25）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-兄弟爸-约IMG_20261205_1129.jpg" alt="哥弹古筝，爸与弟在旁（约 11:29）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:25·29 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1125.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝-VID_20261205_112624.mp4（11:26:24·23 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-VID_20261205_112624.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-钢琴（约 11:27·31 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-钢琴-约VID_20261205_1127.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:28·30 秒）</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1128.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:29·33 秒）</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1129.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:30·32 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1130.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:31·22 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1131.mp4" type="video/mp4"></video>
+        <div class="log-note">📖 <b>讲给孩子听：</b>匾上写的是「聽雨軒」——听雨轩。余荫山房官网 2021 年的一篇活动稿写过：「乐者分散于园区各处，或于八角亭中抚琴，或于后花园吹笛，或于听雨轩内弹古筝」。咱们这一天，弹古筝的是哥。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">11:30</span>深柳堂窗边 · 围棋</h4>
+        <p class="log-summary">11:30 爸拍下满洲窗与对联板「深情留雅客，柳色入华堂」——两句头一个字连起来正是「深柳」。11:32:49，兄弟俩已在圆桌前摆开围棋；到约 11:35，弟把外套脱了还在下。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-围棋-IMG_20261205_113249.jpg" alt="哥与弟在圆桌上下围棋（11:32:49）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-围棋-IMG_20261205_113249.jpg" alt="哥与弟在圆桌上下围棋（11:32:49）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-深柳堂满洲窗与对联板-IMG_20261205_113051.jpg" alt="深柳堂的满洲窗与对联板（11:30:51）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-围棋兄弟-约IMG_20261205_1132.jpg" alt="兄弟俩下围棋（约 11:32）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-围棋兄弟-约IMG_20261205_1135.jpg" alt="弟脱了外套，和哥继续下围棋（约 11:35）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 11:40</span>象棋残局、园外水渠与门前的酸嘢</h4>
+        <p class="log-summary">约 11:40，后花园的地上刻着一副「象棋残局」，楚河汉界铺在脚底下。约 11:52 出园路过园外水渠；12:01 爸在门外拍下这一站的最后一个画面——玻璃罐里泡着黄澄澄的「广西酸嘢」。余荫山房从到达到离开，2 小时 39 分钟。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-门前广西酸嘢-IMG_20261205_120114.jpg" alt="门外的广西酸嘢摊（12:01:14）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-门前广西酸嘢-IMG_20261205_120114.jpg" alt="门外的广西酸嘢摊（12:01:14）" loading="lazy" decoding="async">
+            <img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-象棋-约IMG_20261205_1140.jpg" alt="后花园地面的「象棋残局」大棋盘（约 11:40）" loading="lazy" decoding="async">
+            <img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-园外水渠-约IMG_20261205_1152.jpg" alt="园外水渠边的彩色装饰（约 11:52）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">12:59</span>紫泥堂 · 为食蒸的午饭</h4>
+        <p class="log-summary">12:07 上车，34.1 公里，12:59 到紫泥堂。先吃饭：为食蒸·顺德料理，行程文稿里选的店就在园区 86 栋。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/08-紫泥堂-为食蒸顺德料理午餐/紫泥堂糖厂-午饭-约IMG_20261205_1310.jpg" alt="为食蒸的圆桌旁，哥与爸（约 13:10）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/08-紫泥堂-为食蒸顺德料理午餐/紫泥堂糖厂-午饭-约IMG_20261205_1310.jpg" alt="为食蒸的圆桌旁，哥与爸（约 13:10）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">14:34</span>防空洞与厂史展厅</h4>
+        <p class="log-summary">14:34 一道石拱门，门里是防空洞；14:42 一间挂着党徽的展厅，哥和弟站得笔直（「党的兄弟」）。14:43 是一面手写的厂史展板，通篇工整的宋体（「手绘宋体·美感」）：一九七九年到一九八五年，一页一页全是榨季的日子。14:45 的「1990—1992」展板上，糖厂不只榨糖——豆奶、橙汁、沙示、白柠、香蕉汽水、菊花茶（「汽水·番禺人的回忆」）。14:49 水泥地里嵌着两条窄轨，当年运什么没查到出处。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-手绘宋体-美感-IMG_20261205_144323.jpg" alt="手写展板：厂史大事记 1979–1985（14:43:23）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-手绘宋体-美感-IMG_20261205_144323.jpg" alt="手写展板：厂史大事记 1979–1985（14:43:23）" loading="lazy" decoding="async">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-防空洞-IMG_20261205_143420.jpg" alt="石拱门里的防空洞与铁栅（14:34:20）" loading="lazy" decoding="async">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-党的兄弟-IMG_20261205_144216.jpg" alt="党徽展厅里的哥与弟（14:42:16）" loading="lazy" decoding="async">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-汽水-番禺人的回忆-IMG_20261205_144552.jpg" alt="展板「1990—1992」：紫坭糖厂的汽水（14:45:52）" loading="lazy" decoding="async">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-地面窄轨-IMG_20261205_144909.jpg" alt="水泥地里的两条窄轨（14:49:09）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>紫泥堂的前身是一座糖厂。这里原是广东省国营紫坭糖厂：1953 年 11 月 26 日试榨成功，28 日产出第一包白砂糖，12 月 2 日第一个榨季开榨。它是新中国「一五」计划时期自行设计建设的第一座大型甘蔗糖厂，曾是广东省规模最大的蔗糖厂，「曾贡献了全省蔗糖产业税收的三分之一」；主产品「含笑牌」一级白砂糖长期是轻工业部和广东省的优质产品。1998 年停榨，45 年制糖史结束；2003 年关闭，2009 年移交番禺区，2013 年「紫泥堂」创意园开园。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">14:54</span>老厂房与塔楼车间</h4>
+        <p class="log-summary">14:54，一家人站到了烟囱底下：妈仰拍塔楼与烟囱，爸拍了红砖烟囱和老厂房，哥和弟并肩站在烟囱前。14:56 钻进废弃车间——屋架与天窗、罐体与钢格走道都留在原地；约 14:58 的视频里，镜头从涂鸦楼一路走进废弃楼。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-兄弟与红砖烟囱-约IMG_20261205_1455.jpg" alt="哥与弟站在红砖烟囱前（约 14:55）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-兄弟与红砖烟囱-约IMG_20261205_1455.jpg" alt="哥与弟站在红砖烟囱前（约 14:55）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-红砖烟囱与老厂房-IMG_20261205_145416.jpg" alt="红砖烟囱与老厂房（14:54:16）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-塔楼与烟囱仰拍-约IMG_20261205_1454.jpg" alt="仰拍塔楼与烟囱（约 14:54）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-红砖烟囱与塔楼-约IMG_20261205_1455.jpg" alt="红砖烟囱、塔楼与蓝天（约 14:55）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-塔楼与钢走道-IMG_20261205_145426.jpg" alt="仰拍塔楼与钢走道（14:54:26）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-废弃车间仰拍-约IMG_20261205_1456.jpg" alt="废弃车间里仰拍屋架与天窗（约 14:56）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-废弃车间-罐体与钢格走道-IMG_20261205_145642.jpg" alt="废弃车间里的罐体与钢格走道（14:56:42）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-废弃车间仰拍-屋架与天窗-IMG_20261205_145645.jpg" alt="废弃车间仰拍：屋架与天窗（14:56:45）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-废弃车间-罐体与混凝土梁-约IMG_20261205_1457.jpg" alt="车间里的罐体与混凝土梁（约 14:57）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-涂鸦楼与街景-约IMG_20261205_1459.jpg" alt="涂鸦楼与街景（约 14:59）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-涂鸦楼与废弃车间（约 14:58·14 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-涂鸦楼与废弃车间-约VID_20261205_1458.mp4" type="video/mp4"></video>
+        <div class="log-note">📖 <b>讲给孩子听：</b>园区里完整保留了 88 幢旧工业建筑，占地约 24 万平方米；那栋苏式办公楼是「苏联专家设计、我国建造」。厂区里有 4 根始建于 20 世纪 50 年代的钢筋混凝土烟囱，是园区最具标志性的符号——下午一家人围着转的，就是它们。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 15:03</span>弟与猫，和「屯屯转」</h4>
+        <p class="log-summary">约 15:03，弟坐上一辆黄色的四轮脚踏车，爸在旁边扶着——「屯屯转」（「屯屯转爸弟圆」）。15:05 爸连拍三张「弟与猫」：弟弯着腰，看一方水泥块上的虎斑猫。约 15:06 天色暗下来、落了雨，哥和弟躲到有顶的廊下避雨，一只虎斑猫凑了过来（「避雨·兄弟与猫」）；约 15:09 哥和弟一起踩上那辆黄色的四轮车（「屯屯转兄弟圆」）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-弟与猫-IMG_20261205_150552.jpg" alt="弟蹲着看猫（15:05:52）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-弟与猫-IMG_20261205_150552.jpg" alt="弟蹲着看猫（15:05:52）" loading="lazy" decoding="async">
+            <img src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-弟与猫-IMG_20261205_150537.jpg" alt="弟弯腰看石墩上的橘猫（15:05:37）" loading="lazy" decoding="async">
+            <img src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-弟与猫-IMG_20261205_150558.jpg" alt="石凳上卧着的猫（15:05:58）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-屯屯转爸弟圆（约 15:03·22 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-屯屯转爸弟圆-约VID_20261205_1503.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-避雨-兄弟与猫（约 15:06·17 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-避雨-兄弟与猫-约VID_20261205_1506.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-屯屯转兄弟圆（约 15:09·8 秒）</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-屯屯转兄弟圆-约VID_20261205_1509.mp4" type="video/mp4"></video>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">15:07</span>布景墙、叮当式水管与厂门</h4>
+        <p class="log-summary">15:07 爸先拐去一面布景墙：砖墙上手绘着一整排外文招牌，一派异国街头的样子——哪部戏的布景，没查到。约 15:10 妈拍到一排刷了颜色的水泥管，圆口朝外，妈叫它「叮当式水管」（两张网络参考图属第三方，未入库）。约 15:16 兄弟俩站到一架涂着鲨鱼嘴的飞机道具前（「战斗机兄弟」）。15:33 乌云压在一道长长的输送廊桥上；15:57 从车里回望，厂门门柱上竖着「紫泥堂」三个字。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-拉美风布景墙-音乐学校招牌-IMG_20261205_150755.jpg" alt="布景墙上的音乐学校与咖啡馆招牌（15:07:55）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-拉美风布景墙-音乐学校招牌-IMG_20261205_150755.jpg" alt="布景墙上的音乐学校与咖啡馆招牌（15:07:55）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-拉美风布景墙-IMG_20261205_150723.jpg" alt="拉美风布景墙（西半段）（15:07:23）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-拉美风布景墙-招牌近景-IMG_20261205_150731.jpg" alt="布景墙上的手绘招牌近景（15:07:31）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-叮当式水管-约IMG_20261205_1510.jpg" alt="一排涂了颜色的水泥管（约 15:10）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-弟-约IMG_20261205_1513.jpg" alt="弟站在两栋厂房之间的巷子里（约 15:13）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-战斗机兄弟-约IMG_20261205_1516.jpg" alt="鲨鱼嘴涂装的螺旋桨飞机道具前的兄弟俩（约 15:16）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-乌云下的输送廊桥-IMG_20261205_153314.jpg" alt="乌云下的输送廊桥（15:33:14）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-厂门-IMG_20261205_155707.jpg" alt="车里拍的紫泥堂厂门（15:57:07）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-厂门-约IMG_20261205_1557.jpg" alt="「紫泥堂」门柱与旗杆（约 15:57）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-柱廊前的弟（约 15:12·4 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-柱廊前的弟-约VID_20261205_1512.mp4" type="video/mp4"></video>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">16:02</span>影视道具车与军车</h4>
+        <p class="log-summary">15:48 挪车，1.5 公里。16:02 弟跨上一辆带挎斗的军绿色边三轮（「弟圆梦·电视剧黑狐之风影·军车」，剧集名据现场）。16:11 一辆老式五十铃警用中巴，车身贴着电影《除暴》的海报；16:13 爸连拍三张：挂着电影《重生》展板的特警装甲车、蓝白红三色公交车、红色消防车。16:29 回到 713 旁边，自家车身后正停着这一排道具车（车牌已打码）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-三色公交车道具车-IMG_20261205_161311.jpg" alt="蓝白红三色公交车道具车（16:13:11）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-三色公交车道具车-IMG_20261205_161311.jpg" alt="蓝白红三色公交车道具车（16:13:11）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-电视剧黑狐之风影-军车-IMG_20261205_160215.jpg" alt="弟跨在长江牌边三轮军车道具上（16:02:15）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-电视剧黑狐之风影-军车-IMG_20261205_160218.jpg" alt="弟跨在边三轮军车道具上（另一张）（16:02:18）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-除暴警用中巴道具车-IMG_20261205_161138.jpg" alt="老式五十铃警用中巴道具车车头（车身贴电影《除暴》海报）（16:11:38）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-重生特警装甲车道具车-IMG_20261205_161304.jpg" alt="特警装甲车道具车（车身挂着电影《重生》的展板）（16:13:04）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-红色消防车道具车-IMG_20261205_161314.jpg" alt="红色消防车道具车（16:13:14）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-道具车前的弟-约IMG_20261205_1615.jpg" alt="中巴与特警装甲车道具前的弟（约 16:15）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-停车场713与道具车-IMG_20261205_162916.jpg" alt="停车场里的 713 与一排道具车（16:29:16）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>从砂糖，到影像。2022 年 1 月，紫泥堂被认定为广州市首批影视拍摄取景地；到 2025 年，园区已建成 10 座专业室内摄影棚（总面积 1.6 万平方米），承接过《捕风追影》《热辣滚烫》等影视作品 385 部；在园区取过景的还有《一闪一闪亮星星》《热搜》《绝望主夫》《零号追杀》。电影《除暴》「大量取景于江门，部分镜头取自广州番禺」；南方都市报提到，紫泥堂集中展示着《除暴》《重生》等影片的经典道具——停车场里那几辆，就是它们。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">16:19</span>烟囱涂鸦与一家合影</h4>
+        <p class="log-summary">16:19 环岛上是一棵大榕树；16:23 输送廊桥的檐口落了一排小鸟（「同一猫檐下」）；16:24 白烟囱与检修梯，爸仰拍自己和兄弟俩；16:25 烟囱底部的涂鸦写着「日进斗金」——一家四口就在它下面挤进同一张仰拍的全家福。16:27 上车回程。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-烟囱涂鸦日进斗金-IMG_20261205_162510.jpg" alt="烟囱底部的涂鸦「日进斗金」（16:25:10）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-烟囱涂鸦日进斗金-IMG_20261205_162510.jpg" alt="烟囱底部的涂鸦「日进斗金」（16:25:10）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-环岛大榕树与老厂房-IMG_20261205_161904.jpg" alt="环岛大榕树与老厂房（16:19:04）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-同一猫檐下-IMG_20261205_162307.jpg" alt="输送廊桥檐口落了一排小鸟（16:23:07）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-白烟囱与检修梯-IMG_20261205_162414.jpg" alt="白烟囱与检修梯（16:24:14）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-兄弟爸-IMG_20261205_162448.jpg" alt="烟囱下的仰拍自拍：爸与兄弟俩（16:24:48）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-白烟囱-约IMG_20261205_1624.jpg" alt="白烟囱与烟囱下走动的人（约 16:24）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-一家合影-IMG_20261205_162535.jpg" alt="烟囱涂鸦下的一家合影（16:25:35）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 18:00</span>晚餐 · 悦汇城「遇见小面」</h4>
+        <p class="log-summary">约 18:00，晚饭是方案外的一顿：哥埋头吃面，手里捏着一串小食；弟举着一杯饮料。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/15-晚餐-悦汇城遇见小面/晚餐-悦汇城-遇见小面-约IMG_20261205_1810.jpg" alt="弟举着饮料，哥在吃小面（约 18:10）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/15-晚餐-悦汇城遇见小面/晚餐-悦汇城-遇见小面-约IMG_20261205_1810.jpg" alt="弟举着饮料，哥在吃小面（约 18:10）" loading="lazy" decoding="async">
+            <img src="游记/15-晚餐-悦汇城遇见小面/晚餐-悦汇城-遇见小面-约IMG_20261205_1800.jpg" alt="哥在吃面（约 18:00）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tips-box log-src">
+      <div class="tips-box-title">史料与来源（2026-12-06 访问核对；展板文字以照片原文为准）</div>
+      <ul>
+        <li><a href="https://www.yuyinshanfang.com/list/10.html" target="_blank" rel="noopener noreferrer">余荫山房官网·景点介绍（二门名联、浣红跨绿桥廊、深柳堂柱联、善言邬公祠、瑜园、文昌苑）</a></li>
+        <li><a href="https://yuyinshanfang.com/article/13/372.html" target="_blank" rel="noopener noreferrer">余荫山房官网 2021-04-20《这个「五一」，给你一场穿越千年的传统音乐之旅》（「或于听雨轩内弹古筝」）</a></li>
+        <li><a href="https://www.gzlib.org.cn/ActivityReport/228977.jhtml" target="_blank" rel="noopener noreferrer">广州图书馆·广州通史第 67 讲《岭南名园的数字化探索与文化传承》（园面积 1598 平方米、「均安堂」匾）</a></li>
+        <li><a href="https://www.gz.gov.cn/zlgz/whgz/content/post_9269510.html" target="_blank" rel="noopener noreferrer">广州市人民政府门户网站转载广州日报 2023-10-19《沙湾紫坭糖厂：旧厂区蝶变电影拍摄基地》（糖厂史）</a></li>
+        <li><a href="https://news.dayoo.com/gzrbrmt/202601/15/170615_54917147.htm" target="_blank" rel="noopener noreferrer">大洋网（广州日报新花城）2026-01-15《番禺有座大湾区「造梦工厂」：从砂糖，到影像｜观察》（影棚、承接 385 部）</a></li>
+        <li><a href="https://huacheng.gz-cmc.com/pages/2024/03/28/1a2a8ac7a36340bfa0d8969646d1b038.html" target="_blank" rel="noopener noreferrer">新花城（信息时报）2024-03-28（在园区取景的影片）</a></li>
+        <li><a href="https://ycpai.ycwb.com/content/ikimvkothk/content_54095488.html" target="_blank" rel="noopener noreferrer">羊城派 2026-04-30（《除暴》部分镜头取自广州番禺）</a></li>
+        <li><a href="https://www.163.com/dy/article/KRP16T7M05129QAF.html" target="_blank" rel="noopener noreferrer">南方都市报 2026-04-30（紫泥堂集中展示《除暴》《重生》等影片的经典道具）</a></li>
+        <li>未能查证：拉美风布景墙与鲨鱼嘴飞机道具各属于哪部戏、地面窄轨当年运什么；边三轮与电视剧《黑狐之风影》的关联只有现场记录。</li>
+        <li>逐件的时刻依据、定名对照与隐私复核留痕见同目录「游记/素材时间线映射表.md」；完整图文见「游记/README.md」。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
   <!-- ===== FOOTER ===== -->
   <footer>
     <div class="footer-line"></div>
     <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 余荫山房七星岗紫泥堂一日游</div>
-    <div class="footer-version">v20261126-080123</div>
+    <div class="footer-version">v20261206-170524</div>
   </footer>
 
   <!-- ===== 全屏灯箱遮罩（§14.13；点图/点视频放大，箭头、键盘或左右滑动切换）===== -->
@@ -884,7 +1297,29 @@
   <!-- ===== SCRIPTS ===== -->
   <script>
     (function () {
-      // ===== 方案切换（源自古埃及展；本页行程未执行、无游记节，模板的游记门控脚本不随页——补游记时取回）=====
+      // ===== 执行方案 & 游记联动（req#7；2026-12-06 自模板取回——行程已于 2026-12-05 执行）：游记仅在「已执行」方案激活时显示 =====
+      // 取回时按本页裁剪：一日游没有美食节（#food），模板里对 #food 的门控与选择器不随页——留着会被仓库回归的"页内死锚点"检查判失败
+      function getExecutedPlanId() {
+        var b = document.querySelector('.plan-btn[data-executed="true"]');
+        if (!b) return null;
+        var m = b.getAttribute('onclick') ? b.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+        return m ? m[1] : null;
+      }
+      function updateTravelogueGate(planId) {
+        var executedId = getExecutedPlanId();
+        var show = (planId === executedId);
+        var s = document.getElementById('log');
+        if (s) s.hidden = !show;
+        return show;
+      }
+      function syncTravelogueNav() {
+        var ex = getExecutedPlanId();
+        document.querySelectorAll('#navInner a[href="#log"], #navMobile a[href="#log"]').forEach(function (a) {
+          a.style.display = ex ? '' : 'none';
+        });
+      }
+
+      // ===== 方案切换（源自古埃及展）===== 
       var PLAN_IDS = ['planA', 'planB'];
       window.switchPlan = function (planId, skipScroll) {
         document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
@@ -900,6 +1335,7 @@
         if (!matched && buttons.length > 0) {
           for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
         }
+        updateTravelogueGate(planId);
         if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
         if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       };
@@ -907,6 +1343,30 @@
       if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
         window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
       }
+
+      // 执行方案「回顾布局」：跳到门控游记（确保执行方案已激活以显露 #log）
+      window.goToLog = function () {
+        var ex = getExecutedPlanId();
+        if (ex) {
+          var el = document.getElementById(ex);
+          if (el && !el.classList.contains('active')) switchPlan(ex, true);
+        }
+        var log = document.getElementById('log');
+        if (log) log.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      // 初始化：同步执行方案相关的游记显示与导航（本页执行的是缺省激活的方案 A，故游记默认可见）
+      syncTravelogueNav();
+      (function initGate() {
+        var active = document.querySelector('.plan-btn.active');
+        var initId = null;
+        if (active) {
+          var m = active.getAttribute('onclick') ? active.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          initId = m ? m[1] : null;
+        }
+        if (!initId && PLAN_IDS.length) initId = PLAN_IDS[0];
+        if (initId) updateTravelogueGate(initId);
+      })();
 
       // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
       // 约定：画廊(.media-gallery)内的图片即「该卡片对应的图片文件夹内容」。
@@ -1037,7 +1497,8 @@
         // 接线：封面图 / 缩略图 / 视频点击均开灯箱（缩略图仍同时切换封面，两条链路互不冲突）
         var hosts = new Set();
         document.querySelectorAll('.media-cover').forEach(function (c) {
-          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card') || c.parentElement;
+          // 游记条目（SPEC-033）：宿主取整条 .log-entry——条目内的图与视频进同一个灯箱列表，可互相切换；其余卡片仍以媒体块/卡片为宿主
+          var h = c.closest('.log-entry') || c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card') || c.parentElement;
           if (!h || hosts.has(h)) return;
           hosts.add(h);
           var ci = h.querySelector('.media-cover img');
@@ -1053,6 +1514,16 @@
               e.preventDefault();
               open(h, srcOf(v.querySelector('source') || v));
             });
+          });
+        });
+        // 纯视频条目没有封面图，上面的循环按封面找宿主时找不到（SPEC-033 实测：「书法与钢琴」两段点不开灯箱）——这里补接，
+        // 保证每段 .log-video 都能进灯箱；已有宿主的条目不重复接
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h = v.closest('.log-entry') || v.closest('.media-block, .log-chapter, .food-card') || v.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          h.querySelectorAll('.log-video').forEach(function (x) {
+            x.addEventListener('click', function (e) { e.preventDefault(); open(h, srcOf(x.querySelector('source') || x)); });
           });
         });
       })();
@@ -1087,6 +1558,11 @@
         a.addEventListener('click', function (e) {
           var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
           var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          // 游记跟随执行方案：若当前被门控隐藏（如在看方案 B），先激活执行方案以显示
+          if (id === 'log' && target.hidden) {
+            var ex = getExecutedPlanId();
+            if (ex) switchPlan(ex, true);
+          }
           e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
           closeMenu();
