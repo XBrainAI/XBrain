@@ -4,7 +4,7 @@
 - 类型：defer
 - 关联规格：none（规则出处：project-context §14.11–§14.13，2026-11-01 固化；实践出处：SPEC-016 佛冈子站三轮修复）
 - 触发时机：manual——**下次用 `src/site-template*.html` 建站或生成纯游记页之前必须先做**（否则新站复刻 16:10 裁切旧形态，验收按 §14.9 宽高比校验会拦下，等于返工）
-- 智力强度：中（三处规则向模板移植 + 既有生成器页回归）
+- 智力强度：中
 - 状态：done
 - 创建：2026-11-01
 - 更新：2026-11-26
@@ -15,7 +15,7 @@
 
 ## 要做什么
 
-向 `src/site-template.html` / `site-template-travelogue.html` / `site-template-travelogue-core.html` 同步三件：① `.info/.spots/.culture-grid > * { min-width:0 }`；② `.media-cover` 改 contain（§14.12 代码块原样移植，`.img-portrait` 保留兼容）；③ 移植佛冈 `#lightboxMask` 灯箱三件套（CSS/HTML/JS，宿主选择器已含 `.media-block`）。同步后跑 §14.9 验证清单（390×844 视口 + 宽高比 + lazy 复测 + 灯箱三态）与既有生成器页回归（深圳/西樵山抽样）。
+向 `src/site-template.html` / `site-template-travelogue.html` / `site-template-travelogue-core.html` 同步三件：① `.info/.spots/.culture-grid > * { min-width:0 }`；② `.media-cover` 改 contain（§14.12 代码块原样移植，`.img-portrait` 保留兼容）；③ 移植佛冈 `#lightboxMask` 灯箱三件套（CSS/HTML/JS，宿主选择器已含 `.media-block`）。同步后跑 §14.9 验证清单（390×844 视口 + 宽高比 + lazy 复测 + 灯箱三态）与既有生成器页回归（深圳/西樵山抽样）。智力强度说明：三处规则向模板移植 + 既有生成器页回归。
 
 ## 完成口径
 
