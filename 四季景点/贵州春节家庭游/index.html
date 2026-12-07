@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 子站模板（正式模板 · 单文件综合蓝本 · 2026-08-10 选定）
+  ----------------------------------------------------------------------------
+  ⭐ 本文件是「四季景点」新攻略型子站（周末家庭游 / 多方案亲子游）的官方脚手架。
+     纯游记型另有 `site-template-travelogue.html`；候选 B/C 与对比文档已于评审后清理。
+
+  派生规则：
+    1. 配图组件（req#2）：每个需要图片的模块用 .media-block，内嵌
+       .media-cover（主图）+ .media-gallery（缩略图条，列出该卡片对应的全部图片）。
+       首图由 JS 自动解析：画廊中命名 index.* 的图优先作主图；若漏命名 index.*，
+       则回退为画廊第一张（兼容缺失）；点击缩略图切换主图，当前主图不再重复出现在条中。
+    2. 行程方案（req#3/#5）：先 plan-summary 行程表，再 timeline 按时间点展开，
+       每个 timeline-item 内可内嵌 .media-cover + .media-gallery（即 req#2）。
+    3. 子站结构（req#4）：行程速览→景点&餐厅总览→行程方案→人文背景·
+       讲给孩子听→营业时间&行程复核→酒店推荐→天气影响评估→实用贴士。
+    4. 风格（req#6）：遵循 XBRAIN-LOGO-IP.md；主题色由 :root 的 --accent 控制，
+       新建子站只需改 --accent / --accent2 / --hero-grad 三处即可换肤。
+    6. 媒体显示三规则（project-context §14.11–§14.13，2026-11-25 同步）：网格子项 min-width:0；
+       .media-cover 不设定框、图片 contain 完整显示；点封面/缩略图/视频弹出全屏灯箱（#lightboxMask）。
+  派生注记（SPEC-035 · 2026-12-07）：本页由同类规划页（厦门子站，SPEC-034 v2 骨架，其源为延吉子站
+        SPEC-032 三轮打磨版）派生，占位符已全部填写、配图已换成图库真实摄影与候选调研阶段存档的公开报道图。
+        本页为「行程未执行」的候选方案规划页——无游记/美食发现两节，模板自带的游记门控脚本已在延吉页去除，
+        本页同（TD-023 既定路径），补游记时从 src/site-template.html 取回；出行后按 §8.1 流程以实拍替换；
+        锚点落点校正器取用余荫山房子站的 v2 加固定稿（TD-030 增补）。
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>贵州春节家庭游 · 候选方案 · XBrain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #0a0a1a;
+      --xb-mid: #140e2e;
+      --xb-light: #1d2036;
+      --accent: #6fb8e8;            /* 黔山瀑青（贵州子站） */
+      --accent2: #a9d8f7;
+      --accent-glow: rgba(111, 184, 232, 0.15);
+      --accent-border: rgba(111, 184, 232, 0.22);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(90, 160, 220, 0.20) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(130, 190, 240, 0.12) 0%, transparent 40%);
+      --text: #e8ecf4;
+      --text-dim: rgba(200, 210, 230, 0.62);
+      --text-hint: rgba(200, 210, 230, 0.35);
+      --danger: #ff6b6b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(10,10,26,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(10,10,26,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; z-index: 1; min-height: 58vh; min-height: 58dvh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 5.5rem 1.5rem 3rem; background: var(--hero-grad);
+    }
+    .hero-tag { display: inline-block; padding: .3rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .7rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1rem; }
+    .hero-title { font-family: 'Noto Serif SC', serif; font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 900; letter-spacing: 3px; margin-bottom: .8rem; line-height: 1.3; }
+    .hero-title span { color: var(--accent); text-shadow: 0 0 30px var(--accent-glow); }
+    .hero-subtitle { font-size: clamp(.85rem, 1.5vw, 1.1rem); font-weight: 300; color: var(--text-dim); letter-spacing: 2px; margin-bottom: .8rem; }
+    .hero-line { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 0 auto 1.2rem; }
+    .hero-quick { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: .5rem; }
+    .hero-quick span { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 20px; padding: .4rem 1rem; font-size: .82rem; color: var(--text-dim); }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS ===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .spot-card-header { padding: 1.2rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（req#2）：主图 + 缩略图切换 ===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    /* 封面完整显示不裁切（§14.12，2026-11-01 用户裁决）：不设固定比例，横竖图一律 contain；原 16:10 定框 + cover 会裁掉横图上下缘 */
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    /* 竖屏图（高>宽）自适应类：contain 下已冗余，保留兼容（§14.12 取舍说明） */
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); } /* 当前封面缩略图保持可见并高亮（不隐藏，否则缩略图条永远少一张） */
+    /* 在卡片/时间线内嵌时的边距适配 */
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    /* 网格子项允许收缩：防止媒体画廊条（多缩略图）的 min-content 把 1fr 轨道撑出视口（移动端图偏移/截断根因；§14.11，2026-11-01 固化） */
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    /* 已执行方案：红色圆形邮戳（含执行日期，req#7） */
+    .plan-btn .plan-stamp {
+      position: absolute; top: .5rem; right: .5rem;
+      width: 72px; height: 72px; border-radius: 50%;
+      border: 2.5px solid #e0322f;
+      background: rgba(224,50,47,.05);
+      color: #e0322f;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transform: rotate(-14deg); line-height: 1.15; pointer-events: none;
+    }
+    .plan-btn .plan-stamp::before {
+      content: ""; position: absolute; inset: 5px;
+      border: 1px solid rgba(224,50,47,.5); border-radius: 50%;
+    }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date {
+      font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative;
+      margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55);
+    }
+
+    /* ===== PLAN CONTENT ===== */
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+
+    /* 执行方案「回顾布局」：轻量、不重复放图（真实照片唯一归属 #log/#food） */
+    .recap-hero { width: 100%; border-radius: 14px; overflow: hidden; margin: 0 0 1.1rem; border: 1px solid var(--accent-border); }
+    .recap-hero img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+    .btn-tolog { display: inline-flex; align-items: center; gap: .4rem; margin: .2rem 0 1.4rem; padding: .7rem 1.2rem; background: var(--accent-glow); border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; font-weight: 700; font-size: .92rem; cursor: pointer; font-family: inherit; transition: all .25s ease; }
+    .btn-tolog:hover { background: rgba(100,180,255,.2); transform: translateY(-1px); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE（按时间点展开，req#3/#5）===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ===== 全屏灯箱（§14.13 图文子站默认要求；参考实现：清远佛冈子站，2026-11-01 同步入模板）=====
+       守 project-context §14 六条铁律：不锁 body 滚动（遮罩自抗穿透）/ 遮罩显式满幅 / 箭头≥48px 恒在屏内 /
+       触控横滑 >45px 切图 / 安全区避让 / 只信 touch 与 :active。行为契约见 §14.13。 */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（project-context §6.9 ③；照 SPEC-029 先例，模板层面差距见 TD-021）=====
+       实测模板默认样式下，移动端下拉菜单项高 33px、「返回顶部」高 36px、页脚入口高 20px，均低于 44px；在本页补足。
+       品牌标识链接高 36px 属全站统一的品牌组件，本页不改。 */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 5px; margin: -13px -5px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3；模板层面差距另行登记）=====
+       模板的 --text-dim / --text-hint 是 rgba 半透明写法，且 .section-desc、.info-card p、.food-card p、.tips-box li 等
+       正文段落用了 --text-dim——README §7.2/§7.3 明令禁止（用户曾报"看不见"）。本页用页内样式覆盖：
+       令牌改不透明 hex；README §7.3 点名的正文选择器一律改用 var(--text)；表格单元格与点位正文一并提亮。 */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .food-card p, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    /* 仅保留给真正的次要标注 */
+    footer, .footer-version { color: var(--text-hint); }
+    /* 美食章节的小标题 */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .nb { white-space: nowrap; }
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+      .hero { min-height: 46vh; padding: 70px 1rem 2rem; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+    <!-- ===== TOP NAV ===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#overview">行程速览</a>
+      <a href="#transport">交通与用车</a>
+      <a href="#peak">错峰策略</a>
+      <a href="#spots">景点总览</a>
+      <a href="#plans">行程方案</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#hotels">住宿</a>
+      <a href="#dining">餐饮</a>
+      <a href="#weather">气候凝冻适老</a>
+      <a href="#budget">费用</a>
+      <a href="#tips">实用贴士</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#overview">行程速览</a>
+      <a href="#transport">交通与用车</a>
+      <a href="#peak">错峰策略</a>
+      <a href="#spots">景点总览</a>
+      <a href="#plans">行程方案</a>
+      <a href="#culture">人文背景·讲给孩子听</a>
+      <a href="#hours">营业时间 & 行程复核</a>
+      <a href="#hotels">住宿</a>
+      <a href="#dining">餐饮与年夜饭</a>
+      <a href="#weather">气候凝冻与适老</a>
+      <a href="#budget">费用估算</a>
+      <a href="#tips">实用贴士与装备</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <span class="hero-tag">2027 春节 · 2月2日–2月8日 · 7天6晚 · 7口之家 · 高铁往返</span>
+    <h1 class="hero-title">贵州<span>错峰过年</span>·候选方案</h1>
+    <p class="hero-subtitle">黄果树 + 织金洞 + 明代屯堡 + 黔中年味 —— 广州站集合→广州南乘车（贵广线最快 3 小时 26 分），初三贵阳北回广州站，落地租 7 座 MPV（规划页：行程未执行，圈定走法后另出完整逐小时行程）</p>
+    <div class="hero-line"></div>
+    <div class="hero-quick">
+      <span>🌡 2月湿冷 2–8℃</span><span>❄️ 凝冻是第一风险（有预案）</span><span>💰 全程估 ¥2.6万–4.2万</span><span>📌 待圈定 8 项</span>
+    </div>
+  </section>
+
+  <!-- ===== 1. 行程速览 ===== -->
+  <section class="section" id="overview">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      行程速览
+    </h2>
+    <p class="section-desc">广州站集合 ⇄ 广州南乘车（贵广高铁）⇄ 贵阳北 → 落地贵阳租 7 座 MPV（除夕 2/5、初一 2/6 在贵州过）→ 初三中午返程。年廿六出发、目的地过年——与湛江游、厦门候选同构，这次是 <b>7 天 6 晚</b>，主题口径：经典＋历史人文（明代军屯、红色史迹、城市人文），<b>不排少数民族村寨与陵墓类</b>（家庭既定口径）。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🧭 三走法怎么选</h4><p><b>A 贵阳单站舒缓线</b>（推荐：零换城、每日 1–2 点位，织金洞＋黄果树两个长途日全给拆分预案）｜<b>B 安顺—贵阳两站线</b>（不走回头路，黄果树拆两天从容玩，除夕直接落在屯堡地戏档）｜<b>C 黔北红色人文线</b>（遵义会议会址＋娄山关的课本向替换日，车程最重）。页内可切换比较，<a class="in-doc-link" href="#plans">直达方案区 ↓</a>。</p></div>
+      <div class="info-card"><h4>✅ 核心结论：能去，主题全对口</h4><p>贵州全家首次成行。历史人文（青岩古镇、天龙屯堡、云峰八寨皆<b>明代汉人军屯</b>；遵义会议会址；甲秀楼·文昌阁·贵州省博物馆）＋地质奇观（黄果树、织金洞、龙宫、天河潭）——全程不碰民族村寨与陵墓类，配餐"微酸免辣"照顾广州胃。</p></div>
+      <div class="info-card"><h4>🚄 交通已核（现行运行图）</h4><p><b>广州站无直达贵阳高铁</b>——贵广线自广州南始发（日均约 68–72 班、最快 3 小时 26 分）。接驳：<b>广州站集合 → 地铁 2 号线直达广州南</b>（约 40 分钟）。返程初三贵阳北→广州南日均约 65 班、最晚约 18:53。车票约 <b>2027-01-19 / 01-25 开售</b>。<a class="in-doc-link" href="#transport">交通与用车 ↓</a></p></div>
+      <div class="info-card"><h4>❄️ 否决条件：凝冻第一</h4><p>全程无高原（贵阳海拔约 1100 米）、无长爬升，老人孩子<b>无健康硬门槛</b>。要掂量的只有两件：①<b>1–2 月是贵州冻雨高发期</b>，桥梁隧道口易结冰、高速可能管制——预警日不出城、室内点兜底（预案见<a class="in-doc-link" href="#tips">贴士 ↓</a>）；②老人按时服药、备足 8 天药量并带处方或药盒照片。</p></div>
+      <div class="info-card"><h4>📅 排期硬约束</h4><p><b>初一</b>黔灵山弘福寺香客顶流（2024 年初一单日 8.68 万人）——不排，挪年廿七午后；<b>黄果树</b>2026 春节两景区 34 万人次、+66%——只排初二清晨首班；<b>织金洞</b>"无预约不入园"——出行前 3–5 天锁上午场。<a class="in-doc-link" href="#peak">错峰策略 ↓</a></p></div>
+      <div class="info-card"><h4>🚗 用车一句话</h4><p>7 座 MPV（GL8/赛那/M8 一类）7 人满员正好；贵阳北取还（02-02 晚取、02-08 午还）。<b>凝冻纪律</b>：每日出城前查"贵州交警"预警；清晨桥隧段慢行、夜间不开山路；连续凝冻改带司机包车（约 1000 元/天起〔估〕）。<a class="in-doc-link" href="#transport">细节 ↓</a></p></div>
+      <div class="info-card"><h4>💰 费用量级</h4><p>7 人全程约 <b>¥2.6万–4.2万</b>（高铁往返＋租车 6 天＋3 间房×6 晚＋年夜饭）——贵州房价比春节热门海滨温和，门票还有 6–17 岁与老年优待可减。明细见<a class="in-doc-link" href="#budget">费用估算 ↓</a>。</p></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 1b. 交通与用车 ===== -->
+  <section class="section" id="transport">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      往返交通与当地用车
+    </h2>
+    <p class="section-desc">核实日期 <b>2026-12-07</b>（检索汇总口径）；<b>2027 年 2 月为春运运行图，车次、时刻、票价均可能调整，一律以购票时 12306 实际可售为准</b>。区间票价未开售，下表票价为检索量级参照。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🚄 去程（2/2 周二 · 年廿六）· 广州站集合＋接驳</h4><p><b>广州站无直达贵阳高铁</b>（贵广线自广州南始发；广州站往贵阳仅普速 K 字头 20 小时以上，不采用）。<b>接驳方案：广州站集合 → 地铁 2 号线直达广州南</b>（约 40 分钟，全程室内、老人友好），备选出租／网约车约 1 小时（节前留余量）。<b>主选班次：广州南上午班（约 10:00–11:00 发）→ 贵阳北约 14:00–15:30 到</b>（历时约 3 小时 26 分～4 小时 28 分）→ 取车约 1 小时 → 17:00 前进店。票价量级：二等座约 286–365 元〔检索，12306 开售为准〕。广州白云站有无贵向直达车次未核到——开售时以 12306 车站列表为准。</p></div>
+      <div class="info-card"><h4>🚄 返程（2/8 周一 · 初三）</h4><p>贵阳北→广州南日均约 65 班、最早 06:19、最晚约 18:53、最快 3 小时 28 分、二等座约 329 元起〔检索〕。<b>主选形态：午后班（12:00–13:30 发）→ 广州南约 16:00–18:00 → 地铁 2 号线 → 广州站约 17:30–19:30</b>——老人不排 6 点头班车，太晚到穗过晚也不排。初三是返程高峰前段：<b>多车次并行下单＋12306 候补持续在线</b>（65 班纵深大）。</p></div>
+      <div class="info-card"><h4>🚉 备选梯队</h4><p>① 广州南 G 字头最快车（约 3 小时 26 分）；② 广州南 D 字头（约 4–6 小时、票量更大）；③ <b>广州南→安顺西直达</b>（最快 4 小时 27 分、二等 394–498 元〔候选调研稿口径〕）——走法 B 专用，票量较松且免贵阳取车挪移。到发站口径：往返按<b>贵阳北</b>设计（另有贵阳东、贵阳站部分车次〔待核〕）；取还车按贵阳北门店，若最终到发贵阳东则改取还点。</p></div>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🎫 什么时候买（15 天预售期倒排）</div>
+      <ul>
+        <li><b>2027-01-19 前后</b>：02-02 去程开售——①先核春运图：广州南→贵阳北上午班时刻与到发站；②7 人同一订单下单（弟按年龄适用儿童票口径〔6–14 岁半价一档〕、哥按实际年龄以 12306 规则为准，购票时核对）；③买不到立挂候补＋同区间多车次并行。</li>
+        <li><b>2027-01-25 前后</b>：02-08 返程开售——午后班优先，前后两班备选同时下单，候补持续。</li>
+        <li>票源全线落空：改 02-01 晚班／02-02 更早班；或改飞（广州→贵阳约 1.5 小时〔估〕）；或改期初四以后——属基线变更、另行商量。</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🚗 落地用车：7 座 MPV 自驾（贵阳北取还）＋ 凝冻纪律</div>
+      <ul>
+        <li><b>车型与行情</b>：GL8／赛那／M8 一类 7 座商务，平日约 400–800 元/天，<b>春节上浮 30%–50%（约 600–900 元/天）</b>〔检索量级〕；押金一般 1–2 万元。<b>4–6 周前订"免费取消"车型</b>，选含"车次晚点保障"的订单（D1 到达夜本无行程）。</li>
+        <li><b>取还</b>：02-02 晚贵阳北取 → 02-08 午前贵阳北还；神州／一嗨及本地行在贵阳北、龙洞堡均有网点〔营业到晚间待核〕；儿童坐垫／座椅（弟）提前备注。</li>
+        <li><b>❄️ 凝冻纪律（贵州特有，第一安全项）</b>：1–2 月冻雨高发，桥梁、隧道口、高海拔路段易结冰，高速可能管制〔中国天气网；贵州省公安厅凝冻行车提示：缓起步、降车速、保持车距、避免急刹〕。执行：①每日出发前查"贵州交警"／贵州高速集团预警；②预警日不出城，当日行程就地换室内点（省博／织金洞改期／酒店茶歇）；③清晨桥隧段慢行、白天行车、<b>夜间不开山路</b>；④连续凝冻超 1 天→改带司机包车（约 1000 元/天起〔估〕）或动车＋当地包车。</li>
+        <li><b>自驾 vs 包车</b>：自驾（主口径）灵活且总价低（6 天约 0.5–0.7 万含油路停〔估〕）；包车省心防凝冻但春节司机紧俏（约 0.7–1.0 万〔估〕）——圈定时二选一，走法骨架两者通用。</li>
+      </ul>
+    </div>
+    <div class="table-scroll" style="margin-top:1rem;">
+      <table class="plan-summary-table">
+        <thead><tr><th>路段（走法 A，住贵阳老城）</th><th>单程车程</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>贵阳北 → 喷水池/文昌阁一带（住宿带）</td><td>20–30 分钟</td><td>到发日顺路</td></tr>
+          <tr><td>住宿带 → 青岩古镇（花溪）</td><td>50–60 分钟</td><td>除夕上午去程顺</td></tr>
+          <tr><td>住宿带 → 天河潭</td><td>约 40 分钟</td><td>初一午后场</td></tr>
+          <tr><td>住宿带 → 织金洞（毕节织金）</td><td><b>约 2 小时</b></td><td>清晨出发＋中途服务区歇脚；凝冻预警日改期</td></tr>
+          <tr><td>住宿带 → 黄果树瀑布（安顺方向）</td><td><b>2–2.5 小时</b></td><td>07:00 出发＋服务区歇脚；首班入园</td></tr>
+          <tr><td>住宿带 → 遵义（走法 C）</td><td><b>2–2.5 小时</b></td><td>或动车贵阳北→遵义约 1–1.5 小时〔时刻待核〕＋当地打车</td></tr>
+          <tr><td>安顺 ↔ 贵阳（走法 B 移城）</td><td>约 1.5 小时（动车约 35 分钟〔待核〕）</td><td>初一午后移城</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 1c. 错峰策略 ===== -->
+  <section class="section" id="peak">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+      错峰策略（本页的主轴）
+    </h2>
+    <p class="section-desc">2026 年春节贵州全省接待 3269.24 万人次、+14.62%〔贵州省政府网〕——<b>全省是温热盘，错峰靠"点位级＋时段级"下沉</b>。春节热点向黔东南民族年俗（本口径不排）与顶流自然景区集中，本稿主打<b>黔中（贵阳＋安顺＋织金）</b>，天然错开人潮主线。人流评级沿用候选调研稿口径（P4 少 → P1 顶流）。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>日期</th><th>属性</th><th>贵州人流研判</th><th>骨架取向</th></tr></thead>
+        <tbody>
+          <tr><td>2/2 周二（年廿六）</td><td>节前工作日</td><td>贵阳非除夕前高峰，市区正常</td><td>傍晚到达，甲秀楼夜景（可选）</td></tr>
+          <tr><td>2/3 周三（年廿七）</td><td><b>节前低峰</b></td><td>景区尚清静，采购渐热</td><td><b>省博上午（节前＋预约）＋黔灵山午后</b></td></tr>
+          <tr><td>2/4 周四（年廿八）</td><td>节前出行小高峰</td><td>出城方向车多</td><td><b>织金洞上午场</b>（清晨去避出城潮、午后返）</td></tr>
+          <tr><td>2/5 周五（除夕）</td><td>假期第 1 天</td><td>白天景点空档期（全城备年夜饭）</td><td><b>青岩古镇首班入</b>＋午后休整＋酒店年夜饭</td></tr>
+          <tr><td>2/6 周六（初一）</td><td>假期第 2 天</td><td><b>黔灵山弘福寺香客顶流（单日 8.68 万）</b>；城市公园升温</td><td>城内轻线（甲秀楼·文昌阁）＋<b>午后天河潭</b>（躲开公园顶流）</td></tr>
+          <tr><td>2/7 周日（初二）</td><td>假期第 3 天</td><td>团队游启动，黄果树波次出现（2026 春节 34 万人次、+66%）</td><td><b>黄果树清晨首班</b>＋午后返程留白</td></tr>
+          <tr><td>2/8 周一（初三）</td><td>返程日</td><td>返程高峰前段，高铁紧俏</td><td>上午留白＋午后班返穗，候补在线</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll" style="margin-top:1rem;">
+      <table class="plan-summary-table">
+        <thead><tr><th>热门点位</th><th>评级</th><th>错峰玩法（若去）</th><th>替代点位（若不去）</th></tr></thead>
+        <tbody>
+          <tr><td><b>黄果树瀑布</b></td><td>P2–P3（2026 春节 34 万、+66%）</td><td><b>只排初二清晨首班 07:30 前入园</b>；扶梯直下大瀑布；天星桥上半段即折返；正午大团队波次坚决避</td><td>织金洞（恒温溶洞）／天河潭水溶洞／贵州省博物馆</td></tr>
+          <tr><td><b>黔灵山（弘福寺）</b></td><td>初一 P1 级（2024 初一单日 8.68 万）</td><td><b>初一不排</b>；挪年廿七午后缆车上、弘福寺外围；猕猴不投喂不逗弄</td><td>观山湖公园环湖／酒店茶歇</td></tr>
+          <tr><td><b>青岩古镇</b></td><td>P2–P3（贵阳春节人气前列；2025"大明志·年"30 万人次参与）</td><td><b>只排除夕上午</b>：8:30 开园即入，午前撤离；初一至初五市集高峰不排</td><td>甲秀楼·文昌阁老城线／花溪公园〔常识口径〕</td></tr>
+          <tr><td><b>织金洞</b></td><td>P3（预约闸天然限流）</td><td><b>上午场 9:00–11:00 时段</b>，避开 10:00–14:00 波次；出行前 3–5 天锁票</td><td>天河潭（近距离"微织金洞"）</td></tr>
+          <tr><td>贵州省博物馆</td><td>P3（免费不免票、名额紧张先约）</td><td><b>年廿七上午</b>（节前，兼博物馆排节前纪律）</td><td>—（节前必排，雨天亦可复用）</td></tr>
+          <tr><td>甲秀楼·文昌阁</td><td>P3–P4（城市免费人文点）</td><td>清晨与傍晚亮灯后（约 19:30 亮灯）；法定节假日正常开放〔口径到场复核〕</td><td>—</td></tr>
+          <tr><td>龙宫</td><td>P2–P3（与黄果树同盘）</td><td>只作黄果树日顺游项或弃；冬季 8:00 开园</td><td>—（默认"弃或换"保体力）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">为什么敢说"不挤"</div>
+      <ul>
+        <li>贵州春节人潮主线在<b>黔东南民族村寨年俗</b>（苗侗年味，州 545.41 万人次）与<b>荔波等顶流</b>（2026 初四 5.71 万、+106%）——本稿整段绕开（民族村寨＝家庭口径不排，荔波＝顶流排除），主打黔中。</li>
+        <li>除夕白天全城备年夜饭，景点是天然空档——青岩就排这个窗口；初一避开香客顶流黔灵山，走免费城市人文＋恒温溶洞。</li>
+        <li>年俗高潮（屯堡地戏"玩新春"、台江舞龙嘘花）多在初二至十五——本窗口初三返程只擦到边；2027 年会期公布后若与除夕档吻合，走法 B 可升为首选〔待官方公布〕。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 2. 景点总览 ===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      景点总览
+    </h2>
+    <p class="section-desc">核实日期 2026-12-07；2027 年春节安排尚未公布，"春节"列按现行口径与 2026 年数据参照、出发前一周逐项复核。本节配图分两类——免费图库真实摄影（Unsplash）与候选调研阶段存档的公开报道图（来源逐张标于图注）——<b>均非 AI 生成、非实拍，仅作场景示意</b>，出行后以实拍替换；票价为量级参考，以官方当日公告为准。</p>
+    <div class="spots-grid">
+      <div class="spot-card" id="spot-guiyang">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="贵阳老城/古建飞檐红灯笼.jpg" alt="图库示意：黔中古建飞翘檐角与红灯笼（图库拼图，非甲秀楼实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="贵阳老城/古建飞檐红灯笼.jpg" alt="图库示意：黔中古建飞檐红灯笼（图库拼图）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>贵阳老城人文一片（甲秀楼 · 文昌阁 · 黔灵山 · 贵州省博物馆）</h4><span class="spot-card-dist">住宿带步行／车程约 15–25 分钟</span></div>
+        <div class="spot-card-body"><p><b>甲秀楼</b>（明万历二十六年，1598）与<b>文昌阁</b>（明万历二十四年，九角攒尖顶全国独一份）是贵阳的城市原点，免费开放、夜景约 19:30 亮灯；<b>黔灵山公园</b>大门免费需预约，缆车单程约 20 元、弘福寺约 2 元——<b>猕猴不投喂不逗弄</b>（老人孩子安全），初一香客顶流不排、挪年廿七午后；<b>贵州省博物馆</b>免费不免票、官方公众号实名预约（未授权第三方平台），东汉铜车马等镇馆，年廿七上午节前去正合适。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">节前去</span><span class="spot-tag free">免费为主</span><span class="spot-tag warn">初一黔灵山不排</span></div>
+        <div class="spot-hours"><b>开放：</b>甲秀楼/文昌阁约 9:00–18:00（周一闭馆口径、法定节假日正常开放〔待核〕）；省博周二–周日 9:00–17:00（16:00 停止入馆）；黔灵山约 6:30–22:00 口径〔待核〕。<b>门票：</b>甲秀楼/文昌阁免费；黔灵山大门免费＋缆车 20＋弘福寺 2；省博免费（预约制）。</div>
+      </div>
+      <div class="spot-card" id="spot-qingyan">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="青岩古镇/青岩石板老街.jpg" alt="公开报道图示意：青岩古镇石板老街与红灯笼（Trip.com 图源）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="青岩古镇/青岩石板老街.jpg" alt="公开报道图示意：青岩古镇石板老街" loading="lazy" decoding="async">
+            <img src="青岩古镇/青岩古城门夜景.jpg" alt="公开报道图示意：青岩古城门夜景与「青岩」匾额" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>青岩古镇（5A · 明洪武军事屯堡古镇）</h4><span class="spot-card-dist">住宿带车程 50–60 分钟</span></div>
+        <div class="spot-card-body"><p>明洪武年间设青岩堡——<b>汉人军屯起家的古镇</b>（主题正对口）：石板街、古城墙、赵以炯状元故居（贵州第一个文状元）、万寿宫、基督堂。定岩醋、玫瑰糖、鸡辣角是手信三件。<b>春节是贵阳人气最高的景区之一</b>——只排除夕上午空档期：8:30 开园即入、午前撤离，主街走一段＋城墙一小段即可。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">除夕上午去</span><span class="spot-tag">明代军屯</span><span class="spot-tag warn">初一至初五高峰不排</span></div>
+        <div class="spot-hours"><b>开放：</b>古镇街区约 8:10–22:00；文物景点冬季 8:30–17:00，春节延长以公告为准。<b>门票：</b>进镇约 10 元、通票（城墙＋文物点）约 80 元〔口径待核〕。</div>
+      </div>
+      <div class="spot-card" id="spot-huangguoshu">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="瀑布与溶洞/黄果树大瀑布.jpg" alt="公开报道图示意：黄果树大瀑布（潮新闻图源）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="瀑布与溶洞/黄果树大瀑布.jpg" alt="公开报道图示意：黄果树大瀑布" loading="lazy" decoding="async">
+            <img src="瀑布与溶洞/黄果树水帘洞.jpg" alt="公开报道存档图示意：黄果树水帘洞石刻" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>黄果树瀑布（＋天星桥 · 陡坡塘；龙宫顺游项）</h4><span class="spot-card-dist">住宿带单程 2–2.5 小时 · 全程观光车＋扶梯代步</span></div>
+        <div class="spot-card-body"><p>课本级瀑布＋86 版《西游记》水帘洞取景地。<b>冬季枯水但不断流</b>、水帘洞照常〔候选调研稿口径〕——水量小反而好走近观。全程<b>观光车（50 元）＋大瀑布扶梯（往返 50 元）</b>代步，老人只走平台段。<b>只排初二清晨首班 07:30 前入园</b>（2026 春节两景区 34 万人次、+66%）：先大瀑布、天星桥上半段即折返；龙宫是顺游项、默认"弃或换"保体力。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">初二清晨首班</span><span class="spot-tag kid">课本点位</span><span class="spot-tag warn">正午波次坚决避</span></div>
+        <div class="spot-hours"><b>开放：</b>约 7:00–18:30（扶梯约 7:00–18:00）。<b>门票：</b>淡季（12–2 月）约 140–150 元含三景区＋观光车 50＋扶梯往返 50；<b>6–17 岁免大门票仅购观光车</b>、1.2 米以下免〔以"安旅通"官方为准〕。</div>
+      </div>
+      <div class="spot-card" id="spot-zhijin">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="瀑布与溶洞/织金洞钟乳石大厅.jpg" alt="公开报道存档图示意：织金洞钟乳石大厅（凤凰网图源）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="瀑布与溶洞/织金洞钟乳石大厅.jpg" alt="公开报道存档图示意：织金洞钟乳石大厅" loading="lazy" decoding="async">
+            <img src="瀑布与溶洞/溶洞暗河游船.jpg" alt="公开报道图示意：溶洞暗河游船" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>织金洞（世界地质公园 ·"中国溶洞之王"）＋ 天河潭</h4><span class="spot-card-dist">织金洞单程约 2 小时 · 天河潭约 40 分钟</span></div>
+        <div class="spot-card-body"><p>织金洞洞内步道 4.5–6.6 公里、走 2.5–3 小时，<b>恒温约 16℃——湿冷天的天然雨备</b>，石柱石笋是孩子的地质课现场。<b>"无预约不入园"</b>：可约 15 日内、节假日建议提前 3 天以上，避开 10:00–14:00 波次排上午场。天河潭是贵阳近郊的"微织金洞"：淡季门票约 40 元含电瓶车＋水溶洞游船，游船为主、<b>初一午后的单点安排</b>正合适。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">上午场预约</span><span class="spot-tag kid">地质课堂</span><span class="spot-tag">恒温雨备</span></div>
+        <div class="spot-hours"><b>开放：</b>织金洞冬季约 9:00–16:30（分时段预约）；天河潭约 8:30–18:00。<b>门票：</b>织金洞门票＋观光车量级约 110–160 元〔以官方为准〕；天河潭淡季约 40 元含游船。</div>
+      </div>
+      <div class="spot-card" id="spot-tunbao">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="屯堡人文/天龙屯堡石砌巷道.jpg" alt="公开报道存档图示意：天龙屯堡石砌民居与片石瓦（图源存档）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="屯堡人文/天龙屯堡石砌巷道.jpg" alt="公开报道存档图示意：天龙屯堡石砌巷道" loading="lazy" decoding="async">
+            <img src="屯堡人文/屯堡凤阳汉装敬酒.jpg" alt="公开报道存档图示意：屯堡凤阳汉装迎宾敬酒" loading="lazy" decoding="async">
+            <img src="屯堡人文/安顺地戏脸子.jpg" alt="公开报道存档图示意：安顺地戏关公脸子（三联生活周刊图源）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>天龙屯堡 · 云峰八寨（明代江淮军屯"活化石"）</h4><span class="spot-card-dist">走法 B 顺路（安顺方向）· 平地石板巷</span></div>
+        <div class="spot-card-body"><p>明初"调北征南"，江淮将士屯垦戍边 600 年——石头寨墙、片石瓦屋顶、<b>凤阳汉装</b>、驿茶，还有被誉为"活化石"的<b>地戏</b>（军傩演武传统，脸子即木雕面具）。演武堂有约 10 分钟精简表演（含在大门票内）；<b>春节"玩新春"正是地戏传统档</b>，2027 年场次待官方公布。云峰八寨（云山屯·本寨）媒体口径已免费开放。人少〔候选调研稿口径〕，避初一至初五市集高峰。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">地戏传统档</span><span class="spot-tag">明代军屯</span><span class="spot-tag">人少</span></div>
+        <div class="spot-hours"><b>开放：</b>约 8:30–17:30；网上预约开园前 2 小时至 15 天。<b>门票：</b>天龙屯堡约 35 元＋天台山 25＋电瓶车 19；云峰八寨已免费开放〔媒体口径待核〕。</div>
+      </div>
+      <div class="spot-card" id="spot-zunyi">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="遵义/遵义会议会址.jpg" alt="公开报道图示意：遵义会议会址主楼（图源存档）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="遵义/遵义会议会址.jpg" alt="公开报道图示意：遵义会议会址主楼" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>遵义会议纪念馆（走法 C / 替换日）</h4><span class="spot-card-dist">单程 2–2.5 小时自驾，或动车约 1–1.5 小时〔时刻待核〕</span></div>
+        <div class="spot-card-body"><p>1935 年 1 月，遵义会议在这里召开——历史课本的"生死转折"就在眼前，是哥弟此行浓度最高的一堂实地历史课。陈列馆＋会址全程平地展陈、免费预约。<b>注意</b>：会址主楼 2026 年 3–6 月曾封闭施工——<b>行前电话核实施工收尾是否完成</b>（0851-28257409〔公开口径〕）；夜间开放暂停至 2027-03-31。单日往返车程 4–5 小时，是三条走法里最重的一天，默认只作走法 A 的可选替换项。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">课本向</span><span class="spot-tag free">免费预约</span><span class="spot-tag warn">车程最重一日</span></div>
+        <div class="spot-hours"><b>开放：</b>8:30–17:00（16:30 停止入馆）；周一闭馆、法定节假日正常开放〔除夕当日开放情况出发前电话确认〕。<b>门票：</b>免费（官方渠道预约）。</div>
+      </div>
+      <div class="spot-card" id="spot-yangming">
+        <div class="spot-card-header"><h4>阳明文化园（修文 · 龙场悟道；条件点位）</h4><span class="spot-card-dist">住宿带车程约 1 小时</span></div>
+        <div class="spot-card-body"><p>王阳明谪居龙场、一夜悟"心即理"的地方——中学语文与历史都绕得开的名字。园区平地为主，可与织金洞日或老城日顺路。开放与票价<b>待核</b>（核对渠道：修文文旅公众号）——圈定走法后补核证，核不到就按"到场再定"处理，不伤骨架。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">条件点位</span><span class="spot-tag kid">课本人物</span></div>
+        <div class="spot-hours"><b>开放与票价：</b>待核——圈定走法后补核；核不到则到场再定。</div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 3. 行程方案 ===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（7 天 6 晚 · 三选一）
+    </h2>
+    <p class="section-desc">三个方案共享 D1（到达）、D4（除夕）、D7（初三返程）骨架，差异在 D2–D6。点选切换、地址栏可深链分享（#planA / #planB / #planC）；缺省展示推荐的方案 A。时间为骨架，圈定后再细到逐小时。</p>
+
+    <div class="info-card" id="common-days">
+      <h4>📅 共同骨架（D1 · D4 · D7，三方案一致）</h4>
+      <div class="plan-summary">
+        <div class="day-label">DAY 1 · 2/2 周二（年廿六）· 抵达贵阳</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>09:30</td><td>10:10</td><td>广州站集合候车 → 地铁 2 号线直达广州南（约 40 分钟，全程室内）</td><td>0.7h</td></tr>
+              <tr><td>约 10:30</td><td>约 14:30</td><td>广州南上午班 → 贵阳北（车上午餐提前备好；历时 3.5–4.5h 按班次）</td><td>4h±</td></tr>
+              <tr><td>14:45</td><td>15:45</td><td>出站取车（7 座 MPV · 贵阳北门店）</td><td>1h</td></tr>
+              <tr><td>16:00</td><td>16:40</td><td>进老城酒店入住（喷水池—文昌阁一带）</td><td>0.7h</td></tr>
+              <tr><td>19:30</td><td>20:30</td><td>甲秀楼夜景（可选，不累才去；约 19:30 亮灯）</td><td>1h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 4 · 2/5 周五（除夕）· 贵州过年</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>07:30</td><td>08:30</td><td>驱车 → 青岩古镇（开园即入，除夕上午空档期）</td><td>1h</td></tr>
+              <tr><td>08:30</td><td>11:30</td><td>青岩主街＋城墙一小段＋状元故居（定岩醋、玫瑰糖手信）</td><td>3h</td></tr>
+              <tr><td>12:30</td><td>16:30</td><td>回酒店午休 · 茶歇（除夕下午全城备年夜饭，不外出）</td><td>4h</td></tr>
+              <tr><td>18:00</td><td>20:00</td><td>酒店年夜饭（已预订；黔味套餐）</td><td>2h</td></tr>
+              <tr><td>20:30</td><td>21:00</td><td>甲秀楼·南明河灯色散步即归（不进商圈）</td><td>0.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 7 · 2/8 周一（初三）· 返程</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>08:30</td><td>10:00</td><td>老城早餐（肠旺面／丝娃娃）＋周边散步，回酒店收尾</td><td>1.5h</td></tr>
+              <tr><td>10:30</td><td>11:30</td><td>退房 → 还车（贵阳北门店）</td><td>1h</td></tr>
+              <tr><td>约 12:30</td><td>约 17:00</td><td>午后班 → 广州南（候补在线；历时 3.5–4.5h 按班次）</td><td>4.5h±</td></tr>
+              <tr><td>17:10</td><td>约 18:00</td><td>地铁 2 号线 → 广州站，到家约 19:00–19:30</td><td>1h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-selector">
+      <button class="plan-btn active" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · 贵阳单站舒缓线（推荐）</span>
+        <span class="plan-desc">零换城、每日 1–2 点位——省博节前、织金洞上午场、青岩除夕、天河潭初一、黄果树首班</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planB')">
+        <span class="plan-name">方案 B · 安顺—贵阳两站线</span>
+        <span class="plan-desc">不走回头路，黄果树拆两天从容玩——除夕直接落在屯堡地戏档，代价换站一次</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planC')">
+        <span class="plan-name">方案 C · 黔北红色人文线（A＋遵义日）</span>
+        <span class="plan-desc">把一天换成遵义会议会址实地课——课本浓度最高，车程最重</span>
+      </button>
+    </div>
+
+    <!-- 方案 A（推荐） -->
+    <div class="plan-content active" id="planA">
+      <div class="plan-summary">
+        <div class="day-label">DAY 2 · 2/3 周三（年廿七）· 省博＋黔灵山（节前错峰日）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>09:00</td><td>09:30</td><td>驱车 → 贵州省博物馆（年廿七上午，节前＋名额先约）</td><td>0.5h</td></tr>
+              <tr><td>09:30</td><td>12:00</td><td>省博 2–3 小时（东汉铜车马；16:00 停止入馆口径上午无虞）</td><td>2.5h</td></tr>
+              <tr><td>12:00</td><td>14:00</td><td>午餐＋回酒店午休（午后留白）</td><td>2h</td></tr>
+              <tr><td>14:30</td><td>17:00</td><td>黔灵山（年廿七午后：缆车上＋弘福寺外围；猕猴不逗）</td><td>2.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 3 · 2/4 周四（年廿八）· 织金洞一日（上午场）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>07:00</td><td>09:00</td><td>驱车 → 织金洞（约 2 小时；出城早避车流，中途服务区歇脚一次）</td><td>2h</td></tr>
+              <tr><td>09:00</td><td>12:00</td><td>织金洞上午场（9:00–11:00 时段票；洞内 2.5–3 小时恒温步道）</td><td>3h</td></tr>
+              <tr><td>12:00</td><td>13:00</td><td>景区午餐（织金发粑、荞凉粉）</td><td>1h</td></tr>
+              <tr><td>13:00</td><td>15:00</td><td>返程贵阳（午后留白；凝冻预警日本日与 D2 对调）</td><td>2h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 5 · 2/6 周六（初一）· 城内轻线＋天河潭（躲香客顶流）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>自然醒</td><td>11:00</td><td>甲秀楼·翠微园·文昌阁老城轻线（法定节假日开放口径〔到场复核〕）</td><td>2h</td></tr>
+              <tr><td>11:30</td><td>13:30</td><td>老城午餐（微酸免辣点菜法）</td><td>2h</td></tr>
+              <tr><td>14:30</td><td>17:30</td><td>天河潭水溶洞游船（初一午后单点；淡季人少票价低）</td><td>3h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 6 · 2/7 周日（初二）· 黄果树首班日（全程最紧一日）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>07:00</td><td>09:30</td><td>驱车 → 黄果树（07:30 前入园首班；中途安顺方向服务区歇脚）</td><td>2.5h</td></tr>
+              <tr><td>09:30</td><td>13:00</td><td>大瀑布＋水帘洞＋天星桥上半段（观光车＋扶梯全程代步）</td><td>3.5h</td></tr>
+              <tr><td>13:00</td><td>14:00</td><td>景区午餐</td><td>1h</td></tr>
+              <tr><td>14:00</td><td>16:30</td><td>返程贵阳（龙宫默认弃，体力富余才加）</td><td>2.5h</td></tr>
+              <tr><td>19:00</td><td>20:00</td><td>酒店周边晚餐＋早收拾（明早赶车）</td><td>1h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 A · 两个长途日（织金洞／黄果树）均有对调与降级预案</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D3 09:00 — 12:00</div>
+          <div class="timeline-content">
+            <h4>织金洞：地下十万年的"钟乳石森林"</h4>
+            <p>"中国溶洞之王"不是营销话术——琵琶状的"擎天一柱"、卷曲石，全是地质课本的实物。洞内恒温约 16℃，是湿冷天里最舒服的 3 小时；预约闸（无预约不入园）天然限流，上午场人流可控。老人按 2.5–3 小时体力预估，步道整段平缓、出口即返程。</p>
+            <div class="timeline-tags"><span class="timeline-tag museum">地质课堂</span><span class="timeline-tag kid">预约限流</span></div>
+            <div class="media-cover"><img src="瀑布与溶洞/织金洞钟乳石大厅.jpg" alt="公开报道存档图示意：织金洞钟乳石大厅" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="瀑布与溶洞/织金洞钟乳石大厅.jpg" alt="公开报道存档图示意：织金洞钟乳石大厅" loading="lazy" decoding="async">
+              <img src="瀑布与溶洞/溶洞暗河游船.jpg" alt="公开报道图示意：溶洞暗河游船" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D6 07:30 — 13:00</div>
+          <div class="timeline-content">
+            <h4>黄果树：首班入园的瀑布是另一个瀑布</h4>
+            <p>春节的黄果树正午是波次人海，清晨首班却几乎独享——07:30 前入园，扶梯直下大瀑布，水帘洞穿行一圈，天星桥走到上半段折返。冬季枯水但不断流，反而能走近观潭。观光车＋扶梯让 3 位老人全程不爬坡；正午前撤出，把波次留给团队。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">首班独享</span><span class="timeline-tag">扶梯代步</span></div>
+            <div class="media-cover"><img src="瀑布与溶洞/黄果树大瀑布.jpg" alt="公开报道图示意：黄果树大瀑布" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="瀑布与溶洞/黄果树大瀑布.jpg" alt="公开报道图示意：黄果树大瀑布" loading="lazy" decoding="async">
+              <img src="瀑布与溶洞/黄果树水帘洞.jpg" alt="公开报道存档图示意：黄果树水帘洞" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 A 小结</div>
+        <ul><li>住宿：贵阳老城同一家酒店 6 晚（免打包换房）；全程估算 <b>¥2.6万–4.0万</b>（估算口径见费用节）。</li><li>适老：除织金洞／黄果树两个长途日（约 2–2.5 小时单程）外，每日单段车程 ≤1 小时；每天午后留白 ≥2 小时；长途日均有"与 D2 对调／改室内点"预案。</li><li>预约依赖：织金洞（出行前 3–5 天锁上午场）、省博（先约再出门）；黄果树线上实名购票。</li><li>为何不选：黄果树日单程 2–2.5 小时是全稿最紧一天；想更从容地看瀑布与屯堡地戏，看方案 B。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 B -->
+    <div class="plan-content" id="planB">
+      <div class="plan-summary">
+        <div class="day-label">DAY 1–3 · 黄果树两日从容（替换方案 A 的 D2–D3，宿安顺）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>约 09:00</td><td>约 13:30</td><td>广州南 → <b>安顺西</b>直达（最快 4 小时 27 分；票量较松）→ 取车入安顺</td><td>4.5h</td></tr>
+              <tr><td>D2 08:30</td><td>09:15</td><td>驱车 → 黄果树（宿安顺车程缩到约 45 分钟）</td><td>0.8h</td></tr>
+              <tr><td>D2 09:15</td><td>13:00</td><td>大瀑布＋水帘洞（首班入园，从容版：天星桥可走全程）</td><td>3.8h</td></tr>
+              <tr><td>D3 08:00</td><td>12:00</td><td>龙宫（冬季 8:00 开园；暗河游船约 18℃）＋安顺文庙〔待核〕</td><td>4h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 4–5 · 除夕屯堡地戏＋初一移城贵阳</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>D4 09:00</td><td>10:00</td><td>驱车 → 天龙屯堡（安顺出发约 1 小时）</td><td>1h</td></tr>
+              <tr><td>D4 10:00</td><td>13:00</td><td>天龙屯堡（演武堂地戏＋驿茶；"玩新春"场次待公布）＋屯堡菜午餐</td><td>3h</td></tr>
+              <tr><td>D4 16:30</td><td>20:00</td><td>回安顺酒店 → <b>安顺年夜饭</b>（订房时同步订）</td><td>3.5h</td></tr>
+              <tr><td>D5 09:30</td><td>11:30</td><td>云峰八寨·本寨（免费〔媒体口径〕；明初征南军屯核心区）</td><td>2h</td></tr>
+              <tr><td>D5 14:00</td><td>15:30</td><td>移城贵阳（约 1.5 小时，或动车约 35 分钟〔待核〕）→ 贵阳 3 晚</td><td>1.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 6 · 2/7 周日（初二）· 贵阳人文日（同方案 A 的 D2 形态）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>09:00</td><td>12:00</td><td>贵州省博物馆（初二为假期内，名额以预约页为准；约不上改甲秀楼＋文昌阁）</td><td>3h</td></tr>
+              <tr><td>14:30</td><td>17:00</td><td>甲秀楼·文昌阁老城线＋南明河散步</td><td>2.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 B · 不走回头路（安顺进、贵阳出）· 除夕落在地戏档</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D4 10:00 — 13:00</div>
+          <div class="timeline-content">
+            <h4>天龙屯堡：600 年前的"南京军装"还活着</h4>
+            <p>石头寨墙、片石瓦、白布缠头的凤阳汉装——屯堡人是明初江淮驻军的后裔，乡音还带南京腔。演武堂的地戏面具（"脸子"）是木雕重彩，春节"玩新春"正是这一门传统的主场〔2027 场次待官方公布〕。给哥弟讲：这不是少数民族村寨，是汉族自己的"明代活化石"——正好接上家族"不看民族村寨"的口径。</p>
+            <div class="timeline-tags"><span class="timeline-tag museum">明代军屯</span><span class="timeline-tag kid">地戏脸子</span></div>
+            <div class="media-cover"><img src="屯堡人文/安顺地戏脸子.jpg" alt="公开报道存档图示意：安顺地戏关公脸子" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="屯堡人文/安顺地戏脸子.jpg" alt="公开报道存档图示意：安顺地戏脸子" loading="lazy" decoding="async">
+              <img src="屯堡人文/屯堡凤阳汉装敬酒.jpg" alt="公开报道存档图示意：屯堡凤阳汉装" loading="lazy" decoding="async">
+              <img src="屯堡人文/天龙屯堡石砌巷道.jpg" alt="公开报道存档图示意：天龙屯堡石砌巷道" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 B 小结</div>
+        <ul><li>住宿：安顺 3 晚＋贵阳 3 晚（换站 1 次）；全程估算 <b>¥2.7万–4.1万</b>（安顺西直达班次票量较松）。</li><li>适老：黄果树日车程缩到约 45 分钟——瀑布两日是三条走法里<b>看瀑布最从容</b>的打开方式；代价是换站一次（7 人行李搬动）＋除夕夜在安顺（年夜饭资源少于贵阳）。</li><li>排期铁律：地戏档若 2027 会期公布且落除夕前后，本方案升为首选；屯堡避初一至初五市集高峰。</li><li>为何选：不走回头路＋地戏档；为何不选：换站与"慢"有张力，安顺住宿品质档位少于贵阳。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 C -->
+    <div class="plan-content" id="planC">
+      <div class="plan-summary">
+        <div class="day-label">DAY 2 · 2/3 周三（年廿七）· 遵义一日（替换方案 A 的 D2）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:30</td><td>09:30</td><td>驱车 → 遵义（兰海方向约 2–2.5 小时；中途乌江服务区歇脚）</td><td>2.2h</td></tr>
+              <tr><td>09:30</td><td>12:00</td><td>遵义会议陈列馆＋会址（8:30 首批入馆口径顺延；免费预约）</td><td>2.5h</td></tr>
+              <tr><td>12:00</td><td>13:00</td><td>午餐（遵义豆花面、羊肉粉）</td><td>1h</td></tr>
+              <tr><td>13:00</td><td>15:30</td><td>红军街＋苏维埃银行旧址一带慢走（平地）</td><td>2.5h</td></tr>
+              <tr><td>15:30</td><td>18:00</td><td>返程贵阳（全天车程约 4.5–5 小时，最重一日）</td><td>2.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 3–6 · 其余同方案 A（织金洞／青岩除夕／初一天河潭／黄果树首班）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>D3</td><td>—</td><td>织金洞上午场（同方案 A）</td><td>—</td></tr>
+              <tr><td>D4</td><td>—</td><td>青岩古镇除夕上午＋酒店年夜饭（同方案 A）</td><td>—</td></tr>
+              <tr><td>D5</td><td>—</td><td>初一城内轻线＋午后天河潭（同方案 A）</td><td>—</td></tr>
+              <tr><td>D6</td><td>—</td><td>初二黄果树清晨首班（同方案 A）</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 C · 哥弟的"历史课本实地课" · 车程最重一日</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D2 09:30 — 12:00</div>
+          <div class="timeline-content">
+            <h4>遵义会议会址：课本里的"生死转折"就在眼前</h4>
+            <p>1935 年 1 月，那栋灰砖拱廊的两层小楼里开了一次改变走向的会——哥的历史课本、弟 将来也要学的那一课，实物就在眼前。陈列馆把来龙去脉讲得很清楚，全程平地。注意两件事：会址主楼 2026 年 3–6 月施工、行前电话核实是否恢复开放；娄山关属山地景区、冬季凝冻叠加，与"舒缓"冲突，不排入本走法（免费预约口径已备）。</p>
+            <div class="timeline-tags"><span class="timeline-tag museum">红色史迹</span><span class="timeline-tag kid">课本闭环</span><span class="timeline-tag warn">单日车程 4.5–5 小时</span></div>
+            <div class="media-cover"><img src="遵义/遵义会议会址.jpg" alt="公开报道图示意：遵义会议会址主楼" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="遵义/遵义会议会址.jpg" alt="公开报道图示意：遵义会议会址主楼" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 C 小结</div>
+        <ul><li>住宿：同方案 A（贵阳老城 6 晚）；全程估算 <b>¥2.7万–4.2万</b>（遵义日油费过路另计）。</li><li>适老：遵义日单日车程约 4.5–5 小时，是三条走法里最重的一天——3 位老人须都能承受整日在外；晕车者备药。</li><li>为何选：历史人文浓度最高，中学生收获最大；为何不选：与"舒缓"直接冲突——默认只作走法 A 的<b>可选替换日</b>（遵义日与 D2 或 D6 二选一替换）。</li></ul>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 4. 人文背景 · 讲给孩子听 ===== -->
+  <section class="section" id="culture">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      人文背景 · 讲给孩子听
+    </h2>
+    <p class="section-desc">出发前，把这四个故事讲给哥和弟——贵州看景就不只是看热闹。</p>
+    <div class="culture-grid">
+      <div class="culture-card" id="culture-tunbao">
+        <div class="culture-card-head"><div class="c-icon">🏰</div><h4>屯堡人：600 年前的"南京老乡"</h4></div>
+        <p><b>背景：</b>明初"调北征南"，几十万江淮将士进驻贵州屯垦戍边——仗打完了，他们就留在山里，一住 600 年。石头寨墙、片石瓦屋顶、宽袖镶边的"凤阳汉装"，乡音里还留着南京腔；地戏是他们从军中带来的演武传统，木雕面具叫"脸子"。</p>
+        <p><b>讲给孩子听：</b>在天龙屯堡做个游戏：数一数房子有几种石头——墙是石块、瓦是石片、路是石板，一座村寨就是一座石头城。看地戏时留意脸子上的颜色：红脸关公、黑脸张飞，跟戏台上一个规矩。他们不是少数民族，是汉族自己的"明代活化石"——600 年前的衣服今天还在缝，这就是时间胶囊。</p>
+      </div>
+      <div class="culture-card" id="culture-hgs">
+        <div class="culture-card-head"><div class="c-icon">💦</div><h4>黄果树：课本里的瀑布，取过景的水帘洞</h4></div>
+        <p><b>背景：</b>黄果树瀑布高约 77 米、宽约 101 米，是亚洲最大的瀑布之一；徐霞客 1638 年就写过它，小学课文和 86 版《西游记》（水帘洞）都取材或取景于此。瀑布后有一个 134 米长的水帘洞，人可以从瀑布"背后"穿过。</p>
+        <p><b>讲给孩子听：</b>站在水帘洞里往外看：水不是"流下来"的，是被自己砸出的水雾托着的——伸手接一把，那是瀑布的呼吸。找找课本里的句子和眼前的对不对得上；再数一数徐霞客到今天，这条瀑布被写进书里多少年了（快 400 年）。</p>
+      </div>
+      <div class="culture-card" id="culture-zhijin">
+        <div class="culture-card-head"><div class="c-icon">🕯️</div><h4>织金洞：地下十万年的"钟乳石森林"</h4></div>
+        <p><b>背景：</b>织金洞是"中国溶洞之王"（世界地质公园），洞内已探明部分 10 多公里，最大的厅堂能装下一座体育场；石笋一分钟只长一头发丝的几分之一——洞里一根柱子，往往是十几万年的作品。"银雨树""卷曲石"是镇洞之宝。</p>
+        <p><b>讲给孩子听：</b>洞顶一直在滴水——每一滴都带来一点碳酸钙，十万年攒出一根柱子。做个算术：按一分钟长一毫米的几百之一算，你眼前这根"擎天一柱"几岁了？答案比整个中华民族的文明史还长几十倍。走路轻一点、声音小一点——我们只是这间"石头体育馆"里刚到的客人。</p>
+      </div>
+      <div class="culture-card" id="culture-zunyi">
+        <div class="culture-card-head"><div class="c-icon">🏛️</div><h4>遵义会议：历史课本的"生死转折"（走法 C）</h4></div>
+        <p><b>背景：</b>1935 年 1 月，长征途中的中共中央在遵义一栋灰砖两层小楼里开了三天会，确立了毛泽东在党和红军中的领导地位——历史课本称之为"生死攸关的转折点"。会址旁的陈列馆用一件件实物把这段路讲完整。</p>
+        <p><b>讲给孩子听：</b>这栋楼里坐过的人，平均年龄不到 35 岁——比爸爸大不了几岁，却在一个最危险的冬天替一支队伍、一个党做了最关键的决定。看展时找一找那张会议桌旁的座位图，回家把"转折"两个字讲给爸妈听：为什么一次会议能救一支军队？</p>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 5. 营业时间 & 行程复核 ===== -->
+  <section class="section" id="hours">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      营业时间 & 行程复核
+    </h2>
+    <p class="section-desc">核实日期 <b>2026-12-07</b>。<b>2027 年春节安排尚未公布</b>——下表为现行口径与 2026 年参照，<b>出发前一周须逐项复核</b>（官方公众号/电话）；博物馆类按惯例除夕初一多闭馆，已按此排期。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>点位</th><th>现行开放</th><th>春节（参照）</th><th>门票参考</th></tr></thead>
+        <tbody>
+          <tr><td>甲秀楼 · 文昌阁 · 翠微园</td><td>约 9:00–18:00；周一闭馆口径、法定节假日除外〔待核〕</td><td>法定节假日正常开放口径〔到场复核〕；夜景约 19:30 亮灯</td><td>免费</td></tr>
+          <tr><td>贵州省博物馆</td><td>周二–周日 9:00–17:00（16:00 停止入馆）；周一闭馆</td><td><b>免费不免票、实名预约</b>；已排年廿七节前</td><td>免费（预约制）</td></tr>
+          <tr><td>黔灵山公园（弘福寺）</td><td>大门约 6:30–22:00 口径〔待核〕；缆车约 9:00–17:00〔待核〕</td><td><b>初一香客顶流（不排）</b>；年廿七午后去</td><td>大门免费（预约）＋缆车 20＋弘福寺 2</td></tr>
+          <tr><td>青岩古镇</td><td>街区约 8:10–22:00；文物点冬季 8:30–17:00</td><td>春节延长以公告为准；<b>只排除夕上午</b></td><td>进镇约 10／通票约 80〔待核〕</td></tr>
+          <tr><td>织金洞</td><td>冬季约 9:00–16:30；<b>无预约不入园</b>（可约 15 日内）</td><td>节假日提前 3 天＋预约；排上午场</td><td>门票＋观光车量级约 110–160〔待核〕</td></tr>
+          <tr><td>黄果树瀑布</td><td>约 7:00–18:30（扶梯约 7:00–18:00）</td><td><b>只排初二清晨首班</b>；线上实名购票</td><td>淡季约 140–150＋观光车 50＋扶梯 50；6–17 岁免大门票〔以安旅通为准〕</td></tr>
+          <tr><td>龙宫</td><td>冬季约 8:00–17:00</td><td>顺游项或弃；游船限乘一次口径</td><td>约 130 含游船＋观光车 20〔待核〕</td></tr>
+          <tr><td>天河潭</td><td>约 8:30–18:00</td><td>淡季人少；初一午后场</td><td>淡季约 40 含电瓶车＋水溶洞游船〔待核〕</td></tr>
+          <tr><td>天龙屯堡 · 云峰八寨</td><td>约 8:30–17:30／18:00；预约开园前 2 小时至 15 天</td><td>地戏"玩新春"传统档〔2027 场次待公布〕；避初一至初五市集高峰</td><td>约 35＋25＋19；云峰八寨已免费〔媒体口径待核〕</td></tr>
+          <tr><td>遵义会议纪念馆（走法 C）</td><td>8:30–17:00；周一闭馆、法定节假日正常开放；夜间开放暂停至 2027-03-31</td><td>除夕当日开放出发前电话确认（0851-28257409）；<b>主楼施工收尾待核实</b></td><td>免费（预约）</td></tr>
+          <tr><td>阳明文化园（条件点位）</td><td>待核（修文文旅公众号）</td><td>—</td><td>待核</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">✅ 行程复核结论</div>
+      <ul>
+        <li><b>硬约束一</b>：省博等博物馆类除夕初一多闭馆——已按 TD 纪律排节前（年廿七）；甲秀楼/文昌阁"法定节假日正常开放"口径到场复核，闭馆则启用替代点。</li>
+        <li><b>硬约束二</b>：黔灵山初一香客顶流、黄果树初二波次——骨架已整段避开；顶流点位只允许出现在节前与清晨时段。</li>
+        <li><b>预约</b>：织金洞出行前 3–5 天锁上午场（15 日内可约）；省博先约再出门；黄果树线上实名购票。</li>
+        <li><b>待核清单（出发前一周）</b>：甲秀楼/文昌阁春节开放、省博春节名额、青岩春节票价、织金洞门票现价、屯堡地戏会期、遵义主楼施工收尾、黔灵山缆车春节时刻、各景区老年优待口径。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 6. 住宿（每天 3 间房） ===== -->
+  <section class="section" id="hotels">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      住宿（每天 3 间房）
+    </h2>
+    <p class="section-desc">口径：春节房价为量级估算（400–700 元/间·夜〔估〕），以预订平台实价为准。房型搭配 2 双床＋1 大床或 3 双床；老人间要<b>电梯＋近洗手间</b>；<b>酒店必须有停车场</b>——自驾这条是硬条件；湿冷天<b>确认房间取暖设备</b>（空调暖风/地暖）。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>📍 首选区位：贵阳老城（喷水池—大十字—文昌阁一带，6 晚不挪窝）</h4><p>步行圈覆盖甲秀楼、文昌阁；去黔灵山／花溪／织金／黄果树都在顺向出城方向；老城有一线品牌酒店〔常识口径〕。3 间×6 晚约 <b>¥0.7万–1.3万</b>。</p></div>
+      <div class="info-card"><h4>📍 备选区位：观山湖区（省博—贵阳北方向）</h4><p>酒店更新、离省博与返程站近；代价是离老城人文点约 25 分钟车程，年夜气氛弱于老城。</p></div>
+      <div class="info-card"><h4>📍 走法 B 口径：安顺 3 晚＋贵阳 3 晚</h4><p>安顺市区三级医院可达〔常识口径〕；黄果树镇民宿氛围好但除夕年夜饭资源弱——<b>年夜饭订在酒店</b>这条在安顺段更要提前落实。</p></div>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">预订提示</div>
+      <ul>
+        <li>01 月上旬前锁"可免费取消"档，比价两平台；春节房价高点在初一至初四。</li>
+        <li><b>订房时同步问酒店年夜饭</b>（见餐饮节）——除夕当晚别指望下楼现找饭馆。</li>
+        <li>问清停车场（免费与否、水位）与取暖设备；老人间尽量低楼层或近电梯。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 7. 餐饮与年夜饭 ===== -->
+  <section class="section" id="dining">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      餐饮与年夜饭
+    </h2>
+    <p class="section-desc">黔菜偏<b>酸辣</b>——但酸汤有白酸／红酸之分、<b>辣度可调微酸</b>，点菜原则"微酸免辣为主、酸汤共享锅"，广州家庭适配无碍。春节营业风险：初一至初三部分小店歇业——正餐尽量落在酒店周边与连锁店，小吃集中在节前与老城解决。</p>
+    <div class="media-block">
+      <div class="media-cover"><img src="食宿年味/圆桌家宴.jpg" alt="图库示意：圆桌家宴（Unsplash）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="食宿年味/圆桌家宴.jpg" alt="图库示意：圆桌家宴" loading="lazy" decoding="async">
+        <img src="食宿年味/团圆饭桌.jpg" alt="图库示意：一家人围桌吃团圆饭（Unsplash）" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <h3 class="food-cat" id="dining-reunion">🧧 年夜饭 · 除夕 2/5</h3>
+    <div class="tips-box">
+      <div class="tips-box-title">两条路径（推荐①）</div>
+      <ul>
+        <li><b>① 酒店年夜饭（推荐）</b>：订房时同步预订酒店除夕套餐——贵州饭店·贵宾楼（"黔味登堂入室"档、预订火爆〔公开报道〕）、金阳大酒店等均有套餐；7 人里有 3 位老人，免去找车位与等位；<b>2027-01 上旬前定下来</b>。</li>
+        <li><b>② 黔菜老字号</b>：老凯俚酸汤鱼（省府路石板街，人均约 79 元、饭点排队〔公开口径〕）等——除夕营业与接位情况待核，若选此路 <b>2026-12 内先电话确认并订位</b>；点菜备注"微酸免辣"。</li>
+        <li><b>备选</b>：两条路都订不到，改"年夜饭外送回酒店房间"——提前一天下单。</li>
+        <li>饭后甲秀楼·南明河灯色散步即散，不加入商圈人流。</li>
+      </ul>
+    </div>
+    <h3 class="food-cat" id="dining-daily">🥣 日常怎么吃</h3>
+    <div class="info-grid">
+      <div class="info-card"><h4>🍲 酸汤鱼（共享锅）</h4><p>红酸汤（毛辣果发酵）＋木姜子是灵魂——点"<b>微酸免辣</b>"版本，鱼肉涮熟先给老人孩子；蘸水另放、辣度自选。人均约 ¥60–90〔估〕。</p></div>
+      <div class="info-card"><h4>🍜 小吃三件</h4><p>肠旺面（早餐）、丝娃娃（素菜卷蘸水，孩子爱动手）、豆腐圆子——都放<b>节前</b>与老城解决（春节小店歇业风险）；织金洞日顺路尝织金发粑。</p></div>
+      <div class="info-card"><h4>☕ 歇脚</h4><p>每天午后留白配"茶歇"：酒店茶叙或老城茶馆——老人不适应咖啡的，贵州好茶（都匀毛尖）是好答案。</p></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 8. 气候凝冻与适老评估 ===== -->
+  <section class="section" id="weather">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      气候凝冻与适老评估
+    </h2>
+    <p class="section-desc">数据源：贵阳 2 月气候均值（检索多源〔核实 2026-12-07〕）＋安顺／织金 2 月逐日实况自算（候选调研稿口径）；<b>逐日实况取数受限于历史天气站限流，本节以气候均值口径声明单源受限——出发前一周须复核临近预报</b>。距出行约 8 周，本节为气候口径、非天气预报。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🌡️ 2 月有多冷：湿冷 2–8℃</h4><p>贵阳 2 月均温约 5℃、相对湿度约 80%、日照偏少——典型的<b>湿冷</b>，体感比温度计更低；安顺 7.6／2.5℃、织金 7.0／2.0℃、雨雪 8–13 天（候选调研稿口径）。<b>洋葱穿法是必答题</b>：防风外套＋抓绒，老人保暖帽；每天安排一个恒温／室内点（织金洞 16℃、龙宫 18℃、省博）回血。</p></div>
+      <div class="info-card"><h4>❄️ 凝冻：贵州特有的第一变量</h4><p>1–2 月是冻雨高发期——桥梁、隧道口、高海拔路段<b>道路结冰</b>，高速可能管制〔中国天气网；贵州省公安厅有官方凝冻行车提示〕。对策：预警日不出城（室内点兜底）、清晨桥隧段慢行、夜间不开山路、连续凝冻改包车。<b>行前一周盯"贵州交警"预警，与 D3/D6 长途日联动对调。</b></p></div>
+      <div class="info-card"><h4>🌧️ 雨天备案</h4><p>湿冷小雨概率高于厦门线：真遇连雨——省博（室内人文）＋织金洞（洞内恒温，小雨照常）＋酒店茶歇；黄果树雨天照常开放概率高〔常识口径〕，但石板湿滑、老人扶梯优先。</p></div>
+      <div class="info-card"><h4>❤️ 健康与医疗</h4><p>无高原应激（贵阳海拔约 1100 米）、无长爬升。老人按时服药、备足 8 天药量并带处方或药盒照片。医疗半径：贵阳三甲密集〔常识口径〕；走法 B 安顺市区有三级医院；织金洞日离最近县医院约 40 分钟车程〔估〕——不适即停点返酒店。</p></div>
+    </div>
+    <div class="table-scroll" style="margin-top:1rem;">
+      <table class="plan-summary-table">
+        <thead><tr><th>适老维度</th><th>方案 A 贵阳单站</th><th>方案 B 安顺—贵阳</th><th>方案 C ＋遵义日</th></tr></thead>
+        <tbody>
+          <tr><td>单日最长车程</td><td>2–2.5 小时（织金洞／黄果树日，均有对调预案）</td><td><b>黄果树日缩到约 45 分钟</b>；换站日约 1.5 小时</td><td><b>约 4.5–5 小时（遵义日）</b></td></tr>
+          <tr><td>步行与台阶</td><td>洞内平缓步道＋扶梯；青岩石板路</td><td>同 A 且瀑布日更轻</td><td>遵义全程平地展陈</td></tr>
+          <tr><td>午后留白</td><td>每天 ≥2 小时（长途日午后返程）</td><td>除夕前每天有留白；移城日在初一午后</td><td>遵义日无留白（整日在外）</td></tr>
+          <tr><td>预约依赖</td><td>织金洞＋省博＋黄果树购票</td><td>同 A（省博改初二）</td><td>＋遵义纪念馆预约</td></tr>
+          <tr><td><b>适老结论</b></td><td><b>推荐</b>（三诉求最平衡）</td><td>瀑布最优、换站有摩擦</td><td>有条件可行（看老人体力）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🧳 装备清单（湿冷 2–8℃ 山地口径）</div>
+      <ul>
+        <li><b>衣</b>：防风外套＋抓绒内层、保暖帽围巾（洞内外温差）；防滑舒适的运动鞋（溶洞与石板路）；老人暖贴。</li>
+        <li><b>药</b>：3 位老人 8 天药量＋处方或药盒照片；晕车药（山路弯多）；肠胃药、创可贴。</li>
+        <li><b>件</b>：防晒（高原紫外线）、雨伞、充电宝、保温杯、老人折叠凳（排队用）、儿童保暖小件。</li>
+        <li><b>证</b>：全员身份证（高铁实名、织金洞／省博／黔灵山预约实名〔口径〕）；老年优待证件（部分景区 60/65 岁以上优待〔待核〕）。</li>
+        <li><b>车</b>：儿童坐垫／座椅（弟）、车载垃圾袋、晕车贴；<b>出发前一日查凝冻预警再定当日出城时点</b>。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 9. 费用估算 ===== -->
+  <section class="section" id="budget">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      费用估算（7 人 · 量级口径）
+    </h2>
+    <p class="section-desc">口径：区间票价未开售（检索量级参照）、租车与房价为春节量级估算〔全部标"估"〕——<b>一切以购票、预订时为准</b>。对照口径：贵州房价与门票比春节热门海滨温和，6–17 岁免黄果树大门票、老年优待另减。</p>
+    <div class="tips-box">
+      <div class="tips-box-title">三方案共同项（估算）</div>
+      <ul>
+        <li><b>高铁往返</b>：约 ¥4,000–5,200（单程二等量级 286–365 元 × 5 全价＋弟半价口径＋哥按实际年龄；<b>购票时按 12306 实际</b>）</li>
+        <li><b>租车 6 天＋油路停</b>：约 ¥5,000–7,000（春节日均 600–900＋油路停约 1,500）</li>
+        <li><b>住宿</b>：3 间×6 晚 ≈ ¥7,000–13,000｜<b>餐饮（含年夜饭）</b>：约 ¥5,000–9,000（年夜饭套餐 ¥1,500–2,500 量级）</li>
+        <li><b>门票＋船车</b>：约 ¥1,500–2,500（黄果树＋织金洞＋青岩通票＋天河潭＋缆车；优待另减）</li>
+      </ul>
+    </div>
+    <div class="info-grid">
+      <div class="info-card" id="budget-a"><h4>方案 A · 贵阳单站舒缓（推荐）</h4><p>共同项＋市区油费停车<br><b>合计约 ¥2.6万–4.0万</b><br>人均约 ¥3,700–5,700</p></div>
+      <div class="info-card" id="budget-b"><h4>方案 B · 安顺—贵阳两站</h4><p>另加移城与安顺段油费<br><b>合计约 ¥2.7万–4.1万</b><br>人均约 ¥3,900–5,900</p></div>
+      <div class="info-card" id="budget-c"><h4>方案 C · ＋遵义日</h4><p>另加遵义日油费过路<br><b>合计约 ¥2.7万–4.2万</b><br>人均约 ¥3,900–6,000</p></div>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">💡 省钱的三个杠杆</div>
+      <ul>
+        <li>弟的儿童票口径（6–14 岁半价一档）与哥的实际年龄按 12306 规则购票时核对——7 人里这一项可能省近千元。</li>
+        <li>租车提前 4–6 周锁"免费取消"车型并两平台比价——春节价差可达 30%。</li>
+        <li>黄果树 6–17 岁免大门票（哥弟直接省 2 张）；各景区老年优待现场再核。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 10. 实用贴士 ===== -->
+  <section class="section" id="tips">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      实用贴士与装备
+    </h2>
+    <p class="section-desc">行前时点表、风险预案、来源声明。装备清单见<a class="in-doc-link" href="#weather">气候凝冻与适老评估</a>。</p>
+    <div class="tips-box">
+      <div class="tips-box-title">🗓️ 行前时点表</div>
+      <ul>
+        <li><b>现在（2026-12）</b>：定走法 → 订免费取消的房与车 → 黔菜馆年夜饭路径则本月内电话订位。</li>
+        <li><b>2027-01 上旬</b>：酒店年夜饭路径则本周定；织金洞/省博预约渠道注册试一次。</li>
+        <li><b>01-19 / 01-25 前后</b>：去程/返程开售——先核春运图再下单＋候补（见交通节清单）。</li>
+        <li><b>出行前 3–5 天</b>：锁织金洞上午场 7 张（15 日内可约窗口）；按天气与凝冻预警做 D3/D6 对调预案。</li>
+        <li><b>出发前一周</b>：复核临近预报与"贵州交警"凝冻预警机制；待核清单过一遍（营业时间节）；老人顺带问一次医生冬季出行注意事项。</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;" id="risk-list">
+      <div class="tips-box-title">⚠️ 风险与降级预案</div>
+      <ul>
+        <li><b>春运车票（去返程）</b>：开售日先核时刻再下单；候补＋多车次并行；全线落空改 02-01 晚班／改飞／改期——基线变更另行商量。</li>
+        <li><b>❄️ 凝冻／道路结冰（第一风险）</b>：预警日不出城、当日行程换室内点（省博／织金洞改期／酒店茶歇）；连续凝冻改带司机包车或动车＋当地包车；夜间不开山路；桥隧段慢行〔贵州省公安厅提示：缓起步降车速、保持车距、避免急刹〕。</li>
+        <li><b>黄果树波次</b>：只按首班 07:30 前入园执行；临时改动按错峰策略双轨表回选。</li>
+        <li><b>织金洞约不上</b>：出行前 3–5 天锁上午场；落空→与天河潭对调或改期。</li>
+        <li><b>黔灵山初一顶流</b>：已排除初一；初二后若人多→改观山湖公园。</li>
+        <li><b>除夕初一场馆闭馆</b>：省博已排节前；甲秀楼/文昌阁"法定节假日正常开放"口径到场复核，闭馆即启用替代点位。</li>
+        <li><b>遵义主楼施工未完</b>：行前电话核实（0851-28257409）；未开→陈列馆照常、或整体弃（走法 C 专属风险）。</li>
+        <li><b>湿冷老人不适</b>：每日恒温／室内点兜底；不适即停点返酒店；医疗半径见气候节。</li>
+        <li><b>年俗会期</b>：屯堡地戏"玩新春"、灯会等 2027 会期未公布——公布后若落除夕档，走法 B 升为首选〔待官方公布〕。</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">📎 来源与声明</div>
+      <ul>
+        <li>关键事实核实日期 <b>2026-12-07</b>：车次（检索汇总：广州站无贵广直达、广州南日均 68–72 班最快 3 小时 26 分、返程 65 班，12306 开售复核）、假期（国务院办公厅 2027 年部分节假日安排通知：春节 2/5–2/13 放假调休 9 天，经权威媒体转载转引，圈定前按政府网原文复核）、人流（贵州省政府网 2026 春节数据、新华网黔灵山数据、候选调研稿《2027 春节家庭游候选目的地调研分析》P1–P4 评级）、点位口径（各景区公开口径与候选调研稿存档）、凝冻（贵州省公安厅提示页、中国天气网）。完整调研与 23 条来源清单见仓库文稿《贵州春节家庭游候选方案（20270202-0208）》（16 节）。</li>
+        <li>本页配图分两类——<b>免费图库真实摄影（Unsplash，非 AI 生成、免版税协议）</b>与<b>候选调研阶段存档的公开报道/门户图</b>（来源逐张标于图注，版权归原作者）——均仅作场景示意、<b>非实拍</b>；出行后按流程以实拍替换。目检拦截留痕：黄果树候选 1 张带图库水印弃用；甲秀楼两轮 12 张候选均带媒体水印或离题，弃用改图库古建氛围图（图注已注明非甲秀楼实拍）；酸汤鱼两轮 10 张候选含品牌文字/水印/AI 广告图/离题，弃用改图库团圆饭示意。</li>
+        <li>票价、班期、房价、租车价为查询或量级口径，<b>以出票、预订与出行当日官方公告为准</b>；标注"待核/估"的项在出发前一周复核。</li>
+        <li>行程未执行：本页为候选方案规划页，无游记实录；出行后补游记、实拍与"已完成"印章。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-line"></div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 贵州春节家庭游（候选方案规划页）</div>
+    <div class="footer-version">黔中春节 · 错峰窗口 2027-02-02 → 02-08 · v1.0 · 2026-12-07</div>
+  </footer>
+
+  <!-- ===== 全屏灯箱遮罩（§14.13；点图/点视频放大，箭头、键盘或左右滑动切换）===== -->
+  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    (function () {
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      // 约定：画廊(.media-gallery)内的图片即「该卡片对应的图片文件夹内容」。
+      //   - 若其中某张命名为 index.*，自动作为主图(.media-cover)。
+      //   - 若漏命名 index.*（常见），回退为画廊第一张作为主图。
+      //   - 点击缩略图切换主图；当前主图从缩略图条隐藏，避免与首图重复。
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        // 解析首图：优先 index.*；缺失则取第一张（作者可调整顺序选择「合适」的图）
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov); // 当前主图缩略图高亮（保持可见，不隐藏）
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none'; // 仅剩首图一张时隐藏整条
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动（遮罩自抗穿透）=====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        // 统一取解析后的地址（.src 属性值）：封面图切换后浏览器会把它的 src 属性写成绝对地址，
+        // 按 getAttribute 原值比对会让同一张图被当成两张（首图在灯箱里出现两次）
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        // 同宿主卡内的图 + 视频聚合（去重）。顺序以缩略图条为准（页面上看到的顺序），封面图不在缩略图条里时排在其后：
+        // 点缩略图时画廊逻辑已先把封面换成被点的那张，若仍「封面排首位」，被点的图会被排到第 1 位，计数恒为 1、切换顺序整体轮转
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          // 封面上的键盘左右键在部分模板另有切图逻辑：开灯箱时移开焦点，避免一次按键触发两处
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        // 接线：封面图 / 缩略图 / 视频点击均开灯箱（缩略图仍同时切换封面，两条链路互不冲突）
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        // 方案切换后原隐藏面板里的表格刚刚有了尺寸，主动同步一次（否则要等到下一次 resize 才会出现提示）
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面）后复核
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] }); }
+      })();
+      // ===== 锚点落点校正（本页补充；写法移植自延吉子站，并按厦门子站实测补强，SPEC-033 v2，km 2026-12-06 裁定）=====
+      // 模板的锚点跳转是"点一次、滚一次"；本页配图为 lazy 加载，读者刚打开就点导航或用 …/index.html#planA 这类深链进来时，
+      // 滚动途中图片陆续加载把版面撑高，按那一刻算的落点会被推偏。这里记下最近的锚点目标，等滚动停稳后开始盯：
+      // 目标被图片撑得往下走了，就跟着对齐一次；读者一旦自己动手就立即停手，约 5 秒后自动结束。（写法取余荫山房子站 v2 加固定稿）
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        // 被藏起来（display:none）的元素没有排版盒，量出来的位置全是 0——不能拿它当目标
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }                 // gen 递增：这一轮排下的所有回调随之作废
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // 对齐用瞬时定位（本页 html 设了平滑滚动；若也走动画，复查时分不清"自己还在滚"和"读者在滚"）
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        // 等滚动停下来（连续几次位置不变）再做第一次对齐；不猜平滑滚动要多久
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }             // 目标已被藏起来（如切到了方案 B）：没有可对齐的位置，收手
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }   // 已对齐：只盯着
+          // 当前位置和自己上一次停下的地方对不上 → 不是我们动的 → 是别人在滚（读者，或别的脚本）→ 停手
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          // 落在目标下方：图片只会把目标往下推、不会往上拉，所以这不是被推偏。分两种——
+          // 点之前视口在落点上方（fromAbove）时，页面自己只可能停在落点或落点上方，停在下方就是冲过了头 → 拉回来；
+          // 点之前视口已经在目标里或下方时，这是模板按"离哪条边近"自己的落点（如从游记下半部点导航，落在节尾）→ 尊重它，不往上拉
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          // 分两步：先挪 1 像素，把可能还在跑的平滑滚动动画掐断；等三帧，让页面这边读到浏览器的真实滚动位置，再一步对齐。
+          // （本页实测的教训：动画进行中直接对齐，浏览器会把动画那一帧的余量叠上去——页面冲过目标几十像素）
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          // 记下这一刻视口是否在落点上方（目标的落点 = 目标顶 − 80px）；目标此刻还藏着就当不是
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;                      // 「看完整游记」是按钮不是链接，由 goToLog 调用
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();                // 点了别处：读者已经翻篇，这一轮不再接管
+        }, true);
+        // 读者一旦主动操作（滚轮 / 触摸 / 按键 / 鼠标按下）就彻底停手，本轮不再接管
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#planB）：浏览器原生片段滚动发生在 lazy 图加载之前，页面 load 后同样盯一轮；
+        // #planA／#planB/#planC 由模板的方案切换脚本负责，不在此列
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（含记录核心模块：.log-chapter / .food-card）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .food-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
