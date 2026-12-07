@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<link rel="stylesheet" href="../../brand/tokens.css">
+<link rel="stylesheet" href="../../brand/brand.css">
+<title>2027 春节家庭游 · 合适线路对比（02-02～02-07 · 7人）</title>
+<style>
+  :root{
+    --ink:#1c2330; --sub:#5a6472; --line:#dde3ea; --bg:#f4f6f9;
+    --gold:#b8860b; --green:#1e7d4f; --blue:#2563a8; --red:#a33a3a;
+    --card:#ffffff; --tagbg:#eef2f7; --barh:76px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;line-height:1.55}
+  header{padding:78px 20px 12px;background:#fff;border-bottom:3px solid var(--gold)}
+  header h1{margin:0 0 4px;font-size:21px}
+  header .meta{color:var(--sub);font-size:12.5px}
+  .bars{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+  .bar{padding:8px 20px 8px 164px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .bar+.bar{border-top:1px dashed var(--line)}
+  .bar .lab{color:var(--sub);font-size:12px;margin-right:2px}
+  .bar button{border:1px solid var(--line);background:#fff;border-radius:18px;
+       padding:5px 14px;font-size:13.5px;cursor:pointer;color:var(--ink)}
+  .bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .bar .hint{color:var(--sub);font-size:12px;margin-left:auto}
+  .bar .count{color:var(--sub);font-size:12px}
+  main{max-width:1280px;margin:0 auto;padding:16px}
+  h2.sec{font-size:16px;margin:26px 0 10px;border-left:4px solid var(--gold);padding-left:10px}
+  .lead{font-size:13px;margin:0 0 10px;color:var(--ink)}
+  .lead .badge{margin:0 2px}
+
+  /* ===== 对比矩阵 ===== */
+  .tablewrap{background:#fff;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:12.8px;min-width:1080px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  thead th{background:var(--ink);color:#fff;position:sticky;top:var(--barh);white-space:nowrap;z-index:5}
+  /* 窄屏才让表格自己横向滚动（此时表头不吸顶——吸顶表头不能落在滚动容器里）；本条必须写在基础规则之后才生效 */
+  @media (max-width:1120px){ .tablewrap{overflow-x:auto} thead th{position:static} }
+  tbody th{background:var(--tagbg);white-space:nowrap;font-weight:600}
+  td .sm{color:var(--sub);font-size:11.5px}
+  .first td:first-child{font-weight:700}
+  .best td{background:#f2f8f4}
+  .new td:first-child{color:var(--green);font-weight:600}
+  tr:hover td{background:#fbf7ee}
+  tr.hide{display:none}
+
+  /* ===== 线路卡片 ===== */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+        display:flex;flex-direction:column}
+  .card.addon{border-style:dashed}
+  .card.hold{border-color:#e6b9b9}
+  .card .head{padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+  .card .head .no{font-size:12px;color:var(--sub)}
+  .card .no .cir{display:inline-block;min-width:18px;height:18px;line-height:18px;text-align:center;border:1px solid var(--sub);border-radius:50%;font-size:11px;padding:0 2px}
+  .card .head h3{margin:2px 0 4px;font-size:16.5px}
+  .card .head .mood{color:var(--gold);font-size:13px;font-weight:600}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .badge{font-size:11px;padding:2px 9px;border-radius:10px;background:var(--tagbg);color:var(--sub)}
+  .badge.pick{background:var(--ink);color:#fff}
+  .badge.warm{background:#fdf1e7;color:#b05a1a}
+  .badge.cold{background:#e8f1fb;color:var(--blue)}
+  .badge.humid{background:#eaf4ee;color:var(--green)}
+  .badge.shan{background:#efe9f7;color:#5b3a9e}
+  .badge.wen{background:#fbf1d9;color:#8a6412}
+  .badge.wild{background:#e6f3f8;color:#1b6f8f}
+  .badge.new{background:#eaf4ee;color:var(--green)}
+  .badge.todo{background:#fff3e0;color:#b25a00;border:1px dashed #e3a15a}
+  .badge.hold{background:#fdeaea;color:var(--red)}
+  .badge.life{background:#fdeee0;color:#a8541a}
+  .badge.rail{background:#e7eef8;color:#2a4f8f}
+  /* 卡片内的全维度速览：与对比矩阵同字段、同口径（由矩阵行生成） */
+  .card .facts{padding:8px 14px 9px;border-bottom:1px solid var(--line);background:#fafbfd;font-size:12.4px}
+  .card .facts .ftitle{font-size:11px;color:var(--sub);letter-spacing:.5px;margin-bottom:4px}
+  .card .facts dl{margin:0;display:grid;grid-template-columns:98px 1fr;row-gap:4px;column-gap:8px}
+  .card .facts dt{color:var(--sub);font-size:12px}
+  .card .facts dd{margin:0;color:var(--ink)}
+  .card .facts dd b{color:var(--red)}
+  .card .pics{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#eee}
+  .card .pics img{width:100%;height:132px;object-fit:cover;display:block}
+  .card .pics.duo img{height:190px}
+  .card .pics img.single{grid-column:1/-1;height:190px}
+  /* 总数为偶数时最后一张落单：让它横跨两列，避免空格 */
+  .card .pics:not(.duo) img:last-child:nth-child(even):not(.single){grid-column:1/-1;height:160px}
+  .card .dims{padding:10px 14px;font-size:13px;flex:1}
+  .card .dims dl{margin:0;display:grid;grid-template-columns:64px 1fr;row-gap:4px;column-gap:8px}
+  .card .dims dt{color:var(--sub);font-size:12px}
+  .card .dims dd{margin:0}
+  .card .hook{padding:8px 14px 12px;font-size:12.8px;border-top:1px dashed var(--line)}
+  .card .hook b{color:var(--gold)}
+  .card .hook .kid::before{content:"🎒 孩子记住 "}
+  .card .hook .eld::before{content:"🧓 老人最舒服 "}
+  .card .hook .vs::before{content:"⚖ 和你们去过的比 "}
+  .card .hook .risk::before{content:"⚠ 短板 "}
+  .card .note{padding:8px 14px 10px;font-size:12.3px;color:var(--sub);border-top:1px dashed var(--line)}
+  .card .note b{color:var(--red)}
+
+  /* ===== 排除速览 ===== */
+  .excl{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:13px}
+  .excl h4{margin:8px 0 4px;font-size:13.5px;color:var(--red)}
+  .excl p{margin:2px 0;color:var(--sub)}
+  .excl .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:6px 0 4px}
+  .excl .strip figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fafbfc}
+  .excl .strip figure img{width:100%;height:96px;object-fit:cover;display:block}
+  .excl .strip figcaption{padding:6px 8px;font-size:11.8px;color:var(--sub);line-height:1.45}
+  .excl .strip figcaption b{color:var(--ink)}
+  .excl .strip a{display:block;line-height:0}
+
+  h3.sub{font-size:14.5px;margin:22px 0 6px;color:var(--ink);border-left:3px solid var(--blue);padding-left:8px}
+  table.rank{min-width:960px}
+  table.rank td.j{white-space:nowrap;font-weight:600}
+  .j.y{color:var(--green)} .j.n{color:var(--blue)} .j.t,.j.a,.j.c,.j.s,.j.m{color:var(--red)} .j.x{color:var(--sub)}
+  details.rank{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:10px 0}
+  details.rank summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink)}
+  .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:10px}
+  .mini figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fafbfc}
+  .mini img{width:100%;height:124px;object-fit:cover;display:block}
+  .mini figcaption{padding:6px 9px 8px;font-size:12px;line-height:1.45}
+  .mini b{display:block;font-size:13px;color:var(--ink)}
+  .mini .why{color:var(--red)}
+  .mini .when{color:var(--sub)}
+  footer{padding:14px 20px 26px;color:var(--sub);font-size:12px;max-width:1280px;margin:0 auto;line-height:1.7}
+  footer b{color:var(--ink)}
+
+  /* ===== 入库件补充（2026-12-07，km 裁定 AUDIT-025：方案附件页，非子站） ===== */
+  header .stage{display:inline-block;margin-top:9px;padding:3px 10px;border:1px solid #f0d9a8;border-radius:6px;
+       background:#fff7e6;color:#8a6412;font-size:13px}
+  .scrollhint{display:none;margin:6px 2px 0;color:var(--sub);font-size:12.5px}
+  @media (max-width:1120px){ .scrollhint{display:block} }
+  /* 页内锚点（项目规范 §13）：跳转落点不被吸顶筛选条盖住 */
+  [id]{scroll-margin-top:calc(var(--barh) + 10px)}
+  .in-doc-link{color:var(--blue);text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+       padding:13px 5px;margin:-13px -5px}
+  .in-doc-link:hover{color:var(--red)}
+  .section-backtop{text-align:center;margin:18px 0 6px}
+  .section-backtop a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);
+       border-radius:8px;background:#fff;color:var(--blue);text-decoration:none;font-size:14px;transition:all .2s}
+  .section-backtop a:hover{border-color:var(--blue);background:#f3f7fc}
+  .footnav{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+  .footnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);
+       border-radius:8px;background:#fff;color:var(--blue);text-decoration:none;font-size:14px}
+  .footnav a:hover{border-color:var(--blue)}
+  footer code{font-size:12px}
+
+  /* ===== 移动端（项目规范 §6.9：触控目标 ≥44px、正文 ≥16px、不横向溢出） ===== */
+  @media (max-width:640px){
+    header{padding:62px 14px 12px}
+    header h1{font-size:22px}
+    header .meta{font-size:14px}
+    header .stage{font-size:14px}
+    .bars{padding-top:env(safe-area-inset-top)}
+    .bar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+         padding:6px 12px;gap:6px}
+    .bar::-webkit-scrollbar{display:none}
+    .bar:first-child{padding-left:118px}   /* 首行起点避开左上角固定的品牌标识 */
+    .bar .lab,.bar .count{flex:none;white-space:nowrap}
+    .bar .count{margin-left:4px}
+    .bar .hint{display:none}
+    .bar button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;font-size:14px}
+    main{padding:12px 10px}
+    h2.sec{font-size:18px}
+    h3.sub{font-size:17px}
+    .lead,.card .dims,.card .hook,.card .note,.card .facts,.excl,.mini figcaption{font-size:16px}
+    .card .head h3{font-size:18px}
+    .card .head .no,.card .head .mood{font-size:14px}
+    .card .facts dl{grid-template-columns:92px 1fr}
+    .card .facts dt,.card .dims dt{font-size:14px}
+    .card .dims dl{grid-template-columns:58px 1fr}
+    .cards{grid-template-columns:1fr}
+    .badge{font-size:12px}
+    table{font-size:13px}
+    .excl h4{font-size:16px}
+    details.rank{padding:8px 12px}
+    details.rank summary{display:flex;align-items:center;min-height:44px;font-size:16px}
+    .scrollhint{font-size:14px}
+    footer{font-size:14px;padding:0 14px calc(26px + env(safe-area-inset-bottom))}
+  }
+  @media print{ .bars,.xbrain-brand,.section-backtop,.scrollhint,.footnav{display:none} .card{break-inside:avoid} body{background:#fff} thead th{position:static} }
+
+</style>
+</head>
+<body>
+<!-- ===== XBrain Brand IP ===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain - Cerebro">
+  <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+        <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+        <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#80c0ff" />
+        <stop offset="50%" stop-color="#4a90e2" />
+        <stop offset="100%" stop-color="#80c0ff" />
+      </linearGradient>
+      <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="3" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+    <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+    <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+    <g transform="matrix(0 -1 1 0 30 300)">
+      <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+      <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+      <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+    </g>
+    <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+      <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+      <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+    </g>
+    <g transform="matrix(0 -1 1 0 30 230)">
+      <circle cx="50" cy="50" r="50" fill="#0d1636" />
+      <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+      <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+      <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+      <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+      <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+      <circle cx="50" cy="50" r="4" fill="#ffffff" />
+    </g>
+    <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+      <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+      <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+    </g>
+  </svg>
+  <div class="xbrain-text"><span>X</span>Brain</div>
+</a>
+<header id="top">
+  <h1>2027 春节家庭游 · 合适线路对比</h1>
+  <div class="meta">
+    基线：7 人（一家 4 口＋3 位老人）· 02-02（年廿六）～ 02-07（初二）· 6 天 5 晚 · 除夕在目的地过 ｜
+    门槛：人流适中 · 无陵墓 · 无民族村寨 · 非温泉 · 非多日游轮 ｜
+    数据源：交付稿 v8（访问日期 2026-11-26～30；第十五节为 2026-11-30 扩充核证，第十六节为"一生必去"与"西部铁路线"两类榜单的逐项判定与人流核证）· 票价房价以预订时为准 ｜
+    图片：网络实拍参考图 235 张（本页引用见各卡），版权归原作者，仅家庭内部看图决策用
+  </div>
+  <div class="stage">候选对比 · 尚未圈定目的地 ｜ 本页是<b>方案附件</b>：不是子站，不进门户的"已实现／未实现"状态；后续的待出行方案稿件也放在本目录</div>
+</header>
+
+<div class="bars" id="bars">
+  <div class="bar">
+    <span class="lab">档位</span>
+    <button data-f="all" class="on">全部（23 线＋4 加项）</button>
+    <button data-f="near">周边档</button>
+    <button data-f="far">远距档</button>
+    <button data-f="addon">顺路加项</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="bar">
+    <span class="lab">主题</span>
+    <button data-t="all" class="on">全部</button>
+    <button data-t="shan">🏔 震撼河山</button>
+    <button data-t="wen">📜 课本·人文</button>
+    <button data-t="wild">🦢 冬季限定</button>
+    <button data-t="life">🏆 榜单·一生必去</button>
+    <button data-t="rail">🚄 榜单·西部铁路线</button>
+    <span class="hint">表头吸顶；矩阵与卡片同步筛选；Ctrl+P 可打印</span>
+  </div>
+</div>
+
+<main>
+
+<h2 class="sec">一、对比矩阵（一眼横比）</h2>
+<div class="tablewrap">
+<table id="matrix">
+<thead><tr>
+  <th>线路</th><th>档位</th><th>气质一句话</th><th>2 月体感</th><th>春节人流（2026 年春节假期实况）</th>
+  <th>适老</th><th>交通（广州出发）</th><th>费用量级（7 人）</th><th>硬门槛 / 短板</th>
+</tr></thead>
+<tbody>
+<tr class="first best" data-g="far" data-t="shan life"><td><a class="in-doc-link" href="#c01">①</a> 长江三峡陆路</td><td>远距·春节首选</td>
+  <td>坐着看完"10 元人民币背面"的山水</td>
+  <td>9～10℃ 湿冷有雾</td><td>奉节全县 24.74 万人次/9 天</td><td>Ⅱ 可控</td>
+  <td>飞重庆＋高铁（宜昌出）</td><td>3.2～4.8 万</td>
+  <td>换 3 次酒店；江雾影响船班；可挂<a class="in-doc-link" href="#addonC">加项C</a></td></tr>
+<tr data-g="near" data-t="wen life"><td><a class="in-doc-link" href="#c02">②</a> 漳州</td><td>周边</td>
+  <td>最像"在闽南过年"，暖、平、好吃</td>
+  <td>18.9／11.1℃ 全场最暖档</td><td>257 万人次（≈泉州 1/6）</td><td>Ⅰ 省心</td>
+  <td>高铁 3 小时 27 分直达</td><td>2.0～3.2 万</td>
+  <td>与广东文化有亲缘感</td></tr>
+<tr data-g="near" data-t="shan"><td><a class="in-doc-link" href="#c03">③</a> 昆明—元谋—石屏</td><td>周边</td>
+  <td>广东冬天的反义词：晴、燥、暖</td>
+  <td>16.9～23.7℃ 零冰点零雨雪</td><td>哈尼梯田类景区 6.93 万＋增 122%</td><td>Ⅰ 省心</td>
+  <td>飞昆明 2h15m＋动车</td><td>2.7～4.0 万</td>
+  <td>元谋县城住宿一般；增速快；可挂<a class="in-doc-link" href="#addonD">加项D</a></td></tr>
+
+<tr data-g="near" data-t="shan life"><td><a class="in-doc-link" href="#c03b">③＋</a> 元阳哈尼梯田（滇东南）</td><td>周边·新增候选</td>
+  <td>灌水期的"大地雕刻"——世界遗产梯田正当时</td>
+  <td>山上 10～18℃ 昼暖夜凉[C]</td><td>哈尼梯田景区 6.93 万人次/9 天（增 122%）</td><td>Ⅰ 省心</td>
+  <td>飞昆明＋动车/车 5～6 小时</td><td>2.8～4.2 万</td>
+  <td>盘山路；增速快；建水古城人多须避开</td></tr>
+<tr data-g="far" data-t="wen"><td><a class="in-doc-link" href="#c04">④</a> 安阳</td><td>远距</td>
+  <td>把语文历史课本摊开在地上</td>
+  <td>6.6／−5.3℃ 干冷，室内供暖</td><td>殷墟博 15 万人次/9 天</td><td>Ⅱ 可控</td>
+  <td>飞郑州＋高铁 40 分钟</td><td>3.0～4.6 万</td>
+  <td>一次中转；城市观感朴素</td></tr>
+<tr data-g="near" data-t="shan life"><td><a class="in-doc-link" href="#c05">⑤</a> 安顺屯堡—织金洞—黄果树</td><td>周边</td>
+  <td>一天之内地表地下两个震撼</td>
+  <td>7～9℃ 湿冷，洞内恒温约16℃</td><td>黄果树＋龙宫 34 万人次</td><td>Ⅱ 可控</td>
+  <td>高铁 4 小时 27 分直达</td><td>2.6～3.8 万</td>
+  <td>湿冷；瀑布区清晨错峰</td></tr>
+<tr data-g="far" data-t="wen"><td><a class="in-doc-link" href="#c06">⑥</a> 扬州＋镇江</td><td>远距</td>
+  <td>把"早上皮包水"过成主业的城</td>
+  <td>7.1／−0.7℃ 湿冷无供暖</td><td>日均游客同比 +14.36%</td><td>Ⅲ 早茶楼里最舒服</td>
+  <td>飞南京＋动车约 1 小时</td><td>3.0～4.6 万</td>
+  <td>湿冷；早茶要订位</td></tr>
+<tr data-g="far" data-t="wen"><td><a class="in-doc-link" href="#c07">⑦</a> 绍兴—宁波</td><td>远距</td>
+  <td>走在课文里的水乡</td>
+  <td>8.7／2.4℃ 湿冷</td><td>绍兴全市 418 万人次/9 天</td><td>Ⅲ 可控偏吃力</td>
+  <td>高铁至杭州东转</td><td>2.8～4.4 万</td>
+  <td>湿冷；绍兴北无直达</td></tr>
+<tr data-g="far" data-t="wild shan"><td><a class="in-doc-link" href="#c08">⑧</a> 荣成烟墩角</td><td>远距·冬季限定</td>
+  <td>天鹅落满村口海面的冬天</td>
+  <td>8.8／−0.3℃ 海边风大</td><td>人少（天鹅季村游）</td><td>Ⅱ 可控</td>
+  <td>飞青岛/烟台＋车 2 小时</td><td>3.4～5.2 万</td>
+  <td>仅 11 月—次年 3 月有天鹅</td></tr>
+<tr data-g="near" data-t="wen"><td><a class="in-doc-link" href="#c09">⑨</a> 巍山—诺邓—洱源</td><td>周边</td>
+  <td>没被游客改写的白族古味</td>
+  <td>晴，夜里 0℃ 上下温差大</td><td>大理州 820 万，郊野人少</td><td>Ⅱ 可控</td>
+  <td>飞大理＋包车</td><td>3.2～4.8 万</td>
+  <td>春节机票贵；民宿取暖需确认</td></tr>
+
+<tr class="new" data-g="near" data-t="shan"><td><a class="in-doc-link" href="#c13">⑬</a> 泰宁大金湖（水上丹霞）</td><td>周边·新增</td>
+  <td>坐着船看丹霞——"天下第一湖山"</td>
+  <td>昼 10～20℃、夜 4～8℃，多阴雨</td><td>泰宁旅游区 14.13 万人次/9 天（日均约 1.6 万）[B]</td><td>Ⅱ 可控（游船、竹筏为主）</td>
+  <td>动车约 8.5 小时（仅 1 班）；或飞福州转[C]</td><td>2.4～3.6 万[D]</td>
+  <td>直达车少；夜游票紧；峡谷类需登山</td></tr>
+<tr class="new" data-g="near" data-t="shan"><td><a class="in-doc-link" href="#c14">⑭</a> 莽山五指峰（郴州）</td><td>周边·新增</td>
+  <td>"全国首个全程无障碍山岳景区"——坐电梯上悬崖</td>
+  <td>山下 10～24℃，山顶更冷</td><td>莽山旅游区 10.02 万人次（日均约 1.1 万）[B]</td><td>Ⅰ 省心（云梯＋电梯＋8.7 公里栈道）</td>
+  <td>高铁 1 小时 05 分＋车约 2 小时[C]</td><td>2.2～3.4 万[D]</td>
+  <td>单点需搭配；结冰日电梯停运、雾凇日限流</td></tr>
+<tr class="new" data-g="near" data-t="shan"><td><a class="in-doc-link" href="#c15">⑮</a> 乐业大石围天坑（桂西）</td><td>周边·新增</td>
+  <td>"云海天舟"俯瞰 613 米深坑——世界最大天坑群</td>
+  <td>约 10～18℃ 温和[C]</td><td>乐业全县 31.35 万人次/9 天（增 10.12%）</td><td>Ⅱ 可控</td>
+  <td>飞南宁/百色＋车约 3 小时[C]</td><td>3.0～4.5 万[D]</td>
+  <td>交通远；海拔约 1450 米；玻璃观景台可换普通步道</td></tr>
+<tr class="new" data-g="far" data-t="shan"><td><a class="in-doc-link" href="#c16">⑯</a> 宜宾：蜀南竹海＋兴文石海</td><td>远距·新增</td>
+  <td>竹子的海、石头的海</td>
+  <td>9～14℃ 少雨，湿冷</td><td>兴文石海超 10 万人次（+35%）[B]；李庄顶流须避[C]</td><td>Ⅱ 可控（观光车＋索道）</td>
+  <td>高铁 5 小时 38 分或直飞约 2 小时[C]</td><td>3.0～4.6 万[D]</td>
+  <td>李庄避初二至初四；竹海景区级人流未核到</td></tr>
+<tr class="new" data-g="far" data-t="shan wen"><td><a class="in-doc-link" href="#c17">⑰</a> 衢州：龙游石窟＋江郎山</td><td>远距·新增</td>
+  <td>地下是谜，地上是三片石</td>
+  <td>5～14℃，可能有雨雪</td><td>四景点景区级未核到（估 P3）；衢州古城 73 万须避</td><td>Ⅱ 可控（石窟恒温平地；山只远眺）</td>
+  <td>高铁 4 小时 47 分或直飞 1.5 小时[C]</td><td>3.0～4.6 万[D]</td>
+  <td>节前 3 天免大门票；江郎山不登顶</td></tr>
+<tr class="new" data-g="near" data-t="shan"><td><a class="in-doc-link" href="#c18">⑱</a> 赤水丹霞（待核）</td><td>周边·待核</td>
+  <td>丹霞绝壁上的瀑布与竹海</td>
+  <td>9～15℃ 多阴雨</td><td><b>未核到</b>——门槛未核证，暂不计入主推</td><td>Ⅱ 可控（大瀑布有往返电梯[C]）</td>
+  <td>高铁遵义 4h35＋车约 3h；或飞泸州 2h＋车 1.5h[C]</td><td>2.6～4.0 万[D]</td>
+  <td>冬季水弱；人流未核到</td></tr>
+<tr class="new" data-g="near" data-t="shan life"><td><a class="in-doc-link" href="#c19">⑲</a> 崇左—大新—靖西（自然版）</td><td>周边·悬置</td>
+  <td>冬天最暖的喀斯特：跨国瀑布＋田园竹筏</td>
+  <td>15～20℃ 无冰点</td><td>崇左订单量同比翻倍、德天"客流高峰"[B]</td><td>Ⅰ 省心</td>
+  <td>高铁 3.5 小时到崇左南＋包车[C]</td><td>2.3～3.3 万[D]</td>
+  <td>悬置待你点头；冬季为枯水期</td></tr>
+<tr class="new" data-g="far" data-t="wen life"><td>21 成都平原线（都江堰＋熊猫＋三星堆）</td><td>远距·榜单候选·只宜节前</td>
+  <td>节前 3 天看"顶流国宝"，除夕转场去竹海过年</td>
+  <td>平原湿冷 14.6／7.6℃</td><td><b>顶流</b>：熊猫基地 48 万、三星堆近 20 万"预约秒空"[B/C]</td><td>Ⅰ 省心（平原、免票多）</td>
+  <td>高铁 7h06／直飞约 2.5h[C/D]</td><td>3.2～4.8 万[D]</td>
+  <td>除夕至初二不能排；全部要预约</td></tr>
+<tr class="new" data-g="far" data-t="shan rail"><td>22 成昆线·西昌（邛海＋卫星发射基地）</td><td>远距·榜单候选·节前可行</td>
+  <td>四川的"小春天"——邛海边晒太阳，抬头是发射塔</td>
+  <td>22.4／8.4℃ 晴、零雨雪[C]</td><td>偏多：凉山州 715.85 万、古城单日 16.2 万、酒店假期中段紧张[B]</td><td>Ⅰ 省心（环湖平地）</td>
+  <td>成都南→西昌西动车 2h55[C]；广州无直达</td><td>3.0～4.6 万[D]</td>
+  <td>卫星基地参观方式未核到；海拔约 1500 米[C]</td></tr>
+<tr class="new" data-g="far" data-t="wen life"><td>23 大足石刻（重庆）</td><td>远距·榜单候选·待核</td>
+  <td>崖壁上的"佛教故事会"——世界文化遗产</td>
+  <td>湿冷约 8～11℃[D]</td><td>景区级<b>未核到</b>；全区 313.57 万、热点在灯会[B]</td><td>Ⅱ 可控（步道平缓[D]）</td>
+  <td>高铁到重庆 5h46 再转车[C]</td><td>3.0～4.6 万[D]</td>
+  <td>门票、老人优惠、台阶量级未核到</td></tr>
+<tr data-g="far" data-t="wen"><td><a class="in-doc-link" href="#c10">⑩</a> 中原非顶流线</td><td>远距</td>
+  <td>课本"中国之最"的最安静版本</td>
+  <td>干冷，室内供暖</td><td>不在春节热门榜</td><td>Ⅱ 可控</td>
+  <td>飞郑州＋包车</td><td>3.3～5.0 万</td>
+  <td>点分散、换酒店 2～3 次</td></tr>
+<tr data-g="near" data-t="wen"><td><a class="in-doc-link" href="#c11">⑪</a> 荆州</td><td>周边</td>
+  <td>城墙根下的三国</td>
+  <td>8.4／2.0℃ 湿冷</td><td>人少</td><td>Ⅱ 可控</td>
+  <td>高铁 6 小时 24 分直达</td><td>约 2.6～3.6 万</td>
+  <td>单城撑 6 天需搭配</td></tr>
+<tr data-g="near" data-t="wen"><td><a class="in-doc-link" href="#c12">⑫</a> 眉山三苏祠</td><td>周边</td>
+  <td>苏轼家的院子</td>
+  <td>10.1／5.7℃ 湿冷雨多</td><td>人少</td><td>Ⅱ 可控</td>
+  <td>高铁 6 小时 59 分直达</td><td>约 2.6～3.8 万</td>
+  <td>单点规模小</td></tr>
+<tr class="new" data-g="addon" data-t="wen rail"><td><a class="in-doc-link" href="#addonA">加项A</a> 宝鸡青铜器博物院＋天水麦积山</td><td>加项·榜单扩容</td>
+  <td>在何尊上找到最早的"中国"，到崖壁上看"东方雕塑陈列馆"</td>
+  <td>干冷供暖；天水 9.7／−1.7℃[C]</td><td>麦积山春节人流<b>未核到</b>；须公众号分时预约[B]</td><td>Ⅱ 可控（栈道台阶多）</td>
+  <td>随陇上线或关中线顺路</td><td>＋0.2～0.4 万[D]</td>
+  <td>单独不成线；栈道结冰当心</td></tr>
+<tr data-g="addon" data-t="wen"><td><a class="in-doc-link" href="#addonB">加项B</a> 赵州桥</td><td>加项</td>
+  <td>三年级课文原文那座桥</td>
+  <td>同华北冬季</td><td>人少</td><td>Ⅱ 可控（平地 20 分钟）</td>
+  <td>随河北/中原线顺路</td><td>—</td>
+  <td>单独不成线</td></tr>
+<tr class="new" data-g="addon" data-t="wen shan"><td><a class="in-doc-link" href="#addonC">加项C</a> <a class="in-doc-link" href="#c01">①</a> 三峡沿线（白鹤梁＋石宝寨＋腾龙洞）</td><td>加项</td>
+  <td>看古人怎么"读"长江</td>
+  <td>涪陵/忠县 8～13℃；利川 2～8℃ 有雪</td><td>石宝寨 3.36 万[A]、腾龙洞约 4 万[B]、白鹤梁三馆合计 18.4 万[C]</td><td>Ⅱ 可控（扶梯＋平地廊道）</td>
+  <td>随<a class="in-doc-link" href="#c01">①</a>顺线</td><td>＋0.3～0.5 万[D]</td>
+  <td>白鹤梁需预约；腾龙洞冷且绕</td></tr>
+<tr class="new" data-g="addon" data-t="shan life"><td><a class="in-doc-link" href="#addonD">加项D</a> <a class="in-doc-link" href="#c03">③</a> 东川红土地（昆明线加项）</td><td>加项</td>
+  <td>上帝打翻的调色板</td>
+  <td>昆明晴暖；山上更冷，清晨有道路结冰预警</td><td>景区级单日最高约 6000 人次（2025 春节）[B]</td><td>Ⅱ 可控（路边观景台）</td>
+  <td>昆明＋车约 3～3.5 小时[C]</td><td>＋0.2～0.3 万[D]</td>
+  <td>海拔约 2400 米[C]；2 月田面偏裸土</td></tr>
+</tbody>
+</table>
+</div>
+<p class="scrollhint">← 表格较宽，左右滑动查看全部列 →</p>
+<div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+
+<h2 class="sec">二、线路卡片（含实景图）</h2>
+<p class="lead">徽标读法：<span class="badge shan">🏔 震撼河山</span> 自然奇观为主 ｜ <span class="badge wen">📜 课本·人文</span> 历史、课文、博物馆为主 ｜ <span class="badge wild">🦢 冬季限定</span> 只在冬季成立 ｜ <span class="badge life">🏆 一生必去</span> 出现在"一生必去"类榜单 ｜ <span class="badge rail">🚄 西部铁路线</span> 出现在"最美铁路线"类榜单 ｜ <span class="badge new">新增</span> 本轮扩充 ｜ <span class="badge todo">待核／条件候选</span> 人流等关键事实未核到，或只在节前可行 ｜ <span class="badge hold">悬置</span> 等你点头。上方按钮可按档位与主题筛选，矩阵与卡片同步。<b>每张卡片图片上方有一块"全维度速览"，字段与对比矩阵逐一对应（2 月体感／春节人流／适老／交通／费用／硬门槛），由矩阵行生成——看一张卡即可完成单点决策。</b></p>
+<p class="lead"><b>两类榜单怎么读</b>：网上流行的"中国人一生必去"榜单找到 8 篇（多为《国家地理》"中国 50 个地方"的转述版，并集约 95 条），"西部铁路线"推荐找到 10 篇（青藏、成昆、大丽三条线最常出现）。按同一套门槛逐项判定后，<b>能进卡片的只有 3 条</b>（成都平原线·只宜节前、西昌·节前可行、大足石刻·待核）和 1 个加项扩容（宝鸡＋天水麦积山）；其余是春节顶流、2 月严寒或封山、海拔太高、季节不对或主题不合——全部逐条列在本节末尾的"判定表"里，高频的还配了图，留作以后的假期。</p>
+<p class="lead"><b>只看"震撼河山 × 人流少"</b>：<a class="in-doc-link" href="#c01">①</a> 三峡陆路（春节首选）· <a class="in-doc-link" href="#c03b">③＋</a> 元阳梯田 · <a class="in-doc-link" href="#c13">⑬</a> 泰宁大金湖 · <a class="in-doc-link" href="#c14">⑭</a> 莽山五指峰 · <a class="in-doc-link" href="#c15">⑮</a> 乐业天坑 · <a class="in-doc-link" href="#c16">⑯</a> 宜宾双海 · <a class="in-doc-link" href="#c17">⑰</a> 衢州石窟与江郎山；<a class="in-doc-link" href="#addonC">加项 C</a>／<a class="in-doc-link" href="#addonD">D</a> 分别挂到 <a class="in-doc-link" href="#c01">①</a> 与 <a class="in-doc-link" href="#c03">③</a>。<br>
+<b>人流口径提醒</b>：表内是 2026 年春节假期（9 天）的实况。我们的 02-02～04 是节前工作日，人流远低于假期均值；除夕～初二落在假期内，顶流景点照旧拥挤——所以看"日均"也要看"假期有没有限流／售罄"。</p>
+<div class="cards" id="cards">
+
+<!-- ① 三峡 -->
+<div class="card" data-g="far" data-t="shan life" id="c01">
+  <div class="head">
+    <div class="no">① 远距档 · 春节首选</div>
+    <h3>长江三峡陆路</h3>
+    <div class="mood">坐着看完"10 元人民币背面"的山水</div>
+    <div class="badges"><span class="badge pick">春节首选</span><span class="badge life">🏆 一生必去</span><span class="badge shan">🏔 震撼河山</span><span class="badge humid">湿冷有雾</span><span class="badge">飞重庆·宜昌出</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>9～10℃ 湿冷有雾</dd><dt>春节人流</dt><dd>奉节全县 24.74 万人次/9 天</dd><dt>适老</dt><dd>Ⅱ 可控</dd><dt>交通（广州出发）</dt><dd>飞重庆＋高铁（宜昌出）</dd><dt>费用（7 人）</dt><dd>3.2～4.8 万</dd><dt>硬门槛／短板</dt><dd>换 3 次酒店；江雾影响船班；可挂<a class="in-doc-link" href="#addonC">加项C</a></dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/Q1_奉节白帝城_瞿塘峡口航拍.jpg" alt="白帝城瞿塘峡口航拍">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/Q2_三峡之巅_俯瞰长江大拐弯.jpg" alt="三峡之巅俯瞰大拐弯">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/R2_巫山小三峡_大宁河游船.jpg" alt="小三峡游船">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/Q4_宜昌西陵峡_两坝一峡观光船.jpg" alt="两坝一峡观光船">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/R1_三峡大坝_坝体与船闸全景.jpg" alt="三峡大坝">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>夔门（10 元背面）· 三峡之巅俯瞰大拐弯 · 巫山小三峡 · 两坝一峡过船闸 · 白帝城 · 冬季红叶尾巴＋奉节脐橙季</dd>
+    <dt>听</dt><dd>江船汽笛、峡口风声</dd>
+    <dt>味</dt><dd>奉节脐橙（正当季）、渝东北家常菜（辣度可交代）</dd>
+    <dt>节奏</dt><dd>坐车到观景台＋短步行＋坐船，零爬升；骨架：重庆进→白帝城→三峡之巅（除夕日落）→巫山→两坝一峡→宜昌出；顺路可加白鹤梁、石宝寨（见<a class="in-doc-link" href="#addonC">加项C</a>）</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">两坝一峡过葛洲坝船闸——船在闸室里被水"托"起来</div>
+    <div class="eld">全程坐着看景，车上船上有暖气</div>
+    <div class="vs">惠东看海的"竖版"——山从水里长起来；除夕在奉节 ≈ 湛江小城过年的峡江版</div>
+  </div>
+</div>
+
+<!-- ② 漳州 -->
+<div class="card" data-g="near" data-t="wen life" id="c02">
+  <div class="head">
+    <div class="no">② 周边档 · 备选</div>
+    <h3>漳州</h3>
+    <div class="mood">最像"在闽南过年"，暖、平、好吃</div>
+    <div class="badges"><span class="badge wen">📜 课本·人文</span><span class="badge life">🏆 一生必去</span><span class="badge warm">18.9/11.1℃ 最暖</span><span class="badge">高铁 3.5h 直达</span><span class="badge">可 4 晚不换城</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>18.9／11.1℃ 全场最暖档</dd><dt>春节人流</dt><dd>257 万人次（≈泉州 1/6）</dd><dt>适老</dt><dd>Ⅰ 省心</dd><dt>交通（广州出发）</dt><dd>高铁 3 小时 27 分直达</dd><dt>费用（7 人）</dt><dd>2.0～3.2 万</dd><dt>硬门槛／短板</dt><dd>与广东文化有亲缘感</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/D1_田螺坑土楼群_四菜一汤俯瞰_携程.jpg" alt="田螺坑四菜一汤">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/D3_漳州古城_红砖骑楼街景_百家号.jpg" alt="漳州古城骑楼">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/D4_漳州布袋木偶戏_戏台演出_网易.jpg" alt="布袋木偶戏">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>田螺坑"四菜一汤"土楼群 · 华安二宜楼/河坑土楼 · 红砖骑楼古城 · 布袋木偶戏 · 水仙花雕刻 · 木版年画</dd>
+    <dt>听</dt><dd>木偶戏锣鼓口白、古城清晨市声</dd>
+    <dt>味</dt><dd>卤面、豆花、四果汤、白灼海鲜——几乎不出辣</dd>
+    <dt>节奏</dt><dd>古城 4 晚＋土楼 1 晚；避开云水谣/田螺坑正午与古城初一夜市</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">看一场掌中木偶——方寸戏台演完整出武戏</div>
+    <div class="eld">暖、平、高铁直达，饮食与广州几乎无缝</div>
+    <div class="vs">潮汕老城的生活感＋"余荫山房式"精致换成闽南红砖；冬天的广州再暖两度</div>
+  </div>
+</div>
+
+<!-- ③ 昆明线 -->
+<div class="card" data-g="near" data-t="shan" id="c03">
+  <div class="head">
+    <div class="no">③ 周边档 · 备选</div>
+    <h3>昆明—元谋—石屏</h3>
+    <div class="mood">广东冬天的反义词：晴、燥、暖</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge warm">最暖最晒 零冰点</span><span class="badge">飞昆明 2h15m</span><span class="badge">服药老人最友好</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>16.9～23.7℃ 零冰点零雨雪</dd><dt>春节人流</dt><dd>哈尼梯田类景区 6.93 万＋增 122%</dd><dt>适老</dt><dd>Ⅰ 省心</dd><dt>交通（广州出发）</dt><dd>飞昆明 2h15m＋动车</dd><dt>费用（7 人）</dt><dd>2.7～4.0 万</dd><dt>硬门槛／短板</dt><dd>元谋县城住宿一般；增速快；可挂<a class="in-doc-link" href="#addonD">加项D</a></dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/Y1_元谋物茂土林_金色土柱.jpg" alt="元谋土林">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/Y2_元谋浪巴铺土林_日落倒影.jpg" alt="浪巴铺土林日落">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/E1_昆明翠湖_红嘴鸥群_百度.jpg" alt="翠湖红嘴鸥">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/E3_石屏古城_青石板老街_搜狐.jpg" alt="石屏老街">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>元谋土林（日落最佳）· 翠湖红嘴鸥（11 月—3 月）· 元谋人陈列馆 · 石屏古城与异龙湖 · 讲武堂</dd>
+    <dt>听</dt><dd>海鸥群鸣、土林谷地风声</dd>
+    <dt>味</dt><dd>过桥米线、汽锅鸡、石屏烧豆腐（蘸水不辣）</dd>
+    <dt>节奏</dt><dd>昆明 2 晚＋元谋 2 晚＋石屏 1 晚；土林排黄昏场，翠湖避上午高峰；想加大地景观可挂东川红土地（见<a class="in-doc-link" href="#addonD">加项D</a>）</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">掌心摊开，红嘴鸥落上来叼走面包；看 170 万年前元谋人的牙齿</div>
+    <div class="eld">对服药老人最友好的气候——晴暖干燥，全段平缓</div>
+    <div class="vs">深圳湾喂海鸟的放大版＋"把广东冬天的湿气拧干"</div>
+  </div>
+</div>
+
+
+<!-- ③＋ 元阳 -->
+<div class="card" data-g="near" data-t="shan life" id="c03b">
+  <div class="head">
+    <div class="no">③＋ 周边档 · 新增候选（资料引自交付稿附录 C，全面复核待圈定后）</div>
+    <h3>元阳哈尼梯田（滇东南）</h3>
+    <div class="mood">灌水期的"大地雕刻"——世界遗产梯田正当时</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge life">🏆 一生必去</span><span class="badge warm">山上 10～18℃ 昼暖夜凉</span><span class="badge">飞昆明＋动车</span><span class="badge">观景台短步</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>山上 10～18℃ 昼暖夜凉[C]</dd><dt>春节人流</dt><dd>哈尼梯田景区 6.93 万人次/9 天（增 122%）</dd><dt>适老</dt><dd>Ⅰ 省心</dd><dt>交通（广州出发）</dt><dd>飞昆明＋动车/车 5～6 小时</dd><dt>费用（7 人）</dt><dd>2.8～4.2 万</dd><dt>硬门槛／短板</dt><dd>盘山路；增速快；建水古城人多须避开</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/YY1_元阳梯田_多依树日落云海.jpg" alt="元阳梯田日落云海">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/YY2_元阳老虎嘴_日落.jpg" alt="老虎嘴日落">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/E3_石屏古城_青石板老街_搜狐.jpg" alt="石屏老街">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>多依树日出云海 · 老虎嘴日落 · 坝达 · 阿者科哈尼村（世界遗产"四素同构"）· 石屏古城与豆腐 · 蒙自碧色寨滇越铁路</dd>
+    <dt>听</dt><dd>清晨山谷的鸡鸣与哈尼梯田的水滴</dd>
+    <dt>味</dt><dd>石屏烧豆腐、蒙自过桥米线发源地、哈尼长街宴（春节档部分地区有）</dd>
+    <dt>节奏</dt><dd>元阳 2～3 晚＋石屏/蒙自 2 晚；观景台日出日落各一次，白天车上慢行；建水古城人多只作过路</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">日出时云海从梯田上漫过来——像有人把牛奶倒进了大地的指纹</div>
+    <div class="eld">观景台就在路边，不走山路；白天车内看景</div>
+    <div class="vs">把"看海"换成"看大地镜面"；2 月正是灌水期，一年里最好看的时段</div>
+  </div>
+</div>
+
+<!-- ④ 安阳 -->
+<div class="card" data-g="far" data-t="wen" id="c04">
+  <div class="head">
+    <div class="no">④ 远距档 · 备选</div>
+    <h3>安阳</h3>
+    <div class="mood">把语文历史课本摊开在地上</div>
+    <div class="badges"><span class="badge wen">📜 课本·人文</span><span class="badge cold">干冷·室内供暖</span><span class="badge">飞郑州＋高铁</span><span class="badge">全室内可自定节奏</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>6.6／−5.3℃ 干冷，室内供暖</dd><dt>春节人流</dt><dd>殷墟博 15 万人次/9 天</dd><dt>适老</dt><dd>Ⅱ 可控</dd><dt>交通（广州出发）</dt><dd>飞郑州＋高铁 40 分钟</dd><dt>费用（7 人）</dt><dd>3.0～4.6 万</dd><dt>硬门槛／短板</dt><dd>一次中转；城市观感朴素</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/A1_殷墟博物馆新馆_外观_羊城.jpeg" alt="殷墟博物馆新馆">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/F1_羑里城_景区大门牌坊_太极图案.jpg" alt="羑里城">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/A2_殷墟博物馆新馆_车马遗迹展厅_央视新闻.jpg" alt="殷墟车马展厅">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>殷墟博物馆新馆（鼎形建筑）· 车马坑 · 中国文字博物馆 · 羑里城（周易发源）· 岳飞庙 · 文峰塔</dd>
+    <dt>听</dt><dd>讲解器里一个字从甲骨文走到今天的发音变迁</dd>
+    <dt>味</dt><dd>扁粉菜、皮渣（可清淡），地级市物价</dd>
+    <dt>节奏</dt><dd>安阳 5 晚不换酒店；殷墟排年前上午并预约；除夕初一看免费文字博</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">在文字博物馆把一个字从甲骨一路追到简体——亲眼看到"字是活的"</div>
+    <div class="eld">全室内、供暖强，节奏完全自己定，不受天气摆布</div>
+    <div class="vs">课本放大成一座城；人流量只有顶流馆的零头</div>
+  </div>
+</div>
+
+<!-- ⑤ 安顺 -->
+<div class="card" data-g="near" data-t="shan life" id="c05">
+  <div class="head">
+    <div class="no">⑤ 周边档 · 备选</div>
+    <h3>安顺屯堡—织金洞—黄果树</h3>
+    <div class="mood">一天之内地表地下两个震撼</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge life">🏆 一生必去</span><span class="badge humid">湿冷·洞内恒温</span><span class="badge">高铁 4.5h 直达</span><span class="badge">汉族军屯文化</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>7～9℃ 湿冷，洞内恒温约16℃</dd><dt>春节人流</dt><dd>黄果树＋龙宫 34 万人次</dd><dt>适老</dt><dd>Ⅱ 可控</dd><dt>交通（广州出发）</dt><dd>高铁 4 小时 27 分直达</dd><dt>费用（7 人）</dt><dd>2.6～3.8 万</dd><dt>硬门槛／短板</dt><dd>湿冷；瀑布区清晨错峰</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/H1_黄果树大瀑布_横幅全景水潭彩虹_视觉中国.jpg" alt="黄果树大瀑布">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/Z1_织金洞_钟乳石大厅_凤凰网.jpg" alt="织金洞">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/H3_天龙屯堡_石砌民居石片瓦屋顶石巷.jpg" alt="屯堡石屋">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>黄果树大瀑布＋水帘洞 · 织金洞"溶洞之王" · 天龙/云峰屯堡石头村 · 地戏脸子（汉族军傩）</dd>
+    <dt>听</dt><dd>洞内滴水、瀑布闷雷、地戏锣鼓</dd>
+    <dt>味</dt><dd>屯堡驿茶、贵州酸汤（可清汤锅底）</dd>
+    <dt>节奏</dt><dd>黄果树清晨首班＋扶梯；织金洞上午场；屯堡避开初一到初五市集高峰</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">走进水帘洞让瀑布从头顶过；戴上地戏脸子学一个动作</div>
+    <div class="eld">溶洞恒温无爬升、瀑布扶梯上下</div>
+    <div class="vs">佛冈观音山的"山"换成"洞＋瀑布"；地戏是戴面具的武戏，不是民族村寨</div>
+  </div>
+</div>
+
+<!-- ⑥ 扬州 -->
+<div class="card" data-g="far" data-t="wen" id="c06">
+  <div class="head">
+    <div class="no">⑥ 远距档 · 备选</div>
+    <h3>扬州＋镇江</h3>
+    <div class="mood">把"早上皮包水"过成主业的城</div>
+    <div class="badges"><span class="badge wen">📜 课本·人文</span><span class="badge humid">湿冷无供暖</span><span class="badge">飞南京＋动车</span><span class="badge">老人舒适度最高</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>7.1／−0.7℃ 湿冷无供暖</dd><dt>春节人流</dt><dd>日均游客同比 +14.36%</dd><dt>适老</dt><dd>Ⅲ 早茶楼里最舒服</dd><dt>交通（广州出发）</dt><dd>飞南京＋动车约 1 小时</dd><dt>费用（7 人）</dt><dd>3.0～4.6 万</dd><dt>硬门槛／短板</dt><dd>湿冷；早茶要订位</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/I4_扬州蟹黄汤包_竹笼吸管特写_搜狐.jpg" alt="蟹黄汤包">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/I1_扬州个园_金镶玉竹林与假山_百度.jpg" alt="个园">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/I2_扬州何园_复道回廊与水心亭俯瞰_头条.jpg" alt="何园复道回廊">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>早茶（蟹黄汤包/烫干丝）· 个园四季假山 · 何园复道回廊 · 运河博物馆 · 东关街清晨 · 镇江金山寺一日</dd>
+    <dt>听</dt><dd>早茶楼人声鼎沸、扬剧票友胡琴</dd>
+    <dt>味</dt><dd>蟹黄汤包、烫干丝、清炖狮子头——与广州口味最不冲突</dd>
+    <dt>节奏</dt><dd>早茶楼坐一上午＋一天一个重头；东关街避傍晚，瘦西湖灯会期避开</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">清晨茶楼掀开笼盖腾起的白雾；运河馆里"坐"进一段行船影像</div>
+    <div class="eld">早茶楼坐一上午；扬州修脚是老传统，老人懂的</div>
+    <div class="vs">广式饮茶的"慢两拍、更清淡"版；园林是余荫山房的江南远亲</div>
+  </div>
+</div>
+
+<!-- ⑦ 绍兴 -->
+<div class="card" data-g="far" data-t="wen" id="c07">
+  <div class="head">
+    <div class="no">⑦ 远距档 · 备选</div>
+    <h3>绍兴—宁波</h3>
+    <div class="mood">走在课文里的水乡</div>
+    <div class="badges"><span class="badge wen">📜 课本·人文</span><span class="badge humid">湿冷</span><span class="badge">高铁杭州东转</span><span class="badge">课文密度最高</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>8.7／2.4℃ 湿冷</dd><dt>春节人流</dt><dd>绍兴全市 418 万人次/9 天</dd><dt>适老</dt><dd>Ⅲ 可控偏吃力</dd><dt>交通（广州出发）</dt><dd>高铁至杭州东转</dd><dt>费用（7 人）</dt><dd>2.8～4.4 万</dd><dt>硬门槛／短板</dt><dd>湿冷；绍兴北无直达</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/K1_安昌古镇_腊味长廊_沿河悬挂成排腊鸭_搜狐.jpg" alt="安昌腊味长廊">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/K2_鲁迅故里_乌篷船队船工摇橹_百度.jpg" alt="乌篷船">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/K3_绍兴兰亭_鹅池碑亭与白鹅_百度.jpg" alt="兰亭鹅池">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>安昌古镇腊味长廊（腊月限定）· 鲁迅故里乌篷船 · 兰亭鹅池 · 天一阁书楼 · 河姆渡遗址</dd>
+    <dt>听</dt><dd>摇橹声、沿河叫卖、黄酒开坛</dd>
+    <dt>味</dt><dd>黄酒、茴香豆、梅干菜扣肉、宁波汤圆——最清淡的之一</dd>
+    <dt>节奏</dt><dd>古城平地点点近；绍兴全市 418 万/9 天，比杭州苏州低一档</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">坐一次手脚并用的乌篷船；在百草园找课文里写过的角落</div>
+    <div class="eld">课文全都读过——"走到书里去"的怀旧感</div>
+    <div class="vs">广东年前阳台晒腊味的场景，搬到河边长廊</div>
+  </div>
+</div>
+
+<!-- ⑧ 烟墩角 -->
+<div class="card" data-g="far" data-t="wild shan" id="c08">
+  <div class="head">
+    <div class="no">⑧ 远距档 · 备选 · 冬季限定</div>
+    <h3>荣成烟墩角</h3>
+    <div class="mood">天鹅落满村口海面的冬天</div>
+    <div class="badges"><span class="badge wild">🦢 冬季限定</span><span class="badge cold">海边风大</span><span class="badge">飞青岛/烟台＋车 2h</span><span class="badge">仅冬季有天鹅</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>8.8／−0.3℃ 海边风大</dd><dt>春节人流</dt><dd>人少（天鹅季村游）</dd><dt>适老</dt><dd>Ⅱ 可控</dd><dt>交通（广州出发）</dt><dd>飞青岛/烟台＋车 2 小时</dd><dt>费用（7 人）</dt><dd>3.4～5.2 万</dd><dt>硬门槛／短板</dt><dd>仅 11 月—次年 3 月有天鹅</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/L1_烟墩角_海湾天鹅群日落展翅_搜狐.jpg" alt="海湾天鹅群">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/L2_烟墩角_海草房石墙圆尖海草顶_百度.jpg" alt="海草房">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/L3_烟墩角_天鹅群与渔村渔船同框_百度.jpg" alt="天鹅渔村同框">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>大天鹅越冬群（11 月—次年 3 月）· 海草房民居 · 渔村火炕 · 每天只排一个户外时段</dd>
+    <dt>听</dt><dd>天鹅的号角式鸣叫、海浪拍岸</dd>
+    <dt>味</dt><dd>鲅鱼饺子、渔家海味</dd>
+    <dt>节奏</dt><dd>观鹅平台短时停留；工作日清晨人最少，勿投喂拍打</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">天鹅就在几米外梳理羽毛——不是动物园，是它们自己的越冬地</div>
+    <div class="eld">白天看鹅、晚上热炕，行程极松</div>
+    <div class="vs">深圳湾观鸟的"天鹅专场"＋惠东海边民宿的渔村版</div>
+  </div>
+</div>
+
+<!-- ⑨ 巍山 -->
+<div class="card" data-g="near" data-t="wen" id="c09">
+  <div class="head">
+    <div class="no">⑨ 周边档 · 备选</div>
+    <h3>巍山—诺邓—洱源</h3>
+    <div class="mood">没被游客改写的白族古味</div>
+    <div class="badges"><span class="badge wen">📜 课本·人文</span><span class="badge warm">晴·昼夜温差大</span><span class="badge">飞大理＋包车</span><span class="badge">温泉加项已剥除</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>晴，夜里 0℃ 上下温差大</dd><dt>春节人流</dt><dd>大理州 820 万，郊野人少</dd><dt>适老</dt><dd>Ⅱ 可控</dd><dt>交通（广州出发）</dt><dd>飞大理＋包车</dd><dt>费用（7 人）</dt><dd>3.2～4.8 万</dd><dt>硬门槛／短板</dt><dd>春节机票贵；民宿取暖需确认</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/M1_巍山古城_拱辰楼万里瞻天拱辰门匾额_携程.jpg" alt="巍山拱辰楼">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/M2_诺邓古村_山坡层叠白族民居_文旅新闻网.jpg" alt="诺邓古村">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/M3_周城扎染_晒布场蓝白花布晾晒_百度.jpg" alt="扎染晒布场">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>巍山古城拱辰楼（南诏发祥）· 诺邓白族古村与火腿 · 周城扎染 · 大理"乡下手感"</dd>
+    <dt>听</dt><dd>古城茶馆收音机、山村的安静</dd>
+    <dt>味</dt><dd>扒肉饵丝、诺邓火腿（纪录片同款）、一根面</dd>
+    <dt>节奏</dt><dd>避开大理古城/双廊/喜洲主街；夜里 0℃ 上下，民宿取暖需确认</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">在周城看一块布从白染成蓝（扎染技艺）</div>
+    <div class="eld">几乎没有游客的古城茶馆，坐一下午</div>
+    <div class="vs">没有游客团的潮汕老城节奏＋大理的"乡下手感"</div>
+  </div>
+</div>
+
+<!-- ⑬ 泰宁 -->
+<div class="card" data-g="near" data-t="shan" id="c13">
+  <div class="head">
+    <div class="no">⑬ 周边档 · 新增候选（人流 [B]、运营与票价 [A]）</div>
+    <h3>泰宁大金湖（水上丹霞）</h3>
+    <div class="mood">坐着船看丹霞——"天下第一湖山"</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge new">新增</span><span class="badge humid">昼 10～20℃ 多阴雨</span><span class="badge">游船＋竹筏为主</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>昼 10～20℃、夜 4～8℃，多阴雨</dd><dt>春节人流</dt><dd>泰宁旅游区 14.13 万人次/9 天（日均约 1.6 万）[B]</dd><dt>适老</dt><dd>Ⅱ 可控（游船、竹筏为主）</dd><dt>交通（广州出发）</dt><dd>动车约 8.5 小时（仅 1 班）；或飞福州转[C]</dd><dt>费用（7 人）</dt><dd>2.4～3.6 万[D]</dd><dt>硬门槛／短板</dt><dd>直达车少；夜游票紧；峡谷类需登山</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/TN1_泰宁甘露岩寺_丹霞岩穴中红色木构寺庙_携程.jpg" alt="甘露岩寺嵌在丹霞岩穴中">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/TN1_泰宁大金湖_游船丹霞崖与湖上瀑布_携程.jpg" alt="大金湖游船与丹霞崖">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/TN1_泰宁大金湖_航拍湖中丹霞岛屿_新华网.jpg" alt="大金湖丹霞岛屿航拍">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/TN2_泰宁上清溪_丹霞峡谷溪流竹筏_百度.jpg" alt="上清溪竹筏">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/TN3_泰宁寨下大峡谷_蜂窝状丹霞崖壁水潭_携程.jpg" alt="寨下大峡谷">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>大金湖游船（登野趣园、甘露岩寺、斜线天 3 处，约 3.5 小时）· 上清溪丹霞峡谷竹筏（约 2 小时）· 寨下大峡谷蜂窝状崖壁 · 尚书第与泰宁古城年味</dd>
+    <dt>听</dt><dd>船头切开湖面、峡谷里竹筏过滩、古城里非遗小调</dd>
+    <dt>味</dt><dd>闽西北家常菜、游浆豆腐、暖菇包（口味清淡，待核）</dd>
+    <dt>节奏</dt><dd>游船"公交式"满载即开（7:30–14:30）；竹筏满 6 人即发——7 人正好一筏多一位；寨下大峡谷属登山项目，量力选；九龙潭夜游票天天提前售罄，想去要早订</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">船开进红色石壁之间，抬头看岩穴里一座一根柱子撑起的庙</div>
+    <div class="eld">主力项目全是坐着：游船、竹筏；古城平地</div>
+    <div class="vs">把仁化丹霞山"泡进湖里"再看一遍——山是同一类山，但人少得多</div>
+    <div class="risk">直达车仅 1 班动车（约 8.5 小时）；冬季多阴雨（2024 年 2 月上旬 7 天全雨）</div>
+  </div>
+  <div class="note"><b>人流</b>：泰宁旅游区 2026 春节 14.13 万人次（+22.6%）[B]，9 天日均约 1.6 万，属"规模小、坐船多"。<b>票价</b>：金湖 80＋游船 75 元；上清溪 95 元含竹筏；寨下大峡谷 55 元；尚书第 20 元 [A 官方春节公告]。70 岁以上免票、60–69 岁优惠 [C]。<b>交通</b>：广州东→泰宁约 8.5 小时 [C]；也可飞福州转高铁（待核）；泰宁站到景区 20–30 分钟。</div>
+</div>
+
+<!-- ⑭ 莽山 -->
+<div class="card" data-g="near" data-t="shan" id="c14">
+  <div class="head">
+    <div class="no">⑭ 周边档 · 新增候选（人流 [B]、票价 [A]）</div>
+    <h3>莽山五指峰（郴州）</h3>
+    <div class="mood">"全国首个全程无障碍山岳景区"——坐着电梯上悬崖</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge new">新增</span><span class="badge">山下 10～24℃</span><span class="badge">离广州最近的"名山"</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>山下 10～24℃，山顶更冷</dd><dt>春节人流</dt><dd>莽山旅游区 10.02 万人次（日均约 1.1 万）[B]</dd><dt>适老</dt><dd>Ⅰ 省心（云梯＋电梯＋8.7 公里栈道）</dd><dt>交通（广州出发）</dt><dd>高铁 1 小时 05 分＋车约 2 小时[C]</dd><dt>费用（7 人）</dt><dd>2.2～3.4 万[D]</dd><dt>硬门槛／短板</dt><dd>单点需搭配；结冰日电梯停运、雾凇日限流</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/MS1_莽山五指峰_悬空观景台与花岗岩峰林_百度.jpg" alt="五指峰悬空观景台">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/MS1_莽山五指峰_崖壁栈道云海_携程.png" alt="崖壁栈道云海">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/MS2_莽山_航拍五指峰与崖壁电梯_晨视频.jpg" alt="航拍五指峰与崖壁电梯">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/MS2_莽山_贴崖观光电梯近景_腾讯微视.jpg" alt="贴崖观光电梯">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>五指峰花岗岩峰林 · 8.7 公里云间栈道 · 12 台云梯＋3 台垂直电梯＋7 台提升机 · 云海（看运气）· 莽山国家森林公园鬼子寨瀑布</dd>
+    <dt>听</dt><dd>山顶风声、松涛；运气好遇上雾凇日的冰凌声</dd>
+    <dt>味</dt><dd>湘南家常菜（偏辣，可点清淡）、郴州鱼粉</dd>
+    <dt>节奏</dt><dd>索道→云梯→栈道，单程 3～4 小时；五指峰 1 天＋森林公园 1 天；6 天需搭配郴州周边（飞天山游船、便江、板梁古村等，待核）</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">坐着云梯和电梯"飞"上悬崖，脚下就是云海</div>
+    <div class="eld">官方口径"累计接待老年人 82.6 万人次"，轮椅可登顶约 1600 米——对 3 位老人最省力的一座山</div>
+    <div class="vs">广东周边的名山（丹霞山、南岭）都要爬，这座不用爬</div>
+    <div class="risk">结冰日电梯扶梯停运（2025 年 2 月游记 [C]），出发前看景区公告；雾凇日限流、人多</div>
+  </div>
+  <div class="note"><b>人流</b>：莽山旅游区 2026 春节 10.02 万人次（+7.61%）[B]，日均约 1.1 万；五指峰假期发过限流公告 [B]。<b>票价</b>：12–3 月为淡季，65 岁以上免门票、60–64 岁半价 [A]；"门票＋往返索道＋观光车"成人约 290 元、65 岁以上约 130 元 [C]。<b>交通</b>：广州北→郴州西最快 1 小时 05 分、二等座 182 元；郴州西转莽山专线约 1.5–2 小时 [C]。</div>
+</div>
+
+<!-- ⑮ 乐业 -->
+<div class="card" data-g="near" data-t="shan" id="c15">
+  <div class="head">
+    <div class="no">⑮ 周边档 · 新增候选（关键人流 [B]；交通与适老细节待核）</div>
+    <h3>乐业大石围天坑（桂西）</h3>
+    <div class="mood">"云海天舟"俯瞰 613 米深坑——世界最大天坑群</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge warm">约 10～18℃ 温和[C]</span><span class="badge">飞南宁/百色＋车 3h[C]</span><span class="badge">海拔约 1450 米[C]</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>约 10～18℃ 温和[C]</dd><dt>春节人流</dt><dd>乐业全县 31.35 万人次/9 天（增 10.12%）</dd><dt>适老</dt><dd>Ⅱ 可控</dd><dt>交通（广州出发）</dt><dd>飞南宁/百色＋车约 3 小时[C]</dd><dt>费用（7 人）</dt><dd>3.0～4.5 万[D]</dd><dt>硬门槛／短板</dt><dd>交通远；海拔约 1450 米；玻璃观景台可换普通步道</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/LY1_乐业大石围天坑_坑口俯瞰.png" alt="大石围天坑坑口俯瞰">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/C4_明仕田园_晨昏竹筏.jpg" alt="桂西山水参考">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/C7_靖西鹅泉_泉中石碑与古亭.jpg" alt="桂西喀斯特田园参考">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>大石围天坑群（世界最大天坑群，垂直深度 613 米）· "云海天舟"悬挑玻璃观景台 · 罗妹莲花洞 · 布柳河仙人桥 · 同带可加凤山三门海（乘船穿天窗，待核）</dd>
+    <dt>听</dt><dd>坑口的风与林涛</dd>
+    <dt>味</dt><dd>百色芒果干、桂西家常菜（可清淡）</dd>
+    <dt>节奏</dt><dd>观景台车程直达、步行短；2026 年春节对属马游客/教师免票（每年政策不同）；图 2、3 为桂西同带山水参考，非天坑本体</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">站在天坑边，看"地球的伤疤"到底有多深——613 米垂直落差</div>
+    <div class="eld">车程直达观景台；恐高可走普通步道，不必上玻璃台</div>
+    <div class="vs">广西的喀斯特多是"竖起来"的峰林，这里是"塌下去"的——广东看不到的地貌</div>
+  </div>
+</div>
+
+<!-- ⑯ 宜宾 -->
+<div class="card" data-g="far" data-t="shan" id="c16">
+  <div class="head">
+    <div class="no">⑯ 远距档 · 新增候选（石海人流 [B]；竹海景区级人流未核到）</div>
+    <h3>宜宾：蜀南竹海＋兴文石海</h3>
+    <div class="mood">竹子的海、石头的海</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge new">新增</span><span class="badge humid">9～14℃ 少雨</span><span class="badge">65 岁以上免票</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>9～14℃ 少雨，湿冷</dd><dt>春节人流</dt><dd>兴文石海超 10 万人次（+35%）[B]；李庄顶流须避[C]</dd><dt>适老</dt><dd>Ⅱ 可控（观光车＋索道）</dd><dt>交通（广州出发）</dt><dd>高铁 5 小时 38 分或直飞约 2 小时[C]</dd><dt>费用（7 人）</dt><dd>3.0～4.6 万[D]</dd><dt>硬门槛／短板</dt><dd>李庄避初二至初四；竹海景区级人流未核到</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/YB1_蜀南竹海_竹林石板路与竹亭_汽车之家.jpg" alt="蜀南竹海">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/YB2_兴文石海_夫妻峰双柱与云雾青山_爱卡汽车.jpg" alt="兴文石海夫妻峰">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/YB3_李庄古镇_羊街李济旧居石板巷_搜狐.png" alt="李庄古镇羊街">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>蜀南竹海（楠竹常绿，冬季仍绿；翡翠长廊、观海楼）· 兴文石海地表石林（夫妻峰）、大漏斗与天泉洞游船 · 李庄古镇（假期顶流，只排节前）</dd>
+    <dt>听</dt><dd>风过竹海的"竹涛"、石海里的风声</dd>
+    <dt>味</dt><dd>宜宾燃面（有不辣的）、李庄白肉、全竹宴、竹筒饭</dd>
+    <dt>节奏</dt><dd>竹海 2 晚（观光车＋索道代步）＋兴文 1～2 晚（兴文站到石海约半小时）；李庄排在 02-02～04 节前</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">走进《卧虎藏龙》取景的竹林；在石林里找"夫妻峰"</div>
+    <div class="eld">竹海观光车＋索道代步，65 岁以上免票 [A 官网购票须知]</div>
+    <div class="vs">广东没有的两种地貌叠在一起——竹子的海、石头的海</div>
+    <div class="risk">李庄 2026 春节超 60 万人次、单日 9.53 万 [C]——顶流，避初二至初四；冬季天泉洞游船排期待核</div>
+  </div>
+  <div class="note"><b>人流</b>：兴文石海 2026 春节超 10 万人次（+35%）[B]，日均约 1.1 万；宜宾全市 953.26 万（+14.76%）[B]。<b>票价</b>：竹海 100 元（官网价目）[A]，观光车约 50、索道往返约 120 [C]；石海 80 元、套票 128–140 [C]；李庄免费。<b>交通</b>：广州南→宜宾西最快 5 小时 38 分、二等座 528 元起；直飞约 2 小时 10 分、约 3 班/日 [C]。</div>
+</div>
+
+<!-- ⑰ 衢州 -->
+<div class="card" data-g="far" data-t="shan wen" id="c17">
+  <div class="head">
+    <div class="no">⑰ 远距档 · 新增候选（免票政策 [B]；四景点景区级人流未核到）</div>
+    <h3>衢州：龙游石窟＋江郎山</h3>
+    <div class="mood">地下是谜，地上是三片石</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge wen">📜 课本·人文</span><span class="badge new">新增</span><span class="badge cold">5～14℃ 可能有雨雪</span><span class="badge">节前免大门票</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>5～14℃，可能有雨雪</dd><dt>春节人流</dt><dd>四景点景区级未核到（估 P3）；衢州古城 73 万须避</dd><dt>适老</dt><dd>Ⅱ 可控（石窟恒温平地；山只远眺）</dd><dt>交通（广州出发）</dt><dd>高铁 4 小时 47 分或直飞 1.5 小时[C]</dd><dt>费用（7 人）</dt><dd>3.0～4.6 万[D]</dd><dt>硬门槛／短板</dt><dd>节前 3 天免大门票；江郎山不登顶</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/QZ1_龙游石窟_洞窟大厅凿痕石壁与石柱_搜狐.jpg" alt="龙游石窟大厅">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/QZ2_江郎山_航拍三爿石与田野村落_百度.jpg" alt="江郎山三爿石">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/QZ3_廿八都古镇_明清老街石板路与店招_携程.jpg" alt="廿八都老街">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/QZ1_龙游石窟_石柱龙纹浮雕与顶棚凿痕_百度.jpg" alt="石窟石柱凿痕">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/QZ3_廿八都古镇_门楼木雕飞檐与钱庄匾_携程.jpg" alt="廿八都门楼">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>龙游石窟（巨大地下人工洞窟，凿痕规整，成因至今成谜）· 江郎山三爿石（世界自然遗产"中国丹霞"）· 廿八都古镇（群山里的明清古街）· 根宫佛国（根雕，可选）</dd>
+    <dt>听</dt><dd>洞窟里脚步的回声；导游讲"谁挖的、为什么挖"</dd>
+    <dt>味</dt><dd>龙游发糕、开化清水鱼（清淡）；"三头一掌"很辣，老人小孩慎点</dd>
+    <dt>节奏</dt><dd>龙游石窟约 1 小时、平地恒温约 17℃；江郎山不登顶——景交车到霞客亭远眺或一线天折返；廿八都半天；衢州古城春节 73 万人次，只作过路</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">数一数石窟里几根石柱撑住了整座"地下宫殿"</div>
+    <div class="eld">石窟恒温、平地；江郎山只远眺不爬（登顶 3300 级陡阶，不适合老人）</div>
+    <div class="vs">把"考古探秘"节目走到现场——这个石窟至今没有定论</div>
+    <div class="risk">湿冷有雨雪（2024 年 2 月上旬 7 天全雨雪）；江郎山无索道</div>
+  </div>
+  <div class="note"><b>票价</b>："全球免费游衢州"2026-11-01～2027-03-31（不含春节假期）14 个景区免大门票，含江郎山、龙游石窟、廿八都、根宫佛国，需实名预约、景交车不免 [B]——我们的 02-02～04 正落在免票期。<b>人流</b>：衢州全域 2026 春节 314.5 万（+37%）、衢州古城 73 万（+69%）[B/C]；四个景点的景区级数据未核到，估 P3——决策前需复核。<b>交通</b>：广州南→衢州最快 4 小时 47 分、二等座 744 元；或直飞约 1.5 小时（约 1 班/日）[C]。</div>
+</div>
+
+<!-- ⑱ 赤水 -->
+<div class="card" data-g="near" data-t="shan" id="c18">
+  <div class="head">
+    <div class="no">⑱ 周边档 · 待核候选（人流未核到，暂不计入主推）</div>
+    <h3>赤水丹霞</h3>
+    <div class="mood">丹霞绝壁上的瀑布与竹海</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge todo">待核·人流未核到</span><span class="badge humid">9～15℃ 多阴雨</span><span class="badge">大瀑布有电梯</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>9～15℃ 多阴雨</dd><dt>春节人流</dt><dd><b>未核到</b>——门槛未核证，暂不计入主推</dd><dt>适老</dt><dd>Ⅱ 可控（大瀑布有往返电梯[C]）</dd><dt>交通（广州出发）</dt><dd>高铁遵义 4h35＋车约 3h；或飞泸州 2h＋车 1.5h[C]</dd><dt>费用（7 人）</dt><dd>2.6～4.0 万[D]</dd><dt>硬门槛／短板</dt><dd>冬季水弱；人流未核到</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/CS1_赤水大瀑布_丹霞崖壁高瀑布与观景台_百度.jpg" alt="赤水大瀑布">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/CS2_赤水佛光岩_环崖丹霞绝壁与瀑布_百度.jpg" alt="佛光岩环崖">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/CS3_赤水竹海_航拍竹海湖码头与公路_赤水市政府网.jpg" alt="赤水竹海">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/CS2_赤水四洞沟_翠竹林溪流石坝跌水_图虫.jpg" alt="四洞沟">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>赤水大瀑布（十丈洞，丹霞崖壁上的高瀑布）· 佛光岩环崖丹霞绝壁 · 四洞沟四级瀑布与桫椤、翠竹 · 赤水竹海国家森林公园 · 丙安古镇</dd>
+    <dt>听</dt><dd>瀑布水雾声、竹林风声</dd>
+    <dt>味</dt><dd>赤水豆花、竹笋宴、腊味（偏辣可清淡）</dd>
+    <dt>节奏</dt><dd>大瀑布有往返电梯 [C]；四洞沟、竹海以平缓步道为主；丙安古镇石板街；冬季为枯水期，瀑布偏瘦</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">看瀑布从红色的岩壁上砸下来，脚下是桫椤（恐龙同时代的植物）</div>
+    <div class="eld">大瀑布往返电梯；竹海平坦</div>
+    <div class="vs">和 <a class="in-doc-link" href="#c05">⑤</a> 安顺同为"瀑布＋红色岩层"，这里更红、更竹</div>
+    <div class="risk">2026 春节接待数据未核到——人流门槛没过核证；冬季多阴雨（2025、2024 年 2 月上旬各 6～7 天雨）</div>
+  </div>
+  <div class="note"><b>已核</b>：票价——大瀑布"门票＋往返观光车＋往返电梯"150 元、佛光岩 80 元（加观光车 105）、四洞沟加观光车 105 元 [C]。<b>交通</b>：广州南→遵义 4 小时 35 分、484 元，再车约 3 小时；或直飞泸州约 2 小时 05 分、再车约 1.5 小时 [C]。<b>未核</b>：春节人流、冬季水量、老人优惠细则——你若对这条感兴趣，我再补核。</div>
+</div>
+
+<!-- ⑲ 崇左 -->
+<div class="card hold" data-g="near" data-t="shan life" id="c19">
+  <div class="head">
+    <div class="no">⑲ 周边档 · 悬置项（待你点头）</div>
+    <h3>崇左—大新—靖西（自然版）</h3>
+    <div class="mood">冬天最暖的喀斯特：跨国瀑布＋田园竹筏</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge life">🏆 一生必去</span><span class="badge hold">悬置</span><span class="badge warm">15～20℃ 无冰点</span><span class="badge">高铁 3.5h＋包车</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>15～20℃ 无冰点</dd><dt>春节人流</dt><dd>崇左订单量同比翻倍、德天"客流高峰"[B]</dd><dt>适老</dt><dd>Ⅰ 省心</dd><dt>交通（广州出发）</dt><dd>高铁 3.5 小时到崇左南＋包车[C]</dd><dt>费用（7 人）</dt><dd>2.3～3.3 万[D]</dd><dt>硬门槛／短板</dt><dd>悬置待你点头；冬季为枯水期</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/W1_德天跨国瀑布_多级瀑布与喀斯特峰林_搜狐.jpg" alt="德天跨国瀑布">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/C4_明仕田园_晨昏竹筏.jpg" alt="明仕田园竹筏">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/W2_通灵大峡谷_单级高瀑布绿荫峡谷_买购网.jpg" alt="通灵大峡谷">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/C7_靖西鹅泉_泉中石碑与古亭.jpg" alt="鹅泉">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>德天跨国瀑布（亚洲著名跨国瀑布）· 明仕田园竹筏 · 鹅泉 · 通灵大峡谷（有台阶，可只走平缓段）· 原线的花山岩画船游、白头叶猴按兴趣取舍</dd>
+    <dt>听</dt><dd>瀑布水声、竹筏撑篙</dd>
+    <dt>味</dt><dd>桂西南家常菜（偏酸辣，可点清淡）、边关越南风味小吃</dd>
+    <dt>节奏</dt><dd>崇左 1 晚＋明仕/硕龙 1 晚＋靖西 2 晚＋南宁 1 晚，包车 4 天不走回头路</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">站在德天瀑布边，对面就是越南——一条瀑布分两国</div>
+    <div class="eld">全程 15～20℃ 无冰点，坐船坐筏</div>
+    <div class="vs">把英西峰林"放大十倍"，再加一道跨国瀑布</div>
+    <div class="risk">热度在涨：崇左 2026 春节跻身"增速最快目的地"、订单量同比翻倍，德天"客流高峰" [B]；冬季为枯水期（12 月—次年 3 月），瀑布偏瘦</div>
+  </div>
+  <div class="note"><b>为什么悬置</b>：这条线此前因"壮族边关文化底色"按你的口径降级。<b>自然版</b>只看山水——岩画、民族村寨都可去掉，所以重新摆回来，等你一句话。<b>交通</b>：广州南→南宁东 2 小时 45 分、250 元；南宁东→崇左南 41 分钟 [C]；崇左南→德天约 2 小时。<b>票价</b>：德天成人 115 元（含观光车，观光车必买）、界河竹筏 48 元；老人免票线两种说法，需在官方平台复核 [C]。</div>
+</div>
+
+<!-- 21 成都平原线 -->
+<div class="card" data-g="far" data-t="wen life" id="c26">
+  <div class="head">
+    <div class="no"><span class="cir">21</span> 远距档 · 榜单候选（"一生必去"：都江堰 1 篇、卧龙 2 篇）· 假期顶流，只宜节前</div>
+    <h3>成都平原线：都江堰＋熊猫＋三星堆</h3>
+    <div class="mood">节前 3 天看"顶流国宝"，除夕转场去竹海过年</div>
+    <div class="badges"><span class="badge life">🏆 一生必去</span><span class="badge todo">假期顶流·只宜节前</span><span class="badge humid">平原 湿冷 7～15℃</span><span class="badge">60／65 岁免票多</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>平原湿冷 14.6／7.6℃</dd><dt>春节人流</dt><dd><b>顶流</b>：熊猫基地 48 万、三星堆近 20 万"预约秒空"[B/C]</dd><dt>适老</dt><dd>Ⅰ 省心（平原、免票多）</dd><dt>交通（广州出发）</dt><dd>高铁 7h06／直飞约 2.5h[C/D]</dd><dt>费用（7 人）</dt><dd>3.2～4.8 万[D]</dd><dt>硬门槛／短板</dt><dd>除夕至初二不能排；全部要预约</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/CD1_都江堰_鱼嘴分水堤俯瞰_爱卡汽车.jpg" alt="都江堰鱼嘴分水堤">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/CD3_三星堆博物馆_展柜中的青铜人头像与金面罩_知乎.jpg" alt="三星堆青铜人头像">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/CD4_成都熊猫基地_四只熊猫坐吃竹子_百度.jpg" alt="大熊猫吃竹子">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/CD1_都江堰_安澜索桥横跨内江_爱卡汽车.jpg" alt="安澜索桥">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/CD2_青城山_山门匾额与石狮_爱卡汽车.jpg" alt="青城山山门">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>都江堰鱼嘴—飞沙堰—宝瓶口（课本里的"天府之源"）· 大熊猫（成都基地，或人流更少的卧龙神树坪基地）· 三星堆（青铜面具、金面罩）· 青城山（索道代步）· 杜甫草堂</dd>
+    <dt>听</dt><dd>岷江水过鱼嘴的轰响、竹林里的川音</dd>
+    <dt>味</dt><dd>火锅（点鸳鸯锅）、钟水饺、担担面、三大炮</dd>
+    <dt>节奏</dt><dd>节前 3 天（02-02～04）每天排一个"顶流点"、全部提前预约；熊猫基地赶 08:00 首场；都江堰＋青城山同日；除夕转场宜宾（见<a class="in-doc-link" href="#c16">⑯</a>）或回成都市区过年</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">看真熊猫吃竹子；在三星堆找"戴金面具的人"</div>
+    <div class="eld">全程平原（海拔 500 米上下[D]）；熊猫基地 60 岁以上免预约刷证入园[B]；都江堰、青城山 65 岁以上免票[C]</div>
+    <div class="vs">长隆看动物是"游乐场"，这里看的是"国宝本尊"；都江堰是 2000 多年后还在用的水利工程</div>
+    <div class="risk">假期顶流——2026 春节熊猫基地 48 万人次（日限 8 万）、三星堆近 20 万"预约秒空"、都江堰·青城山多日达最大承载量[B]；除夕至初二不要排这三处</div>
+  </div>
+  <div class="note"><b>人流</b>：见上[B/C]。<b>票价</b>[C]：都江堰 80、青城前山 80、熊猫基地 55、三星堆 72。<b>交通</b>：广州→成都高铁最快 7 小时 06 分、二等座 739 元[C]；直飞约 2.5 小时[D]；成都东→三星堆站／都江堰约半小时[D]；成都→宜宾西高铁约 1.5 小时[D]。<b>气候</b>：成都 2 月 1–7 日 14.6／7.6℃、雨 1 天[C]。</div>
+</div>
+
+<!-- 22 西昌 -->
+<div class="card" data-g="far" data-t="shan rail" id="c27">
+  <div class="head">
+    <div class="no"><span class="cir">22</span> 远距档 · 榜单候选（"西部铁路线"：成昆线 3 篇）· 假期偏多，节前可行</div>
+    <h3>成昆线·西昌（邛海＋卫星发射基地）</h3>
+    <div class="mood">四川的"小春天"——邛海边晒太阳，抬头是发射塔</div>
+    <div class="badges"><span class="badge rail">🚄 西部铁路线</span><span class="badge todo">节前可行·假期偏多</span><span class="badge warm">22／8℃ 晴、零雨雪</span><span class="badge">海拔约 1500 米[C]</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>22.4／8.4℃ 晴、零雨雪[C]</dd><dt>春节人流</dt><dd>偏多：凉山州 715.85 万、古城单日 16.2 万、酒店假期中段紧张[B]</dd><dt>适老</dt><dd>Ⅰ 省心（环湖平地）</dd><dt>交通（广州出发）</dt><dd>成都南→西昌西动车 2h55[C]；广州无直达</dd><dt>费用（7 人）</dt><dd>3.0～4.6 万[D]</dd><dt>硬门槛／短板</dt><dd>卫星基地参观方式未核到；海拔约 1500 米[C]</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/XC1_西昌邛海_湖面红嘴鸥与远山_太平洋电脑网.jpg" alt="邛海红嘴鸥">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/XC2_西昌卫星发射基地_夜间发射塔架与火箭_中新网.jpg" alt="西昌卫星发射中心塔架">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/XC3_黄联土林_擎天土柱与绿树_百度.jpg" alt="黄联土林">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>邛海—泸山（冬季红嘴鸥、环湖栈道）· 西昌卫星发射基地（"嫦娥""北斗"从这里上天，孩子看火箭实体）· 黄联土林 · 建昌古城（人多，只傍晚路过）· 顺成昆线：米易（阳光康养）、元谋土林（见<a class="in-doc-link" href="#c03">③</a>）</dd>
+    <dt>听</dt><dd>湖上海鸥、发射基地讲解员的倒计时口令</dd>
+    <dt>味</dt><dd>火盆烧烤、邛海醉虾、西昌米粉（辣度可调）</dd>
+    <dt>节奏</dt><dd>西昌 3 晚不换酒店（环湖、发射基地各 1 天）＋米易或元谋 2 晚，动车串成一条线不走回头路</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">站在真正的火箭发射塔下面</div>
+    <div class="eld">白天 20℃ 上下、几乎不下雨——本轮核到的最暖最干的川西南冬天；环湖平地</div>
+    <div class="vs">把广东冬天的"湿冷"换成"干暖"，还多了湖和火箭</div>
+    <div class="risk">春节热度在涨：2026 春节凉山州 715.85 万人次、建昌古城单日最高 16.2 万、核心景区酒店"假期中段一房难求"[B]——除夕至初二仍偏多；卫星基地散客参观方式与票价未核到</div>
+  </div>
+  <div class="note"><b>人流</b>：见上[B]；邛海湿地 2 万亩免费开放，景区级人流未核到。<b>交通</b>：广州→西昌无直达列车[C]；成都南→西昌西动车最快 2 小时 55 分、二等座 149 元[C]；广州—西昌直飞待核。<b>气候</b>：西昌 2 月 1–7 日 22.4／8.4℃、零雨雪[C]。</div>
+</div>
+
+<!-- 23 大足石刻 -->
+<div class="card" data-g="far" data-t="wen life" id="c28">
+  <div class="head">
+    <div class="no"><span class="cir">23</span> 远距档 · 榜单候选（"一生必去"1 篇）· 待核</div>
+    <h3>大足石刻（重庆）</h3>
+    <div class="mood">崖壁上的"佛教故事会"——世界文化遗产</div>
+    <div class="badges"><span class="badge life">🏆 一生必去</span><span class="badge todo">待核·景区级人流未核到</span><span class="badge humid">湿冷</span><span class="badge">宝顶山 08:30 开园</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>湿冷约 8～11℃[D]</dd><dt>春节人流</dt><dd>景区级<b>未核到</b>；全区 313.57 万、热点在灯会[B]</dd><dt>适老</dt><dd>Ⅱ 可控（步道平缓[D]）</dd><dt>交通（广州出发）</dt><dd>高铁到重庆 5h46 再转车[C]</dd><dt>费用（7 人）</dt><dd>3.0～4.6 万[D]</dd><dt>硬门槛／短板</dt><dd>门票、老人优惠、台阶量级未核到</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/DZ1_大足石刻_千手观音主尊与千手_搜狐.jpg" alt="大足千手观音">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/DZ1_大足石刻_宝顶山菩萨群像近景_网络图源.jpg" alt="宝顶山菩萨群像">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/DZ1_大足石刻_千手观音金手与侍者_图虫.jpg" alt="千手观音金手近景">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>宝顶山摩崖造像（千手观音、卧佛、六道轮回、父母恩重经变）· 北山石刻 · 大足石刻博物馆</dd>
+    <dt>听</dt><dd>讲解员把一龛龛造像讲成连环故事</dd>
+    <dt>味</dt><dd>大足冬菜、邮亭鲫鱼（辣可调）、重庆小面</dd>
+    <dt>节奏</dt><dd>宝顶山半天＋博物馆半天；北山夜景造像可选；重庆市区（洪崖洞、磁器口春节顶流）不排</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">数一数千手观音一共有几只手</div>
+    <div class="eld">石刻区以平缓步道为主[D]；老人优惠待核</div>
+    <div class="vs">和龙门石窟同为"石头上的信仰"，但人少、离重庆近</div>
+    <div class="risk">景区级春节人流、门票与台阶量级未核到；2026 春节大足全区 313.57 万人次，热点在昌州古城灯会（12.1 万）[B]——避灯会</div>
+  </div>
+  <div class="note"><b>已核</b>：宝顶山当前 08:30 开园、16:30 停止入园[A 官网]；广州→重庆高铁最快 5 小时 46 分、二等座 573 元起[C]，重庆→大足段未核。<b>未核</b>：门票、老人优惠、景区级人流——你若感兴趣我再补核。</div>
+</div>
+
+<!-- ⑩ 中原 -->
+<div class="card" data-g="far" data-t="wen" id="c10">
+  <div class="head">
+    <div class="no">⑩ 远距档 · 备选</div>
+    <h3>中原非顶流线（登封—陈家沟—神垕—巩义）</h3>
+    <div class="mood">课本"中国之最"的最安静版本</div>
+    <div class="badges"><span class="badge wen">📜 课本·人文</span><span class="badge cold">干冷·供暖</span><span class="badge">飞郑州＋包车</span><span class="badge">不排队</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>干冷，室内供暖</dd><dt>春节人流</dt><dd>不在春节热门榜</dd><dt>适老</dt><dd>Ⅱ 可控</dd><dt>交通（广州出发）</dt><dd>飞郑州＋包车</dd><dt>费用（7 人）</dt><dd>3.3～5.0 万</dd><dt>硬门槛／短板</dt><dd>点分散、换酒店 2～3 次</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/N1_登封观星台_梯形台体与圭表全景_百度.jpg" alt="观星台">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/N5_巩义石窟寺_帝后礼佛图浮雕多层列队_搜狐.jpg" alt="帝后礼佛图">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/N3_嵩岳寺塔_密檐塔身与塔刹全景_搜狐.jpg" alt="嵩岳寺塔">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>观星台（700 年前"量天的尺"）· 嵩阳书院将军柏 · 嵩岳寺塔 · 陈家沟太极 · 神垕钧瓷 · 巩义石窟《帝后礼佛图》</dd>
+    <dt>听</dt><dd>陈家沟清晨练拳口令、神垕窑火</dd>
+    <dt>味</dt><dd>烩面（可清汤）、怀山药炖菜</dd>
+    <dt>节奏</dt><dd>点间车程 1～1.5h，换酒店 2～3 次；巩义在走热，排年前</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">跟陈家沟拳师学一套太极起势；在钧瓷工坊亲手拉一只碗</div>
+    <div class="eld">全是平地的"中国之最"，讲解制，不排队</div>
+    <div class="vs">每一站都是课本名词，但没有一站需要挤</div>
+  </div>
+</div>
+
+<!-- ⑪ 荆州 -->
+<div class="card" data-g="near" data-t="wen" id="c11">
+  <div class="head">
+    <div class="no">⑪ 周边档 · 备选</div>
+    <h3>荆州</h3>
+    <div class="mood">城墙根下的三国</div>
+    <div class="badges"><span class="badge wen">📜 课本·人文</span><span class="badge humid">湿冷</span><span class="badge">高铁 6.4h 直达</span><span class="badge">春节人少</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>8.4／2.0℃ 湿冷</dd><dt>春节人流</dt><dd>人少</dd><dt>适老</dt><dd>Ⅱ 可控</dd><dt>交通（广州出发）</dt><dd>高铁 6 小时 24 分直达</dd><dt>费用（7 人）</dt><dd>约 2.6～3.6 万</dd><dt>硬门槛／短板</dt><dd>单城撑 6 天需搭配</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/J1_荆州古城墙_宾阳楼匾额仰拍.jpg" alt="宾阳楼">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/J2_荆州博物馆_虎座鸟架鼓展柜实拍.jpg" alt="虎座鸟架鼓">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/J3_荆州古城_城门街景_郢都桥与古城路牌.jpg" alt="古城城门">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>完整古城墙＋宾阳楼 · 荆州博物馆西汉漆器（虎座鸟架鼓）· 三国地名现场</dd>
+    <dt>听</dt><dd>城墙上的风、讲解员的荆州掌故</dd>
+    <dt>味</dt><dd>鱼糕、早堂面</dd>
+    <dt>节奏</dt><dd>博物馆室内＋古城平地；单城撑 6 天需搭配（如宜昌两坝一峡）</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">在城墙上走一段——脚下是关羽守过的城</div>
+    <div class="eld">博物馆室内＋古城平地，春节人少</div>
+    <div class="vs">把《三国演义》的地名一个个踩在脚下</div>
+  </div>
+</div>
+
+<!-- ⑫ 眉山 -->
+<div class="card" data-g="near" data-t="wen" id="c12">
+  <div class="head">
+    <div class="no">⑫ 周边档 · 备选</div>
+    <h3>眉山三苏祠</h3>
+    <div class="mood">苏轼家的院子</div>
+    <div class="badges"><span class="badge wen">📜 课本·人文</span><span class="badge humid">湿冷雨多</span><span class="badge">高铁 7h 直达</span><span class="badge">可全程免辣</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>10.1／5.7℃ 湿冷雨多</dd><dt>春节人流</dt><dd>人少</dd><dt>适老</dt><dd>Ⅱ 可控</dd><dt>交通（广州出发）</dt><dd>高铁 6 小时 59 分直达</dd><dt>费用（7 人）</dt><dd>约 2.6～3.8 万</dd><dt>硬门槛／短板</dt><dd>单点规模小</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/O1_眉山三苏祠_正门匾额红墙全景_携程.jpg" alt="三苏祠正门">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/O3_三苏祠_苏东坡盘坐石雕像_大众点评.jpg" alt="苏东坡像">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/O2_三苏祠_竹林小径水池古亭_汇图网.jpg" alt="祠内庭院">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>三苏祠红墙竹影 · 三苏读书庭院 · 洗砚池 · 苏轼盘坐石像</dd>
+    <dt>听</dt><dd>竹林鸟鸣、讲解里的三苏掌故</dd>
+    <dt>味</dt><dd>东坡肘子、川味泡菜（可全程免辣）</dd>
+    <dt>节奏</dt><dd>园林平地半天逛完；单点规模小，可与周边低人流点搭配</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">在苏轼长大的院子里，背一句他写的词</div>
+    <div class="eld">清雅平缓的园林，人少</div>
+    <div class="vs">余荫山房的清雅远亲——主角换成苏轼父子</div>
+  </div>
+</div>
+
+<!-- 加项A 宝鸡＋天水 -->
+<div class="card addon" data-g="addon" data-t="wen rail" id="addonA">
+  <div class="head">
+    <div class="no">加项A · 顺路加项（单独不成线）· 榜单扩容（"西部铁路线"：环西部火车游·天水线、宝成线秦岭慢火车）</div>
+    <h3>宝鸡青铜器博物院＋天水麦积山（陇上）</h3>
+    <div class="mood">在何尊上找到最早的"中国"，再到崖壁上看"东方雕塑陈列馆"</div>
+    <div class="badges"><span class="badge rail">🚄 西部铁路线</span><span class="badge wen">📜 课本·人文</span><span class="badge cold">干冷·供暖</span><span class="badge todo">待核·春节人流未核到</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>干冷供暖；天水 9.7／−1.7℃[C]</dd><dt>春节人流</dt><dd>麦积山春节人流<b>未核到</b>；须公众号分时预约[B]</dd><dt>适老</dt><dd>Ⅱ 可控（栈道台阶多）</dd><dt>交通（广州出发）</dt><dd>随陇上线或关中线顺路</dd><dt>费用（7 人）</dt><dd>＋0.2～0.4 万[D]</dd><dt>硬门槛／短板</dt><dd>单独不成线；栈道结冰当心</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/U1_何尊_器物特写.jpg" alt="何尊特写">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/TS1_麦积山石窟_麦垛孤峰栈道全景_图虫.jpg" alt="麦积山栈道">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/G5_何尊_宅兹中国铭文展.jpg" alt="宅兹中国铭文展">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/U2_宝鸡青铜器博物院_建筑外观.jpg" alt="博物院外观">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/TS2_天水伏羲庙_红绸古柏与先天殿前院_搜狐.jpg" alt="伏羲庙">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>何尊铭文"宅兹中国"——"中国"二字最早出处 · 天水麦积山石窟：形似麦垛的孤山上层层凌空栈道，号称"东方雕塑陈列馆" · 天水伏羲庙</dd>
+    <dt>听</dt><dd>讲解里"中国"两个字的来龙去脉；麦积山栈道上的脚步声</dd>
+    <dt>味</dt><dd>宝鸡擀面皮、天水呱呱（辣可调）</dd>
+    <dt>节奏</dt><dd>两处各半天；宝鸡—天水高铁约 1.5 小时[D]；麦积山须在官方公众号实名分时预约[B]；栈道贴崖，恐高者只走下面几层[D]；2 月天水 9.7／−1.7℃，栈道可能结冰、雪后当心[C]</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">找到"中国"两个字刻在哪句话里；数一数麦积山崖壁上有多少个窟龛</div>
+    <div class="eld">博物馆室内；麦积山栈道台阶多，量力</div>
+    <div class="vs">"陇上青铜线"——与关中线（<a class="in-doc-link" href="#c10">⑩</a>）同属"课本之最"，但更冷、更远</div>
+  </div>
+  <div class="note"><b>未核</b>：麦积山 2026 春节人流、门票与老人优惠、栈道台阶量级。<b>交通</b>：广州→天水直达高铁仅 2 趟、最快 8 小时 34 分、二等座 1095 元[C]；广州→宝鸡随陇上线或关中线中转[C]。榜单里的宝成线秦岭慢火车（6063／6064 次，宝鸡—广元 37 站）本轮未核证：全程时间长、条件简朴[D]，下雪天游客暴增[C]，不建议带老人坐全程。</div>
+</div>
+
+<!-- 加项B 赵州桥 -->
+<div class="card addon" data-g="addon" data-t="wen" id="addonB">
+  <div class="head">
+    <div class="no">加项B · 顺路加项（单独不成线）</div>
+    <h3>赵州桥</h3>
+    <div class="mood">三年级课文原文那座桥</div>
+    <div class="badges"><span class="badge wen">📜 课本·人文</span><span class="badge">平地 20 分钟</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>同华北冬季</dd><dt>春节人流</dt><dd>人少</dd><dt>适老</dt><dd>Ⅱ 可控（平地 20 分钟）</dd><dt>交通（广州出发）</dt><dd>随河北/中原线顺路</dd><dt>费用（7 人）</dt><dd>—</dd><dt>硬门槛／短板</dt><dd>单独不成线</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/V1_赵州桥_全景.jpg" alt="赵州桥全景">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/V2_赵州桥_栏板近景.jpg" alt="赵州桥栏板">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>单孔敞肩拱——大拱＋两肩各两小拱；栏板龙雕</dd>
+    <dt>节奏</dt><dd>随河北/中原线顺路</dd>
+  </dl></div>
+  <div class="hook"><div class="kid">站在课本里那座桥上</div></div>
+</div>
+
+<!-- 加项C 三峡沿线 -->
+<div class="card addon" data-g="addon" data-t="wen shan" id="addonC">
+  <div class="head">
+    <div class="no">加项C · 挂在 <a class="in-doc-link" href="#c01">①</a> 三峡线上的顺路加项（新增）</div>
+    <h3>三峡沿线：白鹤梁＋石宝寨＋腾龙洞</h3>
+    <div class="mood">看古人怎么"读"长江</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge wen">📜 课本·人文</span><span class="badge new">新增</span><span class="badge">白鹤梁需预约</span><span class="badge">腾龙洞冷（2～8℃）</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>涪陵/忠县 8～13℃；利川 2～8℃ 有雪</dd><dt>春节人流</dt><dd>石宝寨 3.36 万[A]、腾龙洞约 4 万[B]、白鹤梁三馆合计 18.4 万[C]</dd><dt>适老</dt><dd>Ⅱ 可控（扶梯＋平地廊道）</dd><dt>交通（广州出发）</dt><dd>随<a class="in-doc-link" href="#c01">①</a>顺线</dd><dt>费用（7 人）</dt><dd>＋0.3～0.5 万[D]</dd><dt>硬门槛／短板</dt><dd>白鹤梁需预约；腾龙洞冷且绕</dd></dl></div>
+  <div class="pics">
+    <img loading="lazy" decoding="async" class="single" src="实景图-2027春节/R6_石宝寨_俯瞰依山塔楼与环水围堤_百度.jpg" alt="石宝寨">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/R5_白鹤梁水下博物馆_舷窗望水下石梁与石鱼_百度.jpg" alt="白鹤梁水下舷窗">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/R5_白鹤梁水下博物馆_地面馆正门与馆名_百度.jpg" alt="白鹤梁地面馆">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/R7_腾龙洞_俯瞰巨大洞口与洞前草坪_搜狐.jpg" alt="腾龙洞洞口">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/R7_腾龙洞_卧龙吞江观景台看清江激流_搜狐.jpg" alt="卧龙吞江">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>白鹤梁水下博物馆（涪陵）——长江水位下的千年水文题刻与石鱼，乘约 90 米长扶梯下到水下廊道 · 石宝寨（忠县）——12 层红色木构塔楼依玉印山而建，三峡蓄水后成"江上盆景" · 腾龙洞（利川）——中国已知最大溶洞之一，洞口外清江"卧龙吞江"</dd>
+    <dt>听</dt><dd>廊道外的江水声、讲解里的"石鱼出水兆丰年"</dd>
+    <dt>味</dt><dd>涪陵榨菜宴、忠州豆腐乳、利川柏杨豆干（均可清淡）</dd>
+    <dt>节奏</dt><dd>白鹤梁在重庆→奉节途中（涪陵站），周二至周日开放、周一闭馆，提前 1–7 天公众号预约 [C]；石宝寨在忠县，忠县城 20 分钟、陆路经石宝大桥直达 [B]；腾龙洞在利川，宜昌动车约 1 小时——冷且绕，看取舍</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">坐超长扶梯沉到江底，隔着玻璃找古人刻的"水位线"和石鱼</div>
+    <div class="eld">白鹤梁全程扶梯＋平地廊道；石宝寨木楼有台阶，可只在江边看全景</div>
+    <div class="vs">三峡大坝是"今天的治水"，白鹤梁是"一千年前的治水记录"</div>
+  </div>
+  <div class="note"><b>人流</b>：石宝寨 2026 春节 3.36 万人次（忠县政府，日均约 3700）[A]；腾龙洞至初六入园超 4 万（+68%）[B]；白鹤梁所属三馆合计 18.4 万，白鹤梁单独数未核到，高峰排队或超 1 小时 [C]——排节前。<b>票价</b>：白鹤梁约 50 元、65 岁以上免 [C]；石宝寨约 45–50 元、70 岁以上免 [C]；腾龙洞 150 元、70 岁以上免大门票 [B]。</div>
+</div>
+
+<!-- 加项D 东川红土地 -->
+<div class="card addon" data-g="addon" data-t="shan life" id="addonD">
+  <div class="head">
+    <div class="no">加项D · 挂在 <a class="in-doc-link" href="#c03">③</a> 昆明线上的加项（新增）</div>
+    <h3>东川红土地</h3>
+    <div class="mood">上帝打翻的调色板</div>
+    <div class="badges"><span class="badge shan">🏔 震撼河山</span><span class="badge life">🏆 一生必去</span><span class="badge new">新增</span><span class="badge">海拔约 2400 米[C]</span><span class="badge">昆明＋车 3～3.5h[C]</span></div>
+  </div>
+  <div class="facts"><div class="ftitle">全维度速览 · 与对比矩阵同字段</div><dl><dt>2 月体感</dt><dd>昆明晴暖；山上更冷，清晨有道路结冰预警</dd><dt>春节人流</dt><dd>景区级单日最高约 6000 人次（2025 春节）[B]</dd><dt>适老</dt><dd>Ⅱ 可控（路边观景台）</dd><dt>交通（广州出发）</dt><dd>昆明＋车约 3～3.5 小时[C]</dd><dt>费用（7 人）</dt><dd>＋0.2～0.3 万[D]</dd><dt>硬门槛／短板</dt><dd>海拔约 2400 米[C]；2 月田面偏裸土</dd></dl></div>
+  <div class="pics duo">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/HD1_东川红土地_红绿条田白地膜与村落_百度.jpg" alt="东川红土地条田">
+    <img loading="lazy" decoding="async" src="实景图-2027春节/HD1_东川红土地_环形红土台地与沟壑_百度.jpg" alt="东川红土地台地">
+  </div>
+  <div class="dims"><dl>
+    <dt>看点</dt><dd>打马坎日落、落霞沟、七彩坡、乐谱凹——红色坡地被犁成条块，间着绿苗与白色地膜；2 月田面以裸土和麦苗为主，色块比秋收时少</dd>
+    <dt>听</dt><dd>山风、犁地声</dd>
+    <dt>味</dt><dd>东川面条、洋芋饭（家常清淡）</dd>
+    <dt>节奏</dt><dd>观景台多在路边、步行短；昆明→红土地住 1 晚（拍日落＋日出）再回昆明；冬季清晨路面可能结冰，包车上午晚走</dd>
+  </dl></div>
+  <div class="hook">
+    <div class="kid">数一数一块田里有几种颜色</div>
+    <div class="eld">路边观景台为主；海拔约 2400 米，活动放慢</div>
+    <div class="vs">元阳是"水的雕刻"，红土地是"色的拼贴"——同一条滇线上的两种大地艺术</div>
+    <div class="risk">图库两张都是 640 宽的小图；2 月不是它最好看的季节（最好看是 5–6 月麦收、9–12 月荞麦与翻地）</div>
+  </div>
+  <div class="note"><b>人流</b>：东川区 2025 春节 53.49 万人次（全区）[B]；红土地民宿集群单日最高超 6000 人次（新华网 2025-02-06）[B]——景区级人少。<b>交通</b>：昆明→红土地景区约 150 公里、车程 3–3.5 小时 [C]。</div>
+</div>
+
+</div><!-- /cards -->
+
+<h3 class="sub" id="rank">二·附 1　两类网络榜单逐项判定（共 107 条）</h3>
+<p class="lead"><span class="j y">已有卡片 6</span> ｜ <span class="j n">新增／条件候选 7</span> ｜ <span class="j t">春节顶流 24</span> ｜ <span class="j a">海拔太高 22</span> ｜ <span class="j c">严寒／封山 34</span> ｜ <span class="j s">季节不对 3</span> ｜ <span class="j m">主题不合 5</span> ｜ <span class="j x">不纳入／未核 6</span>。篇数＝出现在几篇榜单里（"一生必去" 8 篇、"西部铁路线" 10 篇，篇目清单见交付稿第十六节）；标注"顺带核证"的是我按铁路线走向补查的非榜单线路。 海拔类从严判定。</p>
+<div class="tablewrap"><table class="rank"><thead><tr><th>榜单景点／线路</th><th>出现篇数</th><th>判定</th><th>说明与去向</th></tr></thead><tbody>
+<tr><td>长江三峡</td><td>🏆 3 篇</td><td class="j y">已有卡片</td><td>已有卡片 <a class="in-doc-link" href="#c01">①</a>（春节首选）</td></tr>
+<tr><td>福建土楼</td><td>🏆 3 篇</td><td class="j y">已有卡片</td><td>已有卡片 <a class="in-doc-link" href="#c02">②</a>（漳州）</td></tr>
+<tr><td>元阳梯田</td><td>🏆 3 篇</td><td class="j y">已有卡片</td><td>已有卡片 <a class="in-doc-link" href="#c03b">③＋</a></td></tr>
+<tr><td>黄果树瀑布</td><td>🏆 2 篇</td><td class="j y">已有卡片</td><td>已有卡片 <a class="in-doc-link" href="#c05">⑤</a>（安顺；冬季枯水但不断流）</td></tr>
+<tr><td>德天瀑布</td><td>🏆 1 篇</td><td class="j y">已有卡片</td><td>已有卡片 <a class="in-doc-link" href="#c19">⑲</a>（崇左自然版·悬置）</td></tr>
+<tr><td>东川红土地</td><td>🏆 1 篇</td><td class="j y">已有卡片</td><td>已有<a class="in-doc-link" href="#addonD">加项D</a></td></tr>
+<tr><td>都江堰</td><td>🏆 1 篇</td><td class="j n">新增／条件候选</td><td>→ 新卡 21（只宜节前）：2026 春节都江堰·青城山多日达最大承载量[B]</td></tr>
+<tr><td>卧龙（熊猫）</td><td>🏆 2 篇</td><td class="j n">新增／条件候选</td><td>→ 并入 21：作为成都熊猫基地的替代点（人流未核）</td></tr>
+<tr><td>大足石刻</td><td>🏆 1 篇</td><td class="j n">新增／条件候选</td><td>→ 新卡 23（待核）：景区级春节人流未核到</td></tr>
+<tr><td>成昆铁路（峨眉—西昌—米易—攀枝花—元谋）</td><td>🚄 3 篇</td><td class="j n">新增／条件候选</td><td>→ 新卡 22（成昆线·西昌，节前可行）；元谋段见 <a class="in-doc-link" href="#c03">③</a></td></tr>
+<tr><td>环西部火车游专列·天水线</td><td>🚄 2 篇</td><td class="j n">新增／条件候选</td><td>→ 并入<a class="in-doc-link" href="#addonA">加项A</a>（宝鸡＋天水麦积山，待核）；河西走廊段见下</td></tr>
+<tr><td>宝成线秦岭慢火车 6063／6064</td><td>🚄 1 篇</td><td class="j n">新增／条件候选</td><td>→ <a class="in-doc-link" href="#addonA">加项A</a> 备注：全程未核证，不建议带老人坐全程</td></tr>
+<tr><td>嘉阳小火车（犍为）</td><td>🚄 1 篇</td><td class="j n">新增／条件候选</td><td>→ 备注未核：2 月下旬起才进油菜花期[C]；可作成都／眉山线的半日加项</td></tr>
+<tr><td>西湖</td><td>🏆 5 篇</td><td class="j t">春节顶流</td><td>杭州春节顶流</td></tr>
+<tr><td>洱海／大理古城·苍山</td><td>🏆 5 篇</td><td class="j t">春节顶流</td><td>大理春节顶流（全州 820 万）；郊野版见 <a class="in-doc-link" href="#c09">⑨</a></td></tr>
+<tr><td>桂林·阳朔·漓江</td><td>🏆 5 篇</td><td class="j t">春节顶流</td><td>春节顶流（1254 万）</td></tr>
+<tr><td>黄山</td><td>🏆 6 篇</td><td class="j t">春节顶流</td><td>春节人多＋步道冰冻（适老硬伤）</td></tr>
+<tr><td>龙门石窟</td><td>🏆 4 篇</td><td class="j t">春节顶流</td><td>洛阳春节顶流（夜游灯会人多）</td></tr>
+<tr><td>兵马俑</td><td>🏆 4 篇</td><td class="j t">春节顶流</td><td>春节顶流；且属陵墓类——按你的口径本就不去</td></tr>
+<tr><td>凤凰古城</td><td>🏆 4 篇</td><td class="j t">春节顶流</td><td>春节顶流</td></tr>
+<tr><td>北京故宫</td><td>🏆 3 篇</td><td class="j t">春节顶流</td><td>北京春节顶流</td></tr>
+<tr><td>丽江古城</td><td>🏆 3 篇</td><td class="j t">春节顶流</td><td>春节顶流</td></tr>
+<tr><td>乌镇</td><td>🏆 3 篇</td><td class="j t">春节顶流</td><td>春节顶流</td></tr>
+<tr><td>周庄</td><td>🏆 3 篇</td><td class="j t">春节顶流</td><td>春节顶流</td></tr>
+<tr><td>西递宏村</td><td>🏆 3 篇</td><td class="j t">春节顶流</td><td>春节顶流＋湿冷</td></tr>
+<tr><td>西双版纳</td><td>🏆 2 篇</td><td class="j t">春节顶流</td><td>春节顶流；且属民族村寨类主题</td></tr>
+<tr><td>霞浦</td><td>🏆 3 篇</td><td class="j t">春节顶流</td><td>春节顶流（117.9 万，初一 12.5 万）</td></tr>
+<tr><td>三亚</td><td>🏆 1 篇</td><td class="j t">春节顶流</td><td>春节顶流</td></tr>
+<tr><td>苏州园林</td><td>🏆 1 篇</td><td class="j t">春节顶流</td><td>春节顶流</td></tr>
+<tr><td>张家界</td><td>🏆 1 篇</td><td class="j t">春节顶流</td><td>顶流＋适老硬伤</td></tr>
+<tr><td>荔波</td><td>🏆 1 篇</td><td class="j t">春节顶流</td><td>春节顶流（初四单日 5.71 万）</td></tr>
+<tr><td>庐山</td><td>🏆 1 篇</td><td class="j t">春节顶流</td><td>冬季适老硬伤</td></tr>
+<tr><td>蓝月谷（玉龙雪山下）</td><td>🏆 1 篇</td><td class="j t">春节顶流</td><td>丽江春节顶流；玉龙雪山海拔 4500 米</td></tr>
+<tr><td>峨眉山—乐山大佛（顺带核证，非榜单）</td><td>—</td><td class="j t">春节顶流</td><td>省文旅厅春节通报点名分流（P1 暂定）；金顶 3079 米[D]</td></tr>
+<tr><td>蜀道·剑门关（顺带核证，非榜单）</td><td>—</td><td class="j t">春节顶流</td><td>2026 春节 41.41 万、连续两日超 7 万[B]；猿猱道 60 岁以上禁入[C]</td></tr>
+<tr><td>大丽铁路（大理—丽江）</td><td>🚄 3 篇</td><td class="j t">春节顶流</td><td>两端都是春节顶流</td></tr>
+<tr><td>坐着火车游云南 Y 字头（昆明—大理—保山—丽江—普洱—西双版纳）</td><td>🚄 1 篇</td><td class="j t">春节顶流</td><td>沿线为顶流／温泉／民族主题</td></tr>
+<tr><td>拉萨·布达拉宫</td><td>🏆 7 篇</td><td class="j a">海拔太高</td><td>海拔 3650 米——服药老人不建议；冬季含氧更低</td></tr>
+<tr><td>九寨沟</td><td>🏆 6 篇</td><td class="j a">海拔太高</td><td>本轮核证：2026 春节 18.27 万，淡季每日上限 2.3 万常提前售罄[A]；沟口海拔 2000 米、2 月夜间 −6℃</td></tr>
+<tr><td>纳木错</td><td>🏆 5 篇</td><td class="j a">海拔太高</td><td>海拔 4718 米；冬季封路</td></tr>
+<tr><td>林芝</td><td>🏆 5 篇</td><td class="j a">海拔太高</td><td>海拔约 3000 米；桃花 3 月下旬才开</td></tr>
+<tr><td>稻城亚丁</td><td>🏆 4 篇</td><td class="j a">海拔太高</td><td>海拔 2900–4700 米</td></tr>
+<tr><td>贡嘎雪山</td><td>🏆 4 篇</td><td class="j a">海拔太高</td><td>观景垭口 4000 米以上</td></tr>
+<tr><td>色达</td><td>🏆 4 篇</td><td class="j a">海拔太高</td><td>海拔 4000 米；宗教场所</td></tr>
+<tr><td>青藏铁路</td><td>🚄 4 篇</td><td class="j a">海拔太高</td><td>唐古拉山口 5072 米、拉萨 3650 米——服药老人不建议</td></tr>
+<tr><td>香格里拉</td><td>🏆 3 篇</td><td class="j a">海拔太高</td><td>海拔 3300 米；且属民族地区</td></tr>
+<tr><td>雅鲁藏布大峡谷</td><td>🏆 3 篇</td><td class="j a">海拔太高</td><td>西藏，海拔高</td></tr>
+<tr><td>珠穆朗玛峰</td><td>🏆 3 篇</td><td class="j a">海拔太高</td><td>极高海拔</td></tr>
+<tr><td>四姑娘山</td><td>🏆 3 篇</td><td class="j a">海拔太高</td><td>双桥沟 2900–3800 米</td></tr>
+<tr><td>黄龙</td><td>🏆 2 篇</td><td class="j a">海拔太高</td><td>海拔 3200–3600 米；冬季封山育林</td></tr>
+<tr><td>梅里雪山</td><td>🏆 2 篇</td><td class="j a">海拔太高</td><td>飞来寺观景处 3400 米</td></tr>
+<tr><td>泸沽湖</td><td>🏆 2 篇</td><td class="j a">海拔太高</td><td>海拔 2700 米；且属民族村寨主题</td></tr>
+<tr><td>阿里</td><td>🏆 2 篇</td><td class="j a">海拔太高</td><td>极高海拔</td></tr>
+<tr><td>拉林铁路</td><td>🚄 1 篇</td><td class="j a">海拔太高</td><td>拉萨—林芝，海拔 2900–3650 米</td></tr>
+<tr><td>玉龙雪山</td><td>🏆 1 篇</td><td class="j a">海拔太高</td><td>大索道终点 4506 米</td></tr>
+<tr><td>丹巴</td><td>🏆 1 篇</td><td class="j a">海拔太高</td><td>海拔约 1900–3000 米；且属藏寨主题</td></tr>
+<tr><td>扎尕那</td><td>🏆 1 篇</td><td class="j a">海拔太高</td><td>海拔 3000 米；冬季封路</td></tr>
+<tr><td>羊卓雍措</td><td>🏆 1 篇</td><td class="j a">海拔太高</td><td>海拔 4441 米</td></tr>
+<tr><td>乔戈里峰</td><td>🏆 1 篇</td><td class="j a">海拔太高</td><td>极高海拔</td></tr>
+<tr><td>敦煌（莫高窟／鸣沙山）</td><td>🏆 6 篇</td><td class="j c">严寒／封山</td><td>2 月 2／−8℃——春节严寒，已排五一或国庆</td></tr>
+<tr><td>青海湖</td><td>🏆 5 篇</td><td class="j c">严寒／封山</td><td>冬季封湖冰封；油菜花 7–8 月</td></tr>
+<tr><td>张掖丹霞</td><td>🏆 4 篇</td><td class="j c">严寒／封山</td><td>2 月 1／−10℃——已排暖季</td></tr>
+<tr><td>呼伦贝尔</td><td>🏆 4 篇</td><td class="j c">严寒／封山</td><td>冬季 −30℃</td></tr>
+<tr><td>喀纳斯</td><td>🏆 4 篇</td><td class="j c">严寒／封山</td><td>冬季 −25℃，部分区域封闭</td></tr>
+<tr><td>神农架</td><td>🏆 3 篇</td><td class="j c">严寒／封山</td><td>冬季冰雪；且属适老硬伤</td></tr>
+<tr><td>额济纳胡杨林</td><td>🏆 3 篇</td><td class="j c">严寒／封山</td><td>最佳 10 月</td></tr>
+<tr><td>魔鬼城（乌尔禾）</td><td>🏆 3 篇</td><td class="j c">严寒／封山</td><td>新疆冬季 −20℃</td></tr>
+<tr><td>壶口瀑布</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>冬季冰瀑，−8℃ 户外</td></tr>
+<tr><td>泰山</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>冬季严寒＋登顶台阶（适老硬伤）</td></tr>
+<tr><td>华山</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>冬季结冰；且属适老硬伤</td></tr>
+<tr><td>云冈石窟</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>大同 2 月 −15℃</td></tr>
+<tr><td>大兴安岭</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>极寒</td></tr>
+<tr><td>伊犁</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>冬季 −20℃；最佳 6–8 月</td></tr>
+<tr><td>赛里木湖</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>冬季 −25℃</td></tr>
+<tr><td>漠河</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>极寒</td></tr>
+<tr><td>茶卡盐湖</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>冬季停业、−20℃</td></tr>
+<tr><td>禾木</td><td>🏆 2 篇</td><td class="j c">严寒／封山</td><td>冬季 −30℃</td></tr>
+<tr><td>兰新高铁</td><td>🚄 2 篇</td><td class="j c">严寒／封山</td><td>河西走廊冬季严寒；门源油菜花 7 月</td></tr>
+<tr><td>宝兰高铁</td><td>🚄 1 篇</td><td class="j c">严寒／封山</td><td>宝鸡—兰州，冬季严寒</td></tr>
+<tr><td>嘉峪关</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>2 月 −15℃</td></tr>
+<tr><td>天山天池</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>冬季 −20℃</td></tr>
+<tr><td>长白山天池</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>冬季 −25℃</td></tr>
+<tr><td>悬空寺</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>大同 2 月 −15℃</td></tr>
+<tr><td>阿尔山</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>冬季 −30℃</td></tr>
+<tr><td>喀拉峻草原</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>最佳 6–9 月</td></tr>
+<tr><td>杏花沟</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>最佳 4 月</td></tr>
+<tr><td>库尔德宁</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>最佳 6–9 月</td></tr>
+<tr><td>那拉提</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>最佳 6–9 月</td></tr>
+<tr><td>独库公路</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>通常 6–10 月开放</td></tr>
+<tr><td>琼库什台</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>最佳 6–9 月</td></tr>
+<tr><td>独山子大峡谷</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>新疆冬季严寒</td></tr>
+<tr><td>扎龙</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>冬季无丹顶鹤</td></tr>
+<tr><td>北极村</td><td>🏆 1 篇</td><td class="j c">严寒／封山</td><td>极寒</td></tr>
+<tr><td>婺源</td><td>🏆 3 篇</td><td class="j s">季节不对</td><td>油菜花 3–4 月；春节只有人流</td></tr>
+<tr><td>鼋头渚</td><td>🏆 1 篇</td><td class="j s">季节不对</td><td>樱花 3–4 月</td></tr>
+<tr><td>红海滩</td><td>🏆 1 篇</td><td class="j s">季节不对</td><td>最佳 10 月</td></tr>
+<tr><td>腾冲</td><td>🏆 3 篇</td><td class="j m">主题不合</td><td>温泉主题（你的口径不考虑）</td></tr>
+<tr><td>怒江大峡谷</td><td>🏆 3 篇</td><td class="j m">主题不合</td><td>民族节会主题；交通远</td></tr>
+<tr><td>西江千户苗寨</td><td>🏆 1 篇</td><td class="j m">主题不合</td><td>民族村寨</td></tr>
+<tr><td>肇兴</td><td>🏆 1 篇</td><td class="j m">主题不合</td><td>侗寨</td></tr>
+<tr><td>成昆线大凉山慢火车 5633／5634</td><td>🚄 1 篇</td><td class="j m">主题不合</td><td>全程约 7 小时、硬座为主[D]；沿线为民族村寨赶集主题</td></tr>
+<tr><td>开平碉楼</td><td>🏆 2 篇</td><td class="j x">不纳入／未核</td><td>广东省内——本次要跨省</td></tr>
+<tr><td>香港、澳门、台湾</td><td>🏆 1 篇</td><td class="j x">不纳入／未核</td><td>不在本次范围（按境内省份理解）</td></tr>
+<tr><td>长江（泛称）</td><td>🏆 1 篇</td><td class="j x">不纳入／未核</td><td>已由 <a class="in-doc-link" href="#c01">①</a> 三峡覆盖</td></tr>
+<tr><td>石林</td><td>🏆 2 篇</td><td class="j x">不纳入／未核</td><td>未核（春节大概率顶流）；可在 <a class="in-doc-link" href="#c03">③</a> 昆明线里按需补核</td></tr>
+<tr><td>千岛湖</td><td>🏆 1 篇</td><td class="j x">不纳入／未核</td><td>未核；冬季看点一般</td></tr>
+<tr><td>沪昆 T381（上海—昆明普速）</td><td>🚄 1 篇</td><td class="j x">不纳入／未核</td><td>上海出发，与广州无关</td></tr>
+</tbody></table></div>
+<p class="scrollhint">← 表格较宽，左右滑动查看全部列 →</p>
+
+<h3 class="sub">二·附 2　榜单高频但本次窗口不适合（看图留作以后）</h3>
+<details class="rank"><summary>展开 22 个景点的图与"什么时候去"</summary><div class="mini">
+<figure><a href="实景图-2027春节/BDL_布达拉宫_南山公园俯瞰全景_网络图源.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/BDL_布达拉宫_南山公园俯瞰全景_网络图源.jpg" alt="拉萨·布达拉宫"></a><figcaption><b>拉萨·布达拉宫</b><span class="why">为什么现在不去：海拔 3650 米，服药老人不建议；冬季含氧更低</span><br><span class="when">什么时候去：最佳 5–10 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/HSH_黄山_迎客松与摩崖石刻_百度.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/HSH_黄山_迎客松与摩崖石刻_百度.jpg" alt="黄山"></a><figcaption><b>黄山</b><span class="why">为什么现在不去：春节人多＋步道冰冻</span><br><span class="when">什么时候去：最佳 4–6 月、9–11 月，避开假期</span></figcaption></figure>
+<figure><a href="实景图-2027春节/JZ1_九寨沟冬季_冰瀑暖阳与松林_新华社.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/JZ1_九寨沟冬季_冰瀑暖阳与松林_新华社.jpg" alt="九寨沟（冬季冰瀑）"></a><figcaption><b>九寨沟（冬季冰瀑）</b><span class="why">为什么现在不去：春节每日上限 2.3 万、常提前售罄；沟口 2000 米、2 月夜间 −6℃</span><br><span class="when">什么时候去：最佳 9–10 月（秋色）、7–8 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/DHA_敦煌莫高窟_航拍九层楼与鸣沙山_百度.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/DHA_敦煌莫高窟_航拍九层楼与鸣沙山_百度.jpg" alt="敦煌莫高窟"></a><figcaption><b>敦煌莫高窟</b><span class="why">为什么现在不去：2 月 2／−8℃，严寒</span><br><span class="when">什么时候去：最佳 5–10 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/QQH_青海湖_油菜花田与湖岸经幡塔_百家号.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/QQH_青海湖_油菜花田与湖岸经幡塔_百家号.jpg" alt="青海湖"></a><figcaption><b>青海湖</b><span class="why">为什么现在不去：冬季封湖冰封，油菜花未开</span><br><span class="when">什么时候去：最佳 7–8 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/XHU_杭州西湖_保俶塔仰拍_百度.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/XHU_杭州西湖_保俶塔仰拍_百度.jpg" alt="西湖"></a><figcaption><b>西湖</b><span class="why">为什么现在不去：杭州春节顶流</span><br><span class="when">什么时候去：最佳 3–4 月、9–10 月的平日</span></figcaption></figure>
+<figure><a href="实景图-2027春节/ERH_大理洱海_崇圣寺三塔与洱海_百度.png" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/ERH_大理洱海_崇圣寺三塔与洱海_百度.png" alt="洱海"></a><figcaption><b>洱海</b><span class="why">为什么现在不去：大理春节顶流；郊野版见 <a class="in-doc-link" href="#c09">⑨</a></span><br><span class="when">什么时候去：同上</span></figcaption></figure>
+<figure><a href="实景图-2027春节/NMC_纳木错_圣象天门与雪山_搜狐.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/NMC_纳木错_圣象天门与雪山_搜狐.jpg" alt="纳木错"></a><figcaption><b>纳木错</b><span class="why">为什么现在不去：海拔 4718 米；冬季封路</span><br><span class="when">什么时候去：最佳 7–9 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/LZB_林芝_桃花与南迦巴瓦_凤凰网.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/LZB_林芝_桃花与南迦巴瓦_凤凰网.jpg" alt="林芝桃花"></a><figcaption><b>林芝桃花</b><span class="why">为什么现在不去：海拔约 3000 米；桃花 3 月下旬才开</span><br><span class="when">什么时候去：最佳 3 月下旬–4 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/GLI_桂林漓江_喀斯特峰林倒影_百度.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/GLI_桂林漓江_喀斯特峰林倒影_百度.jpg" alt="桂林漓江"></a><figcaption><b>桂林漓江</b><span class="why">为什么现在不去：春节顶流</span><br><span class="when">什么时候去：最佳 4–10 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/GWC_长城_航拍山脊城墙敌楼_国际在线.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/GWC_长城_航拍山脊城墙敌楼_国际在线.jpg" alt="万里长城"></a><figcaption><b>万里长城</b><span class="why">为什么现在不去：北京春节顶流、城上寒风</span><br><span class="when">什么时候去：最佳 4–5 月、9–10 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/LMK_龙门石窟_卢舍那大佛夜景倒影_百度.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/LMK_龙门石窟_卢舍那大佛夜景倒影_百度.jpg" alt="龙门石窟"></a><figcaption><b>龙门石窟</b><span class="why">为什么现在不去：洛阳春节顶流（夜游灯会）</span><br><span class="when">什么时候去：最佳 4–5 月、9–11 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/BWM_兵马俑_一号坑陶俑全景_去哪儿.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/BWM_兵马俑_一号坑陶俑全景_去哪儿.jpg" alt="兵马俑"></a><figcaption><b>兵马俑</b><span class="why">为什么现在不去：春节顶流；且属陵墓类，按你的口径本就不去</span><br><span class="when">什么时候去：若去：只挑平日</span></figcaption></figure>
+<figure><a href="实景图-2027春节/DCY_稻城亚丁_牛奶海与雪山_搜狐.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/DCY_稻城亚丁_牛奶海与雪山_搜狐.jpg" alt="稻城亚丁"></a><figcaption><b>稻城亚丁</b><span class="why">为什么现在不去：海拔 2900–4700 米</span><br><span class="when">什么时候去：最佳 4–10 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/HLB_呼伦贝尔_航拍羊群与曲河_国际在线.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/HLB_呼伦贝尔_航拍羊群与曲河_国际在线.jpg" alt="呼伦贝尔"></a><figcaption><b>呼伦贝尔</b><span class="why">为什么现在不去：冬季 −30℃</span><br><span class="when">什么时候去：最佳 6–9 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/ZYA_张掖七彩丹霞_红黄彩条山丘_搜狐.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/ZYA_张掖七彩丹霞_红黄彩条山丘_搜狐.jpg" alt="张掖七彩丹霞"></a><figcaption><b>张掖七彩丹霞</b><span class="why">为什么现在不去：2 月 1／−10℃</span><br><span class="when">什么时候去：已排五一或国庆</span></figcaption></figure>
+<figure><a href="实景图-2027春节/KNS_喀纳斯_俯瞰蓝绿色湖面_买购网.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/KNS_喀纳斯_俯瞰蓝绿色湖面_买购网.jpg" alt="喀纳斯"></a><figcaption><b>喀纳斯</b><span class="why">为什么现在不去：冬季 −25℃，部分区域封闭</span><br><span class="when">什么时候去：最佳 6–9 月，秋色 9 月下旬</span></figcaption></figure>
+<figure><a href="实景图-2027春节/SDA_色达_山谷红屋全景_8264户外网.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/SDA_色达_山谷红屋全景_8264户外网.jpg" alt="色达"></a><figcaption><b>色达</b><span class="why">为什么现在不去：海拔 4000 米；宗教场所</span><br><span class="when">什么时候去：不建议带老人</span></figcaption></figure>
+<figure><a href="实景图-2027春节/FHC_凤凰古城_虹桥与吊脚楼_搜狐.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/FHC_凤凰古城_虹桥与吊脚楼_搜狐.jpg" alt="凤凰古城"></a><figcaption><b>凤凰古城</b><span class="why">为什么现在不去：春节顶流</span><br><span class="when">什么时候去：最佳 4–6 月、9–11 月的平日</span></figcaption></figure>
+<figure><a href="实景图-2027春节/GGS_贡嘎雪山_日照金山与云海_哔哩哔哩.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/GGS_贡嘎雪山_日照金山与云海_哔哩哔哩.jpg" alt="贡嘎雪山"></a><figcaption><b>贡嘎雪山</b><span class="why">为什么现在不去：观景垭口 4000 米以上</span><br><span class="when">什么时候去：最佳 10–11 月、3–5 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/EM1_峨眉山金顶_崖顶金像与金殿_宜昌旅游网.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/EM1_峨眉山金顶_崖顶金像与金殿_宜昌旅游网.jpg" alt="峨眉山金顶（顺带核证）"></a><figcaption><b>峨眉山金顶（顺带核证）</b><span class="why">为什么现在不去：春节顶流（省文旅厅点名分流）；金顶 3079 米</span><br><span class="when">什么时候去：最佳 5–6 月、9–10 月</span></figcaption></figure>
+<figure><a href="实景图-2027春节/SZ1_剑门关_关楼与两侧绝壁_红网.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/SZ1_剑门关_关楼与两侧绝壁_红网.jpg" alt="剑门关（顺带核证）"></a><figcaption><b>剑门关（顺带核证）</b><span class="why">为什么现在不去：2026 春节 41.41 万、两日超 7 万；猿猱道 60 岁以上禁入</span><br><span class="when">什么时候去：最佳 3–5 月、9–11 月</span></figcaption></figure>
+</div></details>
+<div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+
+<h2 class="sec" id="excl">三、不合适速览（为什么没进对比）</h2>
+<div class="excl">
+  <h4>被排除的"震撼河山"候选——看看长什么样、为什么没进（点缩略图可打开原图）</h4>
+  <div class="strip">
+    <figure><a href="实景图-2027春节/LP1_罗平金鸡峰丛_日落峰丛花海_百度.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/LP1_罗平金鸡峰丛_日落峰丛花海_百度.jpg" alt="罗平金鸡峰丛"></a><a href="实景图-2027春节/LP3_罗平九龙瀑布群_俯瞰主瀑碧潭竹筏_百度.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/LP3_罗平九龙瀑布群_俯瞰主瀑碧潭竹筏_百度.jpg" alt="罗平九龙瀑布"></a><figcaption><b>罗平油菜花海</b>：窗口只到初花（盛花 2/22 起）；假期金鸡峰丛、九龙瀑布日均超 1 万。留到 3 月上旬。</figcaption></figure>
+    <figure><a href="实景图-2027春节/YD1_雁荡山灵峰_合掌峰与崖下观音洞_搜狐.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/YD1_雁荡山灵峰_合掌峰与崖下观音洞_搜狐.jpg" alt="雁荡山灵峰"></a><a href="实景图-2027春节/YD3_雁荡山方洞_绝壁间悬空索桥_搜狐.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/YD3_雁荡山方洞_绝壁间悬空索桥_搜狐.jpg" alt="雁荡山方洞"></a><figcaption><b>雁荡山</b>：2026 春节 103.8 万人次（顶流）；台阶量未核到。若很想去，只能排节前 3 天。</figcaption></figure>
+    <figure><a href="实景图-2027春节/LB1_荔波小七孔_七孔古桥与碧绿倒影_百度.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/LB1_荔波小七孔_七孔古桥与碧绿倒影_百度.jpg" alt="荔波小七孔"></a><a href="实景图-2027春节/LB2_荔波大七孔_天生桥巨洞与碧河栈道_百度.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/LB2_荔波大七孔_天生桥巨洞与碧河栈道_百度.jpg" alt="荔波大七孔"></a><figcaption><b>荔波小七孔</b>：初四单日 5.71 万人次、+106%，假期免票加压（顶流）。</figcaption></figure>
+    <figure><a href="实景图-2027春节/JD1_景德镇御窑_成排砖拱博物馆与老烟囱_大众点评.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/JD1_景德镇御窑_成排砖拱博物馆与老烟囱_大众点评.jpg" alt="景德镇御窑博物馆"></a><a href="实景图-2027春节/JD3_景德镇_古窑木构作坊拉坯演示_凤凰网.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/JD3_景德镇_古窑木构作坊拉坯演示_凤凰网.jpg" alt="景德镇拉坯"></a><figcaption><b>景德镇</b>：2026 春节 481 万人次（顶流），陶阳里平地但人挤。</figcaption></figure>
+    <figure><a href="实景图-2027春节/ZY1_镇远古城_青龙洞夜景与舞阳河倒影_搜狐.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/ZY1_镇远古城_青龙洞夜景与舞阳河倒影_搜狐.jpg" alt="镇远古城"></a><a href="实景图-2027春节/ZY1_镇远古城_夜游船与沿河灯火_360地图.jpg" target="_blank"><img loading="lazy" decoding="async" src="实景图-2027春节/ZY1_镇远古城_夜游船与沿河灯火_360地图.jpg" alt="镇远夜游"></a><figcaption><b>镇远古城</b>：31.11 万人次、日均约 3.5 万（偏多）；广州直达高铁仅 1 班。</figcaption></figure>
+  </div>
+  <h4>春节顶流（人山人海）——本轮核实新增</h4>
+  <p>雁荡山（2026 春节 103.80 万人次）、荔波小七孔（初四单日 5.71 万人次、+106%，假期免票加压）、景德镇（481 万人次、+11.72%）、霞浦（假期 117.9 万，初一单日 12.5 万"爆满"）、宜宾李庄古镇（超 60 万，单日 9.53 万）——以上均 [B]/[C]</p>
+  <h4>春节顶流（此前已列）</h4>
+  <p>泉州—福州、桂林阳朔、海南、长沙岳阳、西双版纳、丽江、大理古城、建水、成都线、重庆主城、北京、西安、河南（开封/洛阳/少林）、哈尔滨、上海苏州杭州南京、万峰林、黄山、袁家村、平遥、武隆喀斯特（220.24 万人次、增 46%）</p>
+  <h4>花期不逢时</h4>
+  <p>罗平油菜花：2026 年初花期到 2 月 20 日、盛花期 2 月 22 日起——我们的窗口 02-02～07 只到"青黄相间"；且假期金鸡峰丛、九龙瀑布日均超 1 万人次。想看罗平，留到 3 月上旬。</p>
+  <h4>春节偏多 / 交通太弱</h4>
+  <p>镇远古城（31.11 万人次、+27.6%，日均约 3.5 万；广州直达高铁仅 1 班）｜ 衢州古城（73 万，+69%）——去衢州只玩石窟与江郎山，不逛古城</p>
+  <h4>主题排除（按你的口径）</h4>
+  <p>陵墓类：关中帝陵环线、韩城司马迁祠、巩义宋陵等 ｜ 民族村寨/坡会：三江—融水、黔东南、傣族园、周城村寨 ｜ 温泉：腾冲—和顺、宜春温汤、洱源温泉 ｜ 多日游轮：长江三峡游轮（陆路版保留）｜ 健康：西沙群岛（官网条款命中，2026-11-29 排除）</p>
+  <h4>春节严寒（暖季合适）</h4>
+  <p>张掖七彩丹霞（日均仅 6000 人，但 1/−10.5℃）、敦煌、晋南、壶口冰瀑、应县木塔、承德、齐鲁——均已排入五一/国庆或暖季备选</p>
+  <h4>适老硬伤 / 同质 / 其他</h4>
+  <p>张家界、凤凰、庐山、武夷山、徽州黄山、恩施、泰山华山、梅里稻城 ｜ 厦门北海黄姚、长汀培田 ｜ 延吉（贵＋冷＋春节酒店满）</p>
+</div>
+
+<div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+</main>
+
+<footer>
+  图片为网络实拍参考图（来源与误配拦截记录见同目录 <b>实景图集（2027春节候选·20261127）.md</b>），版权归原作者所有，仅作家庭内部看图决策参考，不得商用或单独传播。<br>
+  本页是<b>方案附件页</b>：放在 <code>四季景点/待出行方案/</code>，不是子站，不进门户的"已实现／未实现"状态；圈定目的地前随调研更新。权威数据以同目录 <b>2027春节家庭游候选目的地调研分析（20270202-0207）.md</b>（交付稿 v8，证据分级 [A]–[D]）为准；带 [A]/[B]/[C] 标注的条目为 2026-11-30 新增核证（交付稿第十五、十六节），未标注者沿用交付稿既有口径。<br>
+  数据截至 2026-11-30 ｜ 页面入库 2026-12-07 ｜ spec: SPEC-031-春节家庭游候选目的地调研分析-261126-145454.7859（v15）｜ ai-assisted: ZCode
+  <div class="footnav"><a href="../index.html">返回四季景点首页</a><a href="#top">↑ 返回顶部</a></div>
+</footer>
+
+<script>
+(function(){
+  var bars = document.getElementById('bars');
+  var btnF = document.querySelectorAll('.bar [data-f]');
+  var btnT = document.querySelectorAll('.bar [data-t]');
+  var cards = [].slice.call(document.querySelectorAll('#cards .card'));
+  var rows = [].slice.call(document.querySelectorAll('#matrix tbody tr'));
+  var f = 'all', t = 'all';
+  function hasTheme(el, theme){
+    return (' ' + (el.dataset.t || '') + ' ').indexOf(' ' + theme + ' ') >= 0;
+  }
+  function match(el){
+    return (f === 'all' || el.dataset.g === f) && (t === 'all' || hasTheme(el, t));
+  }
+  function setBar(){
+    document.documentElement.style.setProperty('--barh', bars.offsetHeight + 'px');
+  }
+  function apply(){
+    var n = 0;
+    cards.forEach(function(c){
+      var ok = match(c);
+      c.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    rows.forEach(function(r){ r.classList.toggle('hide', !match(r)); });
+    document.getElementById('count').textContent = '显示 ' + n + ' / ' + cards.length + ' 张卡片';
+    setBar();
+  }
+  btnF.forEach(function(b){
+    b.addEventListener('click', function(){
+      btnF.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      f = b.dataset.f;
+      apply();
+    });
+  });
+  btnT.forEach(function(b){
+    b.addEventListener('click', function(){
+      btnT.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      t = b.dataset.t;
+      apply();
+    });
+  });
+  // ===== 页内锚点（项目规范 §13）：地址栏带 #片段；目标卡片被筛掉时先还原筛选 =====
+  function resetFilters(){
+    f = 'all'; t = 'all';
+    btnF.forEach(function(x){ x.classList.toggle('on', x.dataset.f === 'all'); });
+    btnT.forEach(function(x){ x.classList.toggle('on', x.dataset.t === 'all'); });
+    apply();
+  }
+  function reveal(target){
+    if (target.classList.contains('card') && target.style.display === 'none') resetFilters();
+    var box = target.closest ? target.closest('details') : null;
+    if (box && !box.open) box.open = true;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+      var target = document.getElementById(hash.slice(1)); if (!target) return;
+      e.preventDefault(); reveal(target);
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+    });
+  });
+  if (location.hash && location.hash.length > 1){
+    var deep = document.getElementById(location.hash.slice(1));
+    if (deep) setTimeout(function(){ reveal(deep); deep.scrollIntoView({ block: 'start' }); }, 450);
+  }
+  window.addEventListener('resize', setBar);
+  apply();
+})();
+</script>
+<script src="../../brand/brand.js" defer></script>
+</body>
+</html>
