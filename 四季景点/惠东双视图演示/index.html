@@ -181,7 +181,7 @@
     .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
     /* ===== 网格子项 min-width:0（§14.11 · SPEC-025）===== */
     .info-grid > *, .spots-grid > *, .culture-grid > *, .f-day-grid > * { min-width: 0; }
-    /* ===== 9. 游记实录（时间线瀑布式）===== */
+    /* ===== 游记实录（时间线瀑布式 · 两版共用独立章）===== */
     .log-day-label { font-family: 'Noto Serif SC', 'STSong', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
     .log-timeline { position: relative; padding-left: 16px; margin-top: .6rem; }
     .log-timeline::before { content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
@@ -297,11 +297,12 @@
     .f-day-card ul { list-style: none; padding-left: 0; }
     .f-day-card li { padding: .34rem 0; border-bottom: 1px dashed var(--accent-border); font-size: .92rem; color: var(--text); line-height: 1.6; }
     .f-day-card li:last-child { border-bottom: 0; }
+    .f-day-card .f-t { display: inline-block; min-width: 2.4em; margin-right: .45rem; padding: .02rem .4rem; border-radius: 4px; border: 1px solid var(--accent-border); background: var(--accent-glow); color: var(--accent); font-size: .74rem; text-align: center; }
     .f-cta { text-align: center; margin-top: 1.6rem; }
     .f-cta button { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 26px; border-radius: 12px; border: 1.5px solid var(--accent2); background: var(--accent-glow); color: var(--accent); font-size: .95rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: background .25s ease; }
     .f-cta button:hover { background: rgba(52,200,190,.24); }
 
-    /* ===== 家人版 v2（标杆对齐 km 2026-12-09 反馈）：hero 大图／速览条／榜单徽章／一句话亮点／真实记录／餐厅卡 ===== */
+    /* ===== 家人版组件（v2 标杆对齐＋v3 广告语态·行程安排）：hero 大图／速览条／榜单徽章／一句话亮点／行程时刻标签／餐厅卡 ===== */
     .f-hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
     .f-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
     .f-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,16,24,.62) 0%, rgba(6,16,24,.42) 45%, rgba(9,32,38,.88) 88%, #061318 100%); }
@@ -313,11 +314,6 @@
     .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; background: linear-gradient(135deg, #f5a623, #ef7d1a); color: #ffffff; font-weight: 800; font-size: .78rem; letter-spacing: .5px; padding: .28rem .75rem; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.45); }
     .spot-card .media-block, .spot-card .media-cover { position: relative; }
     .spot-tagline { padding: .45rem 1.2rem 0; font-size: .84rem; color: var(--accent2); letter-spacing: .5px; }
-    .f-moment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
-    .f-moment { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; }
-    .f-moment .media-block { border: 0; border-radius: 0; margin: 0; }
-    .f-moment-cap { padding: .8rem 1rem .95rem; font-size: .84rem; color: var(--text); line-height: 1.6; }
-    .f-moment-cap b { color: var(--accent); }
     .f-rest-row { padding: .45rem 0; border-bottom: 1px dashed var(--accent-border); }
     .f-rest-row:last-of-type { border-bottom: 0; }
     .f-rest-row b { color: var(--text); }
@@ -367,15 +363,15 @@
       .hero { min-height: 44vh; padding: 1.5rem 1rem 2rem; }
       .demo-banner { margin-top: 56px; }
       .section { padding: 2rem 1rem; }
-      .spots-grid, .info-grid, .culture-grid, .f-day-grid, .f-strip, .f-moment-grid { grid-template-columns: 1fr; }
+      .spots-grid, .info-grid, .culture-grid, .f-day-grid, .f-strip { grid-template-columns: 1fr; }
       .plan-selector { grid-template-columns: 1fr; }
       .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
       .xbrain-brand svg { width: 26px; height: 26px; }
       .xbrain-brand .xbrain-text { font-size: 13px; }
       /* 移动端正文不小于 16px（§6.9 ⑤；TD-021 页内口径） */
       .section-desc, .info-card p, .info-card li, .spot-card-body p, .culture-card p, .culture-card li,
-      .timeline-content p, .tips-box li, .log-summary, .plan-summary-table tbody td,
-      .f-day-card li, .hotel-card li, .hotel-note, .spot-tagline, .f-moment-cap,
+      .timeline-content p, .tips-box li, .log-entry .log-summary, .log-video-cap, .plan-summary-table tbody td,
+      .f-day-card li, .hotel-card li, .hotel-note, .spot-tagline,
       .f-rest-row p, .f-rest-dishes, .f-fact .f-val { font-size: 1rem; }
     }
   </style>
@@ -433,13 +429,12 @@
       <a class="back" href="../index.html">← 返回</a>
       <a href="#top">首页</a>
       <a href="#f-highlights" data-navfor="family">必玩榜</a>
-      <a href="#f-real" data-navfor="family">实拍</a>
-      <a href="#f-days" data-navfor="family">玩法</a>
+      <a href="#f-days" data-navfor="family">行程</a>
       <a href="#f-eat" data-navfor="family">美食</a>
       <a href="#f-stay" data-navfor="family">住宿</a>
       <a href="#f-kids" data-navfor="family">亲子</a>
       <a href="#f-tips" data-navfor="family">贴士</a>
-      <a href="#overview" data-navfor="org">行程速览</a>
+      <a href="#log">游记</a>
       <a href="#spots" data-navfor="org">景点总览</a>
       <a href="#plans" data-navfor="org">行程方案</a>
       <a href="#maps" data-navfor="org">决策地图</a>
@@ -449,7 +444,6 @@
       <a href="#hotels" data-navfor="org">酒店推荐</a>
       <a href="#weather" data-navfor="org">天气评估</a>
       <a href="#tips" data-navfor="org">实用贴士</a>
-      <a href="#log" data-navfor="org">游记</a>
     </div>
     <div class="view-switch" id="viewSwitch" role="group" aria-label="视图切换">
       <button id="vsFamily" type="button" onclick="setView('family')">🌊 家人版</button>
@@ -466,13 +460,12 @@
       </div>
       <a href="#top">首页</a>
       <a href="#f-highlights" data-navfor="family">必玩 TOP4</a>
-      <a href="#f-real" data-navfor="family">真实实拍</a>
-      <a href="#f-days" data-navfor="family">两天怎么玩</a>
+      <a href="#f-days" data-navfor="family">行程安排</a>
       <a href="#f-eat" data-navfor="family">吃什么</a>
       <a href="#f-stay" data-navfor="family">住哪里</a>
       <a href="#f-kids" data-navfor="family">讲给孩子听</a>
       <a href="#f-tips" data-navfor="family">出发小贴士</a>
-      <a href="#overview" data-navfor="org">行程速览</a>
+      <a href="#log">游记实录</a>
       <a href="#spots" data-navfor="org">景点 & 餐厅总览</a>
       <a href="#plans" data-navfor="org">行程方案</a>
       <a href="#maps" data-navfor="org">决策地图</a>
@@ -482,14 +475,13 @@
       <a href="#hotels" data-navfor="org">酒店推荐</a>
       <a href="#weather" data-navfor="org">天气影响评估</a>
       <a href="#tips" data-navfor="org">实用贴士</a>
-      <a href="#log" data-navfor="org">游记</a>
     </div>
   </nav>
 
   <!-- ===== 演示说明条（双视图皆显）===== -->
   <div class="demo-banner" id="demoBanner">
-    🧪 双视图演示站（SPEC-041）· 当前：<b id="viewLabel">家人版</b>——旅行社宣传页风格，面向游玩心态的家人；
-    用右上角（手机右下角）开关可切换「<b>组织者版</b>」查看完整攻略（费用／预约／预案／游记全在）。
+    🧪 双视图演示站（SPEC-041）· 当前：<b id="viewLabel">家人版</b>——出游前的旅行社广告视角：亮点／行程安排／吃住贴士，<b>游记独立成章</b>放在最后；
+    开关切换「<b>组织者版</b>」＝游记提到攻略开头（替代原行程速览），另附完整决策信息（费用／预约／预案）。
     内容与图片复用 <a class="in-doc-link" href="../惠东周末家庭游/index.html">惠东周末家庭游</a> 存量资产，本站为审阅用演示件。
   </div>
 
@@ -523,7 +515,7 @@
   <div class="f-strip f-only" aria-label="惠东速览">
     <div class="f-fact"><span class="f-ico">📍</span><b>在哪</b><span class="f-val">惠州惠东 · 港口镇（稔平半岛最南端），广州出发约 250km</span></div>
     <div class="f-fact"><span class="f-ico">🚗</span><b>怎么去</b><span class="f-val">自驾 2.5–3 小时直达；坐高铁到惠东站约 1 小时也行</span></div>
-    <div class="f-fact"><span class="f-ico">🌤️</span><b>何时好</b><span class="f-val">我们 11 月下旬去的：11–22℃ 微风不晒（8 月台风季慎选）</span></div>
+    <div class="f-fact"><span class="f-ico">🌤️</span><b>何时好</b><span class="f-val">11 月下旬实测 11–22℃、微风不晒（8 月台风季慎选）</span></div>
     <div class="f-fact"><span class="f-ico">⏱️</span><b>玩几天</b><span class="f-val">2 天 1 夜刚刚好，节奏不赶、老人孩子都跟得上</span></div>
     <div class="f-fact"><span class="f-ico">💰</span><b>花多少</b><span class="f-val">一家四口全程约 ¥2,900–4,900（含住宿餐饮门票）</span></div>
   </div>
@@ -536,9 +528,9 @@
   <section class="section" id="f-highlights">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-      惠东必玩 TOP 4 · 全家亲测
+      惠东必玩 TOP 4
     </h2>
-    <p class="section-desc">榜单按全家「好玩程度」投票排序，都是 2026-11-21/22 刚去过回来亲测的。点图片可以看大图，左右滑动翻照片。</p>
+    <p class="section-desc">四大必玩亮点，按全家「好玩程度」投票排序。点图片可以看大图，左右滑动翻照片。</p>
     <div class="spots-grid">
       <div class="spot-card" id="f-hl-turtle">
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
@@ -612,75 +604,36 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== F1.5 真实记录（马蜂窝式口碑背书：全部取自组织者版游记节选已展示的同源实拍，零新增资产）===== -->
-  <section class="section" id="f-real">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      我们刚去过 · 真实记录
-    </h2>
-    <p class="section-desc">不是精修宣传图——下面 4 张都是 <b>2026-11-21/22 全家实拍</b>（原相机直出）。看到什么样，去了就是什么样。点图片可放大。</p>
-    <div class="f-moment-grid">
-      <div class="f-moment">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-入口-破壳龟-兄弟-微信图片_20261121225427_50_271.jpg" alt="海龟湾·入口·破壳龟雕塑合影实拍" loading="lazy" decoding="async"></div>
-        </div>
-        <p class="f-moment-cap"><b>🐢 破壳龟雕塑</b>——每只大海龟都从小小的破壳时刻出发。进海龟湾的第一课，孩子记得比谁都牢。</p>
-      </div>
-      <div class="f-moment">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出东山海.jpg" alt="盐晶酒店·日出东山海实拍" loading="lazy" decoding="async"></div>
-        </div>
-        <p class="f-moment-cap"><b>🌅 06:43 的日出</b>——太阳从东山海方向一点点顶出海面。酒店楼下沙滩就能看，「日出东山海」这名字没起错。</p>
-      </div>
-      <div class="f-moment">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="../惠东周末家庭游/游记/d2-沙滩拾贝/惠州双月湾日出·盐晶酒店-沙滩拾贝-弟-IMG_20261122_105322.jpg" alt="盐晶酒店·沙滩拾贝实拍" loading="lazy" decoding="async"></div>
-        </div>
-        <p class="f-moment-cap"><b>🐚 沙滩拾贝</b>——海每退一寸，沙滩就多送一份小礼物。一个弯腰，孩子能蹲半小时。</p>
-      </div>
-      <div class="f-moment">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="../惠东周末家庭游/游记/d1-海龟湾/713与海龟湾标志-IMG_20261121_094943_edit_3057782336299839.jpg" alt="713·与海龟湾保护区标志牌合影实拍" loading="lazy" decoding="async"></div>
-        </div>
-        <p class="f-moment-cap"><b>🪪 报到合影</b>——「广东惠东海龟国家级自然保护区」，中国大陆海岸线上唯一。牌子的另一头，就是我们要带全家看的海。</p>
-      </div>
-    </div>
-    <p class="section-desc" style="margin-top:.9rem;">更多实拍与逐时视频实录在<b>组织者版 · 游记实录</b>（右上角开关切换即可看全）。</p>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <!-- ===== F2. 两天怎么玩 ===== -->
+  <!-- ===== F2. 行程安排（旅行社广告式 Day1/Day2 排程，v3）===== -->
   <section class="section" id="f-days">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      两天这样玩，不累还好玩
+      行程安排 · 2 天 1 夜
     </h2>
-    <p class="section-desc">节奏是「上午玩透一个地方、中午吃好、下午海边放松」——不用早起赶场，老人小孩都跟得上。</p>
+    <p class="section-desc">按「上午玩透一个地方、中午吃好、下午海边放松」来排——不用早起赶场，老人孩子都跟得上；当天看大家状态自由微调就好。</p>
     <div class="f-day-grid">
       <div class="f-day-card">
         <h4>Day 1 · 周六 🐢<span class="f-day-theme">海龟与日落</span></h4>
         <ul>
-          <li>🚗 一早出发，高速直达港口镇（约 3 小时）</li>
-          <li>🐢 海龟湾玩到饱：海龟馆 → 科普馆 → 会仙桥栈道</li>
-          <li>🦞 港口镇海鲜午餐，现挑现做</li>
-          <li>🏨 入住盐晶酒店，泳池沙滩随便玩</li>
-          <li>🌅 傍晚大星山观景台 → 情人堤守日落</li>
-          <li>🍤 酒店自助晚餐（套餐含）</li>
-          <li>🌙 饭后情人湾礁石夜景散步听涛</li>
-          <li class="f-day-note">💡 亲测：全天步行最多的只有 600 米会仙桥栈道；老人不想走，回程乘观光车（¥10/人）。</li>
+          <li><span class="f-t">清晨</span>🚗 广州出发，周末赶在 07:00 前过巽寮湾大桥不易堵——高速直达港口镇（约 250km · 2.5–3h）</li>
+          <li><span class="f-t">上午</span>🐢 海龟湾玩到饱：海龟馆 → 科普馆 → 会仙桥栈道（约 10:00 有投食表演）</li>
+          <li><span class="f-t">中午</span>🦞 港口镇海鲜午餐，现挑现做（哪家好吃见下方「吃什么」）</li>
+          <li><span class="f-t">下午</span>🏨 入住盐晶酒店，泳池沙滩随便玩</li>
+          <li><span class="f-t">傍晚</span>🌅 大星山观景台 → 情人堤守日落</li>
+          <li><span class="f-t">晚上</span>🍤 酒店自助晚餐（套餐含），饭后情人湾礁石夜景散步听涛</li>
+          <li class="f-day-note">💡 贴士：全天步行最多的只有 600 米会仙桥栈道；老人不想走，回程乘观光车（¥10/人）。</li>
         </ul>
       </div>
       <div class="f-day-card">
         <h4>Day 2 · 周日 🦀<span class="f-day-theme">赶海与古城</span></h4>
         <ul>
-          <li>🌄 （可选）清早在楼下情人湾看日出</li>
-          <li>🍳 酒店自助早餐，收拾行李</li>
-          <li>🦀 黑排角赶海，退潮徒步上情人岛</li>
-          <li>🏯 平海古城逛 600 年老街，尝薄饼</li>
-          <li>🦐 古城边正点午餐：海胆炒饭必点</li>
-          <li>🪨 磨子石公园看奇石拍照（免费）</li>
-          <li>🚗 下午返程，晚上到家不误周一上学</li>
-          <li class="f-day-note">💡 亲测：赶海认准退潮窗口、涨潮前撤离（组织者版有逐时潮汐预案）；不想赶早可以只在酒店湾区玩——沙滩、栈道、日出一样精彩。</li>
+          <li><span class="f-t">清晨</span>🌄 （可选）下楼在情人湾看日出</li>
+          <li><span class="f-t">早上</span>🍳 酒店自助早餐，收拾行李</li>
+          <li><span class="f-t">上午</span>🦀 黑排角赶海，退潮徒步上情人岛</li>
+          <li><span class="f-t">中午</span>🏯 平海古城逛 600 年老街、尝薄饼；古城边午餐——海胆炒饭必点</li>
+          <li><span class="f-t">下午</span>🪨 磨子石公园看奇石拍照（免费）</li>
+          <li><span class="f-t">傍晚</span>🚗 返程广州，晚上到家不误周一上学</li>
+          <li class="f-day-note">💡 贴士：赶海认准退潮窗口、涨潮前撤离（组织者版有逐时潮汐预案）；不想赶早，就只在酒店湾区玩——沙滩、栈道、日出一样精彩。</li>
         </ul>
       </div>
     </div>
@@ -723,7 +676,7 @@
     </h2>
     <div class="hotel-grid">
       <div class="hotel-card">
-        <h4>日出东山海盐晶酒店 <span class="hotel-badge">5★</span><span class="hotel-badge gold">本站已住 · 推荐</span></h4>
+        <h4>日出东山海盐晶酒店 <span class="hotel-badge">5★</span><span class="hotel-badge gold">全家推荐</span></h4>
         <div class="hotel-photos">
           <a href="../惠东周末家庭游/hotel-imgs/yanjing-1.jpg" target="_blank"><img src="../惠东周末家庭游/hotel-imgs/yanjing-1.jpg" alt="盐晶酒店双塔夜景" loading="lazy"></a>
           <a href="../惠东周末家庭游/hotel-imgs/yanjing-3.jpg" target="_blank"><img src="../惠东周末家庭游/hotel-imgs/yanjing-3.jpg" alt="牛头岭观光塔" loading="lazy"></a>
@@ -804,45 +757,96 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ================================================================
-       组织者版附加内容（原有丰富信息 · 自 惠东周末家庭游/index.html 平移）
-       ================================================================ -->
-
-  <!-- ===== 1. 行程速览 ===== -->
-  <section class="section o-only" id="overview">
+  <!-- ===== 游记实录（两版共用独立章：家人版压轴一章 · 组织者版置于攻略之首替代行程速览，v3）===== -->
+  <section class="section" id="log">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      行程速览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      游记实录（演示节选）
     </h2>
-    <p class="section-desc">目的地即<strong>广东惠东海龟国家级自然保护区</strong>——其核心区的月牙形海滩（绿海龟产卵地）自古被称为「海龟湾」，二者是同一处。君荟名轩 → 广佛肇/广惠高速 → 惠东 → X210/X213 → 港口滨海度假区，全程约 250 km。</p>
-    <div class="info-grid">
-      <div class="info-card"><h4>路线总览</h4><p>君荟名轩 → 广佛肇/广惠高速 → 惠东 → X210/X213 → 港口滨海度假区，全程约 <b>250 km</b>、自驾 <b>2.5–3 h</b>、往返油费+过路费 <b>≈ ¥300</b>。<br><span class="hl">避堵</span>：周末 07:00 前出城、并赶在 07:00 前过巽寮湾大桥（7 点后易堵）；节假日海龟湾车位需「惠州海龟湾」小程序预约。<br><span class="hl">高铁备选</span>：广州南 → 惠东站（约 1h，¥75/人）→ 打车约 40 分钟到海龟湾（约 ¥80/车）。</p></div>
-      <div class="info-card"><h4>核心看点</h4><p>海龟湾＝保护区核心，<b>中国大陆唯一绿海龟按期成批洄游产卵地</b>、亚洲大陆架唯一国家级海龟保护区。本次 2 天 1 夜、2 大 2 小（六年级 + 高一），串联双月湾、平海古城、盐洲岛黑排角，两条次日均可选方案。</p></div>
-      <div class="info-card"><h4>天气提醒</h4><p>8 月华南<b>台风与高温高发</b>，天气是出行安全的第一变量。出发前 1–2 日务必核实实时预警与雷达，详见「<a class="in-doc-link" href="#weather">天气影响评估</a>」。</p></div>
+    <p class="section-desc">上期（2026-11-21/22）全家两日的真实记录——照片与视频全部原相机直出，玩到哪、记到哪。〔演示节选〕原站游记共 243 件素材（185 图＋58 视频）逐时落位的时间线瀑布流，本演示站仅选 <b>4 个代表节点</b>（Day1 两条＋Day2 两条）示意游记形态，<b>正式落地时全量平移、不删减</b>；逐件归属见原站 <a class="in-doc-link" href="../惠东周末家庭游/index.html#log">惠东周末家庭游 · 游记实录</a>。</p>
+    <div class="log-day-label">Day 1 · 11-21（周六）· 海龟湾的一天，从晨光到明月（节选 2 节点）</div>
+    <div class="log-timeline">
+      <div class="log-entry">
+        <h4><span class="log-time">07:37</span>沙埔服务区 · 出发的仪式</h4>
+        <p class="log-summary">晨光斜切进 713 的车厢，把一路都镀成金色。后排的弟戴着耳机、举着望远镜——他把去程当成了侦察任务；天窗外，一整片鱼鳞云「高高挂」在蓝得发亮的天上。07:37，沙埔服务区的早餐桌是这趟旅程的发令枪：两天的海，从这一口热食开始。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-沙埔服务区-早餐-IMG_20261121_073734.jpg" alt="713·沙埔服务区·早餐（07:37）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-沙埔服务区-早餐-IMG_20261121_073734.jpg" alt="713·沙埔服务区·早餐（07:37）" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-弟-听音乐.jpg" alt="713·弟·听音乐" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-弟-望远镜.jpg" alt="713·弟·望远镜" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-蓝天白云高高挂.jpg" alt="713·蓝天白云高高挂" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713高速.jpg" alt="713高速" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 713高速妈视角·2</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713高速妈视角-2.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 713高速妈视角</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713高速妈视角.mp4" type="video/mp4"></video>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">09:48</span>海龟湾 · 入口的山坡</h4>
+        <p class="log-summary">入口藏在山脚下，坡度不讲情面，先给每个人一个下马威。兄弟妈在坡道上定格了第一张微微喘气的合影，713 也郑重地和保护区标志牌合了影——远道而来的礼貌。入口那尊「破壳龟」雕塑先上了一课：每只大海龟，都是从这样一个小小的破壳瞬间出发的；弟的科普雷达同步开机（10:06 就在科普点挪不动步）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-兄弟妈-入口是山脚-坡度较大-IMG_20261121_094858.jpg" alt="海龟湾·兄弟妈·入口是山脚·坡度较大（09:48）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-兄弟妈-入口是山脚-坡度较大-IMG_20261121_094858.jpg" alt="海龟湾·兄弟妈·入口是山脚·坡度较大（09:48）" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d1-海龟湾/713与海龟湾标志-IMG_20261121_094943_edit_3057782336299839.jpg" alt="713与海龟湾标志（09:49）" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-科普弟-IMG_20261121_100623.jpg" alt="海龟湾·科普弟（10:06）" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-入口-破壳龟-兄弟-微信图片_20261121225427_50_271.jpg" alt="海龟湾·入口·破壳龟·兄弟" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-山脚入口.jpg" alt="海龟湾·山脚入口" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
     </div>
-
-    <div class="info-card" style="opacity:1;transform:none;margin-top:1rem;">
-      <h4>🐢 海龟湾 ＝ 保护区的核心</h4>
-      <p>广东惠东海龟国家级自然保护区位于惠东县港口滨海旅游度假区最南端的大星山南麓（稔平半岛最南端），由陆地（约 2 km²）+ 海域（约 716 km²）+ 外围保护带组成。核心区的月牙形海滩正是绿海龟的产卵地，自古被称为「海龟湾」——所以「海龟湾」是当地人对这片保护区的俗称，二者同一处。</p>
-      <ul style="margin-top:.5rem;">
-        <li>中国大陆 <b>1.8 万公里海岸线上唯一的绿海龟按期成批洄游产卵场所</b>，亚洲大陆架唯一的国家级海龟保护区。</li>
-        <li>1985 年始建、1992 年晋升<b>国家级</b>、2002 年列入《国际重要湿地名录》（拉姆萨尔公约）。</li>
-        <li>截至近年累计保护海龟产卵 740+ 窝、孵出小龟 6.8 万+ 只、放流 6.4 万+ 只；并攻克<b>海龟全人工繁殖</b>（2017 年国内首例 91 只出壳）。</li>
-      </ul>
+    <div class="log-day-label">Day 2 · 11-22（周日）· 日出、栈道与古城（节选 2 节点）</div>
+    <div class="log-timeline">
+      <div class="log-entry">
+        <h4><span class="log-time">06:09</span>日出 · 被日出治愈</h4>
+        <p class="log-summary">06:09，第一段视频在黑暗里开录——那支拍了三分半的长镜，记下了太阳从东山海方向一点点顶出海面的全过程；06:43–06:50 成片连拍，低曝光那张把天际线的层次全留住。沙滩上的打卡装置写着「日出·东山海」「被日出治愈」，照片里的人站了进去——被治愈的，何止是日出。07:22 餐厅自助早餐，给上午充满电。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-IMG_20261122_064359.jpg" alt="盐晶酒店·日出（06:43）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-IMG_20261122_064359.jpg" alt="盐晶酒店·日出（06:43）" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-IMG_20261122_064447.jpg" alt="盐晶酒店·日出（06:44）" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-IMG_20261122_064526.jpg" alt="盐晶酒店·日出（06:45）" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-低曝光-IMG_20261122_064636.jpg" alt="盐晶酒店·日出·低曝光（06:46）" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出东山海.jpg" alt="盐晶酒店·日出东山海" loading="lazy" decoding="async">
+            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-沙滩爸弟.jpg" alt="盐晶酒店·沙滩爸弟" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 盐晶酒店·日出（06:09）</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-VID_20261122_060915.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 盐晶酒店·日出（06:44）</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出VID_20261122_064436.mp4" type="video/mp4"></video>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">10:53</span>沙滩 · 拾贝</h4>
+        <p class="log-summary">弟弯腰在沙滩上搜寻，身旁的大人也蹲了下来——对着一只贝壳研究了半天。海每退一寸，沙滩就多送一份小礼物：孩子收到的是贝壳，大人收到的，是孩子蹲下来的背影。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="../惠东周末家庭游/游记/d2-沙滩拾贝/惠州双月湾日出·盐晶酒店-沙滩拾贝-弟-IMG_20261122_105322.jpg" alt="盐晶酒店·沙滩拾贝·弟（10:53）" loading="lazy" decoding="async"></div>
+        </div>
+        <p class="log-video-cap">▶ 盐晶酒店·拾贝</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d2-沙滩拾贝/惠州双月湾日出·盐晶酒店-拾贝.mp4" type="video/mp4"></video>
+      </div>
     </div>
-
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">⚠️ 能「看绿海龟成批洄游产卵」吗？—— 预期管理</div>
+    <div class="tips-box" style="margin-top:1.2rem;">
+      <div class="tips-box-title">📌 与 Plan C 的偏差（如实记录，随节选一并保留）</div>
       <ul>
-        <li>绿海龟繁殖季为 <b>每年 6–10 月、高峰 7–8 月</b>，你定的 8 月正好在季节里；但雌龟<b>只在夜晚上岸（约 22:00–次日 03:00）</b>产卵，而保护区为护龟实行<b>严格限流：游客白天入园、夜间封闭</b>，产卵核心沙滩不对游客开放，繁殖季 19:00–04:00 由工作人员值守。因此<b>现场看不到夜间上岸产卵的过程</b>。</li>
-        <li><b>8 月你能真正看到的：</b>驯养中心 / 海龟馆（现存养护海龟 2000+ 只，含百岁 1.5m 巨龟、人工繁殖稚龟——"看海龟"的主战场）；科普馆（完整讲交配周期、温度决定性别、约 60 天孵化、野外存活率仅 1‰、人工繁育成活率 90%）；幼龟放流科普活动（7–8 月产的蛋 9–10 月才出壳放流，8 月基本赶不上，可现场/公众号问当月是否有活动）；线上"产卵直播"（部分年份繁殖季有监控直播，留意公众号）；会仙桥栈道偶遇野生海龟浮出水面（彩蛋非必看）。</li>
-        <li>一句话：8 月来能看到<b>"海龟本身 + 完整科普 + 人工繁育成果"</b>，看不到"夜间沙滩产卵现场"——这恰是保护区保护到位的表现。</li>
+        <li><b>D2 未前往磨子石公园</b>（原计划 14:20–16:15 收官节点）——实际以平海古城收官后直接返程；</li>
+        <li><b>无黑排角上午段</b>——D2 上午全程留在酒店湾区（日出、360 观景台、栈道、沙滩），情人岛为顺路停靠；</li>
+        <li><b>返程提前</b>——14:48 出发、17:26 到家，较计划预估（19:20–19:35）提前近两小时，避开周日返程高峰；</li>
+        <li>午餐落点为傅记海鲜饭店（Plan C 正文写金源湾），以实际为准。</li>
       </ul>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 2. 景点 & 餐厅总览 ===== -->
+  <!-- ================================================================
+       组织者版附加内容（原有丰富信息 · 自 惠东周末家庭游/index.html 平移）
+       ================================================================ -->
+
+  <!-- ===== 1. 景点 & 餐厅总览 ===== -->
   <section class="section o-only" id="spots">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1005,7 +1009,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 3. 行程方案 ===== -->
+  <!-- ===== 2. 行程方案 ===== -->
   <section class="section o-only" id="plans">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1564,7 +1568,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 3.5 决策地图 ===== -->
+  <!-- ===== 2.5 决策地图 ===== -->
   <section class="section o-only" id="maps">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
@@ -1593,7 +1597,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 4. 人文背景 · 讲给孩子听 ===== -->
+  <!-- ===== 3. 人文背景 · 讲给孩子听 ===== -->
   <section class="section o-only" id="culture">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1627,7 +1631,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 5. 营业时间 & 行程复核 ===== -->
+  <!-- ===== 4. 营业时间 & 行程复核 ===== -->
   <section class="section o-only" id="hours">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1659,7 +1663,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 5.5 酒店选型 · 一页纸决策 ===== -->
+  <!-- ===== 4.5 酒店选型 · 一页纸决策 ===== -->
   <section class="section o-only" id="hotel-decision">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11H3v10h6z"/><path d="M15 3H9v18h6z"/><path d="M21 7h-6v14h6z"/></svg>
@@ -1710,7 +1714,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 6. 酒店推荐 ===== -->
+  <!-- ===== 5. 酒店推荐 ===== -->
   <section class="section o-only" id="hotels">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1832,7 +1836,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 7. 天气影响评估 ===== -->
+  <!-- ===== 6. 天气影响评估 ===== -->
   <section class="section o-only" id="weather">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
@@ -1883,7 +1887,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 8. 实用贴士 ===== -->
+  <!-- ===== 7. 实用贴士 ===== -->
   <section class="section o-only" id="tips">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
@@ -1931,91 +1935,6 @@
         <li><b>小吃</b>平海薄饼 / 紫菜饼 / 蚝仔烙 / 海石花冻</li>
         <li><b>客家</b>酿豆腐 / 梅菜扣肉 / 窑鸡</li>
         <li><b>玩法</b>港口市场自选 → 加工（¥10–15/道）</li>
-      </ul>
-    </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <!-- ===== 9. 游记实录（演示节选）===== -->
-  <section class="section o-only" id="log">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      游记实录（演示节选）
-    </h2>
-    <p class="section-desc">【演示节选】原站游记为 2026-11-21/22 两日实拍、243 件素材（185 图＋58 视频）逐时落位的时间线瀑布流；本演示站仅选 <b>4 个代表节点</b>（Day1 两条＋Day2 两条）展示双视图下的游记形态，<b>正式落地时全量平移、不删减</b>。逐件归属见原站 <a class="in-doc-link" href="../惠东周末家庭游/index.html#log">惠东周末家庭游 · 游记实录</a>。</p>
-    <div class="log-day-label">Day 1 · 11-21（周六）· 海龟湾的一天，从晨光到明月（节选 2 节点）</div>
-    <div class="log-timeline">
-      <div class="log-entry">
-        <h4><span class="log-time">07:37</span>沙埔服务区 · 出发的仪式</h4>
-        <p class="log-summary">晨光斜切进 713 的车厢，把一路都镀成金色。后排的弟戴着耳机、举着望远镜——他把去程当成了侦察任务；天窗外，一整片鱼鳞云「高高挂」在蓝得发亮的天上。07:37，沙埔服务区的早餐桌是这趟旅程的发令枪：两天的海，从这一口热食开始。</p>
-        <div class="media-block">
-          <div class="media-cover"><img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-沙埔服务区-早餐-IMG_20261121_073734.jpg" alt="713·沙埔服务区·早餐（07:37）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-沙埔服务区-早餐-IMG_20261121_073734.jpg" alt="713·沙埔服务区·早餐（07:37）" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-弟-听音乐.jpg" alt="713·弟·听音乐" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-弟-望远镜.jpg" alt="713·弟·望远镜" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713-蓝天白云高高挂.jpg" alt="713·蓝天白云高高挂" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713高速.jpg" alt="713高速" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <p class="log-video-cap">▶ 713高速妈视角·2</p>
-        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713高速妈视角-2.mp4" type="video/mp4"></video>
-        <p class="log-video-cap">▶ 713高速妈视角</p>
-        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d1-去程与沙埔服务区/713高速妈视角.mp4" type="video/mp4"></video>
-      </div>
-      <div class="log-entry">
-        <h4><span class="log-time">09:48</span>海龟湾 · 入口的山坡</h4>
-        <p class="log-summary">入口藏在山脚下，坡度不讲情面，先给每个人一个下马威。兄弟妈在坡道上定格了第一张微微喘气的合影，713 也郑重地和保护区标志牌合了影——远道而来的礼貌。入口那尊「破壳龟」雕塑先上了一课：每只大海龟，都是从这样一个小小的破壳瞬间出发的；弟的科普雷达同步开机（10:06 就在科普点挪不动步）。</p>
-        <div class="media-block">
-          <div class="media-cover"><img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-兄弟妈-入口是山脚-坡度较大-IMG_20261121_094858.jpg" alt="海龟湾·兄弟妈·入口是山脚·坡度较大（09:48）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-兄弟妈-入口是山脚-坡度较大-IMG_20261121_094858.jpg" alt="海龟湾·兄弟妈·入口是山脚·坡度较大（09:48）" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d1-海龟湾/713与海龟湾标志-IMG_20261121_094943_edit_3057782336299839.jpg" alt="713与海龟湾标志（09:49）" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-科普弟-IMG_20261121_100623.jpg" alt="海龟湾·科普弟（10:06）" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-入口-破壳龟-兄弟-微信图片_20261121225427_50_271.jpg" alt="海龟湾·入口·破壳龟·兄弟" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d1-海龟湾/海龟湾-山脚入口.jpg" alt="海龟湾·山脚入口" loading="lazy" decoding="async">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="log-day-label">Day 2 · 11-22（周日）· 日出、栈道与古城（节选 2 节点）</div>
-    <div class="log-timeline">
-      <div class="log-entry">
-        <h4><span class="log-time">06:09</span>日出 · 被日出治愈</h4>
-        <p class="log-summary">06:09，第一段视频在黑暗里开录——那支拍了三分半的长镜，记下了太阳从东山海方向一点点顶出海面的全过程；06:43–06:50 成片连拍，低曝光那张把天际线的层次全留住。沙滩上的打卡装置写着「日出·东山海」「被日出治愈」，照片里的人站了进去——被治愈的，何止是日出。07:22 餐厅自助早餐，给上午充满电。</p>
-        <div class="media-block">
-          <div class="media-cover"><img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-IMG_20261122_064359.jpg" alt="盐晶酒店·日出（06:43）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-IMG_20261122_064359.jpg" alt="盐晶酒店·日出（06:43）" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-IMG_20261122_064447.jpg" alt="盐晶酒店·日出（06:44）" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-IMG_20261122_064526.jpg" alt="盐晶酒店·日出（06:45）" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-低曝光-IMG_20261122_064636.jpg" alt="盐晶酒店·日出·低曝光（06:46）" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出东山海.jpg" alt="盐晶酒店·日出东山海" loading="lazy" decoding="async">
-            <img src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-沙滩爸弟.jpg" alt="盐晶酒店·沙滩爸弟" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <p class="log-video-cap">▶ 盐晶酒店·日出（06:09）</p>
-        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出-VID_20261122_060915.mp4" type="video/mp4"></video>
-        <p class="log-video-cap">▶ 盐晶酒店·日出（06:44）</p>
-        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d2-日出/惠州双月湾日出·盐晶酒店-日出VID_20261122_064436.mp4" type="video/mp4"></video>
-      </div>
-      <div class="log-entry">
-        <h4><span class="log-time">10:53</span>沙滩 · 拾贝</h4>
-        <p class="log-summary">弟弯腰在沙滩上搜寻，身旁的大人也蹲了下来——对着一只贝壳研究了半天。海每退一寸，沙滩就多送一份小礼物：孩子收到的是贝壳，大人收到的，是孩子蹲下来的背影。</p>
-        <div class="media-block">
-          <div class="media-cover"><img src="../惠东周末家庭游/游记/d2-沙滩拾贝/惠州双月湾日出·盐晶酒店-沙滩拾贝-弟-IMG_20261122_105322.jpg" alt="盐晶酒店·沙滩拾贝·弟（10:53）" loading="lazy" decoding="async"></div>
-        </div>
-        <p class="log-video-cap">▶ 盐晶酒店·拾贝</p>
-        <video class="log-video" controls preload="metadata" playsinline><source src="../惠东周末家庭游/游记/d2-沙滩拾贝/惠州双月湾日出·盐晶酒店-拾贝.mp4" type="video/mp4"></video>
-      </div>
-    </div>
-    <div class="tips-box" style="margin-top:1.2rem;">
-      <div class="tips-box-title">📌 与 Plan C 的偏差（如实记录，随节选一并保留）</div>
-      <ul>
-        <li><b>D2 未前往磨子石公园</b>（原计划 14:20–16:15 收官节点）——实际以平海古城收官后直接返程；</li>
-        <li><b>无黑排角上午段</b>——D2 上午全程留在酒店湾区（日出、360 观景台、栈道、沙滩），情人岛为顺路停靠；</li>
-        <li><b>返程提前</b>——14:48 出发、17:26 到家，较计划预估（19:20–19:35）提前近两小时，避开周日返程高峰；</li>
-        <li>午餐落点为傅记海鲜饭店（Plan C 正文写金源湾），以实际为准。</li>
       </ul>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
