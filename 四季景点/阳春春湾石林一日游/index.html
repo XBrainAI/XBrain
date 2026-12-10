@@ -25,8 +25,10 @@
         本页为「行程未执行」的候选方案规划页——无游记/美食发现两节，模板自带的游记门控脚本已在此骨架系去除（TD-023 既定路径），
         补游记时从 src/site-template.html 取回；本页餐饮食材节用 id=dining（规划页体例），不占用游记节 id。
         模板的 Google Fonts 外链三行在本页去除（TD-034 口径：外链字体阻塞首屏，页内先行改系统字体栈；模板层问题仍 open）。
-        配图为景区官网公开图、免费图库与平台用户实拍图（非 AI 生成）：检索候选经本会话逐张图片目检后入库，
+        配图为景区官网公开图、政府网站与媒体公开报道配图、网页公开配图、免费图库与平台店铺相册实拍图（非 AI 生成）：检索候选经本会话逐张图片目检后入库，
         来源与「非本站实拍」口径逐张写入 alt，页尾统一声明；出行后按 §8.1 流程以实拍替换。
+        v2 增补（2026-12-10）：「吃什么与手信」扩充为实物图墙（复用灯箱接线的网格画廊）＋午餐饭店候选卡（复用 .spot-card 两列排布）＋页内补充样式；
+        店铺实景与菜品图取自百度地图公开店铺相册、版权归原上传者，带平台角标者不入库；饭店字段为平台标注值、评分样本个位数，页面不作"口碑"表述。
         锚点落点校正器取用余荫山房子站的 v2 加固定稿（TD-030 增补，含冷启动深链）。
         换肤「水墨峰林」：水墨黛青底＋石青＋洞光琥珀，只动 --accent / --accent2 / --hero-grad 与底色三令牌。
         移动端正文 16px 页内先行达标（TD-021 口径）：显式 @media 规则优于既有骨架系的隐式达标；
@@ -402,7 +404,36 @@
       .xbrain-brand svg { width: 26px; height: 26px; }
       .xbrain-brand .xbrain-text { font-size: 13px; }
     }
-  </style>
+      /* ===== 本页补充（SPEC-044 v2）：吃什么与手信——实物图墙与饭店候选卡 =====
+       实物图墙：复用配图组件的灯箱接线（.media-cover＋.media-gallery），把缩略条排成网格、每格配 figcaption 写菜名与产地；
+       封面位只作接线用、不显示（点任一格子开灯箱，箭头／左右键在全部实物图间切换）。
+       饭店候选卡：复用 .spot-card，两列排布（窄屏一列），封面按 4:3 统一高度显示（点开灯箱看完整原图）。
+       文字一律用不透明令牌（TD-029）；窄屏正文与图注提到 16px（TD-021 页内先行，补名单项、未放宽既有名单）。 */
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+    @media (max-width: 640px) {
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+    }
+
+    </style>
 </head>
 
 <body>
@@ -542,7 +573,7 @@
           <tr><td>06:30–09:30</td><td>车程（含服务区休整 15 分钟）</td><td>畅顺档 3 小时；一般路况 10:00 前到</td></tr>
           <tr><td>09:30–11:40</td><td>石林：百页剑门 → 环山步道 → 登顶 → 玻璃栈道（如开放）</td><td>核心时段放主景点</td></tr>
           <tr><td>11:40–12:00</td><td>驱车进春湾镇区</td><td>约 2 公里</td></tr>
-          <tr><td>12:00–13:00</td><td>午餐（香芋菜式）</td><td>贴近"12:30 左右午餐"的习惯</td></tr>
+          <tr><td>12:00–13:00</td><td>午餐（镇上候选餐馆）</td><td>贴近"12:30 左右午餐"的习惯</td></tr>
           <tr><td>13:00–13:10</td><td>驱车至龙宫岩</td><td>两入口不互通，需转场</td></tr>
           <tr><td>13:10–14:10</td><td>龙宫岩</td><td>午后低电量期排洞内步行；含限流候队</td></tr>
           <tr><td>14:10–14:30</td><td>上车、补水买手信</td><td>时间富余可在通天蜡烛湿地公园远眺 15 分钟</td></tr>
@@ -816,7 +847,7 @@
               <tr><td>玻璃栈道（可选）</td><td>¥0–112</td><td>单项价未核到，按网传 28 元 × 4 人封顶</td></tr>
               <tr><td>油费</td><td>¥280–300</td><td>往返约 470–500 公里 × 约 8 升/100 公里 × 约 7.5 元/升</td></tr>
               <tr><td>过路费</td><td>¥190–260</td><td>约 ¥95–130 × 2</td></tr>
-              <tr><td>午餐</td><td>¥120–200</td><td>镇上本地菜馆</td></tr>
+              <tr><td>午餐</td><td>¥120–200</td><td>镇上本地菜馆（候选店人均 ¥20–64，见吃什么与手信）</td></tr>
               <tr><td><b>合计</b></td><td><b>约 ¥700–1,000</b></td><td>车上约 6–6.5 小时，游览约 3 小时 10 分</td></tr>
             </tbody>
           </table>
@@ -843,8 +874,8 @@
           <div class="timeline-dot"></div>
           <div class="timeline-time">12:00–13:00</div>
           <div class="timeline-content">
-            <h4>春湾镇午餐：香芋菜式</h4>
-            <p>驱车约 2 公里进镇。春湾香芋是各家酒楼的抢手菜——香芋扣、香芋叉烧鸡、香芋蛋酥[A·景区官网]；镇上餐馆的具体信息未核到，预期放低，或在车上备一顿干粮保底。</p>
+            <h4>镇上午餐：候选餐馆任选一家</h4>
+            <p>驱车约 2 公里进镇（估算）。候选见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>：离景区最近的石林山庄美食城、门面最清楚的汉记和食庄、招牌风姜鸡的津涞苑等 9 家带实拍图。春湾香芋是各家酒楼的抢手菜——香芋扣、香芋叉烧鸡、香芋蛋酥[A·景区官网]，是否当季以店内核实为准；多数店午市 14:00 收市，别去晚。车上备一顿干粮保底。</p>
             <div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag drive">车程 20 分钟</span></div>
           </div>
         </div>
@@ -989,23 +1020,342 @@
   <!-- ===== 6. 吃什么与手信 ===== -->
   <section class="section" id="dining">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      吃什么与手信
-    </h2>
-    <p class="section-desc">春湾镇的特点是"食材本地、做法家常"：香芋与春砂仁是两张名片。镇上餐馆的名称、地址、评分<b>未核到</b>（点评与地图平台本轮无法访问），下面只列可查证的菜与特产，不推荐具体店铺。香芋菜式、凌霄猪手等暂无来源可靠的实景图，本节只配春砂仁两图。</p>
-    <div class="info-grid">
-      <div class="info-card"><h4>🥔 春湾本味</h4><p>香芋系列——香芋腐乳、香芋干丝、红烧香芋扣、香芋叉烧鸡、香芋蛋酥，"远近驰名"[A·景区官网]；凌霄猪手，用春湾的凌霄山泉水烹制，"色洁白、清脆爽口"[C·搜狐号]。</p></div>
-      <div class="info-card"><h4>🍖 阳春名菜</h4><p>春砂仁蒸排骨——阳春传统药膳名菜，"四大南药"之一的春砂仁＋排骨[B·南方日报]；另有高流河风姜鸡、猪肚鸡、氹仔鱼、蜜汁三宝、岗美腊鸭、钵仔玛、叶贴[B·南方+]。</p></div>
-      <div class="info-card"><h4>🎁 手信</h4><p>春砂仁及制品；岗美腊鸭、三甲切粉、神仙茶、澳洲坚果、仁面糖[B·南方+]；观赏石（孔雀石、黄蜡石）与根书[A·景区官网]。</p></div>
-      <div class="info-card"><h4>🥯 用餐现实</h4><p>景区内餐饮未核到；游客评价"周围也没啥吃的，都是些粉"[C·去哪儿]。午餐进镇找做本地菜的餐馆，预期放低；出发前在番禺备一顿干粮作保底。另：别在阳春找"阳春面"，那是苏浙面食，与阳春市无关。</p></div>
-    </div>
-    <div class="media-block">
-      <div class="media-cover"><img src="阳春风物/春砂仁植株果实.jpg" alt="公开报道存档示意：春砂仁植株与果实（南方财经网；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="阳春风物/春砂仁植株果实.jpg" alt="公开报道存档示意：春砂仁植株与果实（南方财经网；非本站实拍）" loading="lazy" decoding="async">
-        <img src="阳春风物/春砂仁干果.jpg" alt="图库示意：春砂仁干果（一亩田图库；非本站实拍）" loading="lazy" decoding="async">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+          吃什么与手信
+        </h2>
+    <p class="section-desc">春湾镇的特点是"食材本地、做法家常"：香芋与春砂仁是两张名片。这一节先给本地菜与手信配实物图，再给午餐饭店候选。饭店的名称、地址、营业时间、评分、人均与实景／菜品图，取自百度地图店铺页（手机端，2026-12-10 访问）以及政府、媒体的公开报道；出发前以当日导航与到店为准。</p>
+    <div class="day-label">本地菜与手信 · 实物图对照（点图放大）</div>
+    <div class="media-block dish-wall">
+      <div class="media-cover"><img src="吃什么与手信/春湾香芋-芋农展示刚挖出的香芋.jpg" alt="政府官网图：芋农在芋田里展示刚挖出的春湾香芋（阳春市人民政府门户网站 2023-09-21 报道配图；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery dish-grid">
+        <figure><img src="吃什么与手信/春湾香芋-芋农展示刚挖出的香芋.jpg" alt="政府官网图：芋农在芋田里展示刚挖出的春湾香芋（阳春市人民政府门户网站 2023-09-21 报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春湾香芋</b>春湾镇 · 头号名片</figcaption></figure>
+        <figure><img src="吃什么与手信/凌霄猪手-蘸辣酱.jpg" alt="网页配图示意：凌霄猪手与辣酱（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>凌霄猪手</b>春湾镇 · 蘸辣酱</figcaption></figure>
+        <figure><img src="吃什么与手信/风姜鸡.jpg" alt="网页配图示意：风姜鸡（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>风姜鸡（月婆鸡）</b>合水镇最出名</figcaption></figure>
+        <figure><img src="吃什么与手信/春砂仁鲫鱼汤.jpg" alt="网页配图示意：春砂仁鲫鱼汤（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春砂仁鲫鱼汤</b>潭水镇 · 春砂仁入馔</figcaption></figure>
+        <figure><img src="吃什么与手信/清蒸氹仔鱼.jpg" alt="网页配图示意：清蒸氹仔鱼（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>清蒸氹仔鱼</b>圭岗镇</figcaption></figure>
+        <figure><img src="吃什么与手信/岗美腊鸭-晾晒.jpg" alt="网页配图示意：晾晒中的岗美腊鸭（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>岗美腊鸭</b>岗美镇 · 秋冬晾晒</figcaption></figure>
+        <figure><img src="吃什么与手信/三甲切粉-扎装成品.jpg" alt="网页配图示意：扎装成捆的三甲切粉（新浪号文章《阳春三甲切粉，你吃过吗？》2021 年配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>三甲切粉</b>扎装成品 · 可做手信</figcaption></figure>
+        <figure><img src="吃什么与手信/三甲切粉-鲜粉.jpg" alt="网页配图示意：三甲切粉的鲜粉（新浪号文章《阳春三甲切粉，你吃过吗？》2021 年配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>三甲切粉</b>鲜粉</figcaption></figure>
+        <figure><img src="吃什么与手信/叶贴.jpg" alt="网页配图示意：叶贴（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>叶贴</b>河口镇 · 叶贴着米粿蒸</figcaption></figure>
+        <figure><img src="吃什么与手信/钵仔玛.jpg" alt="网页配图示意：淋了蒜油酱油、撒花生碎的钵仔玛（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>钵仔玛</b>松柏镇 · 咸口</figcaption></figure>
+        <figure><img src="吃什么与手信/马水桔-挂枝.jpg" alt="网页配图示意：挂枝的马水桔（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>马水桔</b>马水镇 · 广东四大名桔之一</figcaption></figure>
+        <figure><img src="吃什么与手信/阳江猪肠碌.jpg" alt="网页配图示意：切段装盘的阳江猪肠碌（360 百科词条图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>猪肠碌</b>阳江一带的街头小吃</figcaption></figure>
+        <figure><img src="阳春风物/春砂仁植株果实.jpg" alt="公开报道存档示意：春砂仁植株与果实（南方财经网；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春砂仁</b>植株与果实</figcaption></figure>
+        <figure><img src="阳春风物/春砂仁干果.jpg" alt="图库示意：春砂仁干果（一亩田图库；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春砂仁干果</b>手信主打</figcaption></figure>
       </div>
     </div>
+    <p class="rest-note">图注里的"镇"是各道菜的出身地（新浪号《一镇一味》2018、南方日报《乘着高铁游阳春》2025-12-24、阳春市政府网"地方特产"专栏）——它们是各镇的招牌菜，春湾镇上的家常菜馆不一定每样都有，点菜时问一句。</p>
+    <div class="info-grid">
+          <div class="info-card"><h4>🥔 春湾本味</h4><p>香芋系列——香芋腐乳、香芋干丝、红烧香芋扣、香芋叉烧鸡、香芋蛋酥，"远近驰名"[A·景区官网]；"百金香芋"是春湾镇的特色农业品牌（2023 年产地村种植约 100 多亩）[A·阳春市政府]。凌霄猪手用春湾的凌霄山泉水烹制，"色洁白、清脆爽口"[C·搜狐号]，南方日报称其"皮脆肉爽、肥而不腻"[B·南方日报]。香芋菜是否当季、店里有没有，点菜时问一句。</p></div>
+          <div class="info-card"><h4>🍖 阳春名菜</h4><p>春砂仁蒸排骨、春砂仁鸡汤——"以国家地理标志产品春砂仁入馔"，南方日报推荐在阳春市区（春城）尝[B·南方日报]，春湾镇餐馆有没有未核到；风姜鸡（又称月婆鸡）用风姜与猪肚、鸡同煲，合水镇最出名，镇上有以其做招牌的店（见下方候选）[B·南方日报][C·百度地图]；另有圭岗氹仔鱼、岗美腊鸭、河口叶贴、潭水春砂仁鲫鱼汤[B·南方日报]，以及钵仔玛[C·新浪号]、蜜汁三宝[B·南方+]、猪肚鸡[C·百度地图]。</p></div>
+          <div class="info-card"><h4>🎁 手信</h4><p>春砂仁及制品；马水桔——"广东四大名桔"之一，"十月桔"农历十月下旬成熟、"年桔"农历十二月二十日前后成熟[A·阳春市政府]，按成熟期推算 12 月初去正对十月桔；岗美腊鸭——"秋冬时节的腊鸭是最好的"[A·阳春市政府]；三甲切粉——有 300 多年制作历史、"送礼佳品"[A·阳春市政府]；神仙茶、仁面糖[B·南方+]；观赏石（孔雀石、黄蜡石）与根书[A·景区官网]。购买点见本节"手信去哪买"。</p></div>
+          <div class="info-card"><h4>🥯 用餐现实</h4><p>景区内餐饮未核到；游客评价"周围也没啥吃的，都是些粉"[C·去哪儿]。镇上能查到的是家常菜馆、猪肚鸡火锅、烧腊与粉面小吃[C·百度地图]，没有成规模的商业街餐饮——旧糖厂改造的"糖人街"创意园 2026 年国庆开园，一期以夜市、甜品、融合餐厅等业态为主[B·阳江日报]。镇上餐馆多数 09:00–09:30 开门、午市到 14:00[C·百度地图]，按 12:00 左右午餐的习惯，到店别晚于 13:00。另：别在阳春找"阳春面"，那是苏浙面食，与阳春市无关。</p></div>
+        </div>
+    <div class="day-label">午餐饭店候选 · 先看这 6 家</div>
+    <p class="rest-note">说明：这不是"口碑榜"。春湾镇的餐馆在百度地图上的评论数都是个位数，点评类平台的公开网页本轮又因登录墙与访问限制取不到评论原文——没有一家称得上"口碑店"。候选按四条筛出：①午市开门（营业时间覆盖 12:00–13:30）；②有可核对的地址与营业时间；③百度地图评分（2026-12-10 手机端所示；同一平台不同入口的数字不一致，遇到就并列）；④店铺相册里有能看清门面或菜品的实拍图。评分、人均、营业时间都是百度地图标注值；电话只列店铺座机，手机号不收录。</p>
+    <div class="rest-grid">
+    <div class="spot-card" id="rest-shilin">
+    <div class="media-block" style="border:0;border-radius:0;margin:0;">
+      <div class="media-cover"><img src="午餐饭店/石林山庄美食城-门面.jpg" alt="店铺相册图：门头牌坊（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/石林山庄美食城-门面.jpg" alt="店铺相册图：门头牌坊（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/石林山庄美食城-包间.jpg" alt="店铺相册图：包间圆桌与转盘（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/石林山庄美食城-鱼片.jpg" alt="店铺相册图：鱼片菜品（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/石林山庄美食城-干锅焖肉.jpg" alt="店铺相册图：干锅焖肉（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/石林山庄美食城-小炒.jpg" alt="店铺相册图：小炒菜（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+      <div class="spot-card-header"><h4>石林山庄美食城</h4><span class="spot-card-dist">农家菜 · 距景区约 0.6 公里 · 本批离石林最近</span></div>
+      <div class="spot-card-body">
+        <ul class="rest-meta">
+          <li><b>地址：</b>青云路石林景区停车场（龙宫酒店后）</li>
+          <li><b>营业：</b>09:00–14:00、17:00–21:00（百度地图标注）</li>
+          <li><b>评分：</b>4.3（1 条）；百度搜索摘要另显示 3.6 分·5 条</li>
+          <li><b>人均：</b>约 ¥44</li>
+          <li><b>电话：</b>0662-7825888（百度地图公示座机）</li>
+        </ul>
+        <p><b>为何列入：</b>阳江市政府 2023-08-11《关于乡村旅游、生态旅游、自驾游、文化遗产游精品线路的公示》把"阳春市春湾石林山庄"列为"阳春喀斯特之旅"的美食点之一[A·阳江市政府]；百度地图标注"放心消费承诺单位"。午市 14:00 收市——上午玩完石林直接过去最顺。</p>
+        <p class="rest-photos">相册（5 张）：门头 · 包间 · 鱼片 · 干锅焖肉 · 小炒，点图放大</p>
+      </div>
+      <div class="spot-card-footer">
+    <span class="spot-tag">离景区最近</span>
+    <span class="spot-tag recommended">官方线路美食点</span>
+    <span class="spot-tag kid">有包间</span>
+      </div>
+    </div>
+
+    <div class="spot-card" id="rest-hanji">
+    <div class="media-block" style="border:0;border-radius:0;margin:0;">
+      <div class="media-cover"><img src="午餐饭店/汉记和食庄-门面.jpg" alt="店铺相册图：红色招牌门面（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/汉记和食庄-门面.jpg" alt="店铺相册图：红色招牌门面（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/汉记和食庄-入口.jpg" alt="店铺相册图：玻璃门入口与红灯笼（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/汉记和食庄-宴会厅.jpg" alt="店铺相册图：圆桌宴会厅（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+      <div class="spot-card-header"><h4>汉记和食庄</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.0 公里</span></div>
+      <div class="spot-card-body">
+        <ul class="rest-meta">
+          <li><b>地址：</b>春湾大道湾北居委糖厂内路 1 号</li>
+          <li><b>营业：</b>09:30–21:00（百度地图标注）</li>
+          <li><b>评分：</b>5.0（4 条）</li>
+          <li><b>人均：</b>约 ¥39</li>
+          <li><b>电话：</b>未收录（地图仅列手机号）</li>
+        </ul>
+        <p><b>为何列入：</b>本批里门面与厅面最清楚的一家——红招牌、红灯笼、能摆酒席的圆桌厅。门牌在"糖厂内路"，即旧糖厂一带；春湾国营糖厂 1982 年投产、1999 年停产，改造后的"糖人街"创意园 2026 年国庆开园[B·阳江日报]。相册里没有菜品图，到店看菜牌。</p>
+        <p class="rest-photos">相册（3 张）：门面 · 入口 · 宴会厅，点图放大</p>
+      </div>
+      <div class="spot-card-footer">
+    <span class="spot-tag">能摆酒席</span>
+    <span class="spot-tag warn">暂无菜品图</span>
+      </div>
+    </div>
+
+    <div class="spot-card" id="rest-jinlaiyuan">
+    <div class="media-block" style="border:0;border-radius:0;margin:0;">
+      <div class="media-cover"><img src="午餐饭店/津涞苑-夜间门面.jpg" alt="店铺相册图：夜间门面，招牌为“正宗风姜月婆鸡 台山黄鳝饭 家常菜”（津涞苑·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/津涞苑-夜间门面.jpg" alt="店铺相册图：夜间门面，招牌为“正宗风姜月婆鸡 台山黄鳝饭 家常菜”（津涞苑·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+      <div class="spot-card-header"><h4>津涞苑正宗风姜月婆鸡 · 台山黄鳝饭</h4><span class="spot-card-dist">家常菜 · 距景区约 1.0 公里</span></div>
+      <div class="spot-card-body">
+        <ul class="rest-meta">
+          <li><b>地址：</b>春湾大道 1 号（宝兴花园北侧约 120 米）</li>
+          <li><b>营业：</b>09:00–21:00（百度地图标注）</li>
+          <li><b>评分：</b>5.0（7 条，本批最多）</li>
+          <li><b>人均：</b>百度地图未标注</li>
+          <li><b>电话：</b>未收录（地图仅列手机号）</li>
+        </ul>
+        <p><b>为何列入：</b>店名就是两道硬菜——风姜月婆鸡与台山黄鳝饭。风姜鸡"阳春人习惯称为月婆鸡，以合水镇最为出名"[C·新浪号]，南方日报写作"风姜鸡（又称月婆鸡）用本地特产风姜与猪肚、鸡同煲"[B·南方日报]——想让孩子尝一口阳春名菜，这是春湾镇上店名最对口的一家。只有一张夜景门面图，菜品以到店为准。</p>
+        <p class="rest-photos">相册（1 张）：夜间门面，点图放大</p>
+      </div>
+      <div class="spot-card-footer">
+    <span class="spot-tag recommended">评论数最多</span>
+    <span class="spot-tag">招牌风姜鸡</span>
+      </div>
+    </div>
+
+    <div class="spot-card" id="rest-tiantian">
+    <div class="media-block" style="border:0;border-radius:0;margin:0;">
+      <div class="media-cover"><img src="午餐饭店/天天美食馆-菜牌.jpg" alt="店铺相册图：店内菜牌（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/天天美食馆-菜牌.jpg" alt="店铺相册图：店内菜牌（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/天天美食馆-青菜.jpg" alt="店铺相册图：青菜（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/天天美食馆-干锅.jpg" alt="店铺相册图：干锅（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/天天美食馆-猪肚鸡汤.jpg" alt="店铺相册图：汤锅（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+      <div class="spot-card-header"><h4>天天美食馆</h4><span class="spot-card-dist">猪肚鸡火锅 · 距景区约 1.3 公里</span></div>
+      <div class="spot-card-body">
+        <ul class="rest-meta">
+          <li><b>地址：</b>学前路 8 号</li>
+          <li><b>营业：</b>09:30–22:00（百度地图标注）</li>
+          <li><b>评分：</b>5.0（4 条）；百度搜索摘要另显示 3.5 分·6 条</li>
+          <li><b>人均：</b>约 ¥20</li>
+          <li><b>电话：</b>未收录（地图仅列手机号）</li>
+        </ul>
+        <p><b>为何列入：</b>本批人均最低的坐店热食，主打猪肚鸡火锅——一锅热汤配两个小菜，冬天中午吃正合适。相册里有菜牌和几道菜；门面图带平台角标，没有收录。</p>
+        <p class="rest-photos">相册（4 张）：菜牌 · 青菜 · 干锅 · 汤锅，点图放大</p>
+      </div>
+      <div class="spot-card-footer">
+    <span class="spot-tag free">人均最低</span>
+    <span class="spot-tag kid">一锅热汤</span>
+      </div>
+    </div>
+
+    <div class="spot-card" id="rest-taojinyuan">
+    <div class="media-block" style="border:0;border-radius:0;margin:0;">
+      <div class="media-cover"><img src="午餐饭店/淘金源餐饮店-厅面.jpg" alt="店铺相册图：厅面圆桌（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/淘金源餐饮店-厅面.jpg" alt="店铺相册图：厅面圆桌（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/淘金源餐饮店-一桌菜.jpg" alt="店铺相册图：一桌菜（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/淘金源餐饮店-焖肉.jpg" alt="店铺相册图：焖肉（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/淘金源餐饮店-土豆丝.jpg" alt="店铺相册图：土豆丝（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+      <div class="spot-card-header"><h4>淘金源餐饮店</h4><span class="spot-card-dist">粤菜 · 距景区约 1.4 公里</span></div>
+      <div class="spot-card-body">
+        <ul class="rest-meta">
+          <li><b>地址：</b>站前开发区春罗大道货运站路口</li>
+          <li><b>营业：</b>10:30–14:00、16:30–20:30（百度地图标注）</li>
+          <li><b>评分：</b>5.0（1 条）；百度搜索摘要另显示 3.5 分·6 条</li>
+          <li><b>人均：</b>约 ¥62（搜索摘要为 ¥55）</li>
+          <li><b>电话：</b>0662-8176919（百度地图公示座机）</li>
+        </ul>
+        <p><b>为何列入：</b>相册里有一桌菜的全景——焖肉、土豆丝这类家常粤菜，4 口人点三菜一汤正合适；厅面圆桌宽敞。评论只有 1 条、人均偏高，列为备选。午市 14:00 收。</p>
+        <p class="rest-photos">相册（4 张）：厅面 · 一桌菜 · 焖肉 · 土豆丝，点图放大</p>
+      </div>
+      <div class="spot-card-footer">
+    <span class="spot-tag">家常粤菜</span>
+    <span class="spot-tag warn">午市 14:00 收</span>
+      </div>
+    </div>
+
+    <div class="spot-card" id="rest-fengjiang">
+    <div class="media-block" style="border:0;border-radius:0;margin:0;">
+      <div class="media-cover"><img src="午餐饭店/风姜猪肚鸡-门面.jpg" alt="店铺相册图：门面，招牌为“风姜猪肚鸡 全牛宴”（风姜猪肚鸡·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/风姜猪肚鸡-门面.jpg" alt="店铺相册图：门面，招牌为“风姜猪肚鸡 全牛宴”（风姜猪肚鸡·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/风姜猪肚鸡-猪肚鸡火锅.jpg" alt="店铺相册图：奶白汤底的猪肚鸡汤锅（风姜猪肚鸡·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+      <div class="spot-card-header"><h4>风姜猪肚鸡</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.3 公里</span></div>
+      <div class="spot-card-body">
+        <ul class="rest-meta">
+          <li><b>地址：</b>青云路 308</li>
+          <li><b>营业：</b>百度地图未标注</li>
+          <li><b>评分：</b>4.0（1 条）</li>
+          <li><b>人均：</b>约 ¥50</li>
+          <li><b>电话：</b>百度地图未列</li>
+        </ul>
+        <p><b>为何列入：</b>店名即招牌，门口招牌同时写"全牛宴·农家菜"；相册有一张奶白汤底的猪肚鸡汤锅。评论只有 1 条，列为备选。</p>
+        <p class="rest-photos">相册（2 张）：门面 · 猪肚鸡汤锅，点图放大</p>
+      </div>
+      <div class="spot-card-footer">
+    <span class="spot-tag">风姜猪肚鸡</span>
+    <span class="spot-tag warn">评论仅 1 条</span>
+      </div>
+    </div>
+    </div>
+    <div class="day-label">也有实拍图的另外 3 家</div>
+    <div class="rest-grid">
+    <div class="spot-card" id="rest-lujiazhuang">
+    <div class="media-block" style="border:0;border-radius:0;margin:0;">
+      <div class="media-cover"><img src="午餐饭店/陆家庄饭店-香酥鸡.jpg" alt="店铺相册图：香酥鸡（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/陆家庄饭店-香酥鸡.jpg" alt="店铺相册图：香酥鸡（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/陆家庄饭店-白切鸡.jpg" alt="店铺相册图：白切鸡（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/陆家庄饭店-蒸鱼.jpg" alt="店铺相册图：蒸鱼（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+      <div class="spot-card-header"><h4>陆家庄饭店</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.1 公里</span></div>
+      <div class="spot-card-body">
+        <ul class="rest-meta">
+          <li><b>地址：</b>人民中路 416 号</li>
+          <li><b>营业：</b>09:00–21:00（百度地图标注）</li>
+          <li><b>评分：</b>5.0（2 条）</li>
+          <li><b>人均：</b>约 ¥64</li>
+          <li><b>电话：</b>0662-7823578（百度地图公示座机）</li>
+        </ul>
+        <p><b>为何列入：</b>相册里的菜最像"正经酒席菜"——白切鸡、香酥鸡、蒸鱼；百度地图标注"放心消费承诺单位"。门面图带平台角标，没有收录。</p>
+        <p class="rest-photos">相册（3 张）：香酥鸡 · 白切鸡 · 蒸鱼，点图放大</p>
+      </div>
+      <div class="spot-card-footer">
+    <span class="spot-tag">酒席菜</span>
+    <span class="spot-tag recommended">放心消费承诺</span>
+      </div>
+    </div>
+
+    <div class="spot-card" id="rest-tongxin">
+    <div class="media-block" style="border:0;border-radius:0;margin:0;">
+      <div class="media-cover"><img src="午餐饭店/同心酒楼-门面.jpg" alt="店铺相册图：门面，招牌为“同心酒楼 川湘粤·家乡菜”（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/同心酒楼-门面.jpg" alt="店铺相册图：门面，招牌为“同心酒楼 川湘粤·家乡菜”（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/同心酒楼-烧味.jpg" alt="店铺相册图：烧味（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/同心酒楼-大虾.jpg" alt="店铺相册图：大虾（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+      <div class="spot-card-header"><h4>同心酒楼</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.3 公里</span></div>
+      <div class="spot-card-body">
+        <ul class="rest-meta">
+          <li><b>地址：</b>站前开发区 V 单元 2 号</li>
+          <li><b>营业：</b>10:00–14:00、16:30–22:00（百度地图标注）</li>
+          <li><b>评分：</b>4.5（未显示条数）</li>
+          <li><b>人均：</b>百度地图未标注</li>
+          <li><b>电话：</b>未收录（地图仅列手机号）</li>
+        </ul>
+        <p><b>为何列入：</b>招牌写"川湘粤·家乡菜·承接喜庆宴会"；相册有烧味和大虾。午市 14:00 收。</p>
+        <p class="rest-photos">相册（3 张）：门面 · 烧味 · 大虾，点图放大</p>
+      </div>
+      <div class="spot-card-footer">
+    <span class="spot-tag">烧味</span>
+    <span class="spot-tag warn">午市 14:00 收</span>
+      </div>
+    </div>
+
+    <div class="spot-card" id="rest-laoyouji">
+    <div class="media-block" style="border:0;border-radius:0;margin:0;">
+      <div class="media-cover"><img src="午餐饭店/老友記美食坊-门面.jpg" alt="店铺相册图：门面与门口塑料桌椅（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/老友記美食坊-门面.jpg" alt="店铺相册图：门面与门口塑料桌椅（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/老友記美食坊-卡座.jpg" alt="店铺相册图：店内卡座（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/老友記美食坊-菜牌.jpg" alt="店铺相册图：菜牌（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+      <div class="spot-card-header"><h4>老友記美食坊</h4><span class="spot-card-dist">砂锅店 · 距景区约 1.2 公里</span></div>
+      <div class="spot-card-body">
+        <ul class="rest-meta">
+          <li><b>地址：</b>春湾大道宝兴花园西南侧约 130 米</li>
+          <li><b>营业：</b>09:00–00:45（百度地图标注）</li>
+          <li><b>评分：</b>4.7（未显示条数）</li>
+          <li><b>人均：</b>约 ¥30</li>
+          <li><b>电话：</b>未收录（地图仅列手机号）</li>
+        </ul>
+        <p><b>为何列入：</b>招牌写"砂锅·煲仔饭·夜宵粥"，店内有卡座，营业到凌晨——午餐想吃煲仔饭可以来。</p>
+        <p class="rest-photos">相册（3 张）：门面 · 卡座 · 菜牌，点图放大</p>
+      </div>
+      <div class="spot-card-footer">
+    <span class="spot-tag">砂锅·煲仔饭</span>
+    <span class="spot-tag">营业到凌晨</span>
+      </div>
+    </div>
+    </div>
+    <div class="day-label">候选一览（百度地图标注值；距景区为直线距离）</div>
+    <div class="table-scroll">
+      <table class="plan-summary-table rest-table">
+        <thead><tr><th>店名</th><th>地址</th><th>距景区</th><th>评分（条）</th><th>人均</th><th>营业时间</th></tr></thead>
+        <tbody>
+          <tr><td><b>颐和庄食府</b><span class="rest-remark">中餐馆，本批离景区最远</span></td><td>清水塘小学西侧</td><td class="nb">3.5 km</td><td class="nb">5.0（5）</td><td class="nb">¥60</td><td>09:00–21:00</td></tr>
+          <tr><td><b>河里活食庄（阳春店）</b><span class="rest-remark">海鲜餐厅</span></td><td>灰膏厂北侧</td><td class="nb">2.6 km</td><td class="nb">4.8</td><td class="nb">—</td><td>11:30–21:00</td></tr>
+          <tr><td><b>猪肉英饭店（青云路店）</b><span class="rest-remark">烧腊</span></td><td>新莲花路 5 号</td><td class="nb">1.1 km</td><td class="nb">4.7</td><td class="nb">—</td><td>09:00–21:00</td></tr>
+          <tr><td><b>丰源农家菜</b><span class="rest-remark">农家菜</span></td><td>春湾大道宝兴花园西侧</td><td class="nb">1.1 km</td><td class="nb">4.6</td><td class="nb">¥58</td><td>09:00–21:00</td></tr>
+          <tr><td><b>裕福城农庄</b><span class="rest-remark">本批离景区第二近；座机 0662-7823704</span></td><td>G359 与 S369 路口西南约 130 米</td><td class="nb">0.7 km</td><td class="nb">4.6（3）</td><td class="nb">¥30</td><td>10:00–20:30</td></tr>
+          <tr><td><b>路口农家菜馆</b><span class="rest-remark">农家菜；座机 0662-7825689</span></td><td>城垌路口（永盛加油站侧）</td><td class="nb">2.9 km</td><td class="nb">4.5</td><td class="nb">¥30</td><td>未标注</td></tr>
+          <tr><td><b>紫砂煲仔饭（春湾大道店）</b><span class="rest-remark">煲仔饭快餐；座机 0662-7892069</span></td><td>春湾大道 7 号（永安旅馆旁）</td><td class="nb">1.0 km</td><td class="nb">5.0（1）</td><td class="nb">¥23</td><td>09:00–21:00</td></tr>
+          <tr><td><b>春湾萍姐牛杂店</b><span class="rest-remark">牛杂</span></td><td>卫福路雅景豪庭一楼商户</td><td class="nb">1.2 km</td><td class="nb">5.0（2）</td><td class="nb">¥43</td><td>08:00–03:00</td></tr>
+          <tr><td><b>昌盛肥婆牛杂</b><span class="rest-remark">牛杂</span></td><td>青松路 48 号</td><td class="nb">2.3 km</td><td class="nb">5.0（1）</td><td class="nb">¥26</td><td>10:00–01:00</td></tr>
+          <tr><td><b>南记布拉粉</b><span class="rest-remark">广东小吃</span></td><td>莲花路 19 号</td><td class="nb">1.1 km</td><td class="nb">5.0（1）</td><td class="nb">¥10</td><td>24 小时</td></tr>
+          <tr><td><b>那星稻田咖啡厅</b><span class="rest-remark">稻田里的咖啡屋，见本节末</span></td><td>朝阳坑北 807 米（那星村）</td><td class="nb">6.3 km</td><td class="nb">5.0（4）</td><td class="nb">¥30</td><td>未标注</td></tr>
+          <tr><td><b>莲香美食城</b><span class="rest-remark">只做晚市</span></td><td>青云南路 143 号</td><td class="nb">1.3 km</td><td class="nb">4.5</td><td class="nb">¥20</td><td><b>17:00–03:00</b></td></tr>
+          <tr><td><b>响美食海鲜大排档</b><span class="rest-remark">只做晚市</span></td><td>春湾大道春光花园</td><td class="nb">1.1 km</td><td class="nb">4.0</td><td class="nb">¥62</td><td><b>16:30–02:30</b></td></tr>
+          <tr><td><b>美味城大排档</b><span class="rest-remark">只做晚市</span></td><td>春湾大道 16 号</td><td class="nb">1.1 km</td><td class="nb">5.0（2）</td><td class="nb">¥40</td><td><b>16:30–05:00</b></td></tr>
+          <tr><td><b>春湾特色美食小广场</b><span class="rest-remark">晚市小吃广场</span></td><td>春湾大道宝兴花园西南侧约 30 米</td><td class="nb">1.1 km</td><td class="nb">—</td><td class="nb">—</td><td><b>16:00–04:00</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-grid">
+          <div class="info-card"><h4>🌙 只做晚市（一日游用不上）</h4><p>莲香美食城 17:00–03:00、响美食海鲜大排档 16:30–02:30、美味城大排档 16:30–05:00、春湾特色美食小广场 16:00–04:00[C·百度地图]；旧糖厂改造的糖人街创意园一期是"星空夜市、甜品店、台球俱乐部、融合餐厅"等业态[B·阳江日报]——周六一日游用不上，选方案 C 加一晚再考虑。</p></div>
+          <div class="info-card"><h4>🍜 快餐与小吃（赶时间时）</h4><p>煲仔饭、布拉粉、牛杂这类小吃店人均 ¥10–43[C·百度地图]——止损线触发、午餐压缩到 45 分钟时的选项。"春湾手工粉"见于 2020 年的携程游记[C·携程游记]，具体哪家未核到。</p></div>
+          <div class="info-card"><h4>🛍 手信去哪买</h4><p>①阳春市"百千万工程"精新特优农产品展销中心——宝兴花园 B 座商铺 101–103（进镇约 1 公里），阳江日报报道中是春北考察线路的农产品展销平台之一[B·阳江日报]；百度地图标注 08:00–22:00，周六是否营业未核到。②高村农产品展销中心——自由村委会高村（距景区约 8 公里），地图标注 09:00–21:00。③镇上另有农优特产手信店（新莲花路 69 号二楼）等土特产店[C·百度地图]。</p></div>
+        </div>
+    <div class="day-label">手信店（百度地图店铺相册，点图放大）</div>
+    <div class="media-block">
+      <div class="media-cover"><img src="午餐饭店/精新特优农产品展销中心-门面.jpg" alt="店铺相册图：门面，招牌为“阳春市百千万工程精新特优农产品展销中心”（阳春市“百千万工程”精新特优农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/精新特优农产品展销中心-门面.jpg" alt="店铺相册图：门面，招牌为“阳春市百千万工程精新特优农产品展销中心”（阳春市“百千万工程”精新特优农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/高村农产品展销中心-外景.jpg" alt="店铺相册图：外景与门头招牌（高村农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/高村农产品展销中心-店内.jpg" alt="店铺相册图：店内货架（高村农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="day-label">那星稻田咖啡厅（那星村）</div>
+    <p class="rest-note">那星稻田咖啡厅（那星村，距景区直线约 6 公里）：阳江日报报道"春湾那星段依托喀斯特峰林和田园风光，引入艺术创作、稻田咖啡、露营、集市、音乐会等文旅业态，今年国庆期间接待游客约 6.8 万人次"[B·阳江日报 2026-10-24]；百度地图评分 5.0（4 条）、人均约 ¥30[C·百度地图]。周六一日游的午市不排它。</p>
+    <div class="media-block">
+      <div class="media-cover"><img src="午餐饭店/那星稻田咖啡厅-稻田木栈道与咖啡屋.jpg" alt="店铺相册图：稻田木栈道与咖啡屋，远处为喀斯特峰林（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="午餐饭店/那星稻田咖啡厅-稻田木栈道与咖啡屋.jpg" alt="店铺相册图：稻田木栈道与咖啡屋，远处为喀斯特峰林（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/那星稻田咖啡厅-稻田峰林.jpg" alt="店铺相册图：稻田与喀斯特峰林（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <img src="午餐饭店/那星稻田咖啡厅-田间栈道.jpg" alt="店铺相册图：穿过稻田的栈道（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+          <div class="tips-box-title">🔍 这一节的依据与图片版权</div>
+          <ul>
+            <li><b>饭店字段</b>：名称、地址、评分、人均、营业时间、电话均为百度地图店铺页标注值（2026-12-10 手机端页面）；评论数多为个位数，评分不足以代表口碑；百度搜索结果摘要里同一家的评分与条数另有版本（石林山庄 3.6 分·5 条、天天美食馆 3.5 分·6 条、淘金源 3.5 分·6 条·¥55），已在各卡并列。</li>
+            <li><b>实景图与菜品图</b>：取自各店百度地图店铺相册（商家或用户上传），版权归原上传者，本页仅作家庭出行规划参考；带平台角标的照片没有收录。</li>
+            <li><b>菜品实物图</b>：阳春市人民政府门户网站、新浪号公开文章配图与 360 百科词条图，来源逐张写在图片说明里；春砂仁蒸排骨与香芋成品菜暂无出处可复核的实拍图，不凑数。</li>
+            </ul>
+      </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
@@ -1035,7 +1385,7 @@
       <div class="culture-card" id="culture-sharen">
         <div class="culture-card-head"><div class="c-icon">🌿</div><h4>春砂仁：写在地名里的药香</h4></div>
         <p><b>背景：</b>阳春有"中国春砂仁之乡"之誉，春砂仁是"四大南药"之一，俗话说"北洋参南砂仁"；春城街道蟠龙村金花坑的温度、湿度和土壤给了它极高的药用价值。阳春全市春砂仁种植面积超过 9.51 万亩，2024 年鲜果产量 7.3 万吨[B·南方日报]。春砂仁蒸排骨是阳春传统药膳名菜。地名的一种说法是"漠水之阳、四季如春"[A·景区官网]。</p>
-        <p><b>讲给孩子听：</b>到镇上点一份春砂仁蒸排骨，先闻一闻那股辛香，再想想：砂仁是一种长得像姜的草本植物，为什么偏偏在阳春长得最好？（提示：它喜欢温暖湿润、怕暴晒——正是石头山脚下水汽充足的环境。）再认一个字："垌"，田垌的垌，石林又叫"莲花垌"，说的是六峰围出的一小片平地。</p>
+        <p><b>讲给孩子听：</b>点菜时找一道春砂仁入馔的菜（比如春砂仁蒸排骨），先闻一闻那股辛香，再想想：砂仁是一种长得像姜的草本植物，为什么偏偏在阳春长得最好？（提示：它喜欢温暖湿润、怕暴晒——正是石头山脚下水汽充足的环境。）再认一个字："垌"，田垌的垌，石林又叫"莲花垌"，说的是六峰围出的一小片平地。</p>
       </div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
@@ -1064,7 +1414,7 @@
           <tr><td>漂流滑道冬季是否运营</td><td>同上</td></tr>
           <tr><td>停车是否收费、有无充电桩</td><td>现场为准</td></tr>
           <tr><td>番禺→春湾实测里程、时长、过路费</td><td>出发前导航（本页数字为估算）</td></tr>
-          <tr><td>春湾镇餐馆与住宿的实时信息</td><td>手机端点评／地图与预订平台</td></tr>
+          <tr><td>候选餐馆当天是否营业、午市收市时间；展销中心周六是否开门</td><td>百度地图店铺页／到店电话（候选清单见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>）</td></tr>
           <tr><td>湿地公园游船、3D 灯光夜景的时刻与票价</td><td>现场确认</td></tr>
           <tr><td>凌霄岩、玉溪三洞现行票价</td><td>0662-7879126／0662-7878008</td></tr>
         </tbody>
@@ -1113,7 +1463,7 @@
         <li><b>车上</b>：前一晚加满油／充满电（春湾镇加油站与充电桩信息未核到）；导航预存"春湾风景区"与备选北线；服务区休整写进计划，不省。</li>
         <li><b>穿着</b>：冬季白天石林步行舒适、早晚凉——薄外套；<b>防滑鞋</b>（龙宫岩洞内地面湿滑）；怕脏的备一双替换鞋袜。</li>
         <li><b>雨具</b>：折叠伞或轻便雨衣——小雨不影响溶洞，石林雨雾天另有"水墨山水"的观感[C]。</li>
-        <li><b>吃的</b>：一人一份干粮与水（镇上餐饮选择少[C]）；保温杯。</li>
+        <li><b>吃的</b>：一人一份干粮与水（镇上餐馆少、午市收得早，多数 14:00 前后收市[C]）；保温杯。</li>
         <li><b>其他</b>：充电宝、少量现金（小镇停车场可能只收现金）、垃圾袋。</li>
       </ul>
     </div>
@@ -1144,14 +1494,14 @@
       <div class="info-card"><h4>① 选方案</h4><p>A 一日纯玩／B 一日双点／C 加一晚。核心取舍："周六一天"与"玩得从容"二选一。</p></div>
       <div class="info-card"><h4>② 择定周六</h4><p>看前两天的天气预报与导航路况；12 月–1 月优先晴天，守 14:15–14:30 返程。</p></div>
       <div class="info-card"><h4>③ 是否接受 06:30 出发</h4><p>方案 A 的前提；做不到就选方案 C。</p></div>
-      <div class="info-card"><h4>④ 午餐与顺序</h4><p>镇上午餐 12:00（14:30 返程），还是先龙宫岩后午餐（12:50 午餐、13:45 返程）。</p></div>
+      <div class="info-card"><h4>④ 午餐与顺序</h4><p>镇上午餐 12:00（14:30 返程），还是先龙宫岩后午餐（12:50 午餐、13:45 返程）；在 9 家候选餐馆里选一家（见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>）。</p></div>
       <div class="info-card"><h4>⑤ 出发前电话核对</h4><p>门票与学生优惠、玻璃栈道开放与票价、停车——0662-7823362／0662-6157688；核对清单见<a class="in-doc-link" href="#hours">票务时间 ↓</a>。</p></div>
       <div class="info-card"><h4>⑥ 与其他候选的关系</h4><p>本页是一日游候选，不与既有的春节候选方案、邮轮候选比选——取舍属单独决策，本页不推翻既有结论。</p></div>
     </div>
     <div class="tips-box" style="margin-top:1rem;">
       <div class="tips-box-title">🔍 来源与口径声明</div>
       <ul>
-        <li>核实日期 <b>2026-12-10</b>；来源分级 [A] 官方／政府／景区官网（春湾风景区官网、阳春市政府门户网站、中国天气网、阳春市统计局等）、[B] 主流媒体（南方日报、南方+、南方网、中国城市报、INFO Guangdong 等）、[C] OTA·攻略·聚合站（去哪儿、tcmap、天气网、sunrise-sunset.org 等）。</li>
+        <li>核实日期 <b>2026-12-10</b>；来源分级 [A] 官方／政府／景区官网（春湾风景区官网、阳春市政府门户网站、阳江市政府门户网站、中国天气网、阳春市统计局等）、[B] 主流媒体（南方日报、南方+、南方网、中国城市报、阳江日报、INFO Guangdong 等）、[C] OTA·攻略·聚合站与平台（去哪儿、tcmap、天气网、sunrise-sunset.org、百度地图店铺页与相册、新浪号文章配图、携程游记等）。</li>
         <li>标"估算"的里程、时长、费用为算术推演；标"未核到"的事项见<a class="in-doc-link" href="#hours">核对清单 ↓</a>，出发前以电话、现场公示与导航为准。</li>
         <li>完整调研稿（含逐点档案、冲突项并列、来源链接）见 <b>四季景点/待出行方案/阳春春湾石林一日游调研与周边景点分析（周六通用版）.md</b>。</li>
       </ul>
@@ -1163,8 +1513,8 @@
   <footer>
     <div class="footer-line"></div>
     <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 阳春春湾石林一日游（周六通用版规划页）</div>
-    <div class="footer-version">番禺 ⇄ 阳春春湾 · 周六一日往返 · v1.0 · 2026-12-10</div>
-    <div class="footer-version" style="margin-top:.3rem;">配图说明：页内图片为景区官网公开图、免费图库与平台用户实拍图（来源见各图说明），非 AI 生成、非本站实拍；行程未执行，出行后按项目流程以实拍替换。</div>
+    <div class="footer-version">番禺 ⇄ 阳春春湾 · 周六一日往返 · v1.1 · 2026-12-10</div>
+    <div class="footer-version" style="margin-top:.3rem;">配图说明：页内图片为景区官网公开图、政府网站与媒体公开报道配图、网页公开配图、免费图库与平台店铺相册实拍图（来源见各图说明；店铺相册图版权归原上传者，仅作家庭出行规划参考），非 AI 生成、非本站实拍；行程未执行，出行后按项目流程以实拍替换。</div>
   </footer>
 
   <!-- ===== 全屏灯箱遮罩（§14.13；点图放大，箭头、键盘或左右滑动切换）===== -->
