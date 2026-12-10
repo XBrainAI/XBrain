@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 · 春湾宣传页演示（SPEC-046 版式测试件 · 2026-12-11）
+  ----------------------------------------------------------------------------
+  ⭐ 本页是「宣传页为面、攻略为层」单页版式演示件（SPEC-046 交付物），供 km 审阅版式效果；
+     原站 四季景点/阳春春湾石林一日游/ 零改动，结论与数据一律以原站为准。
+  派生规则：
+    1. 页面骨架（品牌/导航/灯箱/方案切换/锚点落点校正/窄屏表格横滑提示/入场动画）
+       自原站逐字复用（该骨架已过原站 v6 的静态自检与 CDP 回归）。
+    2. 版式编排为本规格新设计：前半＝宣传页形态（全幅大图 hero／速览条／必玩 TOP4 榜单／
+       一天怎么玩时刻条／吃什么实物图墙／讲给孩子听钩子卡／带什么轻量条），
+       后半＝攻略层（决策结论＋方案区平移＋八个折叠块收纳原站全部组织者信息）。
+    3. 无视图切换机制（与 SPEC-041 双视图划清界限）、无三层分界横幅装置（与 SPEC-045 划清界限）。
+    4. 内容零丢失：原站 11 节全部在页内可及（折叠收纳，展开即原文口径）；
+       宣传层新文案零虚构、全部溯源自原站既有事实。
+    5. 图片全部 ../ 复用原站资产，零新增零复制；来源与「非本站实拍」口径随 alt 平移保留。
+    6. 页内先行达标（TD-021/029/030/034 口径）：文字令牌不透明、正文 var(--text)、
+       移动端正文 ≥16px、可点元素 ≥44px、无 Google Fonts 外链、锚点落点校正 v2 加固定稿。
+    7. 折叠块用原生 <details>；导航/页内锚点指向折叠块内目标时先展开祖先 details 再跳转
+       （锚点校正器衔接）；details 开合经 MutationObserver（attributeFilter 含 open）复核表格横滑提示。
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>春湾宣传页演示 · 阳春春湾石林一日游版式测试 · XBrain</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #06110f;
+      --xb-mid: #0b1d1b;
+      --xb-light: #122a27;
+      --accent: #7fc4b2;            /* 石峰黛青（阳春春湾石林 ·「水墨峰林」水墨黛青底＋石青＋洞光琥珀） */
+      --accent2: #f0b35a;
+      --accent-glow: rgba(127, 196, 178, 0.15);
+      --accent-border: rgba(127, 196, 178, 0.22);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(40, 110, 96, 0.32) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(240, 179, 90, 0.10) 0%, transparent 40%);
+      --text: #e8ecf4;
+      --text-dim: rgba(200, 210, 230, 0.62);
+      --text-hint: rgba(200, 210, 230, 0.35);
+      --danger: #ff6b6b;
+      --warn: #f0b35a;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 演示声明条（SPEC-046）===== */
+    .demo-banner {
+      position: relative; z-index: 1; text-align: center;
+      padding: .55rem 1.5rem; margin-top: 52px;
+      background: rgba(240, 179, 90, .07); border-bottom: 1px solid rgba(240, 179, 90, .25);
+      font-size: .8rem; color: var(--text);
+    }
+    .demo-banner b { color: var(--accent2); }
+    .demo-banner a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #d99a3e); color: #22160a; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(240,179,90,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(240,179,90,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #22160a; background: linear-gradient(160deg, #e8b04e, #c98a2e); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(240,179,90,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自原站逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-item:not(:last-child)::after { content: '→'; position: absolute; right: -0.62rem; top: 50%; transform: translateY(-50%); color: var(--accent2); font-size: .9rem; z-index: 2; background: var(--xb-deep); border-radius: 50%; padding: .05rem .1rem; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(240,179,90,.10), rgba(127,196,178,.06) 55%, transparent); border-top: 1px solid rgba(240,179,90,.35); border-bottom: 1px solid rgba(240,179,90,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,196,178,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #06231d; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,196,178,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自原站逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+      .demo-banner a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook, .demo-banner { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+    /* ===== 本页补充（TD-021 页内先行）：移动端正文 ≥16px ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .demo-banner { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+      .demo-banner { margin-top: 48px; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fday-item:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -0.95rem; transform: translateX(-50%); }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+
+    </style>
+</head>
+
+<body>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+    <!-- ===== TOP NAV ===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">一天怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
+      <a href="#route">路线</a>
+      <a href="#tips">贴士风险</a>
+      <a href="#pending">待圈定</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩 TOP 4</a>
+      <a href="#day">一天怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案 A/B/C</a>
+      <a href="#route">怎么去</a>
+      <a href="#nearby">周边关联景点</a>
+      <a href="#dining">午餐饭店候选</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">门票与核对</a>
+      <a href="#weather">天气窗口</a>
+      <a href="#tips">贴士与风险</a>
+      <a href="#pending">待圈定事项</a>
+    </div>
+  </nav>
+
+  <!-- ===== 演示声明条 ===== -->
+  <div class="demo-banner" id="demoBanner">
+    📌 本页是<b>版式演示件</b>（SPEC-046）：前半为「旅行社宣传页」形态测试，后半折叠收纳原站全部决策信息；行程未执行，<b>结论与数据以<a href="../阳春春湾石林一日游/index.html">原站（阳春春湾石林一日游）</a>为准</b>；图片复用原站资产。
+  </div>
+
+  <!-- ===== 宣传 HERO（全幅大图）===== -->
+  <section class="fhero" id="top">
+    <img class="fhero-bg" src="../阳春春湾石林一日游/春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">一日往返</span>
+      <span class="fh-vline">石头森林 · 千米龙宫 · 湖畔峰林</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">周六一日游 · 4 口之家 · 首次到访</span>
+      <h1 class="fh-title">春湾石林 · 周六<span>一日往返</span></h1>
+      <p class="fh-slogan">三亿多年前这里是<em>浅海</em>，现在是<em>石头森林</em>——带家人去看「如刀似剑」的百页剑门，再进一千米长的海底龙宫。</p>
+      <div class="fh-chips">
+        <span class="fh-chip">⛰ 国家 4A · 阳春国家地质公园春湾园区</span>
+        <span class="fh-chip">🎫 门票约 <b>¥40/人</b> · 8:00–17:00</span>
+        <span class="fh-chip">🚗 单程约 <b>185 公里</b> · 畅顺约 <b>2 小时 20 分</b></span>
+        <span class="fh-chip">⏰ 07:00 出发 → 约 <b>17:05</b> 到家</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 速览条 ===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>在哪</small><b>阳春市春湾镇</b><span>距广州约 185 公里（路线规划估算）</span></div>
+      <div class="fs-item"><small>玩什么</small><b>石林＋溶洞</b><span>一票两园：百页剑门＋龙宫岩</span></div>
+      <div class="fs-item"><small>花多久</small><b>一天往返</b><span>车上约 5–5.5 小时 · 游览约 3.5 小时</span></div>
+      <div class="fs-item"><small>花多少</small><b>约 ¥600–1,000</b><span>4 口全包估算（方案 A）</span></div>
+      <div class="fs-item"><small>适合谁</small><b>想一天看石林＋溶洞的家</b><span>能接受「车比玩多」就成立</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 必玩 TOP 4（原站景区总览 4 卡榜单化）===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      春湾必玩 TOP 4（石林＋龙宫岩一票两园）
+    </h2>
+    <p class="section-desc">春湾风景区在阳春市春湾镇东郊，距阳春市区 39 公里[A]，官方口径分<b>龙宫岩</b>和<b>石林景区</b>两部分，另有镇区的通天蜡烛湿地公园作免费补充。配图为景区官网公开图、免费图库与平台用户实拍图（来源见各图说明），<b>非本站实拍</b>；花田、桃花为花期景象，冬季看不到。</p>
+    <div class="spots-grid">
+      <div class="spot-card" id="spot-shilin">
+        <span class="rank-badge">壹</span>
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="../阳春春湾石林一日游/春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="../阳春春湾石林一日游/春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石林剑峰蓝天.jpg" alt="图库示意：石林剑峰与蓝天（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石林崖壁与远山.jpg" alt="图库示意：石林崖壁与远处峰林（互动百科图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石林峡谷溪流.jpg" alt="图库示意：石林岩缝间的溪流（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/我在春湾石林等你路牌.jpg" alt="图库示意：“我在春湾石林等你”路牌与石峰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/山顶凉亭远眺春湾.jpg" alt="景区官网图：山顶凉亭远眺春湾峰林（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石林群峰远眺.jpg" alt="景区官网图：石林群峰与远处的春湾镇（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="rank-hook">「如刀似剑」的石头森林，登顶可望整个春湾镇</p>
+        <div class="spot-card-header"><h4>石林 · 百页剑门与六峰</h4><span class="spot-card-dist">石林园区 · 上午主场 · 约 2 小时</span></div>
+        <div class="spot-card-body"><p>从"百页剑门"进入——岩石成片状排列，"如剑戟齿牙，夹角锋利，高大雄伟"[B·南方+]；入剑门左拐右闪如入迷宫。草地四周是笔架山、马头山、剑锋山、狮子山、观音山、骆驼山六峰，形似六瓣莲花，所以又名"莲花垌"[A·景区官网]。以平地环游为主，山不高、可以登顶，山顶凉亭能远眺春湾镇。上世纪 80 年代以来有"20 多部"影视片在此取景[A]。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">主景点</span><span class="spot-tag kid">可攀爬探索</span><span class="spot-tag">影视取景地</span></div>
+        <div class="spot-hours"><b>提示：</b>石林与龙宫岩是两个独立入口、不互通（相距约 600 米～1 公里[C]），要开车或步行转场。把 09:30–12:30 精力最好的时段留给它。</div>
+      </div>
+
+      <div class="spot-card" id="spot-longgong">
+        <span class="rank-badge">贰</span>
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="../阳春春湾石林一日游/龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩钟乳石景观.jpg" alt="景区官网图：龙宫岩钟乳石与步道（春湾风景区官网；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩石幔.jpg" alt="图库示意：龙宫岩石幔（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩钟乳石林.jpg" alt="图库示意：龙宫岩钟乳石林（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="rank-hook">一千米长的洞，「游此洞如身临海底龙宫」</p>
+        <div class="spot-card-header"><h4>龙宫岩</h4><span class="spot-card-dist">龙宫岩园区 · 午后室内 · 约 1 小时</span></div>
+        <div class="spot-card-body"><p>洞长 1000 米，分迎宾廊、龙王殿、聚宝库、龙母阁四段——"石鼓"叮咚、"龙王水族"、"钟乳宝塔"、"金玉龙床"、"定海神针"，"游此洞如身临海底龙宫"，洞内清溪碧水长流[A·景区官网]。南方日报称龙宫岩断层遗迹（宫壁绣锦）是中国喀斯特地貌仅有的两处地质断层之一[B]。洞内步道全程约 1 公里，偏凉、地面湿滑，下雨天也不受影响。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">午后室内</span><span class="spot-tag kid">灯光奇石</span><span class="spot-tag warn">地面湿滑</span></div>
+        <div class="spot-hours"><b>提示：</b>洞内限流 50 人/次[A]，周末可能候队；遇突然停电原地站立，等工作人员带出；不触摸洞内供电线路和灯光[A]。</div>
+      </div>
+
+      <div class="spot-card" id="spot-lake">
+        <span class="rank-badge">叁</span>
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="../阳春春湾石林一日游/周边景点/春湾湖畔峰林倒影.jpg" alt="景区官网图：春湾湖畔峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="../阳春春湾石林一日游/周边景点/春湾湖畔峰林倒影.jpg" alt="景区官网图：春湾湖畔峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/周边景点/春湾湖畔游人与峰林.jpg" alt="景区官网图：春湾湖畔游人与峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/周边景点/湖畔孤峰倒影.jpg" alt="图库示意：湖畔孤峰倒影（去哪儿用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/周边景点/湖畔峰林.jpg" alt="图库示意：湖畔峰林（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="rank-hook">免费观景：「立于湖水中的一根石柱」</p>
+        <div class="spot-card-header"><h4>镇口湖畔：通天蜡烛湿地公园与溶洞书吧</h4><span class="spot-card-dist">春湾镇区 · 免费顺路点 · 30–60 分钟</span></div>
+        <div class="spot-card-body"><p>通天蜡烛是"立于湖水中的一根石柱"，高近 100 米、底宽 30 米[C·tcmap]。镇里把中山公园附近的五个湖串联成通天蜡烛湿地公园[B·中国城市报]，占地 250 亩，配套游船、3D 灯光夜景、山顶瞭望台[B·南方日报]。旁边的溶洞书吧由闲置岩洞改成，480 平方米，2025-05-01 开放，雨天日三四百人、晴天日四五百人[B]。溶洞客厅与湿地公园直接相连，步行可达[B]。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费观景</span><span class="spot-tag recommended">雨天可避</span><span class="spot-tag kid">湖畔散步</span></div>
+        <div class="spot-hours"><b>提示：</b>一日游时间只够远眺 15 分钟；夜景项目要天黑后，与"不赶夜路"冲突——留给加一晚的方案 C。游船与书吧的消费口径未核到。</div>
+      </div>
+
+      <div class="spot-card" id="spot-garden">
+        <span class="rank-badge">肆</span>
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="../阳春春湾石林一日游/春湾石林/玻璃栈道观景.jpg" alt="图库示意：玻璃栈道观景台俯瞰峰林（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="../阳春春湾石林一日游/春湾石林/玻璃栈道观景.jpg" alt="图库示意：玻璃栈道观景台俯瞰峰林（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石林峰林俯瞰.jpg" alt="景区官网图：石林与峰林俯瞰（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石林群峰与花田.jpg" alt="景区官网图：石林群峰与黄花花田（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石峰与薰衣草花田.jpg" alt="景区官网图：石峰与紫色花田（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/桃花与石峰.jpg" alt="景区官网图：桃花与石峰（花期景象；春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石林花海与春湾镇.jpg" alt="图库示意：石林与花海、远处的春湾镇（高德地图用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石林峰下花丛晨光.jpg" alt="图库示意：石峰下的花丛（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/石林红灯笼草坪.jpg" alt="图库示意：石林草坪与红灯笼（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="../阳春春湾石林一日游/春湾石林/景区道路与峰林.jpg" alt="图库示意：景区道路与峰林（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="rank-hook">悬在约 120 米高空的约 60 米玻璃——孩子想挑战，恐高慎上</p>
+        <div class="spot-card-header"><h4>玻璃栈道 · 漂流滑道 · 百花园</h4><span class="spot-card-dist">石林园区内 · 可选加项</span></div>
+        <div class="spot-card-body"><p>玻璃栈道在骆驼山上，玻璃段长约 60 米、距地约 120 米，另有约 340 米滑道与约 560 米钢木栈道，称"粤西第一条喀斯特地貌观光玻璃栈道"[A·景区官网]；2026 年 8 月的报道说景区已恢复运营玻璃栈道[B]。笔架山上有全长 650 米、落差 45 米的漂流滑道[A]（冬季是否开放未核到，不列入行程）。百花园约 200 多亩，桃花林 40 亩、三千多株，每年 3 月办桃花节[A]。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">孩子想挑战</span><span class="spot-tag warn">恐高慎上</span><span class="spot-tag">单项收费待核</span></div>
+        <div class="spot-hours"><b>提示：</b>玻璃栈道的单项票价、当日是否开放、有无年龄身高限制均<b>未核到</b>——现场确认再决定。本卡配图里的薰衣草与桃花是花期景象。</div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 一天怎么玩（方案 A 时刻条）===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      一天怎么玩（推荐方案 · 方案 A）
+    </h2>
+    <p class="section-desc">六个节点看完当天节奏——每个节点该干什么、为什么这么排，一句话说清。完整行程表、备选方案 B/C 与逐段时间线在下方「行程方案」区。</p>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">07:00</div><h4>西村出发</h4><p>赶在周六出城高峰前上高速，车上含一次服务区休整。</p></div>
+      <div class="fday-item"><div class="fday-t">09:35</div><h4>石林 · 百页剑门</h4><p>把精力最好的两小时给主景点：剑门 → 环山步道 → 登顶远眺。</p></div>
+      <div class="fday-item"><div class="fday-t">12:00</div><h4>镇上午餐</h4><p>春湾香芋是各家酒楼的抢手菜；多数店午市 14:00 收市。</p></div>
+      <div class="fday-item"><div class="fday-t">13:10</div><h4>龙宫岩进洞</h4><p>午后低电量期正该待在洞里：凉快、不晒、不怕雨。</p></div>
+      <div class="fday-item"><div class="fday-t">14:30</div><h4>准时返程</h4><p>这是止损线——守这条线，天黑前到家才有约 45 分钟余量。</p></div>
+      <div class="fday-item"><div class="fday-t">17:05</div><h4>到家</h4><p>畅顺档约 17:05、一般路况 17:30 前后，赶得上晚饭。</p></div>
+    </div>
+    <p class="fday-note">⏱ 为什么必须 14:30 走？12 月中日落约 17:50，单程车程约 2.5 小时——算式与逐日对照见<a class="in-doc-link" href="#route">下方「怎么去」折叠块 ↓</a>；备选方案 B（一日双点·踩日落线）与方案 C（加一晚·最从容）见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 吃什么（实物图墙）===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      吃什么与手信（实物图对照 · 点图放大）
+    </h2>
+    <p class="section-desc">春湾镇的特点是"食材本地、做法家常"：<b>香芋</b>与<b>春砂仁</b>是两张名片。图注里的"镇"是各道菜的出身地——它们是各镇的招牌菜，春湾镇上的家常菜馆不一定每样都有，点菜时问一句。</p>
+    <div class="media-block dish-wall">
+      <div class="media-cover"><img src="../阳春春湾石林一日游/吃什么与手信/春湾香芋-芋农展示刚挖出的香芋.jpg" alt="政府官网图：芋农在芋田里展示刚挖出的春湾香芋（阳春市人民政府门户网站 2023-09-21 报道配图；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery dish-grid">
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/春湾香芋-芋农展示刚挖出的香芋.jpg" alt="政府官网图：芋农在芋田里展示刚挖出的春湾香芋（阳春市人民政府门户网站 2023-09-21 报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春湾香芋</b>春湾镇 · 头号名片</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/凌霄猪手-蘸辣酱.jpg" alt="网页配图示意：凌霄猪手与辣酱（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>凌霄猪手</b>春湾镇 · 蘸辣酱</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/风姜鸡.jpg" alt="网页配图示意：风姜鸡（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>风姜鸡（月婆鸡）</b>合水镇最出名</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/春砂仁鲫鱼汤.jpg" alt="网页配图示意：春砂仁鲫鱼汤（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春砂仁鲫鱼汤</b>潭水镇 · 春砂仁入馔</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/清蒸氹仔鱼.jpg" alt="网页配图示意：清蒸氹仔鱼（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>清蒸氹仔鱼</b>圭岗镇</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/岗美腊鸭-晾晒.jpg" alt="网页配图示意：晾晒中的岗美腊鸭（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>岗美腊鸭</b>岗美镇 · 秋冬晾晒</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/三甲切粉-扎装成品.jpg" alt="网页配图示意：扎装成捆的三甲切粉（新浪号文章《阳春三甲切粉，你吃过吗？》2021 年配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>三甲切粉</b>扎装成品 · 可做手信</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/三甲切粉-鲜粉.jpg" alt="网页配图示意：三甲切粉的鲜粉（新浪号文章《阳春三甲切粉，你吃过吗？》2021 年配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>三甲切粉</b>鲜粉</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/叶贴.jpg" alt="网页配图示意：叶贴（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>叶贴</b>河口镇 · 叶贴着米粿蒸</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/钵仔玛.jpg" alt="网页配图示意：淋了蒜油酱油、撒花生碎的钵仔玛（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>钵仔玛</b>松柏镇 · 咸口</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/马水桔-挂枝.jpg" alt="网页配图示意：挂枝的马水桔（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>马水桔</b>马水镇 · 广东四大名桔之一</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/吃什么与手信/阳江猪肠碌.jpg" alt="网页配图示意：切段装盘的阳江猪肠碌（360 百科词条图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>猪肠碌</b>阳江一带的街头小吃</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/阳春风物/春砂仁植株果实.jpg" alt="公开报道存档示意：春砂仁植株与果实（南方财经网；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春砂仁</b>植株与果实</figcaption></figure>
+        <figure><img src="../阳春春湾石林一日游/阳春风物/春砂仁干果.jpg" alt="图库示意：春砂仁干果（一亩田图库；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春砂仁干果</b>手信主打</figcaption></figure>
+      </div>
+    </div>
+    <p class="rest-note">镇上午餐去哪家？<a class="in-doc-link" href="#dining">带实拍图的 9 家候选与一览表在下方攻略区 ↓</a>——12 月初去正对<b>十月桔</b>（农历十月下旬成熟[A·阳春市政府]）；手信买春砂仁、马水桔、岗美腊鸭、三甲切粉，购买点清单同在攻略区。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡）===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+      讲给孩子听（出发前 4 个小故事）
+    </h2>
+    <p class="section-desc">出发前把这四个故事讲给哥和弟——到了春湾，石头就不只是石头。每个故事都有现场小任务。</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">⛰</div><h4>石头森林是怎么"长"出来的？</h4><p>三亿多年前这里是温暖的浅海；雨水溶了二氧化碳，花几千万年把石头"刻"成森林。<br>现场任务：数一数"六瓣莲花"各是哪座山。</p><a href="#culture-karst">完整故事与实验 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🕯</div><h4>洞里"滴"出来的石头</h4><p>龙宫岩里藏着石鼓、钟乳宝塔、金玉龙床、定海神针——像不像由你说了算。<br>现场任务：进洞玩"找形状"，看谁先找齐。</p><a href="#culture-cave">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🎬</div><h4>石头城里的武侠片场</h4><p>上世纪 80 年代以来有 20 多部影视片在这里取景——石峰像剑戟、像军阵，是天然的布景。<br>现场任务：拍一张"群演剧照"。</p><a href="#culture-film">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🌿</div><h4>写在地名里的药香</h4><p>春砂仁是"四大南药"之一，"北洋参南砂仁"；阳春全市种了 9.51 万亩。<br>现场任务：点菜时找一道砂仁菜，先闻一闻。</p><a href="#culture-sharen">完整故事 ↓</a></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 带什么（轻量条）===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      出发带什么（一分钟点完）
+    </h2>
+    <div class="fbring">
+      <span>🧥 <b>薄外套</b>——早晚凉、洞内偏凉</span>
+      <span>👟 <b>防滑鞋</b>——龙宫岩地面湿滑</span>
+      <span>☂️ <b>折叠伞或轻便雨衣</b>——小雨不影响溶洞</span>
+      <span>🍞 <b>干粮与水</b>——镇上午市收得早</span>
+      <span>🔋 <b>充电宝 · 少量现金 · 垃圾袋</b></span>
+    </div>
+    <p class="fday-note">完整的装备清单与 8 条风险提示在<a class="in-doc-link" href="#tips">下方「贴士与风险」折叠块 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 决策分界（紧凑条）===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——方案对比、时间闭合、费用、止损线、核对清单一样不少，细节默认折叠收纳，按需展开。结论与数据以<a class="in-doc-link" href="../阳春春湾石林一日游/index.html">原站</a>为准。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（原站速览 8 卡）===== -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc">这页回答一个问题：<b>周六从广州荔湾西村出发、一天往返春湾石林，到底成不成、怎么走、周边还能顺什么。</b>同行口径 4 口（2 夫妇＋哥·中学生、弟·小学生），全家首次到访；核实日期 <b>2026-12-10</b>。票价、开放时间、路况都是动态信息，一律以出行当日官方公告与导航为准。文中来源分级：<b>[A]</b> 官方／政府／景区官网　<b>[B]</b> 主流媒体　<b>[C]</b> OTA·攻略·聚合站。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🧭 一句话结论：有条件成行</h4><p>单程约 185 公里、畅顺约 2 小时 20 分（路线规划估算，不含实时路况）。<b>07:00 出发 → 09:35 到 → 石林＋镇上午餐＋龙宫岩 → 14:30 准时返程 → 约 17:05 到家</b>（一般路况 17:30 前后）。四个条件与止损线见<a class="in-doc-link" href="#route">交通与可行性 ↓</a>。</p></div>
+      <div class="info-card"><h4>⛰ 春湾景区是什么</h4><p>国家 4A 级旅游景区（2021 年评定）、省级旅游度假区、阳春国家地质公园的春湾园区[A]。一片"如刀似剑"的石灰岩石林（百页剑门＋六峰）＋一条千米的彩色溶洞（龙宫岩）——两片园区两个入口、不互通，相距约 600 米～1 公里[C]。详见<a class="in-doc-link" href="#spots">必玩 TOP 4 ↑</a>。</p></div>
+      <div class="info-card"><h4>🎫 门票与时间</h4><p>约 <b>¥40/人</b>（去哪儿、tcmap、2024 年南方+ 国庆攻略原价三源一致）；开放 <b>8:00–17:00</b>（17:00 停止进入）[C·去哪儿]，另有 8:00–17:30 口径[C·tcmap]；学生／儿童优惠<b>未核到</b>。出发前核对清单见<a class="in-doc-link" href="#hours">票务时间 ↓</a>。</p></div>
+      <div class="info-card"><h4>💰 费用量级（4 口，估算）</h4><p>A 一日纯玩约 <b>¥600–1,000</b>｜B 一日双点约 ¥800–1,300｜C 加一晚约 ¥1,400–2,000（门票＋油费过路费＋餐饮）。明细见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p></div>
+      <div class="info-card"><h4>🗺 周边怎么取舍</h4><p><b>同日只建议玩春湾一个模块</b>；镇区的免费点（通天蜡烛湿地公园·溶洞书吧、中山公园、那星村）时间富余可顺路；凌霄岩、玉溪三洞需另半天；崆峒岩、温泉、马兰、八甲不适合同日。逐点档案见<a class="in-doc-link" href="#nearby">周边景点 ↓</a>。</p></div>
+      <div class="info-card"><h4>⚖️ 实话：车比玩多</h4><p>往返车上约 5–5.5 小时，游览约 3.5 小时。能接受这个比例，一天往返成立；想玩得从容，就加一晚（方案 C）——这是本次要裁定的核心取舍，本页不粉饰。</p></div>
+      <div class="info-card"><h4>📅 什么时间去</h4><p>11 月–次年 2 月的晴天最舒服，但日落早（17:50–18:25），必须 14:30 前返程；3 月桃花节观感最好但人多；5–9 月炎热多雨。分季建议见<a class="in-doc-link" href="#weather">天气窗口 ↓</a>。</p></div>
+      <div class="info-card"><h4>🚫 否决条件</h4><p>①大雨、大雾、寒潮预警日；②导航预估单程超过 3 小时、又无法 06:30 前出发；③当天做不到 14:30 准时返程——满足任一条就改期，或改方案 C。</p></div>
+    </div>
+
+    <div class="day-label">三个方案怎么选（点开看完整行程表与时间线 ↓）</div>
+    <div class="cmp-grid">
+      <div class="cmp-card recommended">
+        <span class="cmp-flag">推荐</span>
+        <h4>方案 A · 春湾一地玩透</h4>
+        <div class="cmp-line">出发／返程：<b>07:00</b> → <b>14:30</b> 返程</div>
+        <div class="cmp-line">到家：约 <b>17:05</b>（天黑前余量约 45 分钟）</div>
+        <div class="cmp-line">费用：约 <b>¥600–1,000</b>（4 口估算）</div>
+        <div class="cmp-line">一句话：唯一满足"周六一天"且不赶夜路的形态</div>
+        <a href="#plans">看完整行程表与时间线 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 B · 一日双点＋凌霄岩</h4>
+        <div class="cmp-line">出发／返程：<b>06:30</b> → <b>15:25</b> 返程</div>
+        <div class="cmp-line">到家：约 <b>18:00–18:30</b>（恰在日落时刻、没有余量）</div>
+        <div class="cmp-line">费用：约 <b>¥800–1,300</b></div>
+        <div class="cmp-line">一句话：含金量高但 12 月踩着"不赶夜路"的线</div>
+        <a href="#plans">看完整行程表与时间线 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 C · 加一晚（最从容）</h4>
+        <div class="cmp-line">出发／返程：周六 <b>08:30</b> → 周日 <b>13:00</b> 返程</div>
+        <div class="cmp-line">到家：周日约 <b>15:35</b>（避开返城高峰）</div>
+        <div class="cmp-line">费用：约 <b>¥1,400–2,000</b>（含住宿一晚）</div>
+        <div class="cmp-line">一句话：车程减半，夜景、书吧、那星村都排得进</div>
+        <a href="#plans">看完整行程表与时间线 ↓</a>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 行程方案（原站平移 · 组织者核心工作区）===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（三选一 · 4 口口径）
+    </h2>
+    <p class="section-desc">三个方案的取舍维度：<b>车程占比、返程时刻、能看几个点、费用</b>。点选切换、地址栏可深链分享（#planA / #planB / #planC）；缺省展示推荐的方案 A。费用为估算，票价以现场为准。</p>
+
+    <div class="plan-selector">
+      <button class="plan-btn active" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · 春湾一地玩透（推荐）</span>
+        <span class="plan-desc">周六一日往返——07:00 出发、14:30 准时返程，只玩石林＋龙宫岩一个模块</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planB')">
+        <span class="plan-name">方案 B · 一日双点·春湾＋凌霄岩</span>
+        <span class="plan-desc">紧——11 月–1 月初到家恰在日落时刻、没有余量；只在日落晚于 18:30 的季节（约 3 月–9 月）才留有余量</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planC')">
+        <span class="plan-name">方案 C · 加一晚（最从容）</span>
+        <span class="plan-desc">周六出发住春湾镇、周日下午回——湿地公园夜景、那星村、凌霄岩都排得进</span>
+      </button>
+    </div>
+
+    <!-- 方案 A（推荐） -->
+    <div class="plan-content active" id="planA">
+      <div class="plan-summary">
+        <div class="day-label">方案 A · 荔湾西村 ⇄ 春湾 当天往返（07:00 出发 / 14:30 返程）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:00</td><td>09:35</td><td>荔湾西村出发 → 车程（含服务区休整 15 分钟；一般路况 10:00 前后到）</td><td>2.6h</td></tr>
+              <tr><td>09:35</td><td>11:45</td><td>石林：百页剑门 → 环山步道 → 登顶 → 玻璃栈道（如开放）（核心时段放主景点）</td><td>2.2h</td></tr>
+              <tr><td>11:45</td><td>12:00</td><td>驱车进春湾镇区（约 2 公里）</td><td>0.25h</td></tr>
+              <tr><td>12:00</td><td>13:00</td><td>午餐（镇上候选餐馆；贴近"12:30 左右午餐"的习惯）</td><td>1h</td></tr>
+              <tr><td>13:00</td><td>13:10</td><td>驱车至龙宫岩（两入口不互通，需转场）</td><td>0.2h</td></tr>
+              <tr><td>13:10</td><td>14:10</td><td>龙宫岩（午后低电量期排洞内步行；含限流候队）</td><td>1h</td></tr>
+              <tr><td>14:10</td><td>14:30</td><td>上车、补水买手信（时间富余可在通天蜡烛湿地公园远眺 15 分钟）</td><td>0.3h</td></tr>
+              <tr><td><b>14:30</b></td><td>17:05–17:30</td><td><b>返程到家（14:30 为止损线）</b>（守这条线，12 月天黑前到家的余量约 45 分钟）</td><td>2.6–3h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>费用（4 口，估算）</th><th>金额</th><th>假设</th></tr></thead>
+            <tbody>
+              <tr><td>门票</td><td>¥80–160</td><td>成人 40 元 × 2；学生／儿童优惠未核到，上限按 4 人全价</td></tr>
+              <tr><td>玻璃栈道（可选）</td><td>¥0–112</td><td>单项价未核到，按网传 28 元 × 4 人封顶</td></tr>
+              <tr><td>油费</td><td>¥220–250</td><td>往返约 370–420 公里 × 约 8 升/100 公里 × 约 7.5 元/升</td></tr>
+              <tr><td>过路费</td><td>¥170–220</td><td>约 ¥85–110 × 2</td></tr>
+              <tr><td>午餐</td><td>¥120–200</td><td>镇上本地菜馆（候选店人均 ¥20–64，见吃什么与手信）</td></tr>
+              <tr><td><b>合计</b></td><td><b>约 ¥600–1,000</b></td><td>车上约 5–5.5 小时，游览约 3 小时 10 分</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 A · 一个模块玩透 · 不赶夜路</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">07:00</div>
+          <div class="timeline-content">
+            <h4>荔湾西村出发——赶在出城高峰前上高速</h4>
+            <p>与家里习惯的 07:00–07:30 出发对齐；路线规划畅顺约 2 小时 20 分，含服务区休整 15 分钟按 2 小时 35 分排表，09:35 前后到景区。逐段路线与止损线见<a class="in-doc-link" href="#route">交通与可行性 ↓</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag drive">早于 08:30–10:00 出城高峰</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">09:35–11:45</div>
+          <div class="timeline-content">
+            <h4>石林：百页剑门 → 环山步道 → 登顶 → 玻璃栈道（如开放）</h4>
+            <p>把一天里精力最好的两个小时留给主景点。先从百页剑门进，沿草地看六峰；再登顶到凉亭远眺春湾镇；玻璃栈道视当日开放情况与排队长度决定上不上。逐段耗时见上方行程表（时间闭合）。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">石峰</span><span class="timeline-tag kid">孩子探索</span><span class="timeline-tag warn">玻璃栈道看排队</span></div>
+            <div class="media-cover"><img src="../阳春春湾石林一日游/春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/春湾石林/我在春湾石林等你路牌.jpg" alt="图库示意：“我在春湾石林等你”路牌与石峰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">12:00–13:00</div>
+          <div class="timeline-content">
+            <h4>镇上午餐：候选餐馆任选一家</h4>
+            <p>驱车约 2 公里进镇（估算）。候选见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>：离景区最近的石林山庄美食城、门面最清楚的汉记和食庄、招牌风姜鸡的津涞苑等 9 家带实拍图。春湾香芋是各家酒楼的抢手菜——香芋扣、香芋叉烧鸡、香芋蛋酥[A·景区官网]，是否当季以店内核实为准；多数店午市 14:00 收市，别去晚。车上备一顿干粮保底。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag drive">车程 20 分钟</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">13:10–14:10</div>
+          <div class="timeline-content">
+            <h4>龙宫岩：午后进洞，不怕雨不怕晒</h4>
+            <p>洞内步道约 1 公里，凉快、不晒——正好是午后低电量期该待的地方。限流 50 人/次，周末可能要候一轮。14:10 出洞直接上车，<b>14:30 准时发车</b>。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">溶洞</span><span class="timeline-tag kid">灯光奇石</span><span class="timeline-tag free">室内</span></div>
+            <div class="media-cover"><img src="../阳春春湾石林一日游/龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩石幔.jpg" alt="图库示意：龙宫岩石幔（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">14:30–17:05</div>
+          <div class="timeline-content">
+            <h4>返程：守 14:30 这条线</h4>
+            <p>服务区休整 15 分钟，不抢时间。畅顺档 17:05 前后到家，一般路况 17:30 前后，都能从容吃晚饭。<b>顺序备选</b>：想多留返程余量，可把龙宫岩换到午餐前（石林 → 龙宫岩 → 12:50 午餐 → 13:45 返程 → 约 16:20 到家），代价是午餐推迟约 20 分钟。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag warn">路况变差时止损线 14:15</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 A 小结</div>
+        <ul><li><b>为何推荐</b>：唯一满足"周六一天"且不赶夜路的形态；核心时段、午餐时点、午后室内安排全部对上家里的习惯；费用最低。</li><li><b>为何不选</b>：车程占比高；景区"不大不小"，专程 2 个多小时来，期待要放稳——长处是"石林＋溶洞＋田园"的组合观感，不是单点的震撼。</li><li><b>适用条件</b>：接受 07:00 出发与 14:30 准时返程；只玩一个模块；晴天或小雨。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 B -->
+    <div class="plan-content" id="planB">
+      <div class="plan-summary">
+        <div class="day-label">方案 B · 石林＋龙宫岩＋凌霄岩 当天三点（06:30 出发 / 15:25 返程）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+        <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+        <tbody>
+          <tr><td>06:30</td><td>09:00</td><td>荔湾西村出发 → 车程（比方案 A 再早 30 分钟；含休整）</td><td>2.5h</td></tr>
+          <tr><td>09:00</td><td>10:45</td><td>石林（105 分钟，不排玻璃栈道——压到刚够看完）</td><td>1.75h</td></tr>
+          <tr><td>10:45</td><td>12:00</td><td>移步并游龙宫岩（洞内约 55 分钟）</td><td>1.25h</td></tr>
+          <tr><td>12:00</td><td>12:40</td><td>镇上午餐（快餐）</td><td>0.7h</td></tr>
+          <tr><td>12:40</td><td>13:20</td><td>车赴凌霄岩（约 30–40 分钟，估算）</td><td>0.7h</td></tr>
+          <tr><td>13:20</td><td>15:20</td><td>凌霄岩（"南国第一洞府"，洞内乘船）</td><td>2h</td></tr>
+          <tr><td><b>15:25</b></td><td>18:00–18:30</td><td><b>返程到家</b>（12 月中日落 17:50–18:00——到家恰在日落时刻、没有余量）</td><td>2.6–3h</td></tr>
+        </tbody>
+      </table>
+        </div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>在方案 A 之上增加</th><th>金额</th><th>假设</th></tr></thead>
+            <tbody>
+              <tr><td>凌霄岩门票</td><td>¥180–220</td><td>45–55 元 × 最多 4 人（学生／儿童优惠未核到）</td></tr>
+              <tr><td>多出的油费</td><td>¥35–40</td><td>春湾⇄凌霄岩多约 50–60 公里（估算）</td></tr>
+              <tr><td><b>合计</b></td><td><b>约 ¥800–1,300</b></td><td>车上约 6–6.5 小时，游览约 4 小时 40 分</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 B · 一天看两处溶洞 · 踩着"不赶夜路"的线</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">06:30</div>
+          <div class="timeline-content">
+            <h4>荔湾西村出发——比方案 A 再早 30 分钟</h4>
+            <p>三点一线的行程没有缓冲，出发时刻是硬约束；先把出城高峰甩在身后，后面每一段才有余地。车程约 2.5 小时（含休整），09:00 前后到景区。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag warn">时刻无缓冲</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">09:00–10:45</div>
+          <div class="timeline-content">
+            <h4>石林·快节奏版：百页剑门 → 环山步道（不排玻璃栈道）</h4>
+            <p>105 分钟只走环山步道与剑门一线，玻璃栈道留到方案 C 的"开园即入"再排。核心看点与游法见<a class="in-doc-link" href="#spots">必玩 TOP 4 ↑</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">石峰</span><span class="timeline-tag warn">105 分钟压表</span></div>
+            <div class="media-cover"><img src="../阳春春湾石林一日游/春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/春湾石林/我在春湾石林等你路牌.jpg" alt="图库示意：“我在春湾石林等你”路牌与石峰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">10:45–12:00</div>
+          <div class="timeline-content">
+            <h4>移步并游龙宫岩（洞内约 55 分钟）</h4>
+            <p>两入口相距约 600 米～1 公里[C]，开车转场几分钟。洞内步道约 1 公里，限流 50 人/次——本方案候队没有余量，排上就直接往后压。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">溶洞</span><span class="timeline-tag warn">限流候队无余量</span></div>
+            <div class="media-cover"><img src="../阳春春湾石林一日游/龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩石幔.jpg" alt="图库示意：龙宫岩石幔（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">12:00–12:40</div>
+          <div class="timeline-content">
+            <h4>镇上午餐（快餐）</h4>
+            <p>40 分钟快餐——煲仔饭、布拉粉这类小吃店人均 ¥10–43[C·百度地图]，候选见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>。这一顿不慢慢吃，把时间留给凌霄岩。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">快餐 40 分钟</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">12:40–13:20</div>
+          <div class="timeline-content">
+            <h4>车赴凌霄岩（河朗镇）</h4>
+            <p>约 25–30 公里、车程约 30–40 分钟（估算——"凌霄岩距春湾站 28 公里"仅见检索摘要，未核到原文）。一路乡道与县道为主，导航实测为准。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程 30–40 分钟</span><span class="timeline-tag warn">里程为估算</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">13:20–15:20</div>
+          <div class="timeline-content">
+            <h4>凌霄岩："南国第一洞府"</h4>
+            <p>洞内高度 120 米、上下三层，可游览面积 3 万多平方米，400 多米岩底河可坐船[B·南方+]——与精巧的龙宫岩是两种尺度。门票口径两说并列（45 元[B]／55 元[C]），以当日公示为准；逐点档案见<a class="in-doc-link" href="#nearby">周边景点 ↓</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">洞高 120 米</span><span class="timeline-tag kid">洞内乘船</span><span class="timeline-tag warn">门票两说并列</span></div>
+            <div class="media-cover"><img src="../阳春春湾石林一日游/周边景点/凌霄岩洞厅.jpg" alt="图库示意：凌霄岩洞厅与栈道（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩洞厅.jpg" alt="图库示意：凌霄岩洞厅与栈道（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩洞口石阶.jpg" alt="图库示意：凌霄岩洞口石阶（新出行图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩岩底茶座.jpg" alt="图库示意：凌霄岩岩底茶座（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩洞内望外景.jpg" alt="图库示意：凌霄岩洞内望洞外石峰（Tripadvisor 图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩彩灯钟乳.jpg" alt="图库示意：凌霄岩彩灯钟乳石（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">15:25–18:00</div>
+          <div class="timeline-content">
+            <h4>返程：到家恰在日落时刻、没有余量</h4>
+            <p>12 月中–1 月初日落 17:50–18:00，到家 18:00–18:30 与日落重合——路况稍差就落进暮光时段。这是方案 B 被标"紧"的原因，也是"加一晚时最稳"结论的出处。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag warn">踩"不赶夜路"的线</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 B 小结</div>
+        <ul><li><b>为何选</b>：一天看两处风格不同的溶洞——龙宫岩精巧、凌霄岩宏大，"含金量"最高。</li><li><b>为何不选</b>：12 月中–1 月初日落 17:50–18:00，到家时刻与日落重合、没有余量，路况稍差就落进暮光时段——踩着"不赶夜路"的线；每个点都被压到刚够看完，违背"悠闲深度"。<b>同日双点在本家的习惯下始终踩线，加一晚时最稳。</b></li><li><b>适用条件</b>：日落晚于 18:30 的季节（约 3 月–9 月），或明确接受擦黑到家。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 C -->
+    <div class="plan-content" id="planC">
+      <div class="plan-summary">
+        <div class="day-label">DAY 1 · 周六（方案 C · 到镇半日＋镇区免费点）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+        <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+        <tbody>
+          <tr><td>08:30</td><td>约 11:05</td><td>荔湾西村出发 → 到春湾镇、酒店寄存行李（畅顺档；多出的时间留作路况余量，先不办入住）</td><td>2.6h</td></tr>
+          <tr><td>12:00</td><td>13:00</td><td>午餐</td><td>1h</td></tr>
+          <tr><td>13:15</td><td>14:15</td><td>龙宫岩（午后进洞，不怕雨晒）</td><td>1h</td></tr>
+          <tr><td>14:30</td><td>15:15</td><td>入住、休整（孩子小睡一会儿）</td><td>0.75h</td></tr>
+          <tr><td>15:30</td><td>17:00</td><td>那星村（稻田咖啡屋、田间栈道）＋那乌古桥（免费；田园与古桥）</td><td>1.5h</td></tr>
+          <tr><td>17:15</td><td>18:00</td><td>中山公园·通天蜡烛湿地公园散步（湖畔峰林）</td><td>0.75h</td></tr>
+          <tr><td>18:00</td><td>19:15</td><td>晚餐</td><td>1.25h</td></tr>
+          <tr><td>19:30</td><td>20:30</td><td>溶洞书吧／湿地公园夜景（夜间项目的时刻与票价<b>未核到</b>，现场确认）</td><td>1h</td></tr>
+        </tbody>
+      </table>
+        </div>
+        <div class="day-label">DAY 2 · 周日（方案 C · 开园即入石林）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:15</td><td>08:00</td><td>早餐、退房</td><td>0.75h</td></tr>
+              <tr><td>08:00</td><td>10:30</td><td>石林·开园即入（含登顶与玻璃栈道；人最少、光最柔）</td><td>2.5h</td></tr>
+              <tr><td>10:40</td><td>11:20</td><td>溶洞书吧或高村古树林栈道（二选一）</td><td>0.7h</td></tr>
+              <tr><td>11:45</td><td>12:45</td><td>午餐</td><td>1h</td></tr>
+              <tr><td><b>13:00</b></td><td>约 15:35</td><td><b>返程到家</b>（避开周日 17:00–20:00 返城高峰；比平时还早，周日晚从容）</td><td>2.6h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>费用（4 口，估算）</th><th>金额</th><th>假设</th></tr></thead>
+            <tbody>
+              <tr><td>油费、过路费、门票、两顿正餐</td><td>约 ¥700–1,100</td><td>同方案 A 口径</td></tr>
+              <tr><td>住宿</td><td>¥300–500</td><td>2 间 × 1 晚 × 约 ¥150–250（检索摘要，未核到原始页面）</td></tr>
+              <tr><td>晚餐＋早餐</td><td>¥210–350</td><td>晚餐 ¥150–250、早餐 ¥60–100</td></tr>
+              <tr><td>加项门票（可选）</td><td>¥0–220</td><td>周日上午若把石林换成凌霄岩</td></tr>
+              <tr><td><b>合计</b></td><td><b>约 ¥1,400–2,000</b></td><td>每天车程约 2.5 小时</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六 · 到镇半日＋镇区免费点</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">08:30</div>
+          <div class="timeline-content">
+            <h4>荔湾西村出发——不赶早，吃完早饭再走</h4>
+            <p>加一晚的形态不需要抢时间：08:30 出发避开出城高峰，路线规划畅顺约 2 小时 20 分（含休整按 2 小时 35 分），约 11:05 到春湾镇——多出的时间正好留作周六上午的路况余量。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag free">不赶早</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">约 11:05</div>
+          <div class="timeline-content">
+            <h4>到春湾镇·酒店寄存行李</h4>
+            <p>先不办入住，行李放车上或寄存前台。镇区到景区约 2 公里，酒店选型与官网列出的镇上酒店见本方案小结。</p>
+            <div class="timeline-tags"><span class="timeline-tag hotel">行李寄存</span><span class="timeline-tag drive">镇区约 2 公里</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">12:00–13:00</div>
+          <div class="timeline-content">
+            <h4>午餐：候选餐馆从容选一家</h4>
+            <p>不赶返程的一餐。9 家带实拍图的候选（石林山庄美食城、汉记和食庄、津涞苑等）见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>；多数店午市 14:00 收市，到店别晚于 13:00。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag free">时间从容</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">13:15–14:15</div>
+          <div class="timeline-content">
+            <h4>龙宫岩：午后进洞，不怕雨晒</h4>
+            <p>洞内步道约 1 公里、限流 50 人/次——加一晚的形态候队也不慌，晚一轮就多歇一刻。洞内偏凉，冬天备薄外套。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">溶洞</span><span class="timeline-tag free">室内</span></div>
+            <div class="media-cover"><img src="../阳春春湾石林一日游/龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/龙宫岩/龙宫岩石幔.jpg" alt="图库示意：龙宫岩石幔（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">14:30–15:15</div>
+          <div class="timeline-content">
+            <h4>入住、休整</h4>
+            <p>孩子小睡一会儿、大人整理装备——这是加一晚换来的最大福利：午后低电量期（13:00–15:00）完全不用赶路。</p>
+            <div class="timeline-tags"><span class="timeline-tag hotel">入住休整</span><span class="timeline-tag kid">孩子小睡</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">15:30–17:00</div>
+          <div class="timeline-content">
+            <h4>那星村（稻田咖啡屋·田间栈道）＋那乌古桥</h4>
+            <p>连片稻田搭配喀斯特峰林远景，稻田咖啡屋、田间观光栈道、手绘景观墙都已建好，田园集市常态化开市[B·南方日报]；那乌古桥清道光二十五年（1845 年）建、三孔四墩，是阳春保存较完好的古桥之一[A·阳春市政府]。免费、出片，全程平地。</p>
+            <div class="timeline-tags"><span class="timeline-tag free">免费</span><span class="timeline-tag kid">田园</span><span class="timeline-tag view">1845 年古桥</span></div>
+            <div class="media-cover"><img src="../阳春春湾石林一日游/周边景点/春北十里画廊路牌.jpg" alt="公开报道存档示意：“春北十里画廊”路牌（南方+报道存档；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/周边景点/春北十里画廊路牌.jpg" alt="公开报道存档示意：“春北十里画廊”路牌（南方+报道存档；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">17:15–18:00</div>
+          <div class="timeline-content">
+            <h4>中山公园·通天蜡烛湿地公园散步</h4>
+            <p>通天蜡烛是"立于湖水中的一根石柱"，高近 100 米[C·tcmap]；湿地公园占地 250 亩、配套游船与山顶瞭望台[B·南方日报]——傍晚湖畔峰林的光线最好。免费观景，游船与灯光夜景的时刻票价未核到，现场确认。</p>
+            <div class="timeline-tags"><span class="timeline-tag free">免费</span><span class="timeline-tag view">湖畔峰林</span></div>
+            <div class="media-cover"><img src="../阳春春湾石林一日游/周边景点/春湾湖畔峰林倒影.jpg" alt="景区官网图：春湾湖畔峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/周边景点/春湾湖畔峰林倒影.jpg" alt="景区官网图：春湾湖畔峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/春湾湖畔游人与峰林.jpg" alt="景区官网图：春湾湖畔游人与峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/湖畔孤峰倒影.jpg" alt="图库示意：湖畔孤峰倒影（去哪儿用户图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/湖畔峰林.jpg" alt="图库示意：湖畔峰林（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">18:00–19:15</div>
+          <div class="timeline-content">
+            <h4>晚餐</h4>
+            <p>镇上晚市比午市热闹：莲香美食城、响美食海鲜大排档这些只做晚市的店（16:30 后开门）这会儿才登场，候选一览见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">晚市候选</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">19:30–20:30</div>
+          <div class="timeline-content">
+            <h4>溶洞书吧／湿地公园夜景</h4>
+            <p>溶洞书吧由闲置岩洞改成、480 平方米、2025-05-01 开放，与湿地公园直接相连[B]——夜里是镇上最有辨识度的去处。夜间项目的时刻与票价<b>未核到</b>，现场确认。</p>
+            <div class="timeline-tags"><span class="timeline-tag free">书吧</span><span class="timeline-tag warn">夜场信息未核到</span></div>
+          </div>
+        </div>
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 2 · 周日 · 开园即入石林</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">08:00–10:30</div>
+          <div class="timeline-content">
+            <h4>石林·开园即入版（含登顶与玻璃栈道）</h4>
+            <p>景区 8:00 开门就进——人最少、光最柔，把"开园即入"的习惯彻底对齐；2.5 小时够走完百页剑门、环山步道、登顶凉亭，再视排队决定玻璃栈道。这是加一晚才买得到的时间段。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">开园即入</span><span class="timeline-tag kid">人最少</span></div>
+            <div class="media-cover"><img src="../阳春春湾石林一日游/春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/春湾石林/山顶凉亭远眺春湾.jpg" alt="景区官网图：山顶凉亭远眺春湾峰林（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/春湾石林/石林群峰远眺.jpg" alt="景区官网图：石林群峰与远处的春湾镇（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">10:40–11:20</div>
+          <div class="timeline-content">
+            <h4>溶洞书吧或高村古树林栈道（二选一）</h4>
+            <p>书吧雨天最稳；高村是明代古村（始建于 1483 年），有 130 亩连片古树林与南粤古驿道[B·南方+]，距镇区约 7.5 公里（检索摘要，未核到原文）。周日上午若把石林换成凌霄岩，就别再加这一段。</p>
+            <div class="timeline-tags"><span class="timeline-tag free">二选一</span><span class="timeline-tag kid">古树林</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">11:45–12:45</div>
+          <div class="timeline-content">
+            <h4>午餐</h4>
+            <p>离镇前再吃一顿本地菜——春湾香芋系列值得专门留一次（是否当季以店内核实为准）。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">午餐</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">13:00–15:35</div>
+          <div class="timeline-content">
+            <h4>返程：避开周日返城高峰</h4>
+            <p>13:00 发车比平时还早，约 15:35 到家——周日晚从容。路线同方案 A：主用北线，导航预存备选南线。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag free">周日晚从容</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 C 小结</div>
+        <ul><li><b>为何选</b>：每天车程减半；夜景、书吧、那星村这些"免费又出片"的点都排得进；周日 13:00 返程比平时还早。</li><li><b>为何不选</b>：多一晚住宿费与一晚镇上时间（镇内夜间配套有限）；而且超出"周六一天"的原始要求——属待裁定项。</li><li><b>住宿</b>：景区官网列有枫林大酒店（步行至龙宫岩约 8 分钟）、阳江花园假日宾馆、阳江春湾观光酒店[A]；实时房价以预订平台为准。</li></ul>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 攻略层折叠块（原站内容平移收纳；包装器 position:static——.section 默认的 relative 会让子折叠块 offsetTop 相对包装器计算，破坏导航高亮的文档绝对坐标假设）===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下八块是完整攻略，默认折叠收纳——展开即原站口径全文（图片引用改写为复用原站资产）。</p>
+
+  <details class="fold" id="route">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="fd-t">怎么去（交通与一日可行性）</span>
+      <span class="fd-hint">路线 · 习惯对照 · 最晚返程算式 · 止损线</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">西村到春湾已是高速为主：从增槎路上广州环城高速、转广佛高速后一路高速到春湾。高恩高速 2019 年、中阳高速开平至阳春段 2020 年底、春湾收费站 2021 年 5 月相继通车[B]——春湾到珠三角的路程因此缩短约一小时[B]。<b>里程与时长取自路线规划（2026-12-10，不含实时路况）、过路费为推算</b>，出发前以导航实测为准。</p>
+      <div class="info-grid">
+        <div class="info-card"><h4>🛣 主用路线（北线·最短）</h4><p>荔湾西村 → 增槎路 → 广州环城高速 → 广佛高速 → 广台高速（原广明高速）→ 深岑高速（江罗高速）→ 汕湛高速 → <b>春湾北收费站</b> → 景区。路线规划约 <b>185 公里、畅顺约 2 小时 20 分</b>[C·OSRM]。春湾北收费站在百度地图可查（"汕湛高速出口／入口"，地址：阳春市汕湛高速）[C·百度地图]，地图上距景区直线约 4.3 公里；<b>该互通的官方通车稿未核到</b>，走向以导航为准。</p></div>
+        <div class="info-card"><h4>🔀 备选路线（南线）</h4><p>广佛高速 → 沈海高速（佛开·开阳）→ 中阳高速开平至阳春段 → <b>春湾收费站</b> → 景区：路线规划约 210 公里、畅顺约 2 小时 35 分[C·OSRM]。中阳高速该段全长 82.133 公里、双向 6 车道、设计时速 120 公里[B]；春湾收费站 2021-05-28 开通[B]。北线拥堵或施工时改走。另一条经高恩高速的走法（广台高速 → 高恩高速 → 中阳高速；高恩高速全长 43.472 公里、双向六车道[B]）从西村出发约 228 公里、约 2 小时 50 分，不作主用；旧南线（开阳高速→阳春南出口→经春城→春湾）要绕阳春市区约 39 公里[A]，不建议。</p></div>
+        <div class="info-card"><h4>📏 里程 · 时长 · 过路费（估算）</h4><p>单程约 <b>185 公里</b>（北线；南线约 210 公里）——路线规划起点取西村片区、终点春湾风景区，不代表具体住址[C·OSRM]；畅顺约 <b>2 小时 20 分</b>、一般路况按 3 小时留量；过路费约 <b>¥85–110/单程</b>（按一类客车常用费率 0.45–0.6 元/公里推算，费率原文未回核，以 ETC 实收为准）。</p></div>
+        <div class="info-card"><h4>🚄 不自驾行不行</h4><p>广湛高铁 2025-12-22 开通、设阳春东站[A·中国中铁]，但车站到春湾镇约 40 公里、直达定班公交<b>未核到</b>，换乘成本高；普铁春湾站以货运为主；坐大巴到镇后还要再接驳。结论：<b>一日游自驾最优</b>。</p></div>
+      </div>
+
+      <div class="day-label">与家庭出游习惯逐条对照（偏差如实列）</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>家庭习惯</th><th>本方案</th><th>对照结论</th></tr></thead>
+          <tbody>
+            <tr><td>接受 07:00–07:30 出发，避开周六出城高峰</td><td>07:00 出发</td><td><b>一致</b>：从西村出发车程缩短，不必再提前到 06:30</td></tr>
+            <tr><td>希望 14:00–15:00 返程</td><td>14:30 返程</td><td>一致</td></tr>
+            <tr><td>不赶夜路</td><td>12 月–1 月初到家 17:05–17:30</td><td><b>一致</b>：12 月中日落 17:50，畅顺档余量约 45 分钟、一般路况约 20 分钟；导航预估变长时把止损线提前到 14:15</td></tr>
+            <tr><td>核心时段 09:30–12:30 放主景点</td><td>石林 09:35–11:45</td><td>一致</td></tr>
+            <tr><td>午餐 12:30 左右；13:00–15:00 低电量期排室内</td><td>12:00–13:00 午餐；13:10–14:10 龙宫岩（洞内）</td><td>一致</td></tr>
+            <tr><td>悠闲深度、不赶</td><td>单模块；石林 2 小时 10 分、龙宫岩 1 小时</td><td>游览节奏一致；<b>车程仍是游览的一倍半</b>，是硬伤</td></tr>
+            <tr><td>热门景点开园即入</td><td>景区 8:00 开、09:35 到</td><td><b>做不到</b>（差约 1.5 小时）</td></tr>
+            <tr><td>一天一个模块优先</td><td>只玩春湾景区（石林＋龙宫岩同属一个 4A 景区）</td><td>一致</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="day-label">最晚返程时刻算式</div>
+      <div class="tips-box">
+        <div class="tips-box-title">⏱ 最晚从春湾发车时刻 ＝ 日落时刻 − 车程 2 小时 20 分 − 休整 15 分钟</div>
+        <ul>
+          <li>2026-12-12：日落 17:50 → 最晚 15:15（本方案 14:30 发车，提前 45 分钟）</li>
+          <li>2026-12-19：日落 17:53 → 最晚 15:18（提前 48 分钟）</li>
+          <li>2026-12-26：日落 17:56 → 最晚 15:21（提前 51 分钟）</li>
+          <li>2027-01-02：日落 18:00 → 最晚 15:25（提前 55 分钟）</li>
+          <li>2027-02-06：日落 18:24 → 最晚 15:49（提前 79 分钟）</li>
+          <li>2027-03-06：日落 18:38 → 最晚 16:03（提前 93 分钟）</li>
+          <li>日落数据取 sunrise-sunset.org 天文算法[C]（按 22.17°N／111.79°E 计算，春湾镇位置略偏北，冬季日落约早 1–2 分钟）。日落到天全黑通常还有二三十分钟暮光。<b>12 月的余量约 45 分钟</b>——按路线规划畅顺档计算；导航预估车程超过 2 小时 45 分时，就把止损线提前到 14:15。</li>
+        </ul>
+      </div>
+
+      <div class="tips-box" style="margin-top:1rem;">
+        <div class="tips-box-title">🛑 止损线与降级预案</div>
+        <ul>
+          <li><b>前一晚</b>：大雨、大雾、寒潮预警，或导航预估单程超过 3 小时 → 改期，或改方案 C。</li>
+          <li><b>路上 09:00</b> 仍未过佛山高明段 → 石林压缩到 100 分钟、不排玻璃栈道。</li>
+          <li><b>10:30</b> 仍未到景区 → 石林、龙宫岩二选一（优先石林）。</li>
+          <li><b>现场排队超 20 分钟</b>（售票／停车）→ 同样压缩，午餐改快餐 45 分钟。</li>
+          <li><b>14:15</b> 仍在龙宫岩内 → 立即出洞上车，不加任何顺路点。</li>
+          <li><b>返程主用线拥堵</b> → 按导航改走南线（沈海高速—中阳高速），中途服务区休整 15 分钟，不抢时间。</li>
+          <li><b>洞内限流候队超 30 分钟</b> → 放弃龙宫岩，改镇区通天蜡烛湿地公园散步。</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold" id="nearby">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span class="fd-t">周边关联景点（同日可行性分级）</span>
+      <span class="fd-hint">分级总表 12 点 · 凌霄岩 / 玉溪三洞 / 崆峒岩 / 镇内顺路点</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">"周边能不能同一天串"按车程与返程时刻分三级：<b>顺路可加</b>（镇区内、时间富余才加）／<b>需另半天</b>（春北一线的凌霄岩、玉溪三洞）／<b>不适合同日</b>（春城以南与更远处）。距离与车程凡无来源数字的均为估算。</p>
+      <div class="day-label">同日可行性分级总表</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>可行性</th><th>景点</th><th>位置</th><th>建议时长</th><th>一句话</th></tr></thead>
+          <tbody>
+            <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>通天蜡烛湿地公园＋溶洞书吧</td><td>春湾镇区</td><td>30–60 分钟</td><td>开放式湿地公园＋溶洞里的书吧，免费观景</td></tr>
+            <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>中山公园·慈云岩</td><td>春湾镇区</td><td>30–45 分钟</td><td>150 多亩、古树参天；崖壁石刻</td></tr>
+            <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>那星村＋那乌古桥</td><td>春湾镇那星村</td><td>45–90 分钟</td><td>连片稻田＋峰林远景；1845 年古桥</td></tr>
+            <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>高村乡村旅游区（3A）</td><td>春湾镇东南部</td><td>1.5–2 小时</td><td>明代古村、古树林栈道、花海</td></tr>
+            <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>凌霄岩（4A）</td><td>河朗镇</td><td>2–3 小时</td><td>"南国第一洞府"，洞高 120 米、可乘船</td></tr>
+            <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>玉溪三洞（第三洞风景区）</td><td>河朗镇</td><td>2–3 小时</td><td>全程坐船穿三座石山的地下河</td></tr>
+            <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>通真岩摩崖石刻（省保）</td><td>春湾镇东南面</td><td>1 小时</td><td>宋代题刻、刘三姐传说；开放状态未核到</td></tr>
+            <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>崆峒岩（3A）</td><td>阳春市区西 3–4 公里</td><td>2–3 小时</td><td>"中国第四崆峒山"，1577 年建寺</td></tr>
+            <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>春都温泉／十里泉城（3A）／云山绿湖（3A）</td><td>马水镇、岗美镇</td><td>半天</td><td>温泉类，方向相反</td></tr>
+            <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>马兰风光片区 · 鱼王石</td><td>潭水镇·马水镇；春城北面</td><td>半天／30 分钟</td><td>喀斯特峰林田园；漠阳江畔石峰</td></tr>
+            <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>八甲仙湖·鹅凰嶂·白水瀑布</td><td>八甲镇</td><td>一天</td><td>"岭南第一瀑布"落差 250 米[A]</td></tr>
+            <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>独石仔洞穴遗址</td><td>陂面镇</td><td>路过</td><td>古人类洞穴遗址；开放状态未核到</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="spots-grid">
+        <div class="spot-card" id="nb-lingxiao">
+          <div class="media-block" style="border:0;border-radius:0;margin:0;">
+            <div class="media-cover"><img src="../阳春春湾石林一日游/周边景点/凌霄岩洞厅.jpg" alt="图库示意：凌霄岩洞厅与栈道（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩洞厅.jpg" alt="图库示意：凌霄岩洞厅与栈道（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩洞口石阶.jpg" alt="图库示意：凌霄岩洞口石阶（新出行图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩岩底茶座.jpg" alt="图库示意：凌霄岩岩底茶座（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩洞内望外景.jpg" alt="图库示意：凌霄岩洞内望洞外石峰（Tripadvisor 图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/凌霄岩彩灯钟乳.jpg" alt="图库示意：凌霄岩彩灯钟乳石（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="spot-card-header"><h4>凌霄岩（4A）· 需另半天</h4><span class="spot-card-dist">河朗镇 · 距春湾约 30–40 分钟车程（估算）· 2–3 小时</span></div>
+          <div class="spot-card-body"><p>"南国第一洞府"：洞内高度 120 米、上下三层（凌霄大厅、凌霄宝殿、观景台），可游览面积 3 万多平方米，有 400 多米长的岩底河可坐船[B·南方+]；沿"百步云梯"登宝殿[C]。门票口径冲突并列：45 元（2024 年南方+ 原价[B]）／55 元（tcmap[C]）；开放 9:00–17:30[C]；咨询电话 0662-7879126[B]。</p></div>
+          <div class="spot-card-footer"><span class="spot-tag recommended">阳春招牌</span><span class="spot-tag kid">洞内乘船</span><span class="spot-tag warn">需登高</span></div>
+          <div class="spot-hours"><b>提示：</b>同日加上它会把返程推到日落前后、没有余量——只在加一晚（方案 C）或日落晚于 18:30 的季节（约 3 月–9 月）成立。</div>
+        </div>
+
+        <div class="spot-card" id="nb-yuxi">
+          <div class="media-block" style="border:0;border-radius:0;margin:0;">
+            <div class="media-cover"><img src="../阳春春湾石林一日游/周边景点/玉溪三洞地下河游船.jpg" alt="图库示意：玉溪三洞地下河与游船（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/周边景点/玉溪三洞地下河游船.jpg" alt="图库示意：玉溪三洞地下河与游船（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/玉溪三洞洞口.jpg" alt="图库示意：玉溪三洞洞口与栈桥（Tripadvisor 图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="spot-card-header"><h4>玉溪三洞（第三洞风景区）· 需另半天</h4><span class="spot-card-dist">河朗镇 · 距凌霄岩约 6 公里[C] · 2–3 小时</span></div>
+          <div class="spot-card-body"><p>漠阳江上游的甘婪水穿透三座石山溶洞而成，全长 3 公里，"均可坐船浏览"；一洞"金盏叠泉"、二洞"三变石"、洞顶"皇冠"石[C·tcmap]。玉溪第三洞可陆地游览也可乘船[A·景区官网]。门票口径冲突并列：22 元（2024 年南方+ 原价[B]）／41 元（tcmap[C]）；咨询电话 0662-7878008[B]。</p></div>
+          <div class="spot-card-footer"><span class="spot-tag kid">全程坐船</span><span class="spot-tag free">无爬山负担</span></div>
+          <div class="spot-hours"><b>提示：</b>与凌霄岩二选一或择一深游；两洞全游再加春湾，同日偏赶。</div>
+        </div>
+
+        <div class="spot-card" id="nb-kongtong">
+          <div class="media-block" style="border:0;border-radius:0;margin:0;">
+            <div class="media-cover"><img src="../阳春春湾石林一日游/周边景点/崆峒岩洞口.jpg" alt="图库示意：崆峒岩岩洞与石桌石凳（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/周边景点/崆峒岩洞口.jpg" alt="图库示意：崆峒岩岩洞与石桌石凳（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="../阳春春湾石林一日游/周边景点/崆峒岩石刻.jpg" alt="图库示意：“崆峒岩”摩崖石刻（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="spot-card-header"><h4>崆峒岩（3A）· 不适合同日</h4><span class="spot-card-dist">阳春市区西 3–4 公里 · 距春湾约 40 公里（估算）· 2–3 小时</span></div>
+          <div class="spot-card-body"><p>始建于明代万历丁丑年（公元 1577 年），"中国第四崆峒山"，佛、道、儒三教合一，省级文物保护单位[B·南方+]；崆峒岩摩崖石刻现存较完好 44 题（明至民国），最早"崆峒岩"三字刻于明万历五年[C]。门票 25 元（2024 年南方+ 原价[B]）；咨询电话 0662-7621313[B]。</p></div>
+          <div class="spot-card-footer"><span class="spot-tag recommended">人文</span><span class="spot-tag">方向不顺</span></div>
+          <div class="spot-hours"><b>提示：</b>在阳春市区一侧，与春北一线不顺路——留作另一次的"春南线"（可与马兰、鱼王石同排）。</div>
+        </div>
+
+        <div class="spot-card" id="nb-naxing">
+          <div class="media-block" style="border:0;border-radius:0;margin:0;">
+            <div class="media-cover"><img src="../阳春春湾石林一日游/周边景点/春北十里画廊路牌.jpg" alt="公开报道存档示意：“春北十里画廊”路牌（南方+报道存档；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="../阳春春湾石林一日游/周边景点/春北十里画廊路牌.jpg" alt="公开报道存档示意：“春北十里画廊”路牌（南方+报道存档；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="spot-card-header"><h4>镇内顺路点：那星村 · 中山公园 · 高村 · 通真岩</h4><span class="spot-card-dist">春湾镇域内 · 车程约 5–15 分钟（估算）· 免费／票务未核到</span></div>
+          <div class="spot-card-body"><p><b>那星村</b>：连片稻田搭配喀斯特峰林远景，已建成稻田咖啡屋、田间观光栈道、稻田手绘景观墙，田园集市常态化开市[B]；村里的那乌古桥建于清道光二十五年（1845 年），全长 43.8 米、三孔四墩、大理石砌立[A]。<b>中山公园</b>：150 多亩，"古树参天"，东傍通天蜡烛，石山西侧是慈云岩（崖壁石刻 20 余帧）[B][C]。<b>高村</b>（3A）：始建于明公元 1483 年，有新石器时代遗址牛窿山、130 亩连片古树林与南粤古驿道[B]。<b>通真岩</b>：省文物保护单位，宋真宗赐名，现存宋至民国石刻 20 题，另有北宋周敦颐题名[C]。</p></div>
+          <div class="spot-card-footer"><span class="spot-tag free">多数免费</span><span class="spot-tag kid">田园</span><span class="spot-tag">时间富余才加</span></div>
+          <div class="spot-hours"><b>提示：</b>通真岩在半山上、开放状态未核到，出发前电话确认，不确认不排；那乌古桥、那星村、高村、中山公园暂无来源可靠的实景图，本页不配图。</div>
+        </div>
+      </div>
+
+      <div class="tips-box">
+        <div class="tips-box-title">🧭 取舍结论</div>
+        <ul>
+          <li><b>同日（方案 A）</b>：只玩春湾景区；14:10 出龙宫岩后若天色、精力都好，在通天蜡烛湿地公园远眺 15 分钟即走。</li>
+          <li><b>加一晚（方案 C）</b>：镇区那星村、中山公园、湿地公园夜景、溶洞书吧都排得进；周日上午可换成凌霄岩。</li>
+          <li><b>另安排一日</b>：崆峒岩＋春城（可与马兰、鱼王石串成"春南线"）；八甲方向单独一天。广州⇄春湾沿线（如开平碉楼）快览也要 2 小时，同样不建议同日加。</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">午餐饭店候选与手信（组织者工作面）</span>
+      <span class="fd-hint">带实拍图候选 9 家 · 一览表 15 行 · 手信购买点</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">实物图墙在上方<a class="in-doc-link" href="#eat">「吃什么与手信」节 ↑</a>；这一节是组织者工作面：饭店的名称、地址、营业时间、评分、人均与实景／菜品图，取自百度地图店铺页（手机端，2026-12-10 访问）以及政府、媒体的公开报道；出发前以当日导航与到店为准。</p>
+      <p class="rest-note">说明：这不是"口碑榜"。春湾镇的餐馆在百度地图上的评论数都是个位数，点评类平台的公开网页本轮又因登录墙与访问限制取不到评论原文——没有一家称得上"口碑店"。候选按四条筛出：①午市开门（营业时间覆盖 12:00–13:30）；②有可核对的地址与营业时间；③百度地图评分（2026-12-10 手机端所示；同一平台不同入口的数字不一致，遇到就并列）；④店铺相册里有能看清门面或菜品的实拍图。评分、人均、营业时间都是百度地图标注值；电话只列店铺座机，手机号不收录。</p>
+      <div class="day-label">午餐饭店候选 · 先看这 6 家</div>
+      <div class="rest-grid">
+      <div class="spot-card" id="rest-shilin">
+      <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/石林山庄美食城-门面.jpg" alt="店铺相册图：门头牌坊（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/石林山庄美食城-门面.jpg" alt="店铺相册图：门头牌坊（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/石林山庄美食城-包间.jpg" alt="店铺相册图：包间圆桌与转盘（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/石林山庄美食城-鱼片.jpg" alt="店铺相册图：鱼片菜品（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/石林山庄美食城-干锅焖肉.jpg" alt="店铺相册图：干锅焖肉（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/石林山庄美食城-小炒.jpg" alt="店铺相册图：小炒菜（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+        <div class="spot-card-header"><h4>石林山庄美食城</h4><span class="spot-card-dist">农家菜 · 距景区约 0.6 公里 · 本批离石林最近</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>青云路石林景区停车场（龙宫酒店后）</li>
+            <li><b>营业：</b>09:00–14:00、17:00–21:00（百度地图标注）</li>
+            <li><b>评分：</b>4.3（1 条）；百度搜索摘要另显示 3.6 分·5 条</li>
+            <li><b>人均：</b>约 ¥44</li>
+            <li><b>电话：</b>0662-7825888（百度地图公示座机）</li>
+          </ul>
+          <p><b>为何列入：</b>阳江市政府 2023-08-11《关于乡村旅游、生态旅游、自驾游、文化遗产游精品线路的公示》把"阳春市春湾石林山庄"列为"阳春喀斯特之旅"的美食点之一[A·阳江市政府]；百度地图标注"放心消费承诺单位"。午市 14:00 收市——上午玩完石林直接过去最顺。</p>
+          <p class="rest-photos">相册（5 张）：门头 · 包间 · 鱼片 · 干锅焖肉 · 小炒，点图放大</p>
+        </div>
+        <div class="spot-card-footer">
+      <span class="spot-tag">离景区最近</span>
+      <span class="spot-tag recommended">官方线路美食点</span>
+      <span class="spot-tag kid">有包间</span>
+        </div>
+      </div>
+
+      <div class="spot-card" id="rest-hanji">
+      <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/汉记和食庄-门面.jpg" alt="店铺相册图：红色招牌门面（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/汉记和食庄-门面.jpg" alt="店铺相册图：红色招牌门面（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/汉记和食庄-入口.jpg" alt="店铺相册图：玻璃门入口与红灯笼（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/汉记和食庄-宴会厅.jpg" alt="店铺相册图：圆桌宴会厅（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+        <div class="spot-card-header"><h4>汉记和食庄</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.0 公里</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>春湾大道湾北居委糖厂内路 1 号</li>
+            <li><b>营业：</b>09:30–21:00（百度地图标注）</li>
+            <li><b>评分：</b>5.0（4 条）</li>
+            <li><b>人均：</b>约 ¥39</li>
+            <li><b>电话：</b>未收录（地图仅列手机号）</li>
+          </ul>
+          <p><b>为何列入：</b>本批里门面与厅面最清楚的一家——红招牌、红灯笼、能摆酒席的圆桌厅。门牌在"糖厂内路"，即旧糖厂一带；春湾国营糖厂 1982 年投产、1999 年停产，改造后的"糖人街"创意园 2026 年国庆开园[B·阳江日报]。相册里没有菜品图，到店看菜牌。</p>
+          <p class="rest-photos">相册（3 张）：门面 · 入口 · 宴会厅，点图放大</p>
+        </div>
+        <div class="spot-card-footer">
+      <span class="spot-tag">能摆酒席</span>
+      <span class="spot-tag warn">暂无菜品图</span>
+        </div>
+      </div>
+
+      <div class="spot-card" id="rest-jinlaiyuan">
+      <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/津涞苑-夜间门面.jpg" alt="店铺相册图：夜间门面，招牌为“正宗风姜月婆鸡 台山黄鳝饭 家常菜”（津涞苑·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/津涞苑-夜间门面.jpg" alt="店铺相册图：夜间门面，招牌为“正宗风姜月婆鸡 台山黄鳝饭 家常菜”（津涞苑·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+        <div class="spot-card-header"><h4>津涞苑正宗风姜月婆鸡 · 台山黄鳝饭</h4><span class="spot-card-dist">家常菜 · 距景区约 1.0 公里</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>春湾大道 1 号（宝兴花园北侧约 120 米）</li>
+            <li><b>营业：</b>09:00–21:00（百度地图标注）</li>
+            <li><b>评分：</b>5.0（7 条，本批最多）</li>
+            <li><b>人均：</b>百度地图未标注</li>
+            <li><b>电话：</b>未收录（地图仅列手机号）</li>
+          </ul>
+          <p><b>为何列入：</b>店名就是两道硬菜——风姜月婆鸡与台山黄鳝饭。风姜鸡"阳春人习惯称为月婆鸡，以合水镇最为出名"[C·新浪号]，南方日报写作"风姜鸡（又称月婆鸡）用本地特产风姜与猪肚、鸡同煲"[B·南方日报]——想让孩子尝一口阳春名菜，这是春湾镇上店名最对口的一家。只有一张夜景门面图，菜品以到店为准。</p>
+          <p class="rest-photos">相册（1 张）：夜间门面，点图放大</p>
+        </div>
+        <div class="spot-card-footer">
+      <span class="spot-tag recommended">评论数最多</span>
+      <span class="spot-tag">招牌风姜鸡</span>
+        </div>
+      </div>
+
+      <div class="spot-card" id="rest-tiantian">
+      <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/天天美食馆-菜牌.jpg" alt="店铺相册图：店内菜牌（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/天天美食馆-菜牌.jpg" alt="店铺相册图：店内菜牌（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/天天美食馆-青菜.jpg" alt="店铺相册图：青菜（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/天天美食馆-干锅.jpg" alt="店铺相册图：干锅（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/天天美食馆-猪肚鸡汤.jpg" alt="店铺相册图：汤锅（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+        <div class="spot-card-header"><h4>天天美食馆</h4><span class="spot-card-dist">猪肚鸡火锅 · 距景区约 1.3 公里</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>学前路 8 号</li>
+            <li><b>营业：</b>09:30–22:00（百度地图标注）</li>
+            <li><b>评分：</b>5.0（4 条）；百度搜索摘要另显示 3.5 分·6 条</li>
+            <li><b>人均：</b>约 ¥20</li>
+            <li><b>电话：</b>未收录（地图仅列手机号）</li>
+          </ul>
+          <p><b>为何列入：</b>本批人均最低的坐店热食，主打猪肚鸡火锅——一锅热汤配两个小菜，冬天中午吃正合适。相册里有菜牌和几道菜；门面图带平台角标，没有收录。</p>
+          <p class="rest-photos">相册（4 张）：菜牌 · 青菜 · 干锅 · 汤锅，点图放大</p>
+        </div>
+        <div class="spot-card-footer">
+      <span class="spot-tag free">人均最低</span>
+      <span class="spot-tag kid">一锅热汤</span>
+        </div>
+      </div>
+
+      <div class="spot-card" id="rest-taojinyuan">
+      <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/淘金源餐饮店-厅面.jpg" alt="店铺相册图：厅面圆桌（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/淘金源餐饮店-厅面.jpg" alt="店铺相册图：厅面圆桌（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/淘金源餐饮店-一桌菜.jpg" alt="店铺相册图：一桌菜（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/淘金源餐饮店-焖肉.jpg" alt="店铺相册图：焖肉（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/淘金源餐饮店-土豆丝.jpg" alt="店铺相册图：土豆丝（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+        <div class="spot-card-header"><h4>淘金源餐饮店</h4><span class="spot-card-dist">粤菜 · 距景区约 1.4 公里</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>站前开发区春罗大道货运站路口</li>
+            <li><b>营业：</b>10:30–14:00、16:30–20:30（百度地图标注）</li>
+            <li><b>评分：</b>5.0（1 条）；百度搜索摘要另显示 3.5 分·6 条</li>
+            <li><b>人均：</b>约 ¥62（搜索摘要为 ¥55）</li>
+            <li><b>电话：</b>0662-8176919（百度地图公示座机）</li>
+          </ul>
+          <p><b>为何列入：</b>相册里有一桌菜的全景——焖肉、土豆丝这类家常粤菜，4 口人点三菜一汤正合适；厅面圆桌宽敞。评论只有 1 条、人均偏高，列为备选。午市 14:00 收。</p>
+          <p class="rest-photos">相册（4 张）：厅面 · 一桌菜 · 焖肉 · 土豆丝，点图放大</p>
+        </div>
+        <div class="spot-card-footer">
+      <span class="spot-tag">家常粤菜</span>
+      <span class="spot-tag warn">午市 14:00 收</span>
+        </div>
+      </div>
+
+      <div class="spot-card" id="rest-fengjiang">
+      <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/风姜猪肚鸡-门面.jpg" alt="店铺相册图：门面，招牌为“风姜猪肚鸡 全牛宴”（风姜猪肚鸡·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/风姜猪肚鸡-门面.jpg" alt="店铺相册图：门面，招牌为“风姜猪肚鸡 全牛宴”（风姜猪肚鸡·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/风姜猪肚鸡-猪肚鸡火锅.jpg" alt="店铺相册图：奶白汤底的猪肚鸡汤锅（风姜猪肚鸡·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+        <div class="spot-card-header"><h4>风姜猪肚鸡</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.3 公里</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>青云路 308</li>
+            <li><b>营业：</b>百度地图未标注</li>
+            <li><b>评分：</b>4.0（1 条）</li>
+            <li><b>人均：</b>约 ¥50</li>
+            <li><b>电话：</b>百度地图未列</li>
+          </ul>
+          <p><b>为何列入：</b>店名即招牌，门口招牌同时写"全牛宴·农家菜"；相册有一张奶白汤底的猪肚鸡汤锅。评论只有 1 条，列为备选。</p>
+          <p class="rest-photos">相册（2 张）：门面 · 猪肚鸡汤锅，点图放大</p>
+        </div>
+        <div class="spot-card-footer">
+      <span class="spot-tag">风姜猪肚鸡</span>
+      <span class="spot-tag warn">评论仅 1 条</span>
+        </div>
+      </div>
+      </div>
+      <div class="day-label">也有实拍图的另外 3 家</div>
+      <div class="rest-grid">
+      <div class="spot-card" id="rest-lujiazhuang">
+      <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/陆家庄饭店-香酥鸡.jpg" alt="店铺相册图：香酥鸡（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/陆家庄饭店-香酥鸡.jpg" alt="店铺相册图：香酥鸡（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/陆家庄饭店-白切鸡.jpg" alt="店铺相册图：白切鸡（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/陆家庄饭店-蒸鱼.jpg" alt="店铺相册图：蒸鱼（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+        <div class="spot-card-header"><h4>陆家庄饭店</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.1 公里</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>人民中路 416 号</li>
+            <li><b>营业：</b>09:00–21:00（百度地图标注）</li>
+            <li><b>评分：</b>5.0（2 条）</li>
+            <li><b>人均：</b>约 ¥64</li>
+            <li><b>电话：</b>0662-7823578（百度地图公示座机）</li>
+          </ul>
+          <p><b>为何列入：</b>相册里的菜最像"正经酒席菜"——白切鸡、香酥鸡、蒸鱼；百度地图标注"放心消费承诺单位"。门面图带平台角标，没有收录。</p>
+          <p class="rest-photos">相册（3 张）：香酥鸡 · 白切鸡 · 蒸鱼，点图放大</p>
+        </div>
+        <div class="spot-card-footer">
+      <span class="spot-tag">酒席菜</span>
+      <span class="spot-tag recommended">放心消费承诺</span>
+        </div>
+      </div>
+
+      <div class="spot-card" id="rest-tongxin">
+      <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/同心酒楼-门面.jpg" alt="店铺相册图：门面，招牌为“同心酒楼 川湘粤·家乡菜”（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/同心酒楼-门面.jpg" alt="店铺相册图：门面，招牌为“同心酒楼 川湘粤·家乡菜”（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/同心酒楼-烧味.jpg" alt="店铺相册图：烧味（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/同心酒楼-大虾.jpg" alt="店铺相册图：大虾（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+        <div class="spot-card-header"><h4>同心酒楼</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.3 公里</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>站前开发区 V 单元 2 号</li>
+            <li><b>营业：</b>10:00–14:00、16:30–22:00（百度地图标注）</li>
+            <li><b>评分：</b>4.5（未显示条数）</li>
+            <li><b>人均：</b>百度地图未标注</li>
+            <li><b>电话：</b>未收录（地图仅列手机号）</li>
+          </ul>
+          <p><b>为何列入：</b>招牌写"川湘粤·家乡菜·承接喜庆宴会"；相册有烧味和大虾。午市 14:00 收。</p>
+          <p class="rest-photos">相册（3 张）：门面 · 烧味 · 大虾，点图放大</p>
+        </div>
+        <div class="spot-card-footer">
+      <span class="spot-tag">烧味</span>
+      <span class="spot-tag warn">午市 14:00 收</span>
+        </div>
+      </div>
+
+      <div class="spot-card" id="rest-laoyouji">
+      <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/老友記美食坊-门面.jpg" alt="店铺相册图：门面与门口塑料桌椅（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/老友記美食坊-门面.jpg" alt="店铺相册图：门面与门口塑料桌椅（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/老友記美食坊-卡座.jpg" alt="店铺相册图：店内卡座（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/老友記美食坊-菜牌.jpg" alt="店铺相册图：菜牌（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+        <div class="spot-card-header"><h4>老友記美食坊</h4><span class="spot-card-dist">砂锅店 · 距景区约 1.2 公里</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>春湾大道宝兴花园西南侧约 130 米</li>
+            <li><b>营业：</b>09:00–00:45（百度地图标注）</li>
+            <li><b>评分：</b>4.7（未显示条数）</li>
+            <li><b>人均：</b>约 ¥30</li>
+            <li><b>电话：</b>未收录（地图仅列手机号）</li>
+          </ul>
+          <p><b>为何列入：</b>招牌写"砂锅·煲仔饭·夜宵粥"，店内有卡座，营业到凌晨——午餐想吃煲仔饭可以来。</p>
+          <p class="rest-photos">相册（3 张）：门面 · 卡座 · 菜牌，点图放大</p>
+        </div>
+        <div class="spot-card-footer">
+      <span class="spot-tag">砂锅·煲仔饭</span>
+      <span class="spot-tag">营业到凌晨</span>
+        </div>
+      </div>
+      </div>
+      <div class="day-label">候选一览（百度地图标注值；距景区为直线距离）</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table rest-table">
+          <thead><tr><th>店名</th><th>地址</th><th>距景区</th><th>评分（条）</th><th>人均</th><th>营业时间</th></tr></thead>
+          <tbody>
+            <tr><td><b>颐和庄食府</b><span class="rest-remark">中餐馆，本批离景区最远</span></td><td>清水塘小学西侧</td><td class="nb">3.5 km</td><td class="nb">5.0（5）</td><td class="nb">¥60</td><td>09:00–21:00</td></tr>
+            <tr><td><b>河里活食庄（阳春店）</b><span class="rest-remark">海鲜餐厅</span></td><td>灰膏厂北侧</td><td class="nb">2.6 km</td><td class="nb">4.8</td><td class="nb">—</td><td>11:30–21:00</td></tr>
+            <tr><td><b>猪肉英饭店（青云路店）</b><span class="rest-remark">烧腊</span></td><td>新莲花路 5 号</td><td class="nb">1.1 km</td><td class="nb">4.7</td><td class="nb">—</td><td>09:00–21:00</td></tr>
+            <tr><td><b>丰源农家菜</b><span class="rest-remark">农家菜</span></td><td>春湾大道宝兴花园西侧</td><td class="nb">1.1 km</td><td class="nb">4.6</td><td class="nb">¥58</td><td>09:00–21:00</td></tr>
+            <tr><td><b>裕福城农庄</b><span class="rest-remark">本批离景区第二近；座机 0662-7823704</span></td><td>G359 与 S369 路口西南约 130 米</td><td class="nb">0.7 km</td><td class="nb">4.6（3）</td><td class="nb">¥30</td><td>10:00–20:30</td></tr>
+            <tr><td><b>路口农家菜馆</b><span class="rest-remark">农家菜；座机 0662-7825689</span></td><td>城垌路口（永盛加油站侧）</td><td class="nb">2.9 km</td><td class="nb">4.5</td><td class="nb">¥30</td><td>未标注</td></tr>
+            <tr><td><b>紫砂煲仔饭（春湾大道店）</b><span class="rest-remark">煲仔饭快餐；座机 0662-7892069</span></td><td>春湾大道 7 号（永安旅馆旁）</td><td class="nb">1.0 km</td><td class="nb">5.0（1）</td><td class="nb">¥23</td><td>09:00–21:00</td></tr>
+            <tr><td><b>春湾萍姐牛杂店</b><span class="rest-remark">牛杂</span></td><td>卫福路雅景豪庭一楼商户</td><td class="nb">1.2 km</td><td class="nb">5.0（2）</td><td class="nb">¥43</td><td>08:00–03:00</td></tr>
+            <tr><td><b>昌盛肥婆牛杂</b><span class="rest-remark">牛杂</span></td><td>青松路 48 号</td><td class="nb">2.3 km</td><td class="nb">5.0（1）</td><td class="nb">¥26</td><td>10:00–01:00</td></tr>
+            <tr><td><b>南记布拉粉</b><span class="rest-remark">广东小吃</span></td><td>莲花路 19 号</td><td class="nb">1.1 km</td><td class="nb">5.0（1）</td><td class="nb">¥10</td><td>24 小时</td></tr>
+            <tr><td><b>那星稻田咖啡厅</b><span class="rest-remark">稻田里的咖啡屋，见本节末</span></td><td>朝阳坑北 807 米（那星村）</td><td class="nb">6.3 km</td><td class="nb">5.0（4）</td><td class="nb">¥30</td><td>未标注</td></tr>
+            <tr><td><b>莲香美食城</b><span class="rest-remark">只做晚市</span></td><td>青云南路 143 号</td><td class="nb">1.3 km</td><td class="nb">4.5</td><td class="nb">¥20</td><td><b>17:00–03:00</b></td></tr>
+            <tr><td><b>响美食海鲜大排档</b><span class="rest-remark">只做晚市</span></td><td>春湾大道春光花园</td><td class="nb">1.1 km</td><td class="nb">4.0</td><td class="nb">¥62</td><td><b>16:30–02:30</b></td></tr>
+            <tr><td><b>美味城大排档</b><span class="rest-remark">只做晚市</span></td><td>春湾大道 16 号</td><td class="nb">1.1 km</td><td class="nb">5.0（2）</td><td class="nb">¥40</td><td><b>16:30–05:00</b></td></tr>
+            <tr><td><b>春湾特色美食小广场</b><span class="rest-remark">晚市小吃广场</span></td><td>春湾大道宝兴花园西南侧约 30 米</td><td class="nb">1.1 km</td><td class="nb">—</td><td class="nb">—</td><td><b>16:00–04:00</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-grid">
+            <div class="info-card"><h4>🌙 只做晚市（一日游用不上）</h4><p>莲香美食城 17:00–03:00、响美食海鲜大排档 16:30–02:30、美味城大排档 16:30–05:00、春湾特色美食小广场 16:00–04:00[C·百度地图]；旧糖厂改造的糖人街创意园一期是"星空夜市、甜品店、台球俱乐部、融合餐厅"等业态[B·阳江日报]——周六一日游用不上，选方案 C 加一晚再考虑。</p></div>
+            <div class="info-card"><h4>🍜 快餐与小吃（赶时间时）</h4><p>煲仔饭、布拉粉、牛杂这类小吃店人均 ¥10–43[C·百度地图]——止损线触发、午餐压缩到 45 分钟时的选项。"春湾手工粉"见于 2020 年的携程游记[C·携程游记]，具体哪家未核到。</p></div>
+            <div class="info-card"><h4>🛍 手信去哪买</h4><p>①阳春市"百千万工程"精新特优农产品展销中心——宝兴花园 B 座商铺 101–103（进镇约 1 公里），阳江日报报道中是春北考察线路的农产品展销平台之一[B·阳江日报]；百度地图标注 08:00–22:00，周六是否营业未核到。②高村农产品展销中心——自由村委会高村（距景区约 8 公里），地图标注 09:00–21:00。③镇上另有农优特产手信店（新莲花路 69 号二楼）等土特产店[C·百度地图]。</p></div>
+          </div>
+      <div class="day-label">手信店（百度地图店铺相册，点图放大）</div>
+      <div class="media-block">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/精新特优农产品展销中心-门面.jpg" alt="店铺相册图：门面，招牌为“阳春市百千万工程精新特优农产品展销中心”（阳春市“百千万工程”精新特优农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/精新特优农产品展销中心-门面.jpg" alt="店铺相册图：门面，招牌为“阳春市百千万工程精新特优农产品展销中心”（阳春市“百千万工程”精新特优农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/高村农产品展销中心-外景.jpg" alt="店铺相册图：外景与门头招牌（高村农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/高村农产品展销中心-店内.jpg" alt="店铺相册图：店内货架（高村农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="day-label">那星稻田咖啡厅（那星村）</div>
+      <p class="rest-note">那星稻田咖啡厅（那星村，距景区直线约 6 公里）：阳江日报报道"春湾那星段依托喀斯特峰林和田园风光，引入艺术创作、稻田咖啡、露营、集市、音乐会等文旅业态，今年国庆期间接待游客约 6.8 万人次"[B·阳江日报 2026-10-24]；百度地图评分 5.0（4 条）、人均约 ¥30[C·百度地图]。周六一日游的午市不排它。</p>
+      <div class="media-block">
+        <div class="media-cover"><img src="../阳春春湾石林一日游/午餐饭店/那星稻田咖啡厅-稻田木栈道与咖啡屋.jpg" alt="店铺相册图：稻田木栈道与咖啡屋，远处为喀斯特峰林（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="../阳春春湾石林一日游/午餐饭店/那星稻田咖啡厅-稻田木栈道与咖啡屋.jpg" alt="店铺相册图：稻田木栈道与咖啡屋，远处为喀斯特峰林（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/那星稻田咖啡厅-稻田峰林.jpg" alt="店铺相册图：稻田与喀斯特峰林（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+          <img src="../阳春春湾石林一日游/午餐饭店/那星稻田咖啡厅-田间栈道.jpg" alt="店铺相册图：穿过稻田的栈道（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="tips-box" style="margin-top:1rem;">
+            <div class="tips-box-title">🔍 这一节的依据与图片版权</div>
+            <ul>
+              <li><b>饭店字段</b>：名称、地址、评分、人均、营业时间、电话均为百度地图店铺页标注值（2026-12-10 手机端页面）；评论数多为个位数，评分不足以代表口碑；百度搜索结果摘要里同一家的评分与条数另有版本（石林山庄 3.6 分·5 条、天天美食馆 3.5 分·6 条、淘金源 3.5 分·6 条·¥55），已在各卡并列。</li>
+              <li><b>实景图与菜品图</b>：取自各店百度地图店铺相册（商家或用户上传），版权归原上传者，本页仅作家庭出行规划参考；带平台角标的照片没有收录。</li>
+              <li><b>菜品实物图</b>：阳春市人民政府门户网站、新浪号公开文章配图与 360 百科词条图，来源逐张写在图片说明里；春砂仁蒸排骨与香芋成品菜暂无出处可复核的实拍图，不凑数。</li>
+              </ul>
+        </div>
+    </div>
+  </details>
+
+  <details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">人文背景 · 讲给孩子听（完整版）</span>
+      <span class="fd-hint">4 个故事 · 每个含现场小任务</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">出发前，把这四个故事讲给哥和弟——到了春湾，石头就不只是石头。（一句话钩子版在上方<a class="in-doc-link" href="#kids">「讲给孩子听」节 ↑</a>。）</p>
+      <div class="culture-grid">
+        <div class="culture-card" id="culture-karst">
+          <div class="culture-card-head"><div class="c-icon">⛰</div><h4>石头山是怎么"长"出来的？</h4></div>
+          <p><b>背景：</b>距今 3.2～2.95 亿年，这里是温暖的浅海，海底沉积出层层灰岩（上石炭统壶天群白云质灰岩）；后来地壳抬升成陆，溶了二氧化碳的雨水变成弱酸性的水，顺着岩石的断层和裂隙一点点溶蚀、冲刷，最坚硬的部分留了下来，就成了"如刀似剑"的石峰[A·景区官网]。春湾石林是典型的石灰岩盆地[B·南方日报]，六座石峰围成一圈、像六瓣莲花，所以又叫"莲花垌"。阳春是我国大陆最南端的热带亚热带岩溶地貌景区[A·阳春市政府]。</p>
+          <p><b>讲给孩子听：</b>在家可以先做个小实验——把白醋滴在碎石灰石上，看它冒泡泡；大自然用的"醋"是溶了二氧化碳的雨水，只不过要花上几千万年。到了现场，给哥的任务：数一数"六瓣莲花"各是哪座山（笔架山、马头山、剑锋山、狮子山、观音山、骆驼山）；给弟的任务：在百页剑门找一片最像"剑"的石片，拍下来比比谁找到的最薄。</p>
+        </div>
+        <div class="culture-card" id="culture-cave">
+          <div class="culture-card-head"><div class="c-icon">🕯</div><h4>龙宫岩里"滴"出来的石头</h4></div>
+          <p><b>背景：</b>龙宫岩洞长 1000 米，洞身蜿蜒如一条巨龙，分迎宾廊、龙王殿、聚宝库、龙母阁四段；洞顶的滴水留下碳酸钙，一层层长成钟乳石、石幔、石笋；洞穴本身形成于距今约 1 万年[A·景区官网]。洞里还有一处"宫壁绣锦"断层遗迹，报道称是中国喀斯特地貌仅有的两处地质断层之一[B·南方日报]。洞内清溪碧水长流，所以石头与水影交映。</p>
+          <p><b>讲给孩子听：</b>进洞玩"找形状"：迎宾廊的"石鼓"、龙王殿的"钟乳宝塔"、聚宝库的"金玉龙床"、龙母阁的"定海神针"，看谁先找到（名字是景区起的，像不像由你说了算）。再出一道题：钟乳石长得非常慢，一根石笋往往要几万到几十万年（通行科普口径，现场有导览牌就以现场数据为准）——那洞顶还在滴水的地方，是不是正有一根"新石头"在长？</p>
+        </div>
+        <div class="culture-card" id="culture-film">
+          <div class="culture-card-head"><div class="c-icon">🎬</div><h4>石头城里的武侠片场</h4></div>
+          <p><b>背景：</b>上世纪 80 年代以来，春湾石林有"20 多部"影视片取景——景区官网列了《岳飞》《英雄本色》《大禹治水》《新方世玉》《洪熙官》《精武门》《新碧血剑》等，并点名甄子丹、梁家辉、元彪、刘青云等曾在此拍摄[A·景区官网]；另有"30 多部"的口径[C]。南方日报因此称它"影视城"[B]。诗人韦丘咏百页剑门："万把青铜剑，锋芒指夜天，将军何处去，战马系槽前。"[C·去哪儿游记引]</p>
+          <p><b>讲给孩子听：</b>站在百页剑门前把那首诗念一遍，再问一个问题：导演为什么挑这里拍武侠片？（提示：石峰像剑戟、像军阵，是天然的"布景"。）让哥用手机找一个"电影海报"的角度，给弟拍一张"群演剧照"。</p>
+        </div>
+        <div class="culture-card" id="culture-sharen">
+          <div class="culture-card-head"><div class="c-icon">🌿</div><h4>春砂仁：写在地名里的药香</h4></div>
+          <p><b>背景：</b>阳春有"中国春砂仁之乡"之誉，春砂仁是"四大南药"之一，俗话说"北洋参南砂仁"；春城街道蟠龙村金花坑的温度、湿度和土壤给了它极高的药用价值。阳春全市春砂仁种植面积超过 9.51 万亩，2024 年鲜果产量 7.3 万吨[B·南方日报]。春砂仁蒸排骨是阳春传统药膳名菜。地名的一种说法是"漠水之阳、四季如春"[A·景区官网]。</p>
+          <p><b>讲给孩子听：</b>点菜时找一道春砂仁入馔的菜（比如春砂仁蒸排骨），先闻一闻那股辛香，再想想：砂仁是一种长得像姜的草本植物，为什么偏偏在阳春长得最好？（提示：它喜欢温暖湿润、怕暴晒——正是石头山脚下水汽充足的环境。）再认一个字："垌"，田垌的垌，石林又叫"莲花垌"，说的是六峰围出的一小片平地。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="fd-t">门票、开放时间与出发前核对</span>
+      <span class="fd-hint">票务口径 · 公示电话 · 核对清单 8 项</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">景区官网没有在线票价页，只有"凭票游览"的游客须知[A]；官网"最新动态"停在 2023-02-27[A]。所以这一节把<b>查得到的、口径冲突的、查不到的</b>分开列——查不到的，出发前打电话。</p>
+      <div class="info-grid">
+        <div class="info-card"><h4>🎫 门票</h4><p>约 <b>40 元/人</b>：去哪儿"门票今日最低价 ¥40 起"[C]、tcmap"门票 40 元"[C]、南方+ 2024 年国庆攻略"原价 40 元、八折 32 元"[B]。游客评论"40 块玩两个景点"[C]。玻璃栈道、滑道是否含在票内未核到。节庆价参考：2026 年桃花节抖音早鸟票 9.9 元（3-07～3-22 限时）[B]。</p></div>
+        <div class="info-card"><h4>🕗 开放时间</h4><p>8:00–17:00（17:00 停止进入）[C·去哪儿]；另一口径 8:00–17:30[C·tcmap]；景区官网未载营业时间[A]。2025–2026 年闭园或检修公告未核到（未发现；侧面证据显示 2026 年 3 月与暑期正常运营[B]）。对本方案的含义：下午到的游客进不了龙宫岩，一日游必须上午到。</p></div>
+        <div class="info-card"><h4>📞 咨询电话（对外公示）</h4><p>0662-7823362（南方+ 2024 年国庆攻略[B]）；0662-6157688（景区官网《游客须知》[A]）；0662-7823188（景区官网页脚[A]）。出发前一天打一个，把下表"未核到"的项问清。</p></div>
+        <div class="info-card"><h4>🚗 停车与两个入口</h4><p>停车："免费"（2019 年游客评论[C]）与"小车 20 元/次、有新能源充电桩"（检索摘要[C]）冲突，以现场为准。石林与龙宫岩是两个独立入口、不互通，相距约 600 米～1 公里[C]——两个园区之间要开车或步行转场。</p></div>
+      </div>
+      <div class="day-label">出发前核对清单（本页未核到的项）</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>待核项</th><th>怎么核</th></tr></thead>
+          <tbody>
+            <tr><td>学生／儿童门票优惠、是否需预约实名</td><td>致电景区 0662-7823362／0662-6157688</td></tr>
+            <tr><td>玻璃栈道、滑道的单项票价与当日是否开放</td><td>同上＋现场公示</td></tr>
+            <tr><td>漂流滑道冬季是否运营</td><td>同上</td></tr>
+            <tr><td>停车是否收费、有无充电桩</td><td>现场为准</td></tr>
+            <tr><td>西村→春湾实测里程、时长、过路费</td><td>出发前导航（本页里程时长为路线规划估算、过路费为推算）</td></tr>
+            <tr><td>候选餐馆当天是否营业、午市收市时间；展销中心周六是否开门</td><td>百度地图店铺页／到店电话（候选清单见<a class="in-doc-link" href="#dining">吃什么与手信 ↑</a>）</td></tr>
+            <tr><td>湿地公园游船、3D 灯光夜景的时刻与票价</td><td>现场确认</td></tr>
+            <tr><td>凌霄岩、玉溪三洞现行票价</td><td>0662-7879126／0662-7878008</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="fd-t">天气与出行窗口</span>
+      <span class="fd-hint">常年口径 · 分季建议 4 档</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">阳春在粤西内陆、漠阳江中上游，冬凉夏热、雨量充沛；溶洞冬暖夏凉、不受降雨影响，石林则是越晴朗越出片。下列为常年值与分季建议，临近出行以实时预报为准。</p>
+      <div class="info-grid">
+        <div class="info-card"><h4>🌡 气温（常年）</h4><p>阳江年平均气温 22.5℃；1 月最冷，月平均 15.1℃；7–8 月月平均约 28℃[A·中国天气网]。冬季白天在石林步行体感舒适，早晚需加外套。</p></div>
+        <div class="info-card"><h4>🌧 降水与日照</h4><p>阳江多年平均年降水量近 2500 毫米，"夏秋季多台风雨"，"全年无霜期约 350 天，偶有低温霜冻"[A·中国天气网]；阳春市 2025 年实测降水 2158.8 毫米、日照 1584.0 小时[A·阳春市统计局]。</p></div>
+        <div class="info-card"><h4>🏘 春湾镇口径</h4><p>年平均 22℃、年降雨量 2400 毫米、年日照 1700 小时[C·tcmap]。近期预报参考（天气网 2026-12-10）：12-12 小雨 17–21℃，12-19 小雨转多云 16–21℃[C]——小雨不影响成行，大雨改期。</p></div>
+      </div>
+      <div class="day-label">分季建议</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>季节</th><th>体验</th><th>建议</th></tr></thead>
+          <tbody>
+            <tr><td><b>11 月–次年 2 月</b></td><td>凉爽、人少；日落早（17:50–18:25）</td><td><b>最推荐</b>的舒适窗口；严格 14:15–14:30 返程</td></tr>
+            <tr><td><b>3 月</b></td><td>桃花节（2026 年第十四届 3 月 7 日开幕[B]），桃花林 40 亩三千多株[A]；节庆期间游客超 6 万人次[A]；日落 18:38</td><td>观感最好但人多、停车与排队风险高；想清静避开节庆周末</td></tr>
+            <tr><td><b>4–5 月</b></td><td>湿润多雨，回南天与晨雾风险</td><td>出发前看预警；晨雾影响高速车速</td></tr>
+            <tr><td><b>6–9 月</b></td><td>炎热，多雷雨与台风雨</td><td>溶洞是正午的好去处，石林暴晒；按天气临时决定</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span class="fd-t">实用贴士与风险</span>
+      <span class="fd-hint">装备清单 5 类 · 风险清单 8 条</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">第一次跑这条线的家庭最容易踩的坑，提前排掉（通用口径；具体规则以景区与导航当日为准）。要点速览版在上方<a class="in-doc-link" href="#bring">「出发带什么」节 ↑</a>。</p>
+      <div class="tips-box">
+        <div class="tips-box-title">🎒 装备与随身清单（要点）</div>
+        <ul>
+          <li><b>车上</b>：前一晚加满油／充满电（春湾镇加油站与充电桩信息未核到）；导航预存"春湾风景区"与备选南线；服务区休整写进计划，不省。</li>
+          <li><b>穿着</b>：冬季白天石林步行舒适、早晚凉——薄外套；<b>防滑鞋</b>（龙宫岩洞内地面湿滑）；怕脏的备一双替换鞋袜。</li>
+          <li><b>雨具</b>：折叠伞或轻便雨衣——小雨不影响溶洞，石林雨雾天另有"水墨山水"的观感[C]。</li>
+          <li><b>吃的</b>：一人一份干粮与水（镇上餐馆少、午市收得早，多数 14:00 前后收市[C]）；保温杯。</li>
+          <li><b>其他</b>：充电宝、少量现金（小镇停车场可能只收现金）、垃圾袋。</li>
+        </ul>
+      </div>
+      <div class="tips-box" style="margin-top:1rem;" id="risk-list">
+        <div class="tips-box-title">⚠️ 风险清单（如实列）</div>
+        <ul>
+          <li><b>驾驶疲劳是第一风险</b>——往返 5–6 小时由一位家长承担：前一晚早睡、服务区必休整；有第二位能轮换最好。</li>
+          <li><b>时间风险集中在返程</b>——按路线规划畅顺档，12 月"日落前到家"的余量约 45 分钟，但导航预估变长就会收窄；守 14:30 止损线（路况差时 14:15），不加点。</li>
+          <li><b>洞内安全</b>——龙宫岩限流 50 人/次；遇突然停电原地等候工作人员带出；不触摸洞内供电线路和灯光[A]。</li>
+          <li><b>玻璃栈道</b>——距地约 120 米[A]；当日是否开放、是否另收费、有无年龄身高限制未核到；恐高者与低龄儿童不上。</li>
+          <li><b>票务口径</b>——学生／儿童优惠、玻璃栈道单项价、停车是否收费均有冲突或空白；按最坏价做预算，以现场公示为准。</li>
+          <li><b>服务口碑</b>——2018–2019 年的游客评论提到售票服务态度、龙宫岩出口段的推销[C]；提前给孩子打预防针，出口段直接走。</li>
+          <li><b>旺季人流</b>——桃花节周末与节假日限流、排队会吃掉时间（2024 年国庆曾推门票八折[B]）。</li>
+          <li><b>信息时效</b>——景区官网动态止于 2023-02-27[A]；票价、活动、开放情况以电话与现场为准。</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold" id="pending">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span class="fd-t">待圈定事项（km 决策清单）与来源声明</span>
+      <span class="fd-hint">6 项待圈定 · 来源分级 [A]/[B]/[C]</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">能调研的这页都调研了，剩下的 6 件事需要圈定后才能定案出行。</p>
+      <div class="info-grid">
+        <div class="info-card"><h4>① 选方案</h4><p>A 一日纯玩／B 一日双点／C 加一晚。核心取舍："周六一天"与"玩得从容"二选一。</p></div>
+        <div class="info-card"><h4>② 择定周六</h4><p>看前两天的天气预报与导航路况；12 月–1 月优先晴天，守 14:15–14:30 返程。</p></div>
+        <div class="info-card"><h4>③ 是否接受 07:00 出发</h4><p>方案 A 的前提；做不到就选方案 C。</p></div>
+        <div class="info-card"><h4>④ 午餐与顺序</h4><p>镇上午餐 12:00（14:30 返程），还是先龙宫岩后午餐（12:50 午餐、13:45 返程）；在 9 家候选餐馆里选一家（见<a class="in-doc-link" href="#dining">吃什么与手信 ↑</a>）。</p></div>
+        <div class="info-card"><h4>⑤ 出发前电话核对</h4><p>门票与学生优惠、玻璃栈道开放与票价、停车——0662-7823362／0662-6157688；核对清单见<a class="in-doc-link" href="#hours">票务时间 ↑</a>。</p></div>
+        <div class="info-card"><h4>⑥ 与其他候选的关系</h4><p>本页是一日游候选，不与既有的春节候选方案、邮轮候选比选——取舍属单独决策，本页不推翻既有结论。</p></div>
+      </div>
+      <div class="tips-box" style="margin-top:1rem;">
+        <div class="tips-box-title">🔍 来源与口径声明</div>
+        <ul>
+          <li>核实日期 <b>2026-12-10</b>；来源分级 [A] 官方／政府／景区官网（春湾风景区官网、阳春市政府门户网站、阳江市政府门户网站、中国天气网、阳春市统计局等）、[B] 主流媒体（南方日报、南方+、南方网、中国城市报、阳江日报、INFO Guangdong 等）、[C] OTA·攻略·聚合站与平台（去哪儿、tcmap、天气网、sunrise-sunset.org、百度地图店铺页与相册、新浪号文章配图、携程游记等）；里程与时长取自开放路网路线规划 OSRM（2026-12-10，不含实时路况）。</li>
+          <li>标"估算"的里程、时长、费用为算术推演；标"未核到"的事项见<a class="in-doc-link" href="#hours">核对清单 ↑</a>，出发前以电话、现场公示与导航为准。</li>
+          <li>完整调研稿（含逐点档案、冲突项并列、来源链接）见 <b>四季景点/待出行方案/阳春春湾石林一日游调研与周边景点分析（周六通用版）.md</b>；本演示页为版式测试件，<b>结论与数据以原站（阳春春湾石林一日游）为准</b>。</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-line"></div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 春湾宣传页演示（版式测试件 · SPEC-046）</div>
+    <div>完整决策版：<a href="../阳春春湾石林一日游/index.html">阳春春湾石林一日游（原站）</a></div>
+    <div class="footer-version">春湾宣传页演示 v1.0 · 2026-12-11 · 图片复用原站资产</div>
+    <div class="footer-version" style="margin-top:.3rem;">配图说明：页内图片全部复用原站已入库资产（来源见各图说明；店铺相册图版权归原上传者，仅作家庭出行规划参考），非 AI 生成、非本站实拍；本页为版式演示件，行程未执行。</div>
+  </footer>
+
+  <!-- ===== 全屏灯箱遮罩（§14.13；点图放大，箭头、键盘或左右滑动切换）===== -->
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+<script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自原站逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
