@@ -2,67 +2,43 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 子站模板（正式模板 · 单文件综合蓝本 · 2026-08-10 选定）
+  XBrain · 四季景点 · 汕尾红海湾（通用版规划页 · v1.0 · 2026-12-11）
   ----------------------------------------------------------------------------
-  ⭐ 本文件是「四季景点」新攻略型子站（周末家庭游 / 多方案亲子游）的官方脚手架。
-     纯游记型另有 `site-template-travelogue.html`；候选 B/C 与对比文档已于评审后清理。
-
-  派生规则：
-    1. 配图组件（req#2）：每个需要图片的模块用 .media-block，内嵌
-       .media-cover（主图）+ .media-gallery（缩略图条，列出该卡片对应的全部图片）。
-       首图由 JS 自动解析：画廊中命名 index.* 的图优先作主图；若漏命名 index.*，
-       则回退为画廊第一张（兼容缺失）；点击缩略图切换主图，当前主图不再重复出现在条中。
-    2. 行程方案（req#3/#5）：先 plan-summary 行程表，再 timeline 按时间点展开，
-       每个 timeline-item 内可内嵌 .media-cover + .media-gallery（即 req#2）。
-    3. 子站结构（req#4）：行程速览→交通与可行性→春湾景区总览→周边关联景点→
-       行程方案→吃什么与手信→人文背景→票务时间→天气窗口→实用贴士→待圈定事项。
-    4. 风格（req#6）：遵循 XBRAIN-LOGO-IP.md；主题色由 :root 的 --accent 控制，
-       新建子站只需改 --accent / --accent2 / --hero-grad 三处即可换肤。
-    6. 媒体显示三规则（project-context §14.11–§14.13，2026-11-25 同步）：网格子项 min-width:0；
-       .media-cover 不设定框、图片 contain 完整显示；点封面/缩略图/视频弹出全屏灯箱（#lightboxMask）。
-  派生注记（SPEC-044 · 2026-12-10）：本页由同类规划页（家庭邮轮游页，SPEC-042 交付版〔湖南页派生链〕）派生，
-        head/CSS、XBrain 品牌、灯箱与脚本逐字复用，导航与正文为春湾石林一日游内容。
-        本页为「行程未执行」的候选方案规划页——无游记/美食发现两节，模板自带的游记门控脚本已在此骨架系去除（TD-023 既定路径），
-        补游记时从 src/site-template.html 取回；本页餐饮食材节用 id=dining（规划页体例），不占用游记节 id。
-        模板的 Google Fonts 外链三行在本页去除（TD-034 口径：外链字体阻塞首屏，页内先行改系统字体栈；模板层问题仍 open）。
-        配图为景区官网公开图、政府网站与媒体公开报道配图、网页公开配图、免费图库与平台店铺相册实拍图（非 AI 生成）：检索候选经本会话逐张图片目检后入库，
-        来源与「非本站实拍」口径逐张写入 alt，页尾统一声明；出行后按 §8.1 流程以实拍替换。
-        v2 增补（2026-12-10）：「吃什么与手信」扩充为实物图墙（复用灯箱接线的网格画廊）＋午餐饭店候选卡（复用 .spot-card 两列排布）＋页内补充样式；
-        店铺实景与菜品图取自百度地图公开店铺相册、版权归原上传者，带平台角标者不入库；饭店字段为平台标注值、评分样本个位数，页面不作"口碑"表述。
-         v3 修订（2026-12-10）：出发地由番禺更正为广州荔湾西村（km 指令）——路线改按开放路网路线规划复算（主用北线约 185 公里、畅顺约 2 小时 20 分），
-         时间骨架、最晚返程算式与费用随之同步（方案 A 出发 07:00、到家约 17:05）；里程时长不含实时路况，以出行当日导航为准。
-         v4 修订（2026-12-10）：行程方案节结构对齐已完成子站的稳定结构（惠东周末家庭游先例）——三方案各有完整时间线
-         （方案 A 补出发条目、方案 B 新建 7 条、方案 C 重建为两日 13 条、双 day-divider＋逐日 day-label）；
-         时间线景点条目的图库一律复用本页既有图片标签，未新增图片文件。
-         v5 修订（2026-12-10）：行程时间表格式对齐项目规范——4 张时间表（方案 A 时间骨架／方案 B／方案 C 周六·周日）
-         列头由「时刻｜安排｜要点」改为模板与已完成站的「出发｜到达｜目的地或项目｜耗时」（耗时小数小时），
-         原要点列并入项目列括注，时刻与事实不变（页面 v1.4）。
-         v6 修订（2026-12-10）：方案 A 行程表移入方案 A 面板（km 裁定 K11：按已完成站点格式）——
-         planA 的 plan-summary 现为「day-label＋行程表＋费用表」（对齐 planB 与惠东体例），「怎么去」节不再放行程表（页面 v1.5）。
-        锚点落点校正器取用余荫山房子站的 v2 加固定稿（TD-030 增补，含冷启动深链）。
-        换肤「水墨峰林」：水墨黛青底＋石青＋洞光琥珀，只动 --accent / --accent2 / --hero-grad 与底色三令牌。
-        移动端正文 16px 页内先行达标（TD-021 口径）：显式 @media 规则优于既有骨架系的隐式达标；
-        本页 hero 速览条文字承载票价/车程/时刻等正文信息，一并纳入 16px 名单（页内补名单项，未放宽既有名单）。
+  派生规则（SPEC-047）：
+    1. 本页由阳春春湾石林一日游页 v1.5 骨架派生（其自身承 SPEC-044 v4–v6 已裁定结构：
+       方案面板＝day-label＋四列行程表＋费用表、完整时间线＋图库、两日 day-divider、
+       锚点落点校正器 v2；基线取 4c83e7b 提交版，非工作区 v2.0 宣传页版式）。
+    2. 新增住宿候选节（#hotels，hotel-card 体例派生自惠东子站，图接入灯箱接线）；
+       周边景点/吃什么/人文/票务/天气/贴士/待圈定各节按本目的地内容重写。
+    3. 三方案 A/B/C 形态并举（两日经典／两日加金町湾／一日对照），km 在成稿内圈定。
+    4. 无游记节、无"已完成"印章（行程未执行，TD-023 既定路径）；不改 src/ 模板内核。
+    5. 换肤「红湾霞海」：落日珊瑚砂橙＋湾海青蓝，只动 --accent / --accent2 / --hero-grad
+       与底色三令牌。
+    6. 页内先行达标（TD-021/029/030/034 口径）：文字令牌不透明、正文 var(--text)、
+       移动端正文 ≥16px、可点元素 ≥44px、无 Google Fonts 外链、锚点落点校正 v2 加固定稿。
+    7. 配图为政府网站公开图、官方专题与媒体公开报道配图、免费图库与平台公开图
+       （来源与「非本站实拍」口径随 alt 保留）；出处复核与弃用留痕见调研稿附录 C；
+       逐张视觉复核义务经 TD 登记（本会话无图片输入）。
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>阳春春湾石林一日游 · 周六一日往返 · XBrain</title>
+  <title>汕尾红海湾 · 周末两天一夜 · XBrain</title>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* ===== 主题令牌（换肤只需改这里）===== */
     :root {
-      --xb-deep: #06110f;
-      --xb-mid: #0b1d1b;
-      --xb-light: #122a27;
-      --accent: #7fc4b2;            /* 石峰黛青（阳春春湾石林一日游 ·「水墨峰林」水墨黛青底＋石青＋洞光琥珀） */
-      --accent2: #f0b35a;
-      --accent-glow: rgba(127, 196, 178, 0.15);
-      --accent-border: rgba(127, 196, 178, 0.22);
-      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(40, 110, 96, 0.32) 0%, transparent 60%),
-                   radial-gradient(circle at 80% 20%, rgba(240, 179, 90, 0.10) 0%, transparent 40%);
+      --xb-deep: #070d12;
+      --xb-mid: #0d1721;
+      --xb-light: #132230;
+      --accent: #e8956d;            /* 落日珊瑚（汕尾红海湾 ·「红湾霞海」珊瑚砂橙＋湾海青蓝） */
+      --accent2: #5ab8d8;
+      --accent-glow: rgba(232, 149, 109, 0.15);
+      --accent-border: rgba(232, 149, 109, 0.22);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(196, 92, 58, 0.30) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(90, 184, 216, 0.10) 0%, transparent 40%);
       --text: #e8ecf4;
       --text-dim: rgba(200, 210, 230, 0.62);
       --text-hint: rgba(200, 210, 230, 0.35);
@@ -443,6 +419,23 @@
       .rest-table { min-width: 640px; }
     }
 
+
+    /* ===== 住宿候选卡（SPEC-047 增补；hotel-card 体例派生自惠东子站，图包 .media-block 接入灯箱接线）===== */
+    .hotel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; } /* §14.11 网格子项允许收缩 */
+    .hotel-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 { font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge { font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold { color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card .media-block { margin: .2rem 0 .1rem; border-radius: 10px; }
+    .hotel-card ul { padding-left: 1.1rem; }
+    .hotel-card li { font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price { font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note { font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b { color: var(--warn); font-weight: 600; }
+    @media (max-width: 640px) {
+      .hotel-card h4, .hotel-card li, .hotel-badge, .hotel-price, .hotel-note, .hero-subtitle { font-size: 1rem; }
+    }
     </style>
 </head>
 
@@ -499,8 +492,9 @@
       <a href="#top">首页</a>
       <a href="#overview">速览</a>
       <a href="#route">交通</a>
-      <a href="#spots">春湾景区</a>
+      <a href="#spots">红海湾</a>
       <a href="#nearby">周边景点</a>
+      <a href="#hotels">住宿</a>
       <a href="#plans">行程方案</a>
       <a href="#dining">吃什么</a>
       <a href="#culture">人文背景</a>
@@ -516,14 +510,15 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#overview">行程速览</a>
-      <a href="#route">交通与一日可行性</a>
-      <a href="#spots">春湾景区总览</a>
+      <a href="#route">交通与双走廊研判</a>
+      <a href="#spots">红海湾总览</a>
       <a href="#nearby">周边关联景点</a>
+      <a href="#hotels">住宿候选</a>
       <a href="#plans">行程方案 A/B/C</a>
       <a href="#dining">吃什么与手信</a>
       <a href="#culture">人文背景·讲给孩子听</a>
       <a href="#hours">门票、开放时间与核对</a>
-      <a href="#weather">天气与出行窗口</a>
+      <a href="#weather">天气与季节窗口</a>
       <a href="#tips">实用贴士与风险</a>
       <a href="#pending">待圈定事项</a>
     </div>
@@ -531,12 +526,12 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="top">
-    <span class="hero-tag">阳春 · 春湾石林 · 周六一日游 · 4 口之家 · 首次到访</span>
-    <h1 class="hero-title">春湾石林 · 周六<span>一日往返</span></h1>
-    <p class="hero-subtitle">国家 4A 级景区、阳春国家地质公园的春湾园区——"如刀似剑"的百页剑门石峰、千米的龙宫岩溶洞、镇口的湖畔峰林。本页回答一个问题：从广州荔湾西村出发、周六一天往返成不成、怎么走、周边还能顺什么（规划页：行程未执行，核实日期 2026-12-10）</p>
+    <span class="hero-tag">汕尾 · 红海湾 · 周末两日 · 4 口之家 · 首次到访</span>
+    <h1 class="hero-title">红海湾 · 周末<span>两天一夜</span></h1>
+    <p class="hero-subtitle">国家 4A 级"遮浪奇观"——一道半岛隔开两片海，"常年一边波涛汹涌，一边风平浪静"；广东省海上运动训练基地、免费开放的玻璃海与古堡咖啡。本页回答一个问题：从广州荔湾西村出发，两天一夜怎么玩、自驾还是高铁、周边还能顺什么（规划页：行程未执行，核实日期 2026-12-11）</p>
     <div class="hero-line"></div>
     <div class="hero-quick">
-      <span>⛰ 国家 4A · 阳春国家地质公园春湾园区</span><span>🎫 门票约 ¥40/人 · 8:00–17:00</span><span>🚗 荔湾西村 ⇄ 春湾 单程约 185 公里 · 畅顺约 2 小时 20 分（路线规划估算）</span><span>⏰ 07:00 出发 → 14:30 返程 → 约 17:05 到家</span><span>👨‍👩‍👦‍👦 4 口 · 首次到访</span><span>📌 待圈定 6 项</span>
+      <span>🏖 国家 4A（2016 年评定）· 粤东麒麟角</span><span>🎫 浴场约 ¥10–20 · 南海观世音 36 元（口径并列）</span><span>🚗 荔湾西村 ⇄ 遮浪 单程 292 公里 · 畅顺约 3 小时 24 分（路线规划估算）</span><span>🚄 广州东 → 汕尾 1.5 小时级 ＋ 接驳公交约 70 分钟</span><span>👨‍👩‍👦‍👦 4 口 · 全家首次到访</span><span>📌 待圈定 6 项</span>
     </div>
   </section>
 
@@ -546,161 +541,168 @@
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
       行程速览（结论先行）
     </h2>
-    <p class="section-desc">这页回答一个问题：<b>周六从广州荔湾西村出发、一天往返春湾石林，到底成不成、怎么走、周边还能顺什么。</b>同行口径 4 口（2 夫妇＋哥·中学生、弟·小学生），全家首次到访；核实日期 <b>2026-12-10</b>。票价、开放时间、路况都是动态信息，一律以出行当日官方公告与导航为准。文中来源分级：<b>[A]</b> 官方／政府／景区官网　<b>[B]</b> 主流媒体　<b>[C]</b> OTA·攻略·聚合站。</p>
+    <p class="section-desc">这页回答一个问题：<b>从广州荔湾西村去汕尾红海湾，值不值得去、什么时候去、怎么走、周边还能顺什么。</b>同行口径 4 口（2 夫妇＋哥·中学生、弟·小学生），全家首次到访；核实日期 <b>2026-12-11</b>。票价、班次、开放时间都是动态信息，一律以出行当日官方公告与导航为准。文中来源分级：<b>[A]</b> 官方／政府／景区官网　<b>[B]</b> 主流媒体　<b>[C]</b> OTA·攻略·聚合站。</p>
     <div class="info-grid">
-      <div class="info-card"><h4>🧭 一句话结论：有条件成行</h4><p>单程约 185 公里、畅顺约 2 小时 20 分（路线规划估算，不含实时路况）。<b>07:00 出发 → 09:35 到 → 石林＋镇上午餐＋龙宫岩 → 14:30 准时返程 → 约 17:05 到家</b>（一般路况 17:30 前后）。四个条件与止损线见<a class="in-doc-link" href="#route">交通与可行性 ↓</a>。</p></div>
-      <div class="info-card"><h4>⛰ 春湾景区是什么</h4><p>国家 4A 级旅游景区（2021 年评定）、省级旅游度假区、阳春国家地质公园的春湾园区[A]。一片"如刀似剑"的石灰岩石林（百页剑门＋六峰）＋一条千米的彩色溶洞（龙宫岩）——两片园区两个入口、不互通，相距约 600 米～1 公里[C]。详见<a class="in-doc-link" href="#spots">春湾景区 ↓</a>。</p></div>
-      <div class="info-card"><h4>🎫 门票与时间</h4><p>约 <b>¥40/人</b>（去哪儿、tcmap、2024 年南方+ 国庆攻略原价三源一致）；开放 <b>8:00–17:00</b>（17:00 停止进入）[C·去哪儿]，另有 8:00–17:30 口径[C·tcmap]；学生／儿童优惠<b>未核到</b>。出发前核对清单见<a class="in-doc-link" href="#hours">票务时间 ↓</a>。</p></div>
-      <div class="info-card"><h4>💰 费用量级（4 口，估算）</h4><p>A 一日纯玩约 <b>¥600–1,000</b>｜B 一日双点约 ¥800–1,300｜C 加一晚约 ¥1,400–2,000（门票＋油费过路费＋餐饮）。明细见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p></div>
-      <div class="info-card"><h4>🗺 周边怎么取舍</h4><p><b>同日只建议玩春湾一个模块</b>；镇区的免费点（通天蜡烛湿地公园·溶洞书吧、中山公园、那星村）时间富余可顺路；凌霄岩、玉溪三洞需另半天；崆峒岩、温泉、马兰、八甲不适合同日。逐点档案见<a class="in-doc-link" href="#nearby">周边景点 ↓</a>。</p></div>
-      <div class="info-card"><h4>⚖️ 实话：车比玩多</h4><p>往返车上约 5–5.5 小时，游览约 3.5 小时。能接受这个比例，一天往返成立；想玩得从容，就加一晚（方案 C）——这是本次要裁定的核心取舍，本页不粉饰。</p></div>
-      <div class="info-card"><h4>📅 什么时间去</h4><p>11 月–次年 2 月的晴天最舒服，但日落早（17:50–18:25），必须 14:30 前返程；3 月桃花节观感最好但人多；5–9 月炎热多雨。分季建议见<a class="in-doc-link" href="#weather">天气窗口 ↓</a>。</p></div>
-      <div class="info-card"><h4>🚫 否决条件</h4><p>①大雨、大雾、寒潮预警日；②导航预估单程超过 3 小时、又无法 06:30 前出发；③当天做不到 14:30 准时返程——满足任一条就改期，或改方案 C。</p></div>
+      <div class="info-card"><h4>🧭 一句话结论：推荐两天一夜</h4><p>单程 292 公里、畅顺约 3 小时 24 分（路线规划估算，不含实时路况）。一日往返车上近 7 小时、12 月到家在天黑后（日落 17:34）——<b>自驾两日一夜是唯一同时满足"玩得从容＋不赶夜路"的形态</b>；一日对照版如实保留见<a class="in-doc-link" href="#plans">方案 C ↓</a>。</p></div>
+      <div class="info-card"><h4>🏖 红海湾是什么</h4><p>遮浪奇观景区为国家 4A 级旅游景区（2016 年 8 月评定）[A]，半岛如屏障隔开东西风浪——东沙滩约 1.39 公里、西沙滩约 0.95 公里，"常年一边波涛汹涌，一边风平浪静"[A]；素称"粤东麒麟角"。详见<a class="in-doc-link" href="#spots">红海湾总览 ↓</a>。</p></div>
+      <div class="info-card"><h4>🎫 门票与时间</h4><p>浴场/景区口径并列：10 元（去哪儿在售）/16 元（2025-05 攻略）/20 元最高限价批复（2023-12，原件未核到）；南海观世音 36 元（在售）与"一票制 20 元"表述相斥[C]；炮台未见票价公示。开放时间官方未载、途牛标"全天开放"[C]。出发前核对清单见<a class="in-doc-link" href="#hours">票务时间 ↓</a>。</p></div>
+      <div class="info-card"><h4>🚗 vs 🚄 走廊怎么选</h4><p>自驾往返油费＋过路费约 <b>¥580–650</b>（推算）；高铁 4 口约 ¥1270–1460（含接驳）——<b>4 口家庭自驾成本约一半、总耗时相近</b>[C·路线规划与 12306 参照]。双走廊并列研判见<a class="in-doc-link" href="#route">交通 ↓</a>。</p></div>
+      <div class="info-card"><h4>💰 费用量级（4 口，估算）</h4><p>A 两日一夜经典约 <b>¥1,200–2,000</b>（含住宿一晚）｜B 两日加金町湾约 ¥1,200–2,100｜C 一日对照约 ¥700–1,100。明细见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p></div>
+      <div class="info-card"><h4>🗺 周边怎么取舍</h4><p>风车岛、后澳玻璃海、炮台都在遮浪域内顺路；<b>金町湾在回程方向，是周日第二模块的最优解</b>；凤山祖庙＋二马路（市区人文美食线）次之；莲花山、大湖、鲘门各需另半天以上。逐点档案见<a class="in-doc-link" href="#nearby">周边景点 ↓</a>。</p></div>
+      <div class="info-card"><h4>📅 什么时间去</h4><p>下海黄金窗 5–10 月（海温 26–29℃[C]）；3–4 月回暖人少；11–12 月白天温和、能下水但凉，且日落早（17:34）必须控返程；1–2 月最凉、人最少。分季建议见<a class="in-doc-link" href="#weather">天气窗口 ↓</a>。</p></div>
+      <div class="info-card"><h4>🚫 否决条件</h4><p>①台风预警日（7–9 月台风季，常年约 5 个[A]）；②大雨、寒潮预警日；③单驾驶员家庭选择一日往返版（疲劳＋夜路双重风险）。满足任一条改期或改形态。</p></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 2. 怎么去（交通与可行性） ===== -->
+  <!-- ===== 2. 怎么去（交通与双走廊研判） ===== -->
   <section class="section" id="route">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      怎么去（交通与一日可行性）
+      怎么去（自驾与高铁双走廊研判）
     </h2>
-    <p class="section-desc">西村到春湾已是高速为主：从增槎路上广州环城高速、转广佛高速后一路高速到春湾。高恩高速 2019 年、中阳高速开平至阳春段 2020 年底、春湾收费站 2021 年 5 月相继通车[B]——春湾到珠三角的路程因此缩短约一小时[B]。<b>里程与时长取自路线规划（2026-12-10，不含实时路况）、过路费为推算</b>，出发前以导航实测为准。</p>
+    <p class="section-desc">本目的地同时具备自驾与高铁两条走廊（汕尾站为广汕/汕汕高铁交汇站）——这与阳春一线"只能自驾"不同。<b>里程与时长取自路线规划（2026-12-11，不含实时路况）；班次与票价为 12306 官方接口参照值（2026-12-12 周六实查），以出行当日为准</b>；起点取西村片区代表点，不代表具体住址。</p>
     <div class="info-grid">
-      <div class="info-card"><h4>🛣 主用路线（北线·最短）</h4><p>荔湾西村 → 增槎路 → 广州环城高速 → 广佛高速 → 广台高速（原广明高速）→ 深岑高速（江罗高速）→ 汕湛高速 → <b>春湾北收费站</b> → 景区。路线规划约 <b>185 公里、畅顺约 2 小时 20 分</b>[C·OSRM]。春湾北收费站在百度地图可查（"汕湛高速出口／入口"，地址：阳春市汕湛高速）[C·百度地图]，地图上距景区直线约 4.3 公里；<b>该互通的官方通车稿未核到</b>，走向以导航为准。</p></div>
-      <div class="info-card"><h4>🔀 备选路线（南线）</h4><p>广佛高速 → 沈海高速（佛开·开阳）→ 中阳高速开平至阳春段 → <b>春湾收费站</b> → 景区：路线规划约 210 公里、畅顺约 2 小时 35 分[C·OSRM]。中阳高速该段全长 82.133 公里、双向 6 车道、设计时速 120 公里[B]；春湾收费站 2021-05-28 开通[B]。北线拥堵或施工时改走。另一条经高恩高速的走法（广台高速 → 高恩高速 → 中阳高速；高恩高速全长 43.472 公里、双向六车道[B]）从西村出发约 228 公里、约 2 小时 50 分，不作主用；旧南线（开阳高速→阳春南出口→经春城→春湾）要绕阳春市区约 39 公里[A]，不建议。</p></div>
-      <div class="info-card"><h4>📏 里程 · 时长 · 过路费（估算）</h4><p>单程约 <b>185 公里</b>（北线；南线约 210 公里）——路线规划起点取西村片区、终点春湾风景区，不代表具体住址[C·OSRM]；畅顺约 <b>2 小时 20 分</b>、一般路况按 3 小时留量；过路费约 <b>¥85–110/单程</b>（按一类客车常用费率 0.45–0.6 元/公里推算，费率原文未回核，以 ETC 实收为准）。</p></div>
-      <div class="info-card"><h4>🚄 不自驾行不行</h4><p>广湛高铁 2025-12-22 开通、设阳春东站[A·中国中铁]，但车站到春湾镇约 40 公里、直达定班公交<b>未核到</b>，换乘成本高；普铁春湾站以货运为主；坐大巴到镇后还要再接驳。结论：<b>一日游自驾最优</b>。</p></div>
+      <div class="info-card"><h4>🛣 自驾主推（4 口口径）</h4><p>荔湾西村 → 济广高速 G35（约 95 公里）→ 广惠高速（约 57 公里）→ 沈海高速 G15 深汕段 → <b>红海湾大道</b> → 遮浪。路线规划约 <b>292 公里、畅顺约 3 小时 24 分</b>[C·OSRM]；备选经深圳外环接 G15 约 298 公里、约 3 小时 30 分。含服务区休整 15 分钟按 3 小时 40 分排表。深汕西高速改扩建 2023-08 大桥合龙[B]，全线通车情况未核到，以导航为准。</p></div>
+      <div class="info-card"><h4>🚄 高铁备选</h4><p>广汕高铁 2023-09-26 开通[A·央视]。参照班次（二等座）：G3042 广州东 07:17→汕尾 08:40（147 元）、G8426 08:15→09:45（147 元）、G6600 08:25→10:12（162 元）、D7148 06:33→08:09（136 元）[A·12306 参照]。汕尾站→遮浪约 25.4 公里、畅顺约 21 分钟[C·OSRM]；<b>高铁站直达红海湾旅客中心的接驳公交约 70 分钟（试运营）</b>[A·汕尾日报]；打车约 45–70 元/程（推算）。</p></div>
+      <div class="info-card"><h4>📏 费用对比（4 口，推算）</h4><p>自驾：油费往返约 ¥350（292×2 公里×8L/100km×约 7.5 元/L）＋过路费约 ¥225–300（高速段按 0.45–0.6 元/公里推算，费率官方原文未核到）＝<b>约 ¥580–650</b>。高铁：8 票×147≈¥1176＋接驳 4 程≈¥180–280＝<b>约 ¥1270–1460</b>。历时相近——<b>自驾全面占优</b>；高铁只在"仅一人可驾驶/避开长途疲劳"时考虑。</p></div>
+      <div class="info-card"><h4>🅿 停车与接驳</h4><p>官方口径"停车配套持续补齐"[A]，收费未核到（攻略称约 10 元/车[C]待核）；节假日景区内有接驳车串联各点[A·汕尾日报]。旺季自驾建议早到，停不满时用接驳。</p></div>
     </div>
 
-
-
-    <div class="day-label">与家庭出游习惯逐条对照（偏差如实列）</div>
+    <div class="day-label">与家庭出游习惯逐条对照（两日形态，偏差如实列）</div>
     <div class="table-scroll">
       <table class="plan-summary-table">
-        <thead><tr><th>家庭习惯</th><th>本方案</th><th>对照结论</th></tr></thead>
+        <thead><tr><th>家庭习惯</th><th>两日方案（A/B）</th><th>对照结论</th></tr></thead>
         <tbody>
-          <tr><td>接受 07:00–07:30 出发，避开周六出城高峰</td><td>07:00 出发</td><td><b>一致</b>：从西村出发车程缩短，不必再提前到 06:30</td></tr>
-          <tr><td>希望 14:00–15:00 返程</td><td>14:30 返程</td><td>一致</td></tr>
-          <tr><td>不赶夜路</td><td>12 月–1 月初到家 17:05–17:30</td><td><b>一致</b>：12 月中日落 17:50，畅顺档余量约 45 分钟、一般路况约 20 分钟；导航预估变长时把止损线提前到 14:15</td></tr>
-          <tr><td>核心时段 09:30–12:30 放主景点</td><td>石林 09:35–11:45</td><td>一致</td></tr>
-          <tr><td>午餐 12:30 左右；13:00–15:00 低电量期排室内</td><td>12:00–13:00 午餐；13:10–14:10 龙宫岩（洞内）</td><td>一致</td></tr>
-          <tr><td>悠闲深度、不赶</td><td>单模块；石林 2 小时 10 分、龙宫岩 1 小时</td><td>游览节奏一致；<b>车程仍是游览的一倍半</b>，是硬伤</td></tr>
-          <tr><td>热门景点开园即入</td><td>景区 8:00 开、09:35 到</td><td><b>做不到</b>（差约 1.5 小时）</td></tr>
-          <tr><td>一天一个模块优先</td><td>只玩春湾景区（石林＋龙宫岩同属一个 4A 景区）</td><td>一致</td></tr>
+          <tr><td>接受 07:00–07:30 出发，避开周六出城高峰</td><td>周六 07:30 出发</td><td><b>一致</b></td></tr>
+          <tr><td>希望 14:00–15:00 返程</td><td>周日 13:00–14:00 出发返穗</td><td><b>基本一致</b>（比一日版余量大）</td></tr>
+          <tr><td>不赶夜路</td><td>周日 13:30 前出发 → 天黑前到家（日落 17:34）</td><td><b>一致</b>；方案 B 冬季版有一段夜路——偏差如实声明</td></tr>
+          <tr><td>核心时段 09:30–12:30 放主景点</td><td>周六下午首玩＋周日 09:00–12:00 主景点</td><td>一致（两日形态核心时段翻倍）</td></tr>
+          <tr><td>午餐 12:30 左右；13:00–15:00 低电量期</td><td>到达日 12:00 午餐 → 13:30–15:00 入住休整</td><td>一致（§11.2 入住后置＋休整）</td></tr>
+          <tr><td>一天一个模块优先</td><td>周六红海湾一个模块、周日第二模块</td><td>一致（§11.10）</td></tr>
+          <tr><td>酒店是目的地本身</td><td>遮浪住景区门口，用泳池/海滩配套</td><td>一致（§11.2）</td></tr>
+          <tr><td>热门景点开园即入</td><td>周日 09:00 到风车岛/南海观世音</td><td><b>一致</b>（两日形态做得到）</td></tr>
         </tbody>
       </table>
     </div>
 
-    <div class="day-label">最晚返程时刻算式</div>
+    <div class="day-label">最晚返程时刻算式（周日·自驾）</div>
     <div class="tips-box">
-      <div class="tips-box-title">⏱ 最晚从春湾发车时刻 ＝ 日落时刻 − 车程 2 小时 20 分 − 休整 15 分钟</div>
+      <div class="tips-box-title">⏱ 最晚从遮浪发车时刻 ＝ 日落时刻 − 车程 3 小时 24 分 − 到家缓冲</div>
       <ul>
-        <li>2026-12-12：日落 17:50 → 最晚 15:15（本方案 14:30 发车，提前 45 分钟）</li>
-        <li>2026-12-19：日落 17:53 → 最晚 15:18（提前 48 分钟）</li>
-        <li>2026-12-26：日落 17:56 → 最晚 15:21（提前 51 分钟）</li>
-        <li>2027-01-02：日落 18:00 → 最晚 15:25（提前 55 分钟）</li>
-        <li>2027-02-06：日落 18:24 → 最晚 15:49（提前 79 分钟）</li>
-        <li>2027-03-06：日落 18:38 → 最晚 16:03（提前 93 分钟）</li>
-        <li>日落数据取 sunrise-sunset.org 天文算法[C]（按 22.17°N／111.79°E 计算，春湾镇位置略偏北，冬季日落约早 1–2 分钟）。日落到天全黑通常还有二三十分钟暮光。<b>12 月的余量约 45 分钟</b>——按路线规划畅顺档计算；导航预估车程超过 2 小时 45 分时，就把止损线提前到 14:15。</li>
+        <li>2026-12-13：日落 17:34 → 天黑前到家须 <b>14:10 前</b>出发；含暮光约 30 分钟，14:40 前出发天全黑前到家</li>
+        <li>2026-12-20：日落 17:36 → 最晚 14:12（暮光档 14:42）</li>
+        <li>2027-03-14：日落 18:26 → 最晚 15:02（暮光档 15:32）</li>
+        <li>2027-06-13：日落 19:14 → 最晚 15:50（余量充足，方案 B 冬季夜路偏差在夏季消失）</li>
+        <li>日落数据取 sunrise-sunset.org 天文算法[C]（遮浪约 22.66°N／115.56°E，2026-12-11 实算 17:34:05）。方案 A 周日 13:00 出发，对 12 月提前约 70 分钟。</li>
       </ul>
     </div>
 
     <div class="tips-box" style="margin-top:1rem;">
       <div class="tips-box-title">🛑 止损线与降级预案</div>
       <ul>
-        <li><b>前一晚</b>：大雨、大雾、寒潮预警，或导航预估单程超过 3 小时 → 改期，或改方案 C。</li>
-        <li><b>路上 09:00</b> 仍未过佛山高明段 → 石林压缩到 100 分钟、不排玻璃栈道。</li>
-        <li><b>10:30</b> 仍未到景区 → 石林、龙宫岩二选一（优先石林）。</li>
-        <li><b>现场排队超 20 分钟</b>（售票／停车）→ 同样压缩，午餐改快餐 45 分钟。</li>
-        <li><b>14:15</b> 仍在龙宫岩内 → 立即出洞上车，不加任何顺路点。</li>
-        <li><b>返程主用线拥堵</b> → 按导航改走南线（沈海高速—中阳高速），中途服务区休整 15 分钟，不抢时间。</li>
-        <li><b>洞内限流候队超 30 分钟</b> → 放弃龙宫岩，改镇区通天蜡烛湿地公园散步。</li>
+        <li><b>前一晚</b>：台风、大雨、寒潮预警，或导航预估单程超 4 小时 15 分 → 改期。</li>
+        <li><b>周六 10:30</b> 仍未过深汕段 → 午餐改快餐、压缩海滩时长，入住照旧。</li>
+        <li><b>周日 12:30</b> 仍未上车 → 削掉第二模块直接返穗。</li>
+        <li><b>风浪大</b>（台风余波/冬季季风）→ 海滩戏水改炮台＋海边街＋人文线，不下水。</li>
+        <li><b>返程拥堵</b> → 按导航改走备选线（深圳外环接 G15），服务区休整 15 分钟，不抢时间。</li>
+        <li><b>停车满</b> → 用景区接驳车[A]，或改停旅客中心乘公交接驳。</li>
       </ul>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 3. 春湾景区总览 ===== -->
+  <!-- ===== 3. 红海湾总览 ===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      春湾景区总览（石林＋龙宫岩）
+      红海湾总览（遮浪半岛）
     </h2>
-    <p class="section-desc">春湾风景区在阳春市春湾镇东郊，距阳春市区 39 公里[A]，官方口径分<b>龙宫岩</b>和<b>石林景区</b>两部分，另有镇区的通天蜡烛湿地公园作免费补充。配图为景区官网公开图、免费图库与平台用户实拍图（来源见各图说明），<b>非本站实拍</b>；花田、桃花为花期景象，冬季看不到。</p>
+    <p class="section-desc">遮浪奇观景区在汕尾市城区遮浪街道，三面环海；核心是一道突出的半岛把东西两片海隔开——"东面延岸沙滩约长 1.39 公里，西面延岸沙滩约 0.95 公里，常年一边波涛汹涌，一边风平浪静"[A·官网]。配图为红海湾开发区官网、汕尾市政府网公开图与图库/平台公开图（来源见各图说明），<b>非本站实拍</b>；沙滩人像是旺季景象，淡季人流以现场为准。</p>
     <div class="spots-grid">
-      <div class="spot-card" id="spot-shilin">
+      <div class="spot-card" id="spot-zhelang">
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-cover"><img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网遮浪奇观页配图；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石林剑峰蓝天.jpg" alt="图库示意：石林剑峰与蓝天（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石林崖壁与远山.jpg" alt="图库示意：石林崖壁与远处峰林（互动百科图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石林峡谷溪流.jpg" alt="图库示意：石林岩缝间的溪流（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/我在春湾石林等你路牌.jpg" alt="图库示意：“我在春湾石林等你”路牌与石峰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/山顶凉亭远眺春湾.jpg" alt="景区官网图：山顶凉亭远眺春湾峰林（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石林群峰远眺.jpg" alt="景区官网图：石林群峰与远处的春湾镇（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/海滨浴场-小镇遮阳伞俯瞰.jpg" alt="图库示意：海滨浴场小镇与遮阳伞沙滩俯瞰（携程图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/海滨浴场-沙滩彩色遮阳伞.jpg" alt="图库示意：浴场沙滩彩色遮阳伞（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/海滩-海浪与远处泳者.jpg" alt="图库示意：海浪轻拍沙滩与远处泳者（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/海滨浴场-旺季海滩航拍.jpg" alt="图库示意：旺季海滩人流航拍（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/后澳玻璃海-官方文章图1.jpg" alt="官方文章图：后澳"玻璃海"一带海岸（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/后澳玻璃海-官方文章图2.jpg" alt="官方文章图：后澳"玻璃海"海岸礁石（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="spot-card-header"><h4>石林 · 百页剑门与六峰</h4><span class="spot-card-dist">石林园区 · 上午主场 · 约 2 小时</span></div>
-        <div class="spot-card-body"><p>从"百页剑门"进入——岩石成片状排列，"如剑戟齿牙，夹角锋利，高大雄伟"[B·南方+]；入剑门左拐右闪如入迷宫。草地四周是笔架山、马头山、剑锋山、狮子山、观音山、骆驼山六峰，形似六瓣莲花，所以又名"莲花垌"[A·景区官网]。以平地环游为主，山不高、可以登顶，山顶凉亭能远眺春湾镇。上世纪 80 年代以来有"20 多部"影视片在此取景[A]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">主景点</span><span class="spot-tag kid">可攀爬探索</span><span class="spot-tag">影视取景地</span></div>
-        <div class="spot-hours"><b>提示：</b>石林与龙宫岩是两个独立入口、不互通（相距约 600 米～1 公里[C]），要开车或步行转场。把 09:30–12:30 精力最好的时段留给它。</div>
+        <div class="spot-card-header"><h4>遮浪海滩 · 海滨浴场</h4><span class="spot-card-dist">东沙滩 1.39km ＋ 西沙滩 0.95km · 主玩 · 半天</span></div>
+        <div class="spot-card-body"><p>沙滩坡度 2° 以内、沙细金黄，"既可以卷起裤脚，在浅滩上享受舒适的细沙脚底按摩"[A·官网]；全年适宜和较适宜游泳的天数比例达 73%、海水国家一类水质[A]。<b>两片沙滩性格不同</b>：一边浪大适合看浪听涛，一边风平适合下水——到了现场按当天风向选边。后澳"玻璃海"（田寮村）"不用出国、不用门票……景美且免费"[A·汕尾日报]，可爬礁石俯拍、赶海。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">主景点</span><span class="spot-tag kid">戏水首选</span><span class="spot-tag">免费打卡点</span></div>
+        <div class="spot-hours"><b>提示：</b>冬季下水体感偏凉（12 月海温约 20.4℃[C]），孩子上岸及时擦干保暖；浴场服务淡季可能缩水（未核到），以现场为准。</div>
       </div>
 
-      <div class="spot-card" id="spot-longgong">
+      <div class="spot-card" id="spot-gubao">
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-cover"><img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上废弃混凝土建筑与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-            <img src="龙宫岩/龙宫岩钟乳石景观.jpg" alt="景区官网图：龙宫岩钟乳石与步道（春湾风景区官网；非本站实拍）" loading="lazy" decoding="async">
-            <img src="龙宫岩/龙宫岩石幔.jpg" alt="图库示意：龙宫岩石幔（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="龙宫岩/龙宫岩钟乳石林.jpg" alt="图库示意：龙宫岩钟乳石林（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上废弃混凝土建筑与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/海上古堡-建筑前游客游览.jpg" alt="图库示意：海上古堡前游览的游客（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/海上古堡-旧建筑与碧蓝海景.jpg" alt="图库示意：旧建筑与碧蓝海景（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/遮浪海边街-滨海街景.jpg" alt="官网图：遮浪海边街（红海湾开发区官网海边街页配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/遮浪渔村-港湾渔船俯瞰.jpg" alt="图库示意：渔村港湾与渔船俯瞰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="spot-card-header"><h4>龙宫岩</h4><span class="spot-card-dist">龙宫岩园区 · 午后室内 · 约 1 小时</span></div>
-        <div class="spot-card-body"><p>洞长 1000 米，分迎宾廊、龙王殿、聚宝库、龙母阁四段——"石鼓"叮咚、"龙王水族"、"钟乳宝塔"、"金玉龙床"、"定海神针"，"游此洞如身临海底龙宫"，洞内清溪碧水长流[A·景区官网]。南方日报称龙宫岩断层遗迹（宫壁绣锦）是中国喀斯特地貌仅有的两处地质断层之一[B]。洞内步道全程约 1 公里，偏凉、地面湿滑，下雨天也不受影响。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">午后室内</span><span class="spot-tag kid">灯光奇石</span><span class="spot-tag warn">地面湿滑</span></div>
-        <div class="spot-hours"><b>提示：</b>洞内限流 50 人/次[A]，周末可能候队；遇突然停电原地站立，等工作人员带出；不触摸洞内供电线路和灯光[A]。</div>
+        <div class="spot-card-header"><h4>海上古堡 · 海边街 · 咖啡带</h4><span class="spot-card-dist">遮浪半岛东端 · 落日位 · 1–2 小时</span></div>
+        <div class="spot-card-body"><p>古堡是波浪能发电试验站旧址，按"修旧如旧"改造为<b>古堡咖啡</b>＋观光特色景点[A·官网]；"位于遮浪半岛最东端，岩石遍布、风高浪急"[A]。海边街近 100 间闲置民居改造为"咖啡＋文旅"空间[A]，与红坎咖啡一条街、彩虹连岛路连成步行带[A]——是傍晚看落日的位置（12 月日落 17:34，古堡方向正对西沉太阳）。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费观景</span><span class="spot-tag recommended">落日机位</span><span class="spot-tag kid">咖啡休闲</span></div>
+        <div class="spot-hours"><b>提示：</b>"后澳玻璃海、海上古堡等多个景点免费"[A·汕尾日报]；古堡咖啡消费口径未核到。礁石区风大注意孩子离浪线远一点。</div>
       </div>
 
-      <div class="spot-card" id="spot-garden">
+      <div class="spot-card" id="spot-paotai">
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="春湾石林/玻璃栈道观景.jpg" alt="图库示意：玻璃栈道观景台俯瞰峰林（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-cover"><img src="遮浪半岛/炮台公园-海边刻石.jpg" alt="图库示意：炮台公园海边刻石（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="春湾石林/玻璃栈道观景.jpg" alt="图库示意：玻璃栈道观景台俯瞰峰林（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石林峰林俯瞰.jpg" alt="景区官网图：石林与峰林俯瞰（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石林群峰与花田.jpg" alt="景区官网图：石林群峰与黄花花田（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石峰与薰衣草花田.jpg" alt="景区官网图：石峰与紫色花田（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/桃花与石峰.jpg" alt="景区官网图：桃花与石峰（花期景象；春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石林花海与春湾镇.jpg" alt="图库示意：石林与花海、远处的春湾镇（高德地图用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石林峰下花丛晨光.jpg" alt="图库示意：石峰下的花丛（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/石林红灯笼草坪.jpg" alt="图库示意：石林草坪与红灯笼（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="春湾石林/景区道路与峰林.jpg" alt="图库示意：景区道路与峰林（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/炮台公园-海边刻石.jpg" alt="图库示意：炮台公园海边刻石（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/炮台公园-礁石海岸.jpg" alt="图库示意：炮台公园礁石海岸与红花（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="遮浪半岛/灯塔岛-黄昏海中灯塔.jpg" alt="图库示意：黄昏海中灯塔亮灯（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="spot-card-header"><h4>玻璃栈道 · 漂流滑道 · 百花园</h4><span class="spot-card-dist">石林园区内 · 可选加项</span></div>
-        <div class="spot-card-body"><p>玻璃栈道在骆驼山上，玻璃段长约 60 米、距地约 120 米，另有约 340 米滑道与约 560 米钢木栈道，称"粤西第一条喀斯特地貌观光玻璃栈道"[A·景区官网]；2026 年 8 月的报道说景区已恢复运营玻璃栈道[B]。笔架山上有全长 650 米、落差 45 米的漂流滑道[A]（冬季是否开放未核到，不列入行程）。百花园约 200 多亩，桃花林 40 亩、三千多株，每年 3 月办桃花节[A]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag kid">孩子想挑战</span><span class="spot-tag warn">恐高慎上</span><span class="spot-tag">单项收费待核</span></div>
-        <div class="spot-hours"><b>提示：</b>玻璃栈道的单项票价、当日是否开放、有无年龄身高限制均<b>未核到</b>——现场确认再决定。本卡配图里的薰衣草与桃花是花期景象。</div>
+        <div class="spot-card-header"><h4>遮浪炮台 · 灯塔岛</h4><span class="spot-card-dist">遮浪半岛 · 海防人文 · 30–60 分钟</span></div>
+        <div class="spot-card-body"><p>遮浪炮台为清康熙十年（1671）建置的海防炮台，"是南中国要塞碣石卫（镇）所的沿海重要防御工事之一"，花岗岩护墙宽 2.2 米；近年修复并建观海长廊、海防文化馆与观赏平台[A·官网]——登顶正面十级石砌台阶，强度中等。<b>灯塔岛（遮浪岩）</b>为广东省十大美丽海岛[A]，隔海相望；登岛开放方式未核到，远眺即可。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">人文</span><span class="spot-tag kid">登顶观海</span><span class="spot-tag">免费（推断）</span></div>
+        <div class="spot-hours"><b>提示：</b>炮台未见票价公示——推断免费、未核到；台阶湿滑时扶好护栏。与孩子讲炮台故事的卡片见<a class="in-doc-link" href="#culture">人文背景 ↓</a>。</div>
       </div>
 
-      <div class="spot-card" id="spot-lake">
+      <div class="spot-card" id="spot-guanyin">
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/春湾湖畔峰林倒影.jpg" alt="景区官网图：春湾湖畔峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-cover"><img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="周边景点/春湾湖畔峰林倒影.jpg" alt="景区官网图：春湾湖畔峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/春湾湖畔游人与峰林.jpg" alt="景区官网图：春湾湖畔游人与峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/湖畔孤峰倒影.jpg" alt="图库示意：湖畔孤峰倒影（去哪儿用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/湖畔峰林.jpg" alt="图库示意：湖畔峰林（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="南海观世音/打石澳海岸-官方文章图1.jpg" alt="官方文章图：红海湾礁石海岸（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="南海观世音/打石澳海岸-官方文章图2.jpg" alt="官方文章图：红海湾海岸风光（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="spot-card-header"><h4>镇口湖畔：通天蜡烛湿地公园与溶洞书吧</h4><span class="spot-card-dist">春湾镇区 · 免费顺路点 · 30–60 分钟</span></div>
-        <div class="spot-card-body"><p>通天蜡烛是"立于湖水中的一根石柱"，高近 100 米、底宽 30 米[C·tcmap]。镇里把中山公园附近的五个湖串联成通天蜡烛湿地公园[B·中国城市报]，占地 250 亩，配套游船、3D 灯光夜景、山顶瞭望台[B·南方日报]。旁边的溶洞书吧由闲置岩洞改成，480 平方米，2025-05-01 开放，雨天日三四百人、晴天日四五百人[B]。溶洞客厅与湿地公园直接相连，步行可达[B]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费观景</span><span class="spot-tag recommended">雨天可避</span><span class="spot-tag kid">湖畔散步</span></div>
-        <div class="spot-hours"><b>提示：</b>一日游时间只够远眺 15 分钟；夜景项目要天黑后，与"不赶夜路"冲突——留给加一晚的方案 C。游船与书吧的消费口径未核到。</div>
+        <div class="spot-card-header"><h4>南海观世音景区（打石澳）</h4><span class="spot-card-dist">遮浪半岛东侧 · 礁石海岸 · 1–1.5 小时</span></div>
+        <div class="spot-card-body"><p>官网列其组成为观音宫、观涛阁、甘露泉、佛印石等[A·官网]，是半岛东侧的礁石海岸人文带——礁石、浪涛与观音文化组合。票价口径并列：去哪儿在售 36 元[C]；另有"一票制 20 元最高限价"的批复说法[C·二手聚合，原件未核到]——两说相斥，<b>以现场公示为准</b>。开放时间官方未载[C]。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">礁石观景</span><span class="spot-tag warn">票价口径并列</span></div>
+        <div class="spot-hours"><b>提示：</b>礁石海岸湿滑，穿防滑鞋；观音像本体等具体景致的合格图源未核到，本卡配图以海岸地貌示意——以现场为准。</div>
+      </div>
+
+      <div class="spot-card" id="spot-surf">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="冲浪帆板/帆船赛-红海湾赛场1.jpg" alt="官网图：十五运会帆船赛红海湾赛场（红海湾开发区官网图片新闻；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="冲浪帆板/帆船赛-红海湾赛场1.jpg" alt="官网图：十五运会帆船赛红海湾赛场（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+            <img src="冲浪帆板/帆船赛-红海湾赛场2.jpg" alt="官网图：帆船赛赛场海面（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+            <img src="冲浪帆板/红海湾冲浪-官方文章图1.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="冲浪帆板/红海湾冲浪-官方文章图2.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="冲浪帆板/红海湾冲浪-官方文章图3.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="冲浪帆板/红海湾冲浪-官方文章图4.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="冲浪帆板/风筝冲浪-沙滩金滩.jpg" alt="图库示意：沙滩风筝冲浪（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>帆板与冲浪 · 海上运动</h4><span class="spot-card-dist">省海上运动训练基地 · 观赛/体验 · 1–2 小时</span></div>
+        <div class="spot-card-body"><p>"这里的海域，水浪动静适合帆船，帆板运动，现建成<b>广东省海上运动训练基地</b>"[A·官网]；1996 年亚太帆板锦标赛、2002 年九运会帆船赛在此举行，2010 年广州亚运会海上项目分赛区[A]。官方旅游文章亦以冲浪为专题推介[A·市政府网]；2025 年"跳岛、冲浪"宠粉活动[A·市政府网]。冬季季风期湾外浪况更佳的说法未核到权威表述——冲浪教学点名称与价位未核到，出行前以地图 App 现查。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">观察赛</span><span class="spot-tag kid">孩子看帆板</span><span class="spot-tag warn">教学点待核</span></div>
+        <div class="spot-hours"><b>提示：</b>家庭下水以浴场平缓区为准，冲浪区留给孩子远观；训练船只活动时段远观不干扰。</div>
       </div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
@@ -710,140 +712,307 @@
   <section class="section" id="nearby">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      周边关联景点（同日可行性分级）
+      周边关联景点（同行程可行性分级）
     </h2>
-    <p class="section-desc">"周边能不能同一天串"按车程与返程时刻分三级：<b>顺路可加</b>（镇区内、时间富余才加）／<b>需另半天</b>（春北一线的凌霄岩、玉溪三洞）／<b>不适合同日</b>（春城以南与更远处）。距离与车程凡无来源数字的均为估算。</p>
-    <div class="day-label">同日可行性分级总表</div>
+    <p class="section-desc">"周边能不能串进行程"按车程与返程时刻分三级：<b>顺路可加</b>（遮浪域内或回程方向）／<b>需另半天</b>（市区方向与更远）／<b>另安排一日</b>（海丰方向）。距离与车程凡无来源数字的均为估算，排程以导航实测为准。</p>
+    <div class="day-label">同行程可行性分级总表</div>
     <div class="table-scroll">
       <table class="plan-summary-table">
-        <thead><tr><th>可行性</th><th>景点</th><th>位置</th><th>建议时长</th><th>一句话</th></tr></thead>
+        <thead><tr><th>可行性</th><th>景点</th><th>位置</th><th>距遮浪</th><th>一句话</th></tr></thead>
         <tbody>
-          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>通天蜡烛湿地公园＋溶洞书吧</td><td>春湾镇区</td><td>30–60 分钟</td><td>开放式湿地公园＋溶洞里的书吧，免费观景</td></tr>
-          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>中山公园·慈云岩</td><td>春湾镇区</td><td>30–45 分钟</td><td>150 多亩、古树参天；崖壁石刻</td></tr>
-          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>那星村＋那乌古桥</td><td>春湾镇那星村</td><td>45–90 分钟</td><td>连片稻田＋峰林远景；1845 年古桥</td></tr>
-          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>高村乡村旅游区（3A）</td><td>春湾镇东南部</td><td>1.5–2 小时</td><td>明代古村、古树林栈道、花海</td></tr>
-          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>凌霄岩（4A）</td><td>河朗镇</td><td>2–3 小时</td><td>"南国第一洞府"，洞高 120 米、可乘船</td></tr>
-          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>玉溪三洞（第三洞风景区）</td><td>河朗镇</td><td>2–3 小时</td><td>全程坐船穿三座石山的地下河</td></tr>
-          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>通真岩摩崖石刻（省保）</td><td>春湾镇东南面</td><td>1 小时</td><td>宋代题刻、刘三姐传说；开放状态未核到</td></tr>
-          <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>崆峒岩（3A）</td><td>阳春市区西 3–4 公里</td><td>2–3 小时</td><td>"中国第四崆峒山"，1577 年建寺</td></tr>
-          <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>春都温泉／十里泉城（3A）／云山绿湖（3A）</td><td>马水镇、岗美镇</td><td>半天</td><td>温泉类，方向相反</td></tr>
-          <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>马兰风光片区 · 鱼王石</td><td>潭水镇·马水镇；春城北面</td><td>半天／30 分钟</td><td>喀斯特峰林田园；漠阳江畔石峰</td></tr>
-          <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>八甲仙湖·鹅凰嶂·白水瀑布</td><td>八甲镇</td><td>一天</td><td>"岭南第一瀑布"落差 250 米[A]</td></tr>
-          <tr><td style="white-space:nowrap"><b>不适合同日</b></td><td>独石仔洞穴遗址</td><td>陂面镇</td><td>路过</td><td>古人类洞穴遗址；开放状态未核到</td></tr>
+          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>风车岛</td><td>城区施公寮与田下山之间[C]</td><td>约 10 公里（估算）</td><td>免费；海上公路限速 30；礁石滩＋风车群，宜退潮</td></tr>
+          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>后澳玻璃海</td><td>遮浪田寮村</td><td>遮浪域内</td><td>免费[A]；礁石俯拍、沙滩秋千、赶海</td></tr>
+          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>古堡咖啡＋海边街</td><td>遮浪半岛东端</td><td>遮浪域内</td><td>波浪能站旧址改造[A]；落日位</td></tr>
+          <tr><td style="white-space:nowrap"><b>顺路可加（回程方向）</b></td><td>金町湾</td><td>城区马宫街道[C]</td><td>约 35 公里（估算）</td><td>免费 7 公里海岸[C]；省"十五五"十大度假目的地[A]；回广州顺路</td></tr>
+          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>凤山祖庙＋妈祖文化广场</td><td>市区品清湖畔</td><td>约 25–30 公里/40 分钟（估算）</td><td>明崇祯九年（1636）建[C]；妈祖石像 16.83 米[C]；门票 10/15 元两说并列</td></tr>
+          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>二马路美食街</td><td>市区骑楼老街</td><td>约 25 公里（估算）</td><td>"吃在二马路"[C]；见<a class="in-doc-link" href="#dining">吃什么 ↓</a></td></tr>
+          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>大湖滨海生态旅游区</td><td>海丰县大湖镇[A]</td><td>约 40 公里（估算）</td><td>大德古渔港、鸟岛（省级鸟类保护区）、大湖沙滩</td></tr>
+          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>鲘门·百安半岛（深汕）</td><td>深汕鲘门镇东端[C]</td><td>约 40–50 公里（估算）</td><td>"沙质细白，海水清澈"[C]；"广东第一鲜"；高铁鲘门站</td></tr>
+          <tr><td style="white-space:nowrap"><b>另安排一日</b></td><td>莲花山·鸡鸣寺</td><td>海丰北部</td><td>约 60 公里/1.5 小时（估算）</td><td>主峰 1337.3 米"粤东第一峰"[C]；寺 1633 年建；门票未核到</td></tr>
+          <tr><td style="white-space:nowrap"><b>另安排一日（红色人文）</b></td><td>红宫红场＋彭湃故居</td><td>海丰县城</td><td>约 45 公里（估算）</td><td>1961 年首批全国文保；免费预约制[C]；电话 0660-6622370[C]</td></tr>
+          <tr><td style="white-space:nowrap"><b>可选项</b></td><td>铜鼎山旅游区</td><td>城区红草镇[C]</td><td>约 30 公里（估算）</td><td>成人 20/儿童 13 元[C]；卡丁车、玻璃桥</td></tr>
+          <tr><td style="white-space:nowrap"><b>跨市对照（不纳入）</b></td><td>盐洲岛</td><td>惠州惠东</td><td>约 100 公里/1.5 小时[C]</td><td>跨市，与"一天一个模块"冲突——只作对照</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="spots-grid">
-      <div class="spot-card" id="nb-lingxiao">
+      <div class="spot-card" id="nb-jintingwan">
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/凌霄岩洞厅.jpg" alt="图库示意：凌霄岩洞厅与栈道（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-cover"><img src="金町湾/金町湾-沙滩碧海.jpg" alt="官方文章图：金町湾沙滩（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="周边景点/凌霄岩洞厅.jpg" alt="图库示意：凌霄岩洞厅与栈道（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/凌霄岩洞口石阶.jpg" alt="图库示意：凌霄岩洞口石阶（新出行图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/凌霄岩岩底茶座.jpg" alt="图库示意：凌霄岩岩底茶座（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/凌霄岩洞内望外景.jpg" alt="图库示意：凌霄岩洞内望洞外石峰（Tripadvisor 图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/凌霄岩彩灯钟乳.jpg" alt="图库示意：凌霄岩彩灯钟乳石（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="金町湾/金町湾-沙滩碧海.jpg" alt="官方文章图：金町湾沙滩（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="金町湾/金町湾-滨海白色建筑黄昏.jpg" alt="图库示意：滨海白色层叠建筑黄昏（建筑设计图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="金町湾/汕尾周末海景-官方文章图.jpg" alt="官方文章图：汕尾周末海景（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="spot-card-header"><h4>凌霄岩（4A）· 需另半天</h4><span class="spot-card-dist">河朗镇 · 距春湾约 30–40 分钟车程（估算）· 2–3 小时</span></div>
-        <div class="spot-card-body"><p>"南国第一洞府"：洞内高度 120 米、上下三层（凌霄大厅、凌霄宝殿、观景台），可游览面积 3 万多平方米，有 400 多米长的岩底河可坐船[B·南方+]；沿"百步云梯"登宝殿[C]。门票口径冲突并列：45 元（2024 年南方+ 原价[B]）／55 元（tcmap[C]）；开放 9:00–17:30[C]；咨询电话 0662-7879126[B]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">阳春招牌</span><span class="spot-tag kid">洞内乘船</span><span class="spot-tag warn">需登高</span></div>
-        <div class="spot-hours"><b>提示：</b>同日加上它会把返程推到日落前后、没有余量——只在加一晚（方案 C）或日落晚于 18:30 的季节（约 3 月–9 月）成立。</div>
+        <div class="spot-card-header"><h4>金町湾 · 回程顺路第二模块</h4><span class="spot-card-dist">城区马宫街道 · 免费海滩 · 1.5–2 小时</span></div>
+        <div class="spot-card-body"><p>约 7 公里海岸线的公共海滩，免费；帆船体验约 80 元/人（可选）、自带帐篷免费[C·本地宝]。"礼堂日落"是标志性机位[C·攻略]。2026-11 入选省文旅"十五五"规划十大旅游度假目的地，片区"交通接驳、慢行步道、停车配套等基础设施将持续补齐"[A·汕尾日报]。<b>位置在回广州方向</b>——周日退房后顺路加玩再上高速，是两日行程第二模块的最优解。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag recommended">回程顺路</span><span class="spot-tag kid">沙滩收尾</span></div>
+        <div class="spot-hours"><b>提示：</b>冬季版把金町湾压缩到 1 小时、15:00 前离湾，可保天黑前到家（见<a class="in-doc-link" href="#plans">方案 B ↓</a>）。</div>
       </div>
 
-      <div class="spot-card" id="nb-yuxi">
+      <div class="spot-card" id="nb-fengshan">
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/玉溪三洞地下河游船.jpg" alt="图库示意：玉溪三洞地下河与游船（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-cover"><img src="周边景点/妈祖石像-广场雕像.jpg" alt="图库示意：妈祖石像与广场（图库用户图，底座题刻"世界和平颂女神"；凤山妈祖像口径待目检确认；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="周边景点/玉溪三洞地下河游船.jpg" alt="图库示意：玉溪三洞地下河与游船（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/玉溪三洞洞口.jpg" alt="图库示意：玉溪三洞洞口与栈桥（Tripadvisor 图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/妈祖石像-广场雕像.jpg" alt="图库示意：妈祖石像与广场（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/妈祖巡安-海丰民俗1.jpg" alt="官方文章图：海丰妈祖绕境巡安民俗（海丰县政府网配图；民俗活动示意，非凤山祖庙本体；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/妈祖巡安-海丰民俗2.jpg" alt="官方文章图：妈祖巡安民俗活动（海丰县政府网配图；民俗活动示意；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="spot-card-header"><h4>玉溪三洞（第三洞风景区）· 需另半天</h4><span class="spot-card-dist">河朗镇 · 距凌霄岩约 6 公里[C] · 2–3 小时</span></div>
-        <div class="spot-card-body"><p>漠阳江上游的甘婪水穿透三座石山溶洞而成，全长 3 公里，"均可坐船浏览"；一洞"金盏叠泉"、二洞"三变石"、洞顶"皇冠"石[C·tcmap]。玉溪第三洞可陆地游览也可乘船[A·景区官网]。门票口径冲突并列：22 元（2024 年南方+ 原价[B]）／41 元（tcmap[C]）；咨询电话 0662-7878008[B]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag kid">全程坐船</span><span class="spot-tag free">无爬山负担</span></div>
-        <div class="spot-hours"><b>提示：</b>与凌霄岩二选一或择一深游；两洞全游再加春湾，同日偏赶。</div>
+        <div class="spot-card-header"><h4>凤山祖庙 ＋ 妈祖文化广场</h4><span class="spot-card-dist">市区品清湖畔 · 妈祖人文 · 1–1.5 小时</span></div>
+        <div class="spot-card-body"><p>凤山祖庙始建于明崇祯九年（1636 年）[C]，山腰妈祖石像高 16.83 米[C]，与品清湖畔的妈祖文化广场一体——是汕尾"妈祖文化"主场（南方日报列红海湾景点亦有"天后宫"[B]）。门票口径并列：10 元（携程摘要，或仅登像收费）vs 15 元（本地宝，本会话复核）；开放 8:00–17:30 与 8:30–18:00 两说并列[C]——以现场为准。4A 评定的官方稿未核到。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">人文</span><span class="spot-tag kid">登像观湖</span><span class="spot-tag warn">票价两说</span></div>
+        <div class="spot-hours"><b>提示：</b>雨天替代模块首选（有殿内内容）；与二马路美食街同在市区，可合并半天（人文＋美食）。</div>
       </div>
 
-      <div class="spot-card" id="nb-kongtong">
+      <div class="spot-card" id="nb-fengchedao">
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/崆峒岩洞口.jpg" alt="图库示意：崆峒岩岩洞与石桌石凳（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-cover"><img src="周边景点/风车岛方向-礁石海水风机.jpg" alt="图库示意：礁石海岸与远处风力发电机（图库用户图；风车岛方向示意，非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="周边景点/崆峒岩洞口.jpg" alt="图库示意：崆峒岩岩洞与石桌石凳（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/崆峒岩石刻.jpg" alt="图库示意：“崆峒岩”摩崖石刻（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/风车岛方向-礁石海水风机.jpg" alt="图库示意：礁石海岸与远处风力发电机（图库用户图；风车岛方向示意）" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="spot-card-header"><h4>崆峒岩（3A）· 不适合同日</h4><span class="spot-card-dist">阳春市区西 3–4 公里 · 距春湾约 40 公里（估算）· 2–3 小时</span></div>
-        <div class="spot-card-body"><p>始建于明代万历丁丑年（公元 1577 年），"中国第四崆峒山"，佛、道、儒三教合一，省级文物保护单位[B·南方+]；崆峒岩摩崖石刻现存较完好 44 题（明至民国），最早"崆峒岩"三字刻于明万历五年[C]。门票 25 元（2024 年南方+ 原价[B]）；咨询电话 0662-7621313[B]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">人文</span><span class="spot-tag">方向不顺</span></div>
-        <div class="spot-hours"><b>提示：</b>在阳春市区一侧，与春北一线不顺路——留作另一次的"春南线"（可与马兰、鱼王石同排）。</div>
+        <div class="spot-card-header"><h4>风车岛</h4><span class="spot-card-dist">城区施公寮 · 距遮浪约 10 公里（估算）· 1–1.5 小时</span></div>
+        <div class="spot-card-body"><p>在施公寮与田下山之间[C·百科＋必应 POI]（属遮浪方向的施公寮半岛，不在大湖方向——调研纠偏），免费开放；海上公路限速 30[C]，礁石滩＋风车群是主要看点，<b>退潮时滩涂礁石更出效果</b>[C]。官网把风车岛列入红海湾九个网红打卡点[A]。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag recommended">周日上午位</span><span class="spot-tag kid">赶海观景</span></div>
+        <div class="spot-hours"><b>提示：</b>风大时注意保暖；海上公路按限速慢行；潮汐时刻出发前查（退潮更佳）。</div>
       </div>
 
-      <div class="spot-card" id="nb-naxing">
+      <div class="spot-card" id="nb-dahu">
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/春北十里画廊路牌.jpg" alt="公开报道存档示意：“春北十里画廊”路牌（南方+报道存档；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-cover"><img src="周边景点/大湖-滨海生态湿地.jpg" alt="官方文章图：大湖滨海生态湿地（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="周边景点/春北十里画廊路牌.jpg" alt="公开报道存档示意：“春北十里画廊”路牌（南方+报道存档；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/大湖-滨海生态湿地.jpg" alt="官方文章图：大湖滨海生态湿地（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/大湖鸟岛-观鸟官方文章图1.jpg" alt="官方文章图：大湖鸟岛观鸟（汕尾市政府网观鸟文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/大湖鸟岛-观鸟官方文章图2.jpg" alt="官方文章图：候鸟与湿地（汕尾市政府网观鸟文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/大湖镇-滨海旅游.jpg" alt="官方文章图：大湖镇滨海旅游（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/大湖-房车露营基地.jpg" alt="官方文章图：大湖房车露营基地（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="spot-card-header"><h4>镇内顺路点：那星村 · 中山公园 · 高村 · 通真岩</h4><span class="spot-card-dist">春湾镇域内 · 车程约 5–15 分钟（估算）· 免费／票务未核到</span></div>
-        <div class="spot-card-body"><p><b>那星村</b>：连片稻田搭配喀斯特峰林远景，已建成稻田咖啡屋、田间观光栈道、稻田手绘景观墙，田园集市常态化开市[B]；村里的那乌古桥建于清道光二十五年（1845 年），全长 43.8 米、三孔四墩、大理石砌立[A]。<b>中山公园</b>：150 多亩，"古树参天"，东傍通天蜡烛，石山西侧是慈云岩（崖壁石刻 20 余帧）[B][C]。<b>高村</b>（3A）：始建于明公元 1483 年，有新石器时代遗址牛窿山、130 亩连片古树林与南粤古驿道[B]。<b>通真岩</b>：省文物保护单位，宋真宗赐名，现存宋至民国石刻 20 题，另有北宋周敦颐题名[C]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">多数免费</span><span class="spot-tag kid">田园</span><span class="spot-tag">时间富余才加</span></div>
-        <div class="spot-hours"><b>提示：</b>通真岩在半山上、开放状态未核到，出发前电话确认，不确认不排；那乌古桥、那星村、高村、中山公园暂无来源可靠的实景图，本页不配图。</div>
+        <div class="spot-card-header"><h4>大湖滨海生态旅游区 · 需另半天</h4><span class="spot-card-dist">海丰县大湖镇[A] · 约 40 公里（估算）· 半天</span></div>
+        <div class="spot-card-body"><p>大德古渔港、鸟岛（省级鸟类保护区——官方观鸟专题推介地[A·市政府网]）与大湖沙滩；官方口径"25 公里旅游公路串联七个景区"[A·海丰县政府系]。<b>方向在东偏北</b>，与回程不顺路，作两日行程会挤掉返程余量——列入"下次半天"清单。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">观鸟研学</span><span class="spot-tag">方向不顺</span></div>
+        <div class="spot-hours"><b>提示：</b>观鸟季以冬季为佳（候鸟），带望远镜更佳； 与红宫红场可组"海丰一日"另排。</div>
+      </div>
+
+      <div class="spot-card" id="nb-lianhua">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/莲花山-碧水青山.jpg" alt="官方文章图：莲花山碧水青山（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/莲花山-碧水青山.jpg" alt="官方文章图：莲花山碧水青山（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/莲花山-茶田花海.jpg" alt="官方文章图：莲花山茶田花海（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/莲花村-生态旅游区.jpg" alt="官方文章图：莲花村生态旅游区（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>莲花山 · 鸡鸣寺 · 另安排一日</h4><span class="spot-card-dist">海丰北部 · 约 60 公里/1.5 小时（估算）· 半天–一天</span></div>
+        <div class="spot-card-body"><p>莲花山主峰海拔 1337.3 米，称"粤东第一峰"[C]；鸡鸣寺 1633 年建、全天开放，莲花大佛高 9.98 米[C·本地宝]；周边有莲花村生态旅游区与茶田花海[A·海丰县政府系]。门票未核到。山海组合的海丰北部线，与海滩行程气质不同——留作另一次的"山日"。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">森林徒步</span><span class="spot-tag">另排一天</span></div>
+        <div class="spot-hours"><b>提示：</b>山路行车留足时间；寺庙饮食以现场为准。</div>
+      </div>
+
+      <div class="spot-card" id="nb-honggong">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/红宫红场-红色线路.jpg" alt="官方文章图：海丰红色旅游线路（红宫红场方向；海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/红宫红场-红色线路.jpg" alt="官方文章图：海丰红色旅游线路（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/红宫红场-红色文化.jpg" alt="官方文章图：海丰红色文化场馆（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/田墘红楼.jpg" alt="官网图：田墘红楼（红海湾开发区官网配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>红宫红场 ＋ 彭湃故居 · 红色人文</h4><span class="spot-card-dist">海丰县城 · 免费预约制 · 2–3 小时</span></div>
+        <div class="spot-card-body"><p>红宫红场旧址 1961 年被列为第一批全国重点文物保护单位，<b>免费但需提前预约</b>[C·本地宝，本会话复核]；红宫红场 8:30–17:30（17:00 停止入场），彭湃故居 9:00–17:00（16:30 停入）；咨询电话 0660-6622370[C]；地址海丰县城（"人民南路 13 号"与"红场路 13 号"两说，以现场为准）。红海湾域内的田墘红楼、东尾红色文化旅游区（3A）[A]是同主题的近点补充。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费预约</span><span class="spot-tag recommended">人文研学</span><span class="spot-tag">哥的近代史课</span></div>
+        <div class="spot-hours"><b>提示：</b>附属馆周一闭馆口径[C]出发前查公众号；预约渠道以官方公众号为准。</div>
+      </div>
+
+      <div class="spot-card" id="nb-shiqu">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/品清湖-海滨栈道.jpg" alt="图库示意：品清湖海滨栈道与城市远景（图库用户图；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/品清湖-海滨栈道.jpg" alt="图库示意：海滨木栈道与城市远景（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/品清湖-海岸凉亭礁石.jpg" alt="图库示意：海岸凉亭与礁石（百度百科词条图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/品清湖-湖畔音乐会.jpg" alt="官方文章图：品清湖畔音乐会（汕尾市政府网文化艺术栏配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾秋晚-品清湖官方文章图.jpg" alt="官方文章图：品清湖秋晚（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾站-站台列车.jpg" alt="媒体图：汕尾站站台（人民网广东频道配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>市区傍晚线：品清湖 · 妈祖广场 · 二马路</h4><span class="spot-card-dist">汕尾市区 · 傍晚闲逛 · 1.5–2 小时</span></div>
+        <div class="spot-card-body"><p>品清湖是城中海湾，环湖栈道与妈祖文化广场适合傍晚散步；湖畔不时有音乐会等文旅活动[A·市政府网]。"住在金町湾，玩在红海湾，吃在二马路"[C]——晚饭接<a class="in-doc-link" href="#dining">二马路 ↓</a>。高铁抵达家庭的汕尾站接驳亦经此方向[A·汕尾日报]。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费散步</span><span class="spot-tag kid">环湖骑行</span><span class="spot-tag">雨天替代</span></div>
+        <div class="spot-hours"><b>提示：</b>该线只在两日方案的傍晚/周日有空时加；罗马广场等点位未核到。</div>
+      </div>
+
+      <div class="spot-card" id="nb-houmen">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/汕尾渔港-日落渔船.jpg" alt="图库示意：日落渔港与渔船民居（携程图库；鲘门渔港方向示意，非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/汕尾渔港-日落渔船.jpg" alt="图库示意：日落渔港与渔船民居（携程图库；方向示意，非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾渔港-港湾木渔船.jpg" alt="图库示意：港湾木渔船（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾开渔季-官方文章图1.jpg" alt="官方文章图：开渔季（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾海上游-官方文章图1.jpg" alt="官方文章图：汕尾海上游（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>鲘门 · 百安半岛（深汕）· 需另半天</h4><span class="spot-card-dist">深汕特别合作区鲘门镇 · 约 40–50 公里（估算）· 半天</span></div>
+        <div class="spot-card-body"><p>百安村三面环海，"沙质细白，海水清澈"[C·百科]；鲘门誉"广东第一鲜"，海鲜综合市场距沙滩约 4 公里[C]；有高铁鲘门站与温泉度假配套[C]。开渔季（2025-08-16 官方文旅活动[A]）与渔港题材是摄影好时机。深圳方向的深汕站点位（如具体沙滩名目）未逐点核实，属盲区。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">赶海买鲜</span><span class="spot-tag">需另半天</span></div>
+        <div class="spot-hours"><b>提示：</b>买海鲜注意公平秤与"虾姑膏"低价香精坑（见<a class="in-doc-link" href="#dining">吃什么 ↓</a>避坑）。</div>
       </div>
     </div>
 
     <div class="tips-box">
       <div class="tips-box-title">🧭 取舍结论</div>
       <ul>
-        <li><b>同日（方案 A）</b>：只玩春湾景区；14:10 出龙宫岩后若天色、精力都好，在通天蜡烛湿地公园远眺 15 分钟即走。</li>
-        <li><b>加一晚（方案 C）</b>：镇区那星村、中山公园、湿地公园夜景、溶洞书吧都排得进；周日上午可换成凌霄岩。</li>
-        <li><b>另安排一日</b>：崆峒岩＋春城（可与马兰、鱼王石串成"春南线"）；八甲方向单独一天。广州⇄春湾沿线（如开平碉楼）快览也要 2 小时，同样不建议同日加。</li>
+        <li><b>两日行程（方案 A）</b>：红海湾本域（海滩＋古堡＋海边街＋炮台＋南海观世音＋风车岛）已满；周日第二模块选风车岛（顺路）。</li>
+        <li><b>回程顺路（方案 B）</b>：金町湾在回广州方向，退房后顺路加玩再上高速——是第二模块的最优解；凤山祖庙＋二马路作雨天替代。</li>
+        <li><b>另安排</b>：莲花山＋鸡鸣寺（山日）；红宫红场＋彭湃故居＋大湖（海丰一日·免费人文）；鲘门百安（深汕鲜味半天）。广州⇄汕尾沿线（如惠州双月湾）快览也要 2 小时级，不建议本次顺路加。</li>
       </ul>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 5. 行程方案 ===== -->
+  <!-- ===== 5. 住宿候选 ===== -->
+  <section class="section" id="hotels">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      住宿候选（两日一夜 · 家庭 2 大 2 小）
+    </h2>
+    <p class="section-desc">选店口径（§11.2）：<b>近海滩 · 方便活动 · 有泳池/亲子配套优先，档次不刻意追求</b>。以下为 2026-12-11 联网核实（Trip.com 酒店列表与官网渠道），价位为公开挂牌参照、周六普遍上浮，<b>以出行当日为准</b>；不代订。<b>配图说明：仅保利希尔顿逸林取得官网图（6 张）；其余 4 家的可用实景图未核到（OTA 图均低于入库门槛）——照"无可靠实景图不配图"先例不配图</b>，字段如实列。</p>
+    <div class="hotel-grid">
+      <div class="hotel-card">
+        <h4>保利希尔顿逸林酒店 <span class="hotel-badge">高档型</span><span class="hotel-badge">4.4/5 · 6530 条[C]</span><span class="hotel-badge gold">家庭首选 · 配套稳</span></h4>
+        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
+          <div class="media-cover"><img src="住宿候选/保利希尔顿逸林-官网图1.jpg" alt="酒店官网图：保利希尔顿逸林外观（希尔顿中国官网公开图；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/保利希尔顿逸林-官网图1.jpg" alt="酒店官网图：保利希尔顿逸林外观（希尔顿中国官网；非本站实拍）" loading="lazy" decoding="async">
+            <img src="住宿候选/保利希尔顿逸林-官网图2.jpg" alt="酒店官网图：客房与配套（希尔顿中国官网；非本站实拍）" loading="lazy" decoding="async">
+            <img src="住宿候选/保利希尔顿逸林-官网图3.jpg" alt="酒店官网图：客房与配套（希尔顿中国官网；非本站实拍）" loading="lazy" decoding="async">
+            <img src="住宿候选/保利希尔顿逸林-官网图4.jpg" alt="酒店官网图：泳池与海滩配套（希尔顿中国官网；非本站实拍）" loading="lazy" decoding="async">
+            <img src="住宿候选/保利希尔顿逸林-官网图5.jpg" alt="酒店官网图：泳池与海滩配套（希尔顿中国官网；非本站实拍）" loading="lazy" decoding="async">
+            <img src="住宿候选/保利希尔顿逸林-官网图6.jpg" alt="酒店官网图：餐厅与公共区（希尔顿中国官网；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <ul>
+          <li>保利金町湾度假区内，288 间房，<b>"步行可达金町湾沙滩"</b>；独立阳台海景房[C·官网]。</li>
+          <li>距市中心约 7 公里、高铁站约 15 公里[C·官网]——若选高铁走廊，回程顺路。</li>
+        </ul>
+        <div class="hotel-price">价位带以官网/OTA 当日挂牌为准（未记具体数字，防过期）</div>
+        <div class="hotel-note">官网公示座机 <b>0660-3918888</b>；家庭房型（2 大 2 小）预订前电话确认。住这里＝选方案 B（金町湾第二模块）的配套形态。</div>
+      </div>
+      <div class="hotel-card">
+        <h4>海景湾酒店（景区店） <span class="hotel-badge">舒适型</span><span class="hotel-badge">9.2/10 · 1195 条[C]</span><span class="hotel-badge gold">遮浪片区评分最高</span></h4>
+        <ul>
+          <li>遮浪景区门口，泳池配套[C·Trip.com]——<b>方案 A（住遮浪）首推</b>。</li>
+          <li>价位参照：约起价折合约 ¥110 起（Trip.com 港元报价换算[C]，周六上浮）。</li>
+        </ul>
+        <div class="hotel-price">约 ¥110 起（换算参照）· 以当日为准</div>
+        <div class="hotel-note"><b>无可用实景图</b>（OTA 图均低于入库门槛，未核到）——以平台实拍与到店为准。</div>
+      </div>
+      <div class="hotel-card">
+        <h4>红海湾南澳酒店 <span class="hotel-badge">舒适型</span><span class="hotel-badge">9.0/10 · 195 条[C]</span><span class="hotel-badge gold">亲子细节</span></h4>
+        <ul>
+          <li>近泳场；<b>"前台有小童用具"</b>[C·Trip.com]——低龄友好的细节分。</li>
+          <li>价位参照：约 ¥189 起[C·Trip.com 换算]。</li>
+        </ul>
+        <div class="hotel-price">约 ¥189 起 · 以当日为准</div>
+        <div class="hotel-note"><b>无可用实景图</b>（未核到）——以平台实拍与到店为准。</div>
+      </div>
+      <div class="hotel-card">
+        <h4>夕畔落日海景酒店 <span class="hotel-badge">海景型</span><span class="hotel-badge">9.0/10 · 535 条[C]</span><span class="hotel-badge gold">落日主题</span></h4>
+        <ul>
+          <li>海景房朝西——与"古堡落日"主题同频，房间内看落日的选择[C·Trip.com]。</li>
+          <li>价位参照：约 ¥147 起[C·Trip.com 换算]。</li>
+        </ul>
+        <div class="hotel-price">约 ¥147 起 · 以当日为准</div>
+        <div class="hotel-note"><b>无可用实景图</b>（未核到）——以平台实拍与到店为准。</div>
+      </div>
+      <div class="hotel-card">
+        <h4>保利金町湾海景公寓 <span class="hotel-badge">公寓型</span><span class="hotel-badge gold">两房一厅 · 家庭房型多</span></h4>
+        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
+          <div class="media-cover"><img src="住宿候选/金町湾海景公寓-平台产品图.jpg" alt="平台产品图：金町湾海景公寓（旅游平台公开产品图；出处未复核·非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/金町湾海景公寓-平台产品图.jpg" alt="平台产品图：金町湾海景公寓（旅游平台公开产品图；出处未复核；非本站实拍）" loading="lazy" decoding="async">
+            <img src="住宿候选/金町湾公寓海景阳台-平台产品图.jpg" alt="平台产品图：公寓海景阳台（旅游平台公开产品图；出处未复核；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <ul>
+          <li>保利金町湾度假区内，距泳区约 250 米步行 3 分钟，<b>两房一厅房型多</b>[C·Trip.com/平台产品页]。</li>
+        </ul>
+        <div class="hotel-price">以平台当日挂牌为准</div>
+        <div class="hotel-note">产品图为平台公开产品图（出处未复核，列入视觉补检清单）；预定前确认房型与楼层。</div>
+      </div>
+      <div class="hotel-card">
+        <h4>维也纳酒店（红海湾店）＋民宿选项 <span class="hotel-badge">连锁/民宿</span><span class="hotel-badge">8.9/10 · 556 条[C]</span><span class="hotel-badge gold">备选池</span></h4>
+        <ul>
+          <li>维也纳（红海湾店）：泳池；约 ¥225 起[C·Trip.com 换算]。</li>
+          <li>益秋民宿（遮浪店）：渔村风情，步行 2 分钟到西海岸落日码头[C]；碧绿庭民宿：水龟寮村东四巷 1-2 号，4.7/5·74 条[C]。</li>
+        </ul>
+        <div class="hotel-price">连锁与民宿价位以当日为准</div>
+        <div class="hotel-note"><b>无可用实景图</b>（未核到）——民宿类更建议出行前看平台实拍与最近点评。</div>
+      </div>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🛏 选店结论（与方案联动）</div>
+      <ul>
+        <li><b>方案 A（两日经典）</b>→ 住遮浪片区：海景湾（评分最高·泳池）或南澳酒店（亲子细节）；傍晚落日＋夜市步行可达。</li>
+        <li><b>方案 B（加金町湾）</b>→ 住保利希尔顿逸林（配套稳·官网可核）或金町湾海景公寓（两房一厅）。</li>
+        <li>行李全程放车上、入住后置（§11.2）：周六 15:00 前不进房，先玩再办入住。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 6. 行程方案 ===== -->
   <section class="section" id="plans">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       行程方案（三选一 · 4 口口径）
     </h2>
-    <p class="section-desc">三个方案的取舍维度：<b>车程占比、返程时刻、能看几个点、费用</b>。点选切换、地址栏可深链分享（#planA / #planB / #planC）；缺省展示推荐的方案 A。费用为估算，票价以现场为准。</p>
+    <p class="section-desc">三个方案的取舍维度：<b>形态（两日/一日）、返程时刻与夜路、能玩几个模块、费用</b>。点选切换、地址栏可深链分享（#planA / #planB / #planC）；缺省展示推荐的方案 A。费用为估算，票价以现场为准。</p>
 
     <div class="plan-selector">
       <button class="plan-btn active" onclick="switchPlan('planA')">
-        <span class="plan-name">方案 A · 春湾一地玩透（推荐）</span>
-        <span class="plan-desc">周六一日往返——07:00 出发、14:30 准时返程，只玩石林＋龙宫岩一个模块</span>
+        <span class="plan-name">方案 A · 两日一夜经典（推荐）</span>
+        <span class="plan-desc">周六 07:30 出发住遮浪——海滩＋古堡落日＋夜市，周日风车岛后 13:00 返程天黑前到家</span>
       </button>
       <button class="plan-btn" onclick="switchPlan('planB')">
-        <span class="plan-name">方案 B · 一日双点·春湾＋凌霄岩</span>
-        <span class="plan-desc">紧——11 月–1 月初到家恰在日落时刻、没有余量；只在日落晚于 18:30 的季节（约 3 月–9 月）才留有余量</span>
+        <span class="plan-name">方案 B · 两日加金町湾（回程顺路）</span>
+        <span class="plan-desc">周日下午经金町湾再上高速——多收一个滨海片区；冬季到家有一段夜路（偏差如实声明）</span>
       </button>
       <button class="plan-btn" onclick="switchPlan('planC')">
-        <span class="plan-name">方案 C · 加一晚（最从容）</span>
-        <span class="plan-desc">周六出发住春湾镇、周日下午回——湿地公园夜景、那星村、凌霄岩都排得进</span>
+        <span class="plan-name">方案 C · 一日往返（对照版）</span>
+        <span class="plan-desc">车上近 7 小时 vs 游览 3 小时，12 月到家在天黑后——硬伤如实呈现，除非特殊原因建议 A/B</span>
       </button>
     </div>
 
     <!-- 方案 A（推荐） -->
     <div class="plan-content active" id="planA">
       <div class="plan-summary">
-        <div class="day-label">方案 A · 荔湾西村 ⇄ 春湾 当天往返（07:00 出发 / 14:30 返程）</div>
+        <div class="day-label">方案 A · DAY 1 周六 · 荔湾西村 → 遮浪（07:30 出发 / 住遮浪）</div>
         <div class="table-scroll">
           <table class="plan-summary-table">
             <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
             <tbody>
-              <tr><td>07:00</td><td>09:35</td><td>荔湾西村出发 → 车程（含服务区休整 15 分钟；一般路况 10:00 前后到）</td><td>2.6h</td></tr>
-              <tr><td>09:35</td><td>11:45</td><td>石林：百页剑门 → 环山步道 → 登顶 → 玻璃栈道（如开放）（核心时段放主景点）</td><td>2.2h</td></tr>
-              <tr><td>11:45</td><td>12:00</td><td>驱车进春湾镇区（约 2 公里）</td><td>0.25h</td></tr>
-              <tr><td>12:00</td><td>13:00</td><td>午餐（镇上候选餐馆；贴近"12:30 左右午餐"的习惯）</td><td>1h</td></tr>
-              <tr><td>13:00</td><td>13:10</td><td>驱车至龙宫岩（两入口不互通，需转场）</td><td>0.2h</td></tr>
-              <tr><td>13:10</td><td>14:10</td><td>龙宫岩（午后低电量期排洞内步行；含限流候队）</td><td>1h</td></tr>
-              <tr><td>14:10</td><td>14:30</td><td>上车、补水买手信（时间富余可在通天蜡烛湿地公园远眺 15 分钟）</td><td>0.3h</td></tr>
-              <tr><td><b>14:30</b></td><td>17:05–17:30</td><td><b>返程到家（14:30 为止损线）</b>（守这条线，12 月天黑前到家的余量约 45 分钟）</td><td>2.6–3h</td></tr>
+              <tr><td>07:30</td><td>11:10</td><td>荔湾西村出发 → 车程（含服务区休整 15 分钟；一般路况 11:40 前后到）</td><td>3.7h</td></tr>
+              <tr><td>11:10</td><td>12:00</td><td>到遮浪安顿（车停酒店，行李不动——入住后置 §11.2）</td><td>0.8h</td></tr>
+              <tr><td>12:00</td><td>13:00</td><td>午餐（遮浪海鲜大排档，候选见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>）</td><td>1h</td></tr>
+              <tr><td>13:30</td><td>15:00</td><td>办理入住＋休整（低电量期排室内，§11.5）</td><td>1.5h</td></tr>
+              <tr><td>15:30</td><td>17:30</td><td>海滩戏水 → 海边街漫步 → 古堡落日（12 月日落 17:34）</td><td>2h</td></tr>
+              <tr><td>18:00</td><td>19:30</td><td>通南路夜市/大排档晚餐（夜市约 19:00 后更热闹[C]）</td><td>1.5h</td></tr>
+              <tr><td>19:30</td><td>—</td><td>回酒店（住遮浪，步行/短驾）</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 2 周日 · 风车岛 → 返穗（13:00 出发 / 天黑前到家）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>08:00</td><td>09:00</td><td>早餐＋退房（行李上车）</td><td>1h</td></tr>
+              <tr><td>09:00</td><td>11:30</td><td>风车岛（施公寮礁石滩＋风车群，退潮更佳；备选南海观世音）</td><td>2.5h</td></tr>
+              <tr><td>11:45</td><td>12:45</td><td>午餐（遮浪/沿途）</td><td>1h</td></tr>
+              <tr><td>13:00</td><td>16:30–17:00</td><td><b>返程到家（13:00 为止损线）</b>（守这条线，日落前到家余量约 40–70 分钟）</td><td>3.5–4h</td></tr>
             </tbody>
           </table>
         </div>
@@ -851,864 +1020,538 @@
           <table class="plan-summary-table">
             <thead><tr><th>费用（4 口，估算）</th><th>金额</th><th>假设</th></tr></thead>
             <tbody>
-              <tr><td>门票</td><td>¥80–160</td><td>成人 40 元 × 2；学生／儿童优惠未核到，上限按 4 人全价</td></tr>
-              <tr><td>玻璃栈道（可选）</td><td>¥0–112</td><td>单项价未核到，按网传 28 元 × 4 人封顶</td></tr>
-              <tr><td>油费</td><td>¥220–250</td><td>往返约 370–420 公里 × 约 8 升/100 公里 × 约 7.5 元/升</td></tr>
-              <tr><td>过路费</td><td>¥170–220</td><td>约 ¥85–110 × 2</td></tr>
-              <tr><td>午餐</td><td>¥120–200</td><td>镇上本地菜馆（候选店人均 ¥20–64，见吃什么与手信）</td></tr>
-              <tr><td><b>合计</b></td><td><b>约 ¥600–1,000</b></td><td>车上约 5–5.5 小时，游览约 3 小时 10 分</td></tr>
+              <tr><td>住宿一晚</td><td>¥150–600</td><td>遮浪片区家庭房/两间（候选见<a class="in-doc-link" href="#hotels">住宿候选 ↓</a>）</td></tr>
+              <tr><td>门票</td><td>¥40–200</td><td>浴场 10–20 元×4（三口径并列）＋南海观世音/炮台 0–36×2；学生儿童优惠未核到</td></tr>
+              <tr><td>油费</td><td>¥350</td><td>往返约 584 公里 × 约 8 升/100 公里 × 约 7.5 元/升</td></tr>
+              <tr><td>过路费</td><td>¥225–300</td><td>约 ¥113–150 × 2（费率推算，以 ETC 实收为准）</td></tr>
+              <tr><td>餐饮</td><td>¥300–500</td><td>两午一晚一早（大排档人均约 50–80[C]）</td></tr>
+              <tr><td><b>合计</b></td><td><b>约 ¥1,200–2,000</b></td><td>车上约 7 小时，游览/玩海约 8 小时</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <div class="timeline">
-        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 A · 一个模块玩透 · 不赶夜路</div><div class="line"></div></div>
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六 · 红海湾一个模块 · 不赶夜路</div><div class="line"></div></div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-time">07:00</div>
+          <div class="timeline-time">07:30–11:10</div>
           <div class="timeline-content">
             <h4>荔湾西村出发——赶在出城高峰前上高速</h4>
-            <p>与家里习惯的 07:00–07:30 出发对齐；路线规划畅顺约 2 小时 20 分，含服务区休整 15 分钟按 2 小时 35 分排表，09:35 前后到景区。逐段路线与止损线见<a class="in-doc-link" href="#route">交通与可行性 ↓</a>。</p>
-            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag drive">早于 08:30–10:00 出城高峰</span></div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">09:35–11:45</div>
-          <div class="timeline-content">
-            <h4>石林：百页剑门 → 环山步道 → 登顶 → 玻璃栈道（如开放）</h4>
-            <p>把一天里精力最好的两个小时留给主景点。先从百页剑门进，沿草地看六峰；再登顶到凉亭远眺春湾镇；玻璃栈道视当日开放情况与排队长度决定上不上。逐段耗时见上方行程表（时间闭合）。</p>
-            <div class="timeline-tags"><span class="timeline-tag view">石峰</span><span class="timeline-tag kid">孩子探索</span><span class="timeline-tag warn">玻璃栈道看排队</span></div>
-            <div class="media-cover"><img src="春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
-            <div class="media-gallery">
-              <img src="春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-              <img src="春湾石林/我在春湾石林等你路牌.jpg" alt="图库示意：“我在春湾石林等你”路牌与石峰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-              <img src="春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            </div>
+            <p>与家里习惯的 07:00–07:30 出发对齐；路线规划畅顺约 3 小时 24 分，含服务区休整 15 分钟按 3 小时 40 分排表，11:10 前后到遮浪。逐段路线与止损线见<a class="in-doc-link" href="#route">交通 ↓</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 3.5 小时</span><span class="timeline-tag drive">早于 08:30–10:00 出城高峰</span></div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-time">12:00–13:00</div>
           <div class="timeline-content">
-            <h4>镇上午餐：候选餐馆任选一家</h4>
-            <p>驱车约 2 公里进镇（估算）。候选见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>：离景区最近的石林山庄美食城、门面最清楚的汉记和食庄、招牌风姜鸡的津涞苑等 9 家带实拍图。春湾香芋是各家酒楼的抢手菜——香芋扣、香芋叉烧鸡、香芋蛋酥[A·景区官网]，是否当季以店内核实为准；多数店午市 14:00 收市，别去晚。车上备一顿干粮保底。</p>
-            <div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag drive">车程 20 分钟</span></div>
+            <h4>遮浪午餐：海鲜大排档第一顿</h4>
+            <p>到达第一餐交给海鲜：候选见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>（源丰大排档招牌海胆炒饭、椒盐皮皮虾；通南路一带集中）。点菜口诀：一看当日渔获、二问时价再下单、生腌孩子浅尝即止。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag">海鲜大排档</span></div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-time">13:10–14:10</div>
+          <div class="timeline-time">13:30–15:00</div>
           <div class="timeline-content">
-            <h4>龙宫岩：午后进洞，不怕雨不怕晒</h4>
-            <p>洞内步道约 1 公里，凉快、不晒——正好是午后低电量期该待的地方。限流 50 人/次，周末可能要候一轮。14:10 出洞直接上车，<b>14:30 准时发车</b>。</p>
-            <div class="timeline-tags"><span class="timeline-tag view">溶洞</span><span class="timeline-tag kid">灯光奇石</span><span class="timeline-tag free">室内</span></div>
-            <div class="media-cover"><img src="龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+            <h4>办理入住＋休整——低电量期不硬排</h4>
+            <p>§11.2/11.5 口径：入住后置、行李上车不搬；15:00 前后在酒店让哥弟洗澡小睡恢复体力，为傍晚海滩蓄电。酒店候选见<a class="in-doc-link" href="#hotels">住宿候选 ↓</a>（遮浪片区首推海景湾/南澳）。</p>
+            <div class="timeline-tags"><span class="timeline-tag free">酒店休整</span><span class="timeline-tag"> §11.2 入住后置</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">15:30–17:30</div>
+          <div class="timeline-content">
+            <h4>海滩戏水 → 海边街 → 古堡落日</h4>
+            <p>15:30 日头偏西再下水（§11.3 避正午暴晒），沙滩坡度 2° 以内适合哥弟戏水[A]；17:00 前后移步海边街咖啡带，古堡方向看日落——12 月日落 17:34，"淡红色沙滩与岩石在落日下泛红光"正是"红海湾"得名的画面[B]。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">海滩戏水</span><span class="timeline-tag view">古堡落日</span><span class="timeline-tag kid">礁石区远离浪线</span></div>
+            <div class="media-cover"><img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async"></div>
             <div class="media-gallery">
-              <img src="龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-              <img src="龙宫岩/龙宫岩石幔.jpg" alt="图库示意：龙宫岩石幔（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上古堡与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/遮浪海边街-滨海街景.jpg" alt="官网图：遮浪海边街（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-time">14:30–17:05</div>
+          <div class="timeline-time">18:00–19:30</div>
           <div class="timeline-content">
-            <h4>返程：守 14:30 这条线</h4>
-            <p>服务区休整 15 分钟，不抢时间。畅顺档 17:05 前后到家，一般路况 17:30 前后，都能从容吃晚饭。<b>顺序备选</b>：想多留返程余量，可把龙宫岩换到午餐前（石林 → 龙宫岩 → 12:50 午餐 → 13:45 返程 → 约 16:20 到家），代价是午餐推迟约 20 分钟。</p>
-            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag warn">路况变差时止损线 14:15</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="tips-box">
-        <div class="tips-box-title">方案 A 小结</div>
-        <ul><li><b>为何推荐</b>：唯一满足"周六一天"且不赶夜路的形态；核心时段、午餐时点、午后室内安排全部对上家里的习惯；费用最低。</li><li><b>为何不选</b>：车程占比高；景区"不大不小"，专程 2 个多小时来，期待要放稳——长处是"石林＋溶洞＋田园"的组合观感，不是单点的震撼。</li><li><b>适用条件</b>：接受 07:00 出发与 14:30 准时返程；只玩一个模块；晴天或小雨。</li></ul>
-      </div>
-    </div>
-
-    <!-- 方案 B -->
-    <div class="plan-content" id="planB">
-      <div class="plan-summary">
-        <div class="day-label">方案 B · 石林＋龙宫岩＋凌霄岩 当天三点（06:30 出发 / 15:25 返程）</div>
-        <div class="table-scroll">
-          <table class="plan-summary-table">
-        <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
-        <tbody>
-          <tr><td>06:30</td><td>09:00</td><td>荔湾西村出发 → 车程（比方案 A 再早 30 分钟；含休整）</td><td>2.5h</td></tr>
-          <tr><td>09:00</td><td>10:45</td><td>石林（105 分钟，不排玻璃栈道——压到刚够看完）</td><td>1.75h</td></tr>
-          <tr><td>10:45</td><td>12:00</td><td>移步并游龙宫岩（洞内约 55 分钟）</td><td>1.25h</td></tr>
-          <tr><td>12:00</td><td>12:40</td><td>镇上午餐（快餐）</td><td>0.7h</td></tr>
-          <tr><td>12:40</td><td>13:20</td><td>车赴凌霄岩（约 30–40 分钟，估算）</td><td>0.7h</td></tr>
-          <tr><td>13:20</td><td>15:20</td><td>凌霄岩（"南国第一洞府"，洞内乘船）</td><td>2h</td></tr>
-          <tr><td><b>15:25</b></td><td>18:00–18:30</td><td><b>返程到家</b>（12 月中日落 17:50–18:00——到家恰在日落时刻、没有余量）</td><td>2.6–3h</td></tr>
-        </tbody>
-      </table>
-        </div>
-        <div class="table-scroll">
-          <table class="plan-summary-table">
-            <thead><tr><th>在方案 A 之上增加</th><th>金额</th><th>假设</th></tr></thead>
-            <tbody>
-              <tr><td>凌霄岩门票</td><td>¥180–220</td><td>45–55 元 × 最多 4 人（学生／儿童优惠未核到）</td></tr>
-              <tr><td>多出的油费</td><td>¥35–40</td><td>春湾⇄凌霄岩多约 50–60 公里（估算）</td></tr>
-              <tr><td><b>合计</b></td><td><b>约 ¥800–1,300</b></td><td>车上约 6–6.5 小时，游览约 4 小时 40 分</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 B · 一天看两处溶洞 · 踩着"不赶夜路"的线</div><div class="line"></div></div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">06:30</div>
-          <div class="timeline-content">
-            <h4>荔湾西村出发——比方案 A 再早 30 分钟</h4>
-            <p>三点一线的行程没有缓冲，出发时刻是硬约束；先把出城高峰甩在身后，后面每一段才有余地。车程约 2.5 小时（含休整），09:00 前后到景区。</p>
-            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag warn">时刻无缓冲</span></div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">09:00–10:45</div>
-          <div class="timeline-content">
-            <h4>石林·快节奏版：百页剑门 → 环山步道（不排玻璃栈道）</h4>
-            <p>105 分钟只走环山步道与剑门一线，玻璃栈道留到方案 C 的"开园即入"再排。核心看点与游法见<a class="in-doc-link" href="#spots">春湾景区总览 ↓</a>。</p>
-            <div class="timeline-tags"><span class="timeline-tag view">石峰</span><span class="timeline-tag warn">105 分钟压表</span></div>
-            <div class="media-cover"><img src="春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <h4>通南路夜市/大排档晚餐</h4>
+            <p>夜市约 19:00 后出摊[C]；必吃四样：菜茶、薄饼、生腌、九毛膏[C·攻略]（生腌孩子浅尝）。吃饱早回酒店——两日形态才吃得到夜市，这是方案 A 相对一日版的核心体验差。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">夜市</span><span class="timeline-tag kid">小吃四样</span></div>
+            <div class="media-cover"><img src="吃什么与手信/二马路美食街-新浪报道图1.jpg" alt="媒体图：汕尾美食街街景（新浪美食文配图；市区二马路示意，非本站实拍）" loading="lazy" decoding="async"></div>
             <div class="media-gallery">
-              <img src="春湾石林/石林剑峰与草坪.jpg" alt="图库示意：石林剑峰与草坪（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-              <img src="春湾石林/我在春湾石林等你路牌.jpg" alt="图库示意：“我在春湾石林等你”路牌与石峰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-              <img src="春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="吃什么与手信/二马路美食街-新浪报道图1.jpg" alt="媒体图：汕尾美食街街景（新浪美食文配图；市区二马路示意；非本站实拍）" loading="lazy" decoding="async">
+              <img src="吃什么与手信/汕尾薄饼-新浪美食文配图.jpg" alt="媒体图：汕尾薄饼（新浪美食文配图；非本站实拍）" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 2 · 周日 · 风车岛 → 13:00 返程</div><div class="line"></div></div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-time">10:45–12:00</div>
+          <div class="timeline-time">09:00–11:30</div>
           <div class="timeline-content">
-            <h4>移步并游龙宫岩（洞内约 55 分钟）</h4>
-            <p>两入口相距约 600 米～1 公里[C]，开车转场几分钟。洞内步道约 1 公里，限流 50 人/次——本方案候队没有余量，排上就直接往后压。</p>
-            <div class="timeline-tags"><span class="timeline-tag view">溶洞</span><span class="timeline-tag warn">限流候队无余量</span></div>
-            <div class="media-cover"><img src="龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
+            <h4>风车岛：礁石滩＋风车群（退潮更佳）</h4>
+            <p>距遮浪约 10 公里（估算）——海上公路限速 30，两侧皆海。退潮时滩涂礁石出效果，哥弟赶海找螃蟹海螺；风车群下拍照注意保暖与防晒。若头晚风浪大改室内备选：南海观世音或炮台海防文化馆。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">风车群</span><span class="timeline-tag kid">赶海</span><span class="timeline-tag warn">风大保暖</span></div>
+            <div class="media-cover"><img src="周边景点/风车岛方向-礁石海水风机.jpg" alt="图库示意：礁石海岸与远处风力发电机（图库用户图；风车岛方向示意，非本站实拍）" loading="lazy" decoding="async"></div>
             <div class="media-gallery">
-              <img src="龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-              <img src="龙宫岩/龙宫岩石幔.jpg" alt="图库示意：龙宫岩石幔（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="周边景点/风车岛方向-礁石海水风机.jpg" alt="图库示意：礁石海岸与远处风机（图库用户图；风车岛方向示意）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/炮台公园-礁石海岸.jpg" alt="图库示意：炮台公园礁石海岸（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
             </div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">12:00–12:40</div>
-          <div class="timeline-content">
-            <h4>镇上午餐（快餐）</h4>
-            <p>40 分钟快餐——煲仔饭、布拉粉这类小吃店人均 ¥10–43[C·百度地图]，候选见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>。这一顿不慢慢吃，把时间留给凌霄岩。</p>
-            <div class="timeline-tags"><span class="timeline-tag food">快餐 40 分钟</span></div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">12:40–13:20</div>
-          <div class="timeline-content">
-            <h4>车赴凌霄岩（河朗镇）</h4>
-            <p>约 25–30 公里、车程约 30–40 分钟（估算——"凌霄岩距春湾站 28 公里"仅见检索摘要，未核到原文）。一路乡道与县道为主，导航实测为准。</p>
-            <div class="timeline-tags"><span class="timeline-tag drive">车程 30–40 分钟</span><span class="timeline-tag warn">里程为估算</span></div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">13:20–15:20</div>
-          <div class="timeline-content">
-            <h4>凌霄岩："南国第一洞府"</h4>
-            <p>洞内高度 120 米、上下三层，可游览面积 3 万多平方米，400 多米岩底河可坐船[B·南方+]——与精巧的龙宫岩是两种尺度。门票口径两说并列（45 元[B]／55 元[C]），以当日公示为准；逐点档案见<a class="in-doc-link" href="#nearby">周边景点 ↓</a>。</p>
-            <div class="timeline-tags"><span class="timeline-tag view">洞高 120 米</span><span class="timeline-tag kid">洞内乘船</span><span class="timeline-tag warn">门票两说并列</span></div>
-            <div class="media-cover"><img src="周边景点/凌霄岩洞厅.jpg" alt="图库示意：凌霄岩洞厅与栈道（搜狐图库；非本站实拍）" loading="lazy" decoding="async"></div>
-            <div class="media-gallery">
-              <img src="周边景点/凌霄岩洞厅.jpg" alt="图库示意：凌霄岩洞厅与栈道（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-              <img src="周边景点/凌霄岩洞口石阶.jpg" alt="图库示意：凌霄岩洞口石阶（新出行图库；非本站实拍）" loading="lazy" decoding="async">
-              <img src="周边景点/凌霄岩岩底茶座.jpg" alt="图库示意：凌霄岩岩底茶座（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-              <img src="周边景点/凌霄岩洞内望外景.jpg" alt="图库示意：凌霄岩洞内望洞外石峰（Tripadvisor 图库；非本站实拍）" loading="lazy" decoding="async">
-              <img src="周边景点/凌霄岩彩灯钟乳.jpg" alt="图库示意：凌霄岩彩灯钟乳石（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">15:25–18:00</div>
-          <div class="timeline-content">
-            <h4>返程：到家恰在日落时刻、没有余量</h4>
-            <p>12 月中–1 月初日落 17:50–18:00，到家 18:00–18:30 与日落重合——路况稍差就落进暮光时段。这是方案 B 被标"紧"的原因，也是"加一晚时最稳"结论的出处。</p>
-            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag warn">踩"不赶夜路"的线</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="tips-box">
-        <div class="tips-box-title">方案 B 小结</div>
-        <ul><li><b>为何选</b>：一天看两处风格不同的溶洞——龙宫岩精巧、凌霄岩宏大，"含金量"最高。</li><li><b>为何不选</b>：12 月中–1 月初日落 17:50–18:00，到家时刻与日落重合、没有余量，路况稍差就落进暮光时段——踩着"不赶夜路"的线；每个点都被压到刚够看完，违背"悠闲深度"。<b>同日双点在本家的习惯下始终踩线，加一晚时最稳。</b></li><li><b>适用条件</b>：日落晚于 18:30 的季节（约 3 月–9 月），或明确接受擦黑到家。</li></ul>
-      </div>
-    </div>
-
-    <!-- 方案 C -->
-    <div class="plan-content" id="planC">
-      <div class="plan-summary">
-        <div class="day-label">DAY 1 · 周六（方案 C · 到镇半日＋镇区免费点）</div>
-        <div class="table-scroll">
-          <table class="plan-summary-table">
-        <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
-        <tbody>
-          <tr><td>08:30</td><td>约 11:05</td><td>荔湾西村出发 → 到春湾镇、酒店寄存行李（畅顺档；多出的时间留作路况余量，先不办入住）</td><td>2.6h</td></tr>
-          <tr><td>12:00</td><td>13:00</td><td>午餐</td><td>1h</td></tr>
-          <tr><td>13:15</td><td>14:15</td><td>龙宫岩（午后进洞，不怕雨晒）</td><td>1h</td></tr>
-          <tr><td>14:30</td><td>15:15</td><td>入住、休整（孩子小睡一会儿）</td><td>0.75h</td></tr>
-          <tr><td>15:30</td><td>17:00</td><td>那星村（稻田咖啡屋、田间栈道）＋那乌古桥（免费；田园与古桥）</td><td>1.5h</td></tr>
-          <tr><td>17:15</td><td>18:00</td><td>中山公园·通天蜡烛湿地公园散步（湖畔峰林）</td><td>0.75h</td></tr>
-          <tr><td>18:00</td><td>19:15</td><td>晚餐</td><td>1.25h</td></tr>
-          <tr><td>19:30</td><td>20:30</td><td>溶洞书吧／湿地公园夜景（夜间项目的时刻与票价<b>未核到</b>，现场确认）</td><td>1h</td></tr>
-        </tbody>
-      </table>
-        </div>
-        <div class="day-label">DAY 2 · 周日（方案 C · 开园即入石林）</div>
-        <div class="table-scroll">
-          <table class="plan-summary-table">
-            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
-            <tbody>
-              <tr><td>07:15</td><td>08:00</td><td>早餐、退房</td><td>0.75h</td></tr>
-              <tr><td>08:00</td><td>10:30</td><td>石林·开园即入（含登顶与玻璃栈道；人最少、光最柔）</td><td>2.5h</td></tr>
-              <tr><td>10:40</td><td>11:20</td><td>溶洞书吧或高村古树林栈道（二选一）</td><td>0.7h</td></tr>
-              <tr><td>11:45</td><td>12:45</td><td>午餐</td><td>1h</td></tr>
-              <tr><td><b>13:00</b></td><td>约 15:35</td><td><b>返程到家</b>（避开周日 17:00–20:00 返城高峰；比平时还早，周日晚从容）</td><td>2.6h</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="table-scroll">
-          <table class="plan-summary-table">
-            <thead><tr><th>费用（4 口，估算）</th><th>金额</th><th>假设</th></tr></thead>
-            <tbody>
-              <tr><td>油费、过路费、门票、两顿正餐</td><td>约 ¥700–1,100</td><td>同方案 A 口径</td></tr>
-              <tr><td>住宿</td><td>¥300–500</td><td>2 间 × 1 晚 × 约 ¥150–250（检索摘要，未核到原始页面）</td></tr>
-              <tr><td>晚餐＋早餐</td><td>¥210–350</td><td>晚餐 ¥150–250、早餐 ¥60–100</td></tr>
-              <tr><td>加项门票（可选）</td><td>¥0–220</td><td>周日上午若把石林换成凌霄岩</td></tr>
-              <tr><td><b>合计</b></td><td><b>约 ¥1,400–2,000</b></td><td>每天车程约 2.5 小时</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六 · 到镇半日＋镇区免费点</div><div class="line"></div></div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">08:30</div>
-          <div class="timeline-content">
-            <h4>荔湾西村出发——不赶早，吃完早饭再走</h4>
-            <p>加一晚的形态不需要抢时间：08:30 出发避开出城高峰，路线规划畅顺约 2 小时 20 分（含休整按 2 小时 35 分），约 11:05 到春湾镇——多出的时间正好留作周六上午的路况余量。</p>
-            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag free">不赶早</span></div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">约 11:05</div>
-          <div class="timeline-content">
-            <h4>到春湾镇·酒店寄存行李</h4>
-            <p>先不办入住，行李放车上或寄存前台。镇区到景区约 2 公里，酒店选型与官网列出的镇上酒店见本方案小结。</p>
-            <div class="timeline-tags"><span class="timeline-tag hotel">行李寄存</span><span class="timeline-tag drive">镇区约 2 公里</span></div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">12:00–13:00</div>
-          <div class="timeline-content">
-            <h4>午餐：候选餐馆从容选一家</h4>
-            <p>不赶返程的一餐。9 家带实拍图的候选（石林山庄美食城、汉记和食庄、津涞苑等）见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>；多数店午市 14:00 收市，到店别晚于 13:00。</p>
-            <div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag free">时间从容</span></div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">13:15–14:15</div>
-          <div class="timeline-content">
-            <h4>龙宫岩：午后进洞，不怕雨晒</h4>
-            <p>洞内步道约 1 公里、限流 50 人/次——加一晚的形态候队也不慌，晚一轮就多歇一刻。洞内偏凉，冬天备薄外套。</p>
-            <div class="timeline-tags"><span class="timeline-tag view">溶洞</span><span class="timeline-tag free">室内</span></div>
-            <div class="media-cover"><img src="龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
-            <div class="media-gallery">
-              <img src="龙宫岩/龙宫岩洞内彩灯.jpg" alt="景区官网图：龙宫岩洞内彩灯（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-              <img src="龙宫岩/龙宫岩石幔.jpg" alt="图库示意：龙宫岩石幔（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">14:30–15:15</div>
-          <div class="timeline-content">
-            <h4>入住、休整</h4>
-            <p>孩子小睡一会儿、大人整理装备——这是加一晚换来的最大福利：午后低电量期（13:00–15:00）完全不用赶路。</p>
-            <div class="timeline-tags"><span class="timeline-tag hotel">入住休整</span><span class="timeline-tag kid">孩子小睡</span></div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">15:30–17:00</div>
-          <div class="timeline-content">
-            <h4>那星村（稻田咖啡屋·田间栈道）＋那乌古桥</h4>
-            <p>连片稻田搭配喀斯特峰林远景，稻田咖啡屋、田间观光栈道、手绘景观墙都已建好，田园集市常态化开市[B·南方日报]；那乌古桥清道光二十五年（1845 年）建、三孔四墩，是阳春保存较完好的古桥之一[A·阳春市政府]。免费、出片，全程平地。</p>
-            <div class="timeline-tags"><span class="timeline-tag free">免费</span><span class="timeline-tag kid">田园</span><span class="timeline-tag view">1845 年古桥</span></div>
-            <div class="media-cover"><img src="周边景点/春北十里画廊路牌.jpg" alt="公开报道存档示意：“春北十里画廊”路牌（南方+报道存档；非本站实拍）" loading="lazy" decoding="async"></div>
-            <div class="media-gallery">
-              <img src="周边景点/春北十里画廊路牌.jpg" alt="公开报道存档示意：“春北十里画廊”路牌（南方+报道存档；非本站实拍）" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">17:15–18:00</div>
-          <div class="timeline-content">
-            <h4>中山公园·通天蜡烛湿地公园散步</h4>
-            <p>通天蜡烛是"立于湖水中的一根石柱"，高近 100 米[C·tcmap]；湿地公园占地 250 亩、配套游船与山顶瞭望台[B·南方日报]——傍晚湖畔峰林的光线最好。免费观景，游船与灯光夜景的时刻票价未核到，现场确认。</p>
-            <div class="timeline-tags"><span class="timeline-tag free">免费</span><span class="timeline-tag view">湖畔峰林</span></div>
-            <div class="media-cover"><img src="周边景点/春湾湖畔峰林倒影.jpg" alt="景区官网图：春湾湖畔峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async"></div>
-            <div class="media-gallery">
-              <img src="周边景点/春湾湖畔峰林倒影.jpg" alt="景区官网图：春湾湖畔峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-              <img src="周边景点/春湾湖畔游人与峰林.jpg" alt="景区官网图：春湾湖畔游人与峰林倒影（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-              <img src="周边景点/湖畔孤峰倒影.jpg" alt="图库示意：湖畔孤峰倒影（去哪儿用户图；非本站实拍）" loading="lazy" decoding="async">
-              <img src="周边景点/湖畔峰林.jpg" alt="图库示意：湖畔峰林（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">18:00–19:15</div>
-          <div class="timeline-content">
-            <h4>晚餐</h4>
-            <p>镇上晚市比午市热闹：莲香美食城、响美食海鲜大排档这些只做晚市的店（16:30 后开门）这会儿才登场，候选一览见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>。</p>
-            <div class="timeline-tags"><span class="timeline-tag food">晚市候选</span></div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">19:30–20:30</div>
-          <div class="timeline-content">
-            <h4>溶洞书吧／湿地公园夜景</h4>
-            <p>溶洞书吧由闲置岩洞改成、480 平方米、2025-05-01 开放，与湿地公园直接相连[B]——夜里是镇上最有辨识度的去处。夜间项目的时刻与票价<b>未核到</b>，现场确认。</p>
-            <div class="timeline-tags"><span class="timeline-tag free">书吧</span><span class="timeline-tag warn">夜场信息未核到</span></div>
-          </div>
-        </div>
-        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 2 · 周日 · 开园即入石林</div><div class="line"></div></div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">08:00–10:30</div>
-          <div class="timeline-content">
-            <h4>石林·开园即入版（含登顶与玻璃栈道）</h4>
-            <p>景区 8:00 开门就进——人最少、光最柔，把"开园即入"的习惯彻底对齐；2.5 小时够走完百页剑门、环山步道、登顶凉亭，再视排队决定玻璃栈道。这是加一晚才买得到的时间段。</p>
-            <div class="timeline-tags"><span class="timeline-tag view">开园即入</span><span class="timeline-tag kid">人最少</span></div>
-            <div class="media-cover"><img src="春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async"></div>
-            <div class="media-gallery">
-              <img src="春湾石林/登顶俯瞰春湾镇.jpg" alt="图库示意：登顶俯瞰石林山脊与春湾镇（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-              <img src="春湾石林/山顶凉亭远眺春湾.jpg" alt="景区官网图：山顶凉亭远眺春湾峰林（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-              <img src="春湾石林/石林群峰远眺.jpg" alt="景区官网图：石林群峰与远处的春湾镇（春湾风景区官网相册；非本站实拍）" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-time">10:40–11:20</div>
-          <div class="timeline-content">
-            <h4>溶洞书吧或高村古树林栈道（二选一）</h4>
-            <p>书吧雨天最稳；高村是明代古村（始建于 1483 年），有 130 亩连片古树林与南粤古驿道[B·南方+]，距镇区约 7.5 公里（检索摘要，未核到原文）。周日上午若把石林换成凌霄岩，就别再加这一段。</p>
-            <div class="timeline-tags"><span class="timeline-tag free">二选一</span><span class="timeline-tag kid">古树林</span></div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-time">11:45–12:45</div>
           <div class="timeline-content">
-            <h4>午餐</h4>
-            <p>离镇前再吃一顿本地菜——春湾香芋系列值得专门留一次（是否当季以店内核实为准）。</p>
-            <div class="timeline-tags"><span class="timeline-tag food">午餐</span></div>
+            <h4>午餐＋补水买手信</h4>
+            <p>遮浪简单午餐后，海产干货手信（虾干/鱿鱼干/紫菜）可在大排档街区顺带看货——比价后下手（手信口径见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>）。12:45 上车，12:50 前出发。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag">手信采买</span></div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-time">13:00–15:35</div>
+          <div class="timeline-time">13:00–16:30</div>
           <div class="timeline-content">
-            <h4>返程：避开周日返城高峰</h4>
-            <p>13:00 发车比平时还早，约 15:35 到家——周日晚从容。路线同方案 A：主用北线，导航预存备选南线。</p>
-            <div class="timeline-tags"><span class="timeline-tag drive">车程约 2.5 小时</span><span class="timeline-tag free">周日晚从容</span></div>
+            <h4>返程：守 13:00 这条线</h4>
+            <p>畅顺档 16:30 前后到家，一般路况 17:00 前——都在日落（17:34）之前，<b>全程无夜路</b>。服务区休整 15 分钟不省。导航预估返程超 3 小时 45 分时，下次把出发提前到 12:30。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 3.5 小时</span><span class="timeline-tag drive">天黑前到家</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 A 小结</div>
+        <ul><li><b>为何推荐</b>：唯一同时满足"玩得从容＋不赶夜路＋吃得到夜市"的形态；核心时段翻倍、酒店配套用足（§11.2）。</li><li><b>为何不选</b>：多一晚住宿与两天时间；冬季不能真正"下海畅游"（海温约 20℃），玩海体验打折。</li><li><b>适用条件</b>：接受周六早出发与周日 13:00 返程；晴天或小雨；非台风季首选。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 B -->
+    <div class="plan-content" id="planB">
+      <div class="plan-summary">
+        <div class="day-label">方案 B · DAY 1 周六 · 同方案 A（住遮浪，海滩＋古堡落日＋夜市）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:30</td><td>11:10</td><td>荔湾西村出发 → 车程（同方案 A）</td><td>3.7h</td></tr>
+              <tr><td>12:00</td><td>13:00</td><td>午餐（遮浪大排档）</td><td>1h</td></tr>
+              <tr><td>13:30</td><td>15:00</td><td>入住＋休整</td><td>1.5h</td></tr>
+              <tr><td>15:30</td><td>17:30</td><td>海滩＋海边街＋古堡落日（比方案 A 多排炮台登顶，视体力）</td><td>2h</td></tr>
+              <tr><td>18:00</td><td>19:30</td><td>夜市/大排档晚餐</td><td>1.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 2 周日 · 南海观世音 → 金町湾 → 返穗（冬季到家有一段夜路·如实声明）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>08:30</td><td>09:30</td><td>早餐＋退房（行李上车）</td><td>1h</td></tr>
+              <tr><td>09:30</td><td>11:30</td><td>南海观世音（打石澳礁石观音；票价口径并列以现场为准）</td><td>2h</td></tr>
+              <tr><td>12:00</td><td>13:00</td><td>午餐（金海岸海鲜餐厅·保利金町湾沙滩·有包间[C]）</td><td>1h</td></tr>
+              <tr><td>13:30</td><td>16:00</td><td>金町湾沙滩＋礼堂日落位（免费；帆船体验约 80 元/人可选[C]）</td><td>2.5h</td></tr>
+              <tr><td>16:15</td><td>19:00–19:20</td><td>上高速返穗（<b>12 月到家在天黑后约 1.5 小时——与"不赶夜路"的偏差如实声明</b>）</td><td>3h</td></tr>
+              <tr><td><b>冬季替代</b></td><td>15:00</td><td>金町湾压缩到 1 小时、15:00 离湾 → 约 18:00 到家（压掉礼堂日落）</td><td>3h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>费用（4 口，估算）</th><th>金额</th><th>假设</th></tr></thead>
+            <tbody>
+              <tr><td>住宿一晚</td><td>¥300–800</td><td>保利希尔顿逸林/金町湾公寓（候选见<a class="in-doc-link" href="#hotels">住宿候选 ↓</a>）</td></tr>
+              <tr><td>门票＋体验</td><td>¥40–360</td><td>南海观世音口径并列＋金町湾帆船 80×4 可选</td></tr>
+              <tr><td>油费＋过路费</td><td>¥575–650</td><td>同方案 A（金町湾绕行增量忽略计）</td></tr>
+              <tr><td>餐饮</td><td>¥300–500</td><td>两午一晚一早</td></tr>
+              <tr><td><b>合计</b></td><td><b>约 ¥1,200–2,100</b></td><td>车上约 7 小时；模块＝红海湾＋金町湾＋打石澳</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 2 · 周日 · 打石澳 → 金町湾 → 回程顺路上高速</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">09:30–11:30</div>
+          <div class="timeline-content">
+            <h4>南海观世音：礁石海岸与观音文化</h4>
+            <p>打石澳一带礁石与浪涛的组合（观音宫、观涛阁、甘露泉、佛印石[A·官网]）——礁石段穿防滑鞋。票价 36 元（在售）与"一票制 20 元限价"两说相斥[C]，现场问清再买。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">礁石海岸</span><span class="timeline-tag warn">票价口径并列</span></div>
+            <div class="media-cover"><img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="南海观世音/打石澳海岸-官方文章图1.jpg" alt="官方文章图：红海湾礁石海岸（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">12:00–13:00</div>
+          <div class="timeline-content">
+            <h4>金町湾午餐：金海岸海鲜餐厅（有包间）</h4>
+            <p>保利金町湾沙滩边的海景餐厅，有包间与室内外座位[C·百科词条级]——家庭桌菜正餐位。人均未核到，点菜按"时价海鲜先问价"执行。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag">有包间</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">13:30–16:00</div>
+          <div class="timeline-content">
+            <h4>金町湾：免费沙滩收尾＋"礼堂日落"机位</h4>
+            <p>7 公里公共海岸免费开放[C]；白色礼堂是标志性日落机位[C·攻略]。帆船体验约 80 元/人可选[C]——哥弟若想试，选正规经营点并穿救生衣。15:30 前后收拾上车。</p>
+            <div class="timeline-tags"><span class="timeline-tag free">免费沙滩</span><span class="timeline-tag view">礼堂日落</span><span class="timeline-tag kid">帆船体验可选</span></div>
+            <div class="media-cover"><img src="金町湾/金町湾-沙滩碧海.jpg" alt="官方文章图：金町湾沙滩（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="金町湾/金町湾-沙滩碧海.jpg" alt="官方文章图：金町湾沙滩（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="金町湾/金町湾-滨海白色建筑黄昏.jpg" alt="图库示意：滨海白色层叠建筑黄昏（建筑设计图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">16:15–19:20</div>
+          <div class="timeline-content">
+            <h4>返穗：从马宫方向上高速</h4>
+            <p>金町湾在回广州方向——顺路上高速不绕路。12 月到家约 19:00–19:20（天黑后约 1.5 小时）：<b>这是本方案与"不赶夜路"的明牌偏差</b>，夏季（日落 19:00+）消失。不接受夜路的月份就用表内"冬季替代"行（15:00 离湾）。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 3 小时</span><span class="timeline-tag warn">冬季有夜路段</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 B 小结</div>
+        <ul><li><b>为何选</b>：一次收两个滨海片区＋礼堂日落机位；回程顺路无绕行；住宿配套升级（希尔顿官网可核）。</li><li><b>为何不选</b>：冬季有一段夜路（明牌偏差）；金町湾若逢大风天体验平平。</li><li><b>适用条件</b>：夏季出行首选此案；冬季执行须接受夜路或压缩金町湾。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 C -->
+    <div class="plan-content" id="planC">
+      <div class="plan-summary">
+        <div class="day-label">方案 C · 周六一日往返（07:00 出发 / 14:30 准时返程）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:00</td><td>10:40</td><td>荔湾西村出发 → 车程（含服务区休整 15 分钟）</td><td>3.7h</td></tr>
+              <tr><td>10:50</td><td>12:00</td><td>海滩戏水＋海边街漫步（70 分钟，比阳春一日版更紧）</td><td>1.2h</td></tr>
+              <tr><td>12:00</td><td>13:00</td><td>午餐（大排档快餐化，45–60 分钟）</td><td>1h</td></tr>
+              <tr><td>13:00</td><td>14:10</td><td>南海观世音或炮台（二选一，只排一个）</td><td>1.2h</td></tr>
+              <tr><td><b>14:30</b></td><td>18:10–18:40</td><td><b>返程到家（14:30 为止损线）</b>（<b>12 月到家在天黑后 40–70 分钟——夜路硬伤如实呈现</b>）</td><td>3.7–4h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>费用（4 口，估算）</th><th>金额</th><th>假设</th></tr></thead>
+            <tbody>
+              <tr><td>门票</td><td>¥40–200</td><td>浴场＋一景点（口径并列）</td></tr>
+              <tr><td>油费＋过路费</td><td>¥575–650</td><td>往返 584 公里推算</td></tr>
+              <tr><td>餐饮</td><td>¥150–250</td><td>一午一早</td></tr>
+              <tr><td><b>合计</b></td><td><b>约 ¥700–1,100</b></td><td>车上约 6.8–7.5 小时，游览约 3 小时</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 C · 极限形态 · 车比玩多一倍以上</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">10:50–12:00</div>
+          <div class="timeline-content">
+            <h4>海滩＋海边街：只在最好的一段停留</h4>
+            <p>下车直奔浴场主沙滩（东西两片选浪小的一边），戏水 50 分钟＋海边街拍照 20 分钟即走——古堡落日、夜市、风车岛、炮台全放弃。<b>坦白说：292 公里换这 70 分钟，性价比要自己想清楚。</b></p>
+            <div class="timeline-tags"><span class="timeline-tag view">海滩速览</span><span class="timeline-tag warn">放弃项多</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">14:30–18:40</div>
+          <div class="timeline-content">
+            <h4>返程：14:30 准时发车，到家已天黑</h4>
+            <p>日落 17:34、到家 18:10–18:40——全程夜路后半段。降级条款：导航预估返程超 3 小时 45 分即 14:00 撤；10:40 未到遮浪则海滩压缩到 40 分钟。<b>结论重申：除非特殊原因，建议方案 A/B</b>；本方案保留用于"只能挤出一天"的场景。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">车程约 3.5–4 小时</span><span class="timeline-tag warn">夜路硬伤</span></div>
           </div>
         </div>
       </div>
       <div class="tips-box">
         <div class="tips-box-title">方案 C 小结</div>
-        <ul><li><b>为何选</b>：每天车程减半；夜景、书吧、那星村这些"免费又出片"的点都排得进；周日 13:00 返程比平时还早。</li><li><b>为何不选</b>：多一晚住宿费与一晚镇上时间（镇内夜间配套有限）；而且超出"周六一天"的原始要求——属待裁定项。</li><li><b>住宿</b>：景区官网列有枫林大酒店（步行至龙宫岩约 8 分钟）、阳江花园假日宾馆、阳江春湾观光酒店[A]；实时房价以预订平台为准。</li></ul>
+        <ul><li><b>为何保留</b>：唯一一天往返的形态，费用最低；作为对照锚点存在。</li><li><b>为何不推荐</b>：车上时间近游玩时间两倍半；夜路硬伤（12 月）；夜市/落日/风车岛全放弃——红海湾的核心体验拿不到一半。</li><li><b>适用条件</b>：只挤得出一天＋能接受夜路＋目标就是"到此一游"。</li></ul>
       </div>
     </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 6. 吃什么与手信 ===== -->
+  <!-- ===== 7. 吃什么与手信 ===== -->
   <section class="section" id="dining">
     <h2 class="section-title">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-          吃什么与手信
-        </h2>
-    <p class="section-desc">春湾镇的特点是"食材本地、做法家常"：香芋与春砂仁是两张名片。这一节先给本地菜与手信配实物图，再给午餐饭店候选。饭店的名称、地址、营业时间、评分、人均与实景／菜品图，取自百度地图店铺页（手机端，2026-12-10 访问）以及政府、媒体的公开报道；出发前以当日导航与到店为准。</p>
-    <div class="day-label">本地菜与手信 · 实物图对照（点图放大）</div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      吃什么与手信
+    </h2>
+    <p class="section-desc">汕尾是"中国海鲜美食之都"[C·市旅游协会口径]：海鲜大排档是正餐主场，粿品小吃是下午茶与夜市主角，遮浪本地还有自己的四样特色（政府源）。这一节先给实物图墙，再给餐饮候选。名称、地址与价位取自政府页面、媒体报道与攻略公开信息（2026-12-11 访问）；<b>评分数据因平台登录墙未能取得——全节不作"口碑/好评"表述，只列"候选"</b>，出发前以地图 App 现查为准。</p>
+    <div class="day-label">汕尾味道 · 实物图对照（点图放大）</div>
     <div class="media-block dish-wall">
-      <div class="media-cover"><img src="吃什么与手信/春湾香芋-芋农展示刚挖出的香芋.jpg" alt="政府官网图：芋农在芋田里展示刚挖出的春湾香芋（阳春市人民政府门户网站 2023-09-21 报道配图；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-cover"><img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝鲜蚝（搜狐美食报道配图；非本站实拍）" loading="lazy" decoding="async"></div>
       <div class="media-gallery dish-grid">
-        <figure><img src="吃什么与手信/春湾香芋-芋农展示刚挖出的香芋.jpg" alt="政府官网图：芋农在芋田里展示刚挖出的春湾香芋（阳春市人民政府门户网站 2023-09-21 报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春湾香芋</b>春湾镇 · 头号名片</figcaption></figure>
-        <figure><img src="吃什么与手信/凌霄猪手-蘸辣酱.jpg" alt="网页配图示意：凌霄猪手与辣酱（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>凌霄猪手</b>春湾镇 · 蘸辣酱</figcaption></figure>
-        <figure><img src="吃什么与手信/风姜鸡.jpg" alt="网页配图示意：风姜鸡（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>风姜鸡（月婆鸡）</b>合水镇最出名</figcaption></figure>
-        <figure><img src="吃什么与手信/春砂仁鲫鱼汤.jpg" alt="网页配图示意：春砂仁鲫鱼汤（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春砂仁鲫鱼汤</b>潭水镇 · 春砂仁入馔</figcaption></figure>
-        <figure><img src="吃什么与手信/清蒸氹仔鱼.jpg" alt="网页配图示意：清蒸氹仔鱼（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>清蒸氹仔鱼</b>圭岗镇</figcaption></figure>
-        <figure><img src="吃什么与手信/岗美腊鸭-晾晒.jpg" alt="网页配图示意：晾晒中的岗美腊鸭（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>岗美腊鸭</b>岗美镇 · 秋冬晾晒</figcaption></figure>
-        <figure><img src="吃什么与手信/三甲切粉-扎装成品.jpg" alt="网页配图示意：扎装成捆的三甲切粉（新浪号文章《阳春三甲切粉，你吃过吗？》2021 年配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>三甲切粉</b>扎装成品 · 可做手信</figcaption></figure>
-        <figure><img src="吃什么与手信/三甲切粉-鲜粉.jpg" alt="网页配图示意：三甲切粉的鲜粉（新浪号文章《阳春三甲切粉，你吃过吗？》2021 年配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>三甲切粉</b>鲜粉</figcaption></figure>
-        <figure><img src="吃什么与手信/叶贴.jpg" alt="网页配图示意：叶贴（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>叶贴</b>河口镇 · 叶贴着米粿蒸</figcaption></figure>
-        <figure><img src="吃什么与手信/钵仔玛.jpg" alt="网页配图示意：淋了蒜油酱油、撒花生碎的钵仔玛（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>钵仔玛</b>松柏镇 · 咸口</figcaption></figure>
-        <figure><img src="吃什么与手信/马水桔-挂枝.jpg" alt="网页配图示意：挂枝的马水桔（新浪号“一镇一味”2018 年文章配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>马水桔</b>马水镇 · 广东四大名桔之一</figcaption></figure>
-        <figure><img src="吃什么与手信/阳江猪肠碌.jpg" alt="网页配图示意：切段装盘的阳江猪肠碌（360 百科词条图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>猪肠碌</b>阳江一带的街头小吃</figcaption></figure>
-        <figure><img src="阳春风物/春砂仁植株果实.jpg" alt="公开报道存档示意：春砂仁植株与果实（南方财经网；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春砂仁</b>植株与果实</figcaption></figure>
-        <figure><img src="阳春风物/春砂仁干果.jpg" alt="图库示意：春砂仁干果（一亩田图库；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>春砂仁干果</b>手信主打</figcaption></figure>
+        <figure><img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝（搜狐《又肥又嫩又鲜，广东最蚝的地方》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>晨洲蚝</b>红草镇晨洲村 · 地理标志鲜蚝</figcaption></figure>
+        <figure><img src="吃什么与手信/晨洲蚝美食文化节-新浪报道.jpg" alt="媒体图：晨洲蚝美食文化节现场（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>晨洲蚝文化节</b>开蚝节庆场景</figcaption></figure>
+        <figure><img src="吃什么与手信/煎蚝烙-搜狐潮汕美食文.jpg" alt="媒体图：煎蚝烙（搜狐潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>蚝仔烙</b>大排档必点 · 蘸鱼露</figcaption></figure>
+        <figure><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文1.jpg" alt="媒体图：生腌海鲜（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>生腌海鲜</b>"毒药"级鲜 · 配白粥 · 孩子浅尝</figcaption></figure>
+        <figure><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文2.jpg" alt="媒体图：生腌海鲜拼盘（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>生腌拼盘</b>肠胃弱慎点</figcaption></figure>
+        <figure><img src="吃什么与手信/大排档海鲜菜-新浪报道配图.jpg" alt="媒体图：大排档生腌蟹与煎蟹拼桌（新浪潮汕大排档报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>大排档海鲜菜</b>生腌蟹/煎蟹 · 时价先问</figcaption></figure>
+        <figure><img src="吃什么与手信/汕尾海鲜-海鲜之都报道.jpg" alt="媒体图：汕尾海鲜（"海鲜之都"报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>汕尾海鲜</b>当日渔获 · 白灼最稳</figcaption></figure>
+        <figure><img src="吃什么与手信/海鲜砂锅粥-新浪配图.jpg" alt="媒体图：海鲜砂锅粥（新浪配图；潮汕通类示意，非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海鲜砂锅粥</b>夜宵/晚餐主食位</figcaption></figure>
+        <figure><img src="吃什么与手信/汕尾薄饼-新浪美食文配图.jpg" alt="媒体图：汕尾薄饼（新浪《这六种汕尾特色美食》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>薄饼</b>现烙包卷 · 咸甜两吃</figcaption></figure>
+        <figure><img src="吃什么与手信/鲘门薄饼-深汕政府专题.jpg" alt="官方专题图：鲘门薄饼（深汕网《寻味深汕·可甜可盐的鲘门薄饼》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>鲘门薄饼</b>深汕方向 · 甜口特色</figcaption></figure>
+        <figure><img src="吃什么与手信/一佳菜粿-二马路店铺图.jpg" alt="店铺图示意：二马路菜粿店铺图（去哪儿店铺页公开图，主题据店铺名；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>菜粿</b>二马路 · 蒸煎皆可</figcaption></figure>
+        <figure><img src="吃什么与手信/汕尾咸茶-市地方文献库.jpg" alt="文献库图：汕尾咸茶（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>咸茶/菜茶</b>海陆丰待客茶俗</figcaption></figure>
+        <figure><img src="吃什么与手信/海丰小米-新浪美食文配图.jpg" alt="媒体图：海丰小米（薯粉饺）（新浪海丰美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海丰小米</b>薯粉饺 · 蘸辣酱油</figcaption></figure>
+        <figure><img src="吃什么与手信/鼠曲粿-新浪新闻大图.jpg" alt="媒体图：鼠曲粿（新浪新闻大图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>鼠壳粿</b>粿类 · 草本香气</figcaption></figure>
+        <figure><img src="吃什么与手信/层糕粿-新浪特色美食文.jpg" alt="媒体图：层糕粿（新浪特色美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>层糕粿</b>层层米糕 · 淋酱油</figcaption></figure>
+        <figure><img src="吃什么与手信/虎噉金针菜-市地方文献库.jpg" alt="文献库图：虎噉金针菜（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>虎噉金针菜</b>地理标志 · 约 25 元/包</figcaption></figure>
+        <figure><img src="吃什么与手信/海味干虾-图库示意.jpg" alt="图库示意：海味干虾（Pixabay 免费图库；通类示意，非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海味干货</b>手信主打 · 虾干鱿鱼干</figcaption></figure>
+        <figure><img src="吃什么与手信/二马路美食街-新浪报道图1.jpg" alt="媒体图：二马路美食街街景（新浪美食街报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>二马路</b>骑楼老街美食街</figcaption></figure>
+        <figure><img src="吃什么与手信/二马路美食街-新浪报道图2.jpg" alt="媒体图：二马路街景（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>夜市出摊</b>约 19:00 后[C]</figcaption></figure>
       </div>
     </div>
-    <p class="rest-note">图注里的"镇"是各道菜的出身地（新浪号《一镇一味》2018、南方日报《乘着高铁游阳春》2025-12-24、阳春市政府网"地方特产"专栏）——它们是各镇的招牌菜，春湾镇上的家常菜馆不一定每样都有，点菜时问一句。</p>
+    <p class="rest-note">图注口径：晨洲蚝/薄饼/咸茶/小米/粿类为汕尾本地特色（市旅游协会口径与政府文献库）；砂锅粥、蚝烙、生腌为潮汕通类图（页面如实标注"通类示意"）；遮浪本地四样特色为政府源——<b>遮浪玛仔、遮浪排骨饺、田墘卷粿、田墘甜薄饼</b>[A·汕尾市政府视频栏目]，到遮浪找小馆时点名字。</p>
     <div class="info-grid">
-          <div class="info-card"><h4>🥔 春湾本味</h4><p>香芋系列——香芋腐乳、香芋干丝、红烧香芋扣、香芋叉烧鸡、香芋蛋酥，"远近驰名"[A·景区官网]；"百金香芋"是春湾镇的特色农业品牌（2023 年产地村种植约 100 多亩）[A·阳春市政府]。凌霄猪手用春湾的凌霄山泉水烹制，"色洁白、清脆爽口"[C·搜狐号]，南方日报称其"皮脆肉爽、肥而不腻"[B·南方日报]。香芋菜是否当季、店里有没有，点菜时问一句。</p></div>
-          <div class="info-card"><h4>🍖 阳春名菜</h4><p>春砂仁蒸排骨、春砂仁鸡汤——"以国家地理标志产品春砂仁入馔"，南方日报推荐在阳春市区（春城）尝[B·南方日报]，春湾镇餐馆有没有未核到；风姜鸡（又称月婆鸡）用风姜与猪肚、鸡同煲，合水镇最出名，镇上有以其做招牌的店（见下方候选）[B·南方日报][C·百度地图]；另有圭岗氹仔鱼、岗美腊鸭、河口叶贴、潭水春砂仁鲫鱼汤[B·南方日报]，以及钵仔玛[C·新浪号]、蜜汁三宝[B·南方+]、猪肚鸡[C·百度地图]。</p></div>
-          <div class="info-card"><h4>🎁 手信</h4><p>春砂仁及制品；马水桔——"广东四大名桔"之一，"十月桔"农历十月下旬成熟、"年桔"农历十二月二十日前后成熟[A·阳春市政府]，按成熟期推算 12 月初去正对十月桔；岗美腊鸭——"秋冬时节的腊鸭是最好的"[A·阳春市政府]；三甲切粉——有 300 多年制作历史、"送礼佳品"[A·阳春市政府]；神仙茶、仁面糖[B·南方+]；观赏石（孔雀石、黄蜡石）与根书[A·景区官网]。购买点见本节"手信去哪买"。</p></div>
-          <div class="info-card"><h4>🥯 用餐现实</h4><p>景区内餐饮未核到；游客评价"周围也没啥吃的，都是些粉"[C·去哪儿]。镇上能查到的是家常菜馆、猪肚鸡火锅、烧腊与粉面小吃[C·百度地图]，没有成规模的商业街餐饮——旧糖厂改造的"糖人街"创意园 2026 年国庆开园，一期以夜市、甜品、融合餐厅等业态为主[B·阳江日报]。镇上餐馆多数 09:00–09:30 开门、午市到 14:00[C·百度地图]，按 12:00 左右午餐的习惯，到店别晚于 13:00。另：别在阳春找"阳春面"，那是苏浙面食，与阳春市无关。</p></div>
+      <div class="info-card"><h4>🦪 遮浪吃海鲜的现实</h4><p>遮浪区域大排档人均约 80 元[C·攻略泛称]；点菜三口诀：<b>看当日渔获、时价先问清、称重看着称</b>。攻略另有"两套菜单"（游客价/熟客价）的单源说法[C·遮浪海鲜城]，未获店家回应——按"先问价再落座"自我保护。</p></div>
+      <div class="info-card"><h4>🍲 市区正餐位</h4><p>海珍酒楼（三和路）是第一批"汕尾老字号"官方认定[B·南方+ 2021]，但网络有"停业了吗"存疑信号未获答案——行前电话核；海珍城宴会中心（四十年品牌、潮汕菜优选潮店入围[B·南方+ 2025]）适合宴席正餐。牛腩火锅（裕丰建设路二分店、张发记 11:00–21:30[C]）是换口味选项。</p></div>
+      <div class="info-card"><h4>🎁 手信</h4><p>海味干货（鱿鱼干/虾干/鱼胶/干贝，几十至上百元）；地理标志：晨洲蚝、红海湾紫海胆、虎噉金针菜（约 25 元/包）、公平牛肉干（约 45 元/斤）、陆河青梅[C]。<b>避坑：</b>"虾姑膏"低于 80 元/瓶多为香精[C·攻略]。购买店名未核到——干货档多在二马路街区与鲘门综合市场（推断），比价后下手。</p></div>
+      <div class="info-card"><h4>🧒 孩子吃什么</h4><p>哥弟档：薄饼（现烙现包）、菜粿、小米（薯粉饺）、砂锅粥、白灼虾——口味稳、不辣；<b>生腌给孩子浅尝即止</b>（肠胃弱慎点是通行口径[C]）；咸茶是大人社交，孩子喝甜的九毛膏（8 元/杯[C]）。</p></div>
+    </div>
+
+    <div class="day-label">餐饮候选 · 先看这 6 家</div>
+    <p class="rest-note">说明：这不是"口碑榜"。本批候选的 OTA 评分与评论数均未取得（Trip.com 餐厅频道无汕尾收录、百度地图/美团登录墙），<b>没有一家能以评分数据背书</b>。候选按四条筛出：①有可核对的地址或联系方式；②营业时段有来源；③有官方/媒体报道背书或特色明确；④字段如实标注数据完整度。电话只列对外公示座机，手机号不收录。</p>
+    <div class="rest-grid">
+      <div class="spot-card" id="rest-yuanfeng">
+        <div class="spot-card-header"><h4>源丰大排档</h4><span class="spot-card-dist">遮浪 · 海鲜大排档 · 人均 60–80 元</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>位置：</b>遮浪镇（门牌未核到）</li>
+            <li><b>人均：</b>约 60 元[C·头条 2025-05]／50–80 元[C·攻略]（并列）</li>
+            <li><b>招牌：</b>海胆炒饭、椒盐皮皮虾[C]</li>
+            <li><b>评分/电话：</b>未核到（平台登录墙）</li>
+          </ul>
+          <p><b>为何列入：</b>遮浪大排档中唯一同时有人均与招牌菜两个来源的店——第一顿海鲜的安全选择。</p>
         </div>
-    <div class="day-label">午餐饭店候选 · 先看这 6 家</div>
-    <p class="rest-note">说明：这不是"口碑榜"。春湾镇的餐馆在百度地图上的评论数都是个位数，点评类平台的公开网页本轮又因登录墙与访问限制取不到评论原文——没有一家称得上"口碑店"。候选按四条筛出：①午市开门（营业时间覆盖 12:00–13:30）；②有可核对的地址与营业时间；③百度地图评分（2026-12-10 手机端所示；同一平台不同入口的数字不一致，遇到就并列）；④店铺相册里有能看清门面或菜品的实拍图。评分、人均、营业时间都是百度地图标注值；电话只列店铺座机，手机号不收录。</p>
-    <div class="rest-grid">
-    <div class="spot-card" id="rest-shilin">
-    <div class="media-block" style="border:0;border-radius:0;margin:0;">
-      <div class="media-cover"><img src="午餐饭店/石林山庄美食城-门面.jpg" alt="店铺相册图：门头牌坊（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/石林山庄美食城-门面.jpg" alt="店铺相册图：门头牌坊（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/石林山庄美食城-包间.jpg" alt="店铺相册图：包间圆桌与转盘（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/石林山庄美食城-鱼片.jpg" alt="店铺相册图：鱼片菜品（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/石林山庄美食城-干锅焖肉.jpg" alt="店铺相册图：干锅焖肉（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/石林山庄美食城-小炒.jpg" alt="店铺相册图：小炒菜（石林山庄美食城·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+        <div class="spot-card-footer"><span class="spot-tag recommended">字段最全</span><span class="spot-tag">海胆炒饭</span></div>
       </div>
-    </div>
-      <div class="spot-card-header"><h4>石林山庄美食城</h4><span class="spot-card-dist">农家菜 · 距景区约 0.6 公里 · 本批离石林最近</span></div>
-      <div class="spot-card-body">
-        <ul class="rest-meta">
-          <li><b>地址：</b>青云路石林景区停车场（龙宫酒店后）</li>
-          <li><b>营业：</b>09:00–14:00、17:00–21:00（百度地图标注）</li>
-          <li><b>评分：</b>4.3（1 条）；百度搜索摘要另显示 3.6 分·5 条</li>
-          <li><b>人均：</b>约 ¥44</li>
-          <li><b>电话：</b>0662-7825888（百度地图公示座机）</li>
-        </ul>
-        <p><b>为何列入：</b>阳江市政府 2023-08-11《关于乡村旅游、生态旅游、自驾游、文化遗产游精品线路的公示》把"阳春市春湾石林山庄"列为"阳春喀斯特之旅"的美食点之一[A·阳江市政府]；百度地图标注"放心消费承诺单位"。午市 14:00 收市——上午玩完石林直接过去最顺。</p>
-        <p class="rest-photos">相册（5 张）：门头 · 包间 · 鱼片 · 干锅焖肉 · 小炒，点图放大</p>
+      <div class="spot-card" id="rest-haiyi">
+        <div class="spot-card-header"><h4>海逸大排档</h4><span class="spot-card-dist">遮浪通南路（S241）· 近旅游公交站</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>城区 S241 通南路，近遮浪旅游公交站[C·POI 目录]</li>
+            <li><b>电话：</b>0660-3400088（公示座机[C·POI 目录级，2022 收录]）</li>
+            <li><b>人均/营业：</b>未核到</li>
+          </ul>
+          <p><b>为何列入：</b>本批<b>唯一有公示座机</b>的候选——行前电话确认营业与海鲜时价用它。</p>
+        </div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">可电话确认</span><span class="spot-tag">通南路夜市带</span></div>
       </div>
-      <div class="spot-card-footer">
-    <span class="spot-tag">离景区最近</span>
-    <span class="spot-tag recommended">官方线路美食点</span>
-    <span class="spot-tag kid">有包间</span>
+      <div class="spot-card" id="rest-jinhaian">
+        <div class="spot-card-header"><h4>金海岸海鲜餐厅</h4><span class="spot-card-dist">金町湾 · 保利沙滩 · 有包间</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>位置：</b>保利金町湾沙滩[C·百科词条级]</li>
+            <li><b>特色：</b>360 度海景、有包间与室内外座位[C]</li>
+            <li><b>人均/电话：</b>未核到</li>
+          </ul>
+          <p><b>为何列入：</b>方案 B 周日午餐的定点——沙滩边正餐＋包间家庭聚餐位。</p>
+        </div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">方案 B 午餐位</span><span class="spot-tag kid">有包间</span></div>
       </div>
-    </div>
-
-    <div class="spot-card" id="rest-hanji">
-    <div class="media-block" style="border:0;border-radius:0;margin:0;">
-      <div class="media-cover"><img src="午餐饭店/汉记和食庄-门面.jpg" alt="店铺相册图：红色招牌门面（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/汉记和食庄-门面.jpg" alt="店铺相册图：红色招牌门面（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/汉记和食庄-入口.jpg" alt="店铺相册图：玻璃门入口与红灯笼（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/汉记和食庄-宴会厅.jpg" alt="店铺相册图：圆桌宴会厅（汉记和食庄·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
+      <div class="spot-card" id="rest-haizhen">
+        <div class="spot-card-header"><h4>海珍酒楼</h4><span class="spot-card-dist">市区三和路 · 老字号正餐</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>地址：</b>城区三和路（近南堤西路）[C·POI 目录]</li>
+            <li><b>背书：</b>第一批"汕尾老字号"官方认定[B·南方+ 2021-05-31]</li>
+            <li><b>状态：</b><b>网络有"停业了吗"存疑信号未获答案——行前电话核实</b></li>
+          </ul>
+          <p><b>为何列入：</b>官方老字号认定是全部候选中最硬的背书；也如实带上存疑信号。</p>
+        </div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">官方老字号</span><span class="spot-tag warn">状态待核</span></div>
       </div>
-    </div>
-      <div class="spot-card-header"><h4>汉记和食庄</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.0 公里</span></div>
-      <div class="spot-card-body">
-        <ul class="rest-meta">
-          <li><b>地址：</b>春湾大道湾北居委糖厂内路 1 号</li>
-          <li><b>营业：</b>09:30–21:00（百度地图标注）</li>
-          <li><b>评分：</b>5.0（4 条）</li>
-          <li><b>人均：</b>约 ¥39</li>
-          <li><b>电话：</b>未收录（地图仅列手机号）</li>
-        </ul>
-        <p><b>为何列入：</b>本批里门面与厅面最清楚的一家——红招牌、红灯笼、能摆酒席的圆桌厅。门牌在"糖厂内路"，即旧糖厂一带；春湾国营糖厂 1982 年投产、1999 年停产，改造后的"糖人街"创意园 2026 年国庆开园[B·阳江日报]。相册里没有菜品图，到店看菜牌。</p>
-        <p class="rest-photos">相册（3 张）：门面 · 入口 · 宴会厅，点图放大</p>
+      <div class="spot-card" id="rest-zhangfa">
+        <div class="spot-card-header"><h4>张发记牛腩店</h4><span class="spot-card-dist">市区 · 牛腩火锅换口味</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>营业：</b>11:00–21:30[C·攻略 2025-03]</li>
+            <li><b>位置：</b>市区（门牌未核到）</li>
+            <li><b>人均：</b>未核到</li>
+          </ul>
+          <p><b>为何列入：</b>连吃两顿海鲜后的换口味位；营业时段明确是本批字段最完整的小店。</p>
+        </div>
+        <div class="spot-card-footer"><span class="spot-tag">换口味</span><span class="spot-tag">营业时段明确</span></div>
       </div>
-      <div class="spot-card-footer">
-    <span class="spot-tag">能摆酒席</span>
-    <span class="spot-tag warn">暂无菜品图</span>
-      </div>
-    </div>
-
-    <div class="spot-card" id="rest-jinlaiyuan">
-    <div class="media-block" style="border:0;border-radius:0;margin:0;">
-      <div class="media-cover"><img src="午餐饭店/津涞苑-夜间门面.jpg" alt="店铺相册图：夜间门面，招牌为“正宗风姜月婆鸡 台山黄鳝饭 家常菜”（津涞苑·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/津涞苑-夜间门面.jpg" alt="店铺相册图：夜间门面，招牌为“正宗风姜月婆鸡 台山黄鳝饭 家常菜”（津涞苑·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-      </div>
-    </div>
-      <div class="spot-card-header"><h4>津涞苑正宗风姜月婆鸡 · 台山黄鳝饭</h4><span class="spot-card-dist">家常菜 · 距景区约 1.0 公里</span></div>
-      <div class="spot-card-body">
-        <ul class="rest-meta">
-          <li><b>地址：</b>春湾大道 1 号（宝兴花园北侧约 120 米）</li>
-          <li><b>营业：</b>09:00–21:00（百度地图标注）</li>
-          <li><b>评分：</b>5.0（7 条，本批最多）</li>
-          <li><b>人均：</b>百度地图未标注</li>
-          <li><b>电话：</b>未收录（地图仅列手机号）</li>
-        </ul>
-        <p><b>为何列入：</b>店名就是两道硬菜——风姜月婆鸡与台山黄鳝饭。风姜鸡"阳春人习惯称为月婆鸡，以合水镇最为出名"[C·新浪号]，南方日报写作"风姜鸡（又称月婆鸡）用本地特产风姜与猪肚、鸡同煲"[B·南方日报]——想让孩子尝一口阳春名菜，这是春湾镇上店名最对口的一家。只有一张夜景门面图，菜品以到店为准。</p>
-        <p class="rest-photos">相册（1 张）：夜间门面，点图放大</p>
-      </div>
-      <div class="spot-card-footer">
-    <span class="spot-tag recommended">评论数最多</span>
-    <span class="spot-tag">招牌风姜鸡</span>
+      <div class="spot-card" id="rest-zhelanghaicheng">
+        <div class="spot-card-header"><h4>遮浪海鲜城</h4><span class="spot-card-dist">遮浪 · 宴席式大厅</span></div>
+        <div class="spot-card-body">
+          <ul class="rest-meta">
+            <li><b>位置：</b>红海湾遮浪（门牌未核到）</li>
+            <li><b>格局：</b>婚宴大厅式，"本地人婚宴圣地"[C·攻略]</li>
+            <li><b>风险注记：</b>"两套菜单"（游客价/熟客价）为单一 C 级说法[C·攻略]——<b>未获店家回应，先问价再落座</b></li>
+          </ul>
+          <p><b>为何列入：</b>大厅式格局适合两家人同行；带上争议注记如实呈现。</p>
+        </div>
+        <div class="spot-card-footer"><span class="spot-tag">宴席大厅</span><span class="spot-tag warn">先问价再落座</span></div>
       </div>
     </div>
 
-    <div class="spot-card" id="rest-tiantian">
-    <div class="media-block" style="border:0;border-radius:0;margin:0;">
-      <div class="media-cover"><img src="午餐饭店/天天美食馆-菜牌.jpg" alt="店铺相册图：店内菜牌（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/天天美食馆-菜牌.jpg" alt="店铺相册图：店内菜牌（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/天天美食馆-青菜.jpg" alt="店铺相册图：青菜（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/天天美食馆-干锅.jpg" alt="店铺相册图：干锅（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/天天美食馆-猪肚鸡汤.jpg" alt="店铺相册图：汤锅（天天美食馆·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-      </div>
-    </div>
-      <div class="spot-card-header"><h4>天天美食馆</h4><span class="spot-card-dist">猪肚鸡火锅 · 距景区约 1.3 公里</span></div>
-      <div class="spot-card-body">
-        <ul class="rest-meta">
-          <li><b>地址：</b>学前路 8 号</li>
-          <li><b>营业：</b>09:30–22:00（百度地图标注）</li>
-          <li><b>评分：</b>5.0（4 条）；百度搜索摘要另显示 3.5 分·6 条</li>
-          <li><b>人均：</b>约 ¥20</li>
-          <li><b>电话：</b>未收录（地图仅列手机号）</li>
-        </ul>
-        <p><b>为何列入：</b>本批人均最低的坐店热食，主打猪肚鸡火锅——一锅热汤配两个小菜，冬天中午吃正合适。相册里有菜牌和几道菜；门面图带平台角标，没有收录。</p>
-        <p class="rest-photos">相册（4 张）：菜牌 · 青菜 · 干锅 · 汤锅，点图放大</p>
-      </div>
-      <div class="spot-card-footer">
-    <span class="spot-tag free">人均最低</span>
-    <span class="spot-tag kid">一锅热汤</span>
-      </div>
-    </div>
-
-    <div class="spot-card" id="rest-taojinyuan">
-    <div class="media-block" style="border:0;border-radius:0;margin:0;">
-      <div class="media-cover"><img src="午餐饭店/淘金源餐饮店-厅面.jpg" alt="店铺相册图：厅面圆桌（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/淘金源餐饮店-厅面.jpg" alt="店铺相册图：厅面圆桌（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/淘金源餐饮店-一桌菜.jpg" alt="店铺相册图：一桌菜（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/淘金源餐饮店-焖肉.jpg" alt="店铺相册图：焖肉（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/淘金源餐饮店-土豆丝.jpg" alt="店铺相册图：土豆丝（淘金源餐饮店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-      </div>
-    </div>
-      <div class="spot-card-header"><h4>淘金源餐饮店</h4><span class="spot-card-dist">粤菜 · 距景区约 1.4 公里</span></div>
-      <div class="spot-card-body">
-        <ul class="rest-meta">
-          <li><b>地址：</b>站前开发区春罗大道货运站路口</li>
-          <li><b>营业：</b>10:30–14:00、16:30–20:30（百度地图标注）</li>
-          <li><b>评分：</b>5.0（1 条）；百度搜索摘要另显示 3.5 分·6 条</li>
-          <li><b>人均：</b>约 ¥62（搜索摘要为 ¥55）</li>
-          <li><b>电话：</b>0662-8176919（百度地图公示座机）</li>
-        </ul>
-        <p><b>为何列入：</b>相册里有一桌菜的全景——焖肉、土豆丝这类家常粤菜，4 口人点三菜一汤正合适；厅面圆桌宽敞。评论只有 1 条、人均偏高，列为备选。午市 14:00 收。</p>
-        <p class="rest-photos">相册（4 张）：厅面 · 一桌菜 · 焖肉 · 土豆丝，点图放大</p>
-      </div>
-      <div class="spot-card-footer">
-    <span class="spot-tag">家常粤菜</span>
-    <span class="spot-tag warn">午市 14:00 收</span>
-      </div>
-    </div>
-
-    <div class="spot-card" id="rest-fengjiang">
-    <div class="media-block" style="border:0;border-radius:0;margin:0;">
-      <div class="media-cover"><img src="午餐饭店/风姜猪肚鸡-门面.jpg" alt="店铺相册图：门面，招牌为“风姜猪肚鸡 全牛宴”（风姜猪肚鸡·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/风姜猪肚鸡-门面.jpg" alt="店铺相册图：门面，招牌为“风姜猪肚鸡 全牛宴”（风姜猪肚鸡·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/风姜猪肚鸡-猪肚鸡火锅.jpg" alt="店铺相册图：奶白汤底的猪肚鸡汤锅（风姜猪肚鸡·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-      </div>
-    </div>
-      <div class="spot-card-header"><h4>风姜猪肚鸡</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.3 公里</span></div>
-      <div class="spot-card-body">
-        <ul class="rest-meta">
-          <li><b>地址：</b>青云路 308</li>
-          <li><b>营业：</b>百度地图未标注</li>
-          <li><b>评分：</b>4.0（1 条）</li>
-          <li><b>人均：</b>约 ¥50</li>
-          <li><b>电话：</b>百度地图未列</li>
-        </ul>
-        <p><b>为何列入：</b>店名即招牌，门口招牌同时写"全牛宴·农家菜"；相册有一张奶白汤底的猪肚鸡汤锅。评论只有 1 条，列为备选。</p>
-        <p class="rest-photos">相册（2 张）：门面 · 猪肚鸡汤锅，点图放大</p>
-      </div>
-      <div class="spot-card-footer">
-    <span class="spot-tag">风姜猪肚鸡</span>
-    <span class="spot-tag warn">评论仅 1 条</span>
-      </div>
-    </div>
-    </div>
-    <div class="day-label">也有实拍图的另外 3 家</div>
-    <div class="rest-grid">
-    <div class="spot-card" id="rest-lujiazhuang">
-    <div class="media-block" style="border:0;border-radius:0;margin:0;">
-      <div class="media-cover"><img src="午餐饭店/陆家庄饭店-香酥鸡.jpg" alt="店铺相册图：香酥鸡（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/陆家庄饭店-香酥鸡.jpg" alt="店铺相册图：香酥鸡（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/陆家庄饭店-白切鸡.jpg" alt="店铺相册图：白切鸡（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/陆家庄饭店-蒸鱼.jpg" alt="店铺相册图：蒸鱼（陆家庄饭店·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-      </div>
-    </div>
-      <div class="spot-card-header"><h4>陆家庄饭店</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.1 公里</span></div>
-      <div class="spot-card-body">
-        <ul class="rest-meta">
-          <li><b>地址：</b>人民中路 416 号</li>
-          <li><b>营业：</b>09:00–21:00（百度地图标注）</li>
-          <li><b>评分：</b>5.0（2 条）</li>
-          <li><b>人均：</b>约 ¥64</li>
-          <li><b>电话：</b>0662-7823578（百度地图公示座机）</li>
-        </ul>
-        <p><b>为何列入：</b>相册里的菜最像"正经酒席菜"——白切鸡、香酥鸡、蒸鱼；百度地图标注"放心消费承诺单位"。门面图带平台角标，没有收录。</p>
-        <p class="rest-photos">相册（3 张）：香酥鸡 · 白切鸡 · 蒸鱼，点图放大</p>
-      </div>
-      <div class="spot-card-footer">
-    <span class="spot-tag">酒席菜</span>
-    <span class="spot-tag recommended">放心消费承诺</span>
-      </div>
-    </div>
-
-    <div class="spot-card" id="rest-tongxin">
-    <div class="media-block" style="border:0;border-radius:0;margin:0;">
-      <div class="media-cover"><img src="午餐饭店/同心酒楼-门面.jpg" alt="店铺相册图：门面，招牌为“同心酒楼 川湘粤·家乡菜”（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/同心酒楼-门面.jpg" alt="店铺相册图：门面，招牌为“同心酒楼 川湘粤·家乡菜”（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/同心酒楼-烧味.jpg" alt="店铺相册图：烧味（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/同心酒楼-大虾.jpg" alt="店铺相册图：大虾（同心酒楼·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-      </div>
-    </div>
-      <div class="spot-card-header"><h4>同心酒楼</h4><span class="spot-card-dist">中餐馆 · 距景区约 1.3 公里</span></div>
-      <div class="spot-card-body">
-        <ul class="rest-meta">
-          <li><b>地址：</b>站前开发区 V 单元 2 号</li>
-          <li><b>营业：</b>10:00–14:00、16:30–22:00（百度地图标注）</li>
-          <li><b>评分：</b>4.5（未显示条数）</li>
-          <li><b>人均：</b>百度地图未标注</li>
-          <li><b>电话：</b>未收录（地图仅列手机号）</li>
-        </ul>
-        <p><b>为何列入：</b>招牌写"川湘粤·家乡菜·承接喜庆宴会"；相册有烧味和大虾。午市 14:00 收。</p>
-        <p class="rest-photos">相册（3 张）：门面 · 烧味 · 大虾，点图放大</p>
-      </div>
-      <div class="spot-card-footer">
-    <span class="spot-tag">烧味</span>
-    <span class="spot-tag warn">午市 14:00 收</span>
-      </div>
-    </div>
-
-    <div class="spot-card" id="rest-laoyouji">
-    <div class="media-block" style="border:0;border-radius:0;margin:0;">
-      <div class="media-cover"><img src="午餐饭店/老友記美食坊-门面.jpg" alt="店铺相册图：门面与门口塑料桌椅（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/老友記美食坊-门面.jpg" alt="店铺相册图：门面与门口塑料桌椅（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/老友記美食坊-卡座.jpg" alt="店铺相册图：店内卡座（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/老友記美食坊-菜牌.jpg" alt="店铺相册图：菜牌（老友記美食坊·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-      </div>
-    </div>
-      <div class="spot-card-header"><h4>老友記美食坊</h4><span class="spot-card-dist">砂锅店 · 距景区约 1.2 公里</span></div>
-      <div class="spot-card-body">
-        <ul class="rest-meta">
-          <li><b>地址：</b>春湾大道宝兴花园西南侧约 130 米</li>
-          <li><b>营业：</b>09:00–00:45（百度地图标注）</li>
-          <li><b>评分：</b>4.7（未显示条数）</li>
-          <li><b>人均：</b>约 ¥30</li>
-          <li><b>电话：</b>未收录（地图仅列手机号）</li>
-        </ul>
-        <p><b>为何列入：</b>招牌写"砂锅·煲仔饭·夜宵粥"，店内有卡座，营业到凌晨——午餐想吃煲仔饭可以来。</p>
-        <p class="rest-photos">相册（3 张）：门面 · 卡座 · 菜牌，点图放大</p>
-      </div>
-      <div class="spot-card-footer">
-    <span class="spot-tag">砂锅·煲仔饭</span>
-    <span class="spot-tag">营业到凌晨</span>
-      </div>
-    </div>
-    </div>
-    <div class="day-label">候选一览（百度地图标注值；距景区为直线距离）</div>
+    <div class="day-label">候选一览表（仅名录与可得字段·如实标注）</div>
     <div class="table-scroll">
-      <table class="plan-summary-table rest-table">
-        <thead><tr><th>店名</th><th>地址</th><th>距景区</th><th>评分（条）</th><th>人均</th><th>营业时间</th></tr></thead>
+      <table class="plan-summary-table">
+        <thead><tr><th>店名</th><th>片区</th><th>可得字段</th><th>数据完整度</th></tr></thead>
         <tbody>
-          <tr><td><b>颐和庄食府</b><span class="rest-remark">中餐馆，本批离景区最远</span></td><td>清水塘小学西侧</td><td class="nb">3.5 km</td><td class="nb">5.0（5）</td><td class="nb">¥60</td><td>09:00–21:00</td></tr>
-          <tr><td><b>河里活食庄（阳春店）</b><span class="rest-remark">海鲜餐厅</span></td><td>灰膏厂北侧</td><td class="nb">2.6 km</td><td class="nb">4.8</td><td class="nb">—</td><td>11:30–21:00</td></tr>
-          <tr><td><b>猪肉英饭店（青云路店）</b><span class="rest-remark">烧腊</span></td><td>新莲花路 5 号</td><td class="nb">1.1 km</td><td class="nb">4.7</td><td class="nb">—</td><td>09:00–21:00</td></tr>
-          <tr><td><b>丰源农家菜</b><span class="rest-remark">农家菜</span></td><td>春湾大道宝兴花园西侧</td><td class="nb">1.1 km</td><td class="nb">4.6</td><td class="nb">¥58</td><td>09:00–21:00</td></tr>
-          <tr><td><b>裕福城农庄</b><span class="rest-remark">本批离景区第二近；座机 0662-7823704</span></td><td>G359 与 S369 路口西南约 130 米</td><td class="nb">0.7 km</td><td class="nb">4.6（3）</td><td class="nb">¥30</td><td>10:00–20:30</td></tr>
-          <tr><td><b>路口农家菜馆</b><span class="rest-remark">农家菜；座机 0662-7825689</span></td><td>城垌路口（永盛加油站侧）</td><td class="nb">2.9 km</td><td class="nb">4.5</td><td class="nb">¥30</td><td>未标注</td></tr>
-          <tr><td><b>紫砂煲仔饭（春湾大道店）</b><span class="rest-remark">煲仔饭快餐；座机 0662-7892069</span></td><td>春湾大道 7 号（永安旅馆旁）</td><td class="nb">1.0 km</td><td class="nb">5.0（1）</td><td class="nb">¥23</td><td>09:00–21:00</td></tr>
-          <tr><td><b>春湾萍姐牛杂店</b><span class="rest-remark">牛杂</span></td><td>卫福路雅景豪庭一楼商户</td><td class="nb">1.2 km</td><td class="nb">5.0（2）</td><td class="nb">¥43</td><td>08:00–03:00</td></tr>
-          <tr><td><b>昌盛肥婆牛杂</b><span class="rest-remark">牛杂</span></td><td>青松路 48 号</td><td class="nb">2.3 km</td><td class="nb">5.0（1）</td><td class="nb">¥26</td><td>10:00–01:00</td></tr>
-          <tr><td><b>南记布拉粉</b><span class="rest-remark">广东小吃</span></td><td>莲花路 19 号</td><td class="nb">1.1 km</td><td class="nb">5.0（1）</td><td class="nb">¥10</td><td>24 小时</td></tr>
-          <tr><td><b>那星稻田咖啡厅</b><span class="rest-remark">稻田里的咖啡屋，见本节末</span></td><td>朝阳坑北 807 米（那星村）</td><td class="nb">6.3 km</td><td class="nb">5.0（4）</td><td class="nb">¥30</td><td>未标注</td></tr>
-          <tr><td><b>莲香美食城</b><span class="rest-remark">只做晚市</span></td><td>青云南路 143 号</td><td class="nb">1.3 km</td><td class="nb">4.5</td><td class="nb">¥20</td><td><b>17:00–03:00</b></td></tr>
-          <tr><td><b>响美食海鲜大排档</b><span class="rest-remark">只做晚市</span></td><td>春湾大道春光花园</td><td class="nb">1.1 km</td><td class="nb">4.0</td><td class="nb">¥62</td><td><b>16:30–02:30</b></td></tr>
-          <tr><td><b>美味城大排档</b><span class="rest-remark">只做晚市</span></td><td>春湾大道 16 号</td><td class="nb">1.1 km</td><td class="nb">5.0（2）</td><td class="nb">¥40</td><td><b>16:30–05:00</b></td></tr>
-          <tr><td><b>春湾特色美食小广场</b><span class="rest-remark">晚市小吃广场</span></td><td>春湾大道宝兴花园西南侧约 30 米</td><td class="nb">1.1 km</td><td class="nb">—</td><td class="nb">—</td><td><b>16:00–04:00</b></td></tr>
+          <tr><td>明记大排档</td><td>遮浪</td><td>与源丰并列提及[C]</td><td>仅名录</td></tr>
+          <tr><td>豪记海鲜大排档</td><td>遮浪通南路 88-1 号[C]</td><td>蚝仔烙/白灼海虾/椒盐濑尿虾、人均约 85[C·携程]；携程标"暂停营业"——<b>传闻未获佐证，行前核实</b></td><td>名录＋存疑状态</td></tr>
+          <tr><td>新兴/星之辉/龙记/虹海/一口鲜/小海鲨</td><td>遮浪一带</td><td>攻略名录[C]（星之辉：施公寮村委会东 200 米[C·POI]）</td><td>仅名录</td></tr>
+          <tr><td>遮浪忠兴渔港大排档</td><td>遮浪</td><td><b>2021-11 抽检杯具大肠菌群不合格[A·市监局]</b>——列为避坑提示，不作推荐</td><td>风险线索</td></tr>
+          <tr><td>汕中路口薄饼</td><td>二马路 368 号</td><td>门牌获独立佐证[C]；咸口约 15 元/卷（参考价[C]）</td><td>门牌＋价格参考</td></tr>
+          <tr><td>源记菜粿</td><td>二马路 162 号 vs"新城路"两说[C·冲突并列]</td><td>牛肉饼汤 10 元/碗、"凌晨仍在营"[C]</td><td>价格＋时段，地址冲突待勘</td></tr>
+          <tr><td>德明菜粿</td><td>二马路（门牌未核到）</td><td>"40 年老字号"[C]；菜粿/小米/肉饺拼盘"几块钱"[C]</td><td>老字号＋品类</td></tr>
+          <tr><td>大街菜茶</td><td>二马路</td><td>12 元/碗、深夜营[C]</td><td>价格</td></tr>
+          <tr><td>景记糖水（九毛膏）</td><td>二马路</td><td>8 元/杯[C]</td><td>价格</td></tr>
+          <tr><td>徐家生腌</td><td>二马路 739 号</td><td>傍晚/深夜[C]</td><td>门牌＋时段</td></tr>
+          <tr><td>宗记甜品/明叔捞面/胜记卤水/阿嫲的味道/杯杯鲜果汁</td><td>二马路</td><td>老字号名单[C]</td><td>仅名录</td></tr>
+          <tr><td>海珍城宴会中心／海珍迎喜皇宫</td><td>市区</td><td>四十年品牌、潮汕菜优选潮店入围[B·南方+ 2025]；市商务局活动场地[A·2023]</td><td>品牌背书</td></tr>
+          <tr><td>裕丰牛腩火锅（建设路二分店）</td><td>市区</td><td>城区晚餐推荐[C·2024]</td><td>名录(＋)</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="info-grid">
-          <div class="info-card"><h4>🌙 只做晚市（一日游用不上）</h4><p>莲香美食城 17:00–03:00、响美食海鲜大排档 16:30–02:30、美味城大排档 16:30–05:00、春湾特色美食小广场 16:00–04:00[C·百度地图]；旧糖厂改造的糖人街创意园一期是"星空夜市、甜品店、台球俱乐部、融合餐厅"等业态[B·阳江日报]——周六一日游用不上，选方案 C 加一晚再考虑。</p></div>
-          <div class="info-card"><h4>🍜 快餐与小吃（赶时间时）</h4><p>煲仔饭、布拉粉、牛杂这类小吃店人均 ¥10–43[C·百度地图]——止损线触发、午餐压缩到 45 分钟时的选项。"春湾手工粉"见于 2020 年的携程游记[C·携程游记]，具体哪家未核到。</p></div>
-          <div class="info-card"><h4>🛍 手信去哪买</h4><p>①阳春市"百千万工程"精新特优农产品展销中心——宝兴花园 B 座商铺 101–103（进镇约 1 公里），阳江日报报道中是春北考察线路的农产品展销平台之一[B·阳江日报]；百度地图标注 08:00–22:00，周六是否营业未核到。②高村农产品展销中心——自由村委会高村（距景区约 8 公里），地图标注 09:00–21:00。③镇上另有农优特产手信店（新莲花路 69 号二楼）等土特产店[C·百度地图]。</p></div>
-        </div>
-    <div class="day-label">手信店（百度地图店铺相册，点图放大）</div>
-    <div class="media-block">
-      <div class="media-cover"><img src="午餐饭店/精新特优农产品展销中心-门面.jpg" alt="店铺相册图：门面，招牌为“阳春市百千万工程精新特优农产品展销中心”（阳春市“百千万工程”精新特优农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/精新特优农产品展销中心-门面.jpg" alt="店铺相册图：门面，招牌为“阳春市百千万工程精新特优农产品展销中心”（阳春市“百千万工程”精新特优农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/高村农产品展销中心-外景.jpg" alt="店铺相册图：外景与门头招牌（高村农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/高村农产品展销中心-店内.jpg" alt="店铺相册图：店内货架（高村农产品展销中心·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-      </div>
-    </div>
-    <div class="day-label">那星稻田咖啡厅（那星村）</div>
-    <p class="rest-note">那星稻田咖啡厅（那星村，距景区直线约 6 公里）：阳江日报报道"春湾那星段依托喀斯特峰林和田园风光，引入艺术创作、稻田咖啡、露营、集市、音乐会等文旅业态，今年国庆期间接待游客约 6.8 万人次"[B·阳江日报 2026-10-24]；百度地图评分 5.0（4 条）、人均约 ¥30[C·百度地图]。周六一日游的午市不排它。</p>
-    <div class="media-block">
-      <div class="media-cover"><img src="午餐饭店/那星稻田咖啡厅-稻田木栈道与咖啡屋.jpg" alt="店铺相册图：稻田木栈道与咖啡屋，远处为喀斯特峰林（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="午餐饭店/那星稻田咖啡厅-稻田木栈道与咖啡屋.jpg" alt="店铺相册图：稻田木栈道与咖啡屋，远处为喀斯特峰林（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/那星稻田咖啡厅-稻田峰林.jpg" alt="店铺相册图：稻田与喀斯特峰林（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-        <img src="午餐饭店/那星稻田咖啡厅-田间栈道.jpg" alt="店铺相册图：穿过稻田的栈道（那星稻田咖啡厅·百度地图店铺相册；非本站实拍）" loading="lazy" decoding="async">
-      </div>
-    </div>
-    <div class="tips-box" style="margin-top:1rem;">
-          <div class="tips-box-title">🔍 这一节的依据与图片版权</div>
-          <ul>
-            <li><b>饭店字段</b>：名称、地址、评分、人均、营业时间、电话均为百度地图店铺页标注值（2026-12-10 手机端页面）；评论数多为个位数，评分不足以代表口碑；百度搜索结果摘要里同一家的评分与条数另有版本（石林山庄 3.6 分·5 条、天天美食馆 3.5 分·6 条、淘金源 3.5 分·6 条·¥55），已在各卡并列。</li>
-            <li><b>实景图与菜品图</b>：取自各店百度地图店铺相册（商家或用户上传），版权归原上传者，本页仅作家庭出行规划参考；带平台角标的照片没有收录。</li>
-            <li><b>菜品实物图</b>：阳春市人民政府门户网站、新浪号公开文章配图与 360 百科词条图，来源逐张写在图片说明里；春砂仁蒸排骨与香芋成品菜暂无出处可复核的实拍图，不凑数。</li>
-            </ul>
-      </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 7. 人文背景 · 讲给孩子听 ===== -->
+  <!-- ===== 8. 人文背景 ===== -->
   <section class="section" id="culture">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       人文背景 · 讲给孩子听
     </h2>
-    <p class="section-desc">出发前，把这四个故事讲给哥和弟——到了春湾，石头就不只是石头。</p>
+    <p class="section-desc">出发前，把这四个故事讲给哥和弟——到了红海湾，大海就不只是大海。</p>
     <div class="culture-grid">
-      <div class="culture-card" id="culture-karst">
-        <div class="culture-card-head"><div class="c-icon">⛰</div><h4>石头山是怎么"长"出来的？</h4></div>
-        <p><b>背景：</b>距今 3.2～2.95 亿年，这里是温暖的浅海，海底沉积出层层灰岩（上石炭统壶天群白云质灰岩）；后来地壳抬升成陆，溶了二氧化碳的雨水变成弱酸性的水，顺着岩石的断层和裂隙一点点溶蚀、冲刷，最坚硬的部分留了下来，就成了"如刀似剑"的石峰[A·景区官网]。春湾石林是典型的石灰岩盆地[B·南方日报]，六座石峰围成一圈、像六瓣莲花，所以又叫"莲花垌"。阳春是我国大陆最南端的热带亚热带岩溶地貌景区[A·阳春市政府]。</p>
-        <p><b>讲给孩子听：</b>在家可以先做个小实验——把白醋滴在碎石灰石上，看它冒泡泡；大自然用的"醋"是溶了二氧化碳的雨水，只不过要花上几千万年。到了现场，给哥的任务：数一数"六瓣莲花"各是哪座山（笔架山、马头山、剑锋山、狮子山、观音山、骆驼山）；给弟的任务：在百页剑门找一片最像"剑"的石片，拍下来比比谁找到的最薄。</p>
+      <div class="culture-card" id="culture-zhelang">
+        <div class="culture-card-head"><div class="c-icon">🌊</div><h4>一道半岛，隔开两片海</h4></div>
+        <p><b>背景：</b>遮浪半岛突出海面，"犹如屏障般隔开了东西两侧的风浪，东面延岸沙滩约长 1.39 公里，西面延岸沙滩约 0.95 公里，常年一边波涛汹涌，一边风平浪静，蔚为奇观"[A·官网，本会话原文复核]。所以这里叫"遮浪"——把风浪遮住；这片海还素称"粤东麒麟角"[A]。帆板训练与比赛恰恰挑中了这种"一半有浪一半没浪"的海域[A]。</p>
+        <p><b>讲给孩子听：</b>到了现场做一个"两面派"实验——先到浪大的一边听涛、数十秒内浪头次数；再走到风平的一边看水面倒影。给哥的题：半岛的影子为什么能让一边没浪？（提示：想想防波堤）给弟的题：数一数海上帆板的帆有几种颜色。</p>
       </div>
-      <div class="culture-card" id="culture-cave">
-        <div class="culture-card-head"><div class="c-icon">🕯</div><h4>龙宫岩里"滴"出来的石头</h4></div>
-        <p><b>背景：</b>龙宫岩洞长 1000 米，洞身蜿蜒如一条巨龙，分迎宾廊、龙王殿、聚宝库、龙母阁四段；洞顶的滴水留下碳酸钙，一层层长成钟乳石、石幔、石笋；洞穴本身形成于距今约 1 万年[A·景区官网]。洞里还有一处"宫壁绣锦"断层遗迹，报道称是中国喀斯特地貌仅有的两处地质断层之一[B·南方日报]。洞内清溪碧水长流，所以石头与水影交映。</p>
-        <p><b>讲给孩子听：</b>进洞玩"找形状"：迎宾廊的"石鼓"、龙王殿的"钟乳宝塔"、聚宝库的"金玉龙床"、龙母阁的"定海神针"，看谁先找到（名字是景区起的，像不像由你说了算）。再出一道题：钟乳石长得非常慢，一根石笋往往要几万到几十万年（通行科普口径，现场有导览牌就以现场数据为准）——那洞顶还在滴水的地方，是不是正有一根"新石头"在长？</p>
+      <div class="culture-card" id="culture-name">
+        <div class="culture-card-head"><div class="c-icon">🌅</div><h4>红海湾为什么是"红"的？</h4></div>
+        <p><b>背景：</b>"因地质构造和岩石成分独特，沙滩和岩石呈淡红色，傍晚落日时海湾被红光笼罩……'红海湾'由此得名"[B·南方日报]。注意：这是目前能查到的唯一来源说法（本页如实标注）；海滩沙子偏金黄[A·官网]，"淡红"更多体现在岩石与落日光影——两种描述不矛盾，但值得亲眼验证。</p>
+        <p><b>讲给孩子听：</b>日落时分（冬季 17:34 前后）全家一起看海湾变色：太阳越低，光要穿过的大气越厚，蓝光被散射掉、红橙光留下来——物理课的"瑞利散射"就写在夕阳里。给弟的任务：拍一张你觉得最"红"的海湾照片，回家投屏评选。</p>
       </div>
-      <div class="culture-card" id="culture-film">
-        <div class="culture-card-head"><div class="c-icon">🎬</div><h4>石头城里的武侠片场</h4></div>
-        <p><b>背景：</b>上世纪 80 年代以来，春湾石林有"20 多部"影视片取景——景区官网列了《岳飞》《英雄本色》《大禹治水》《新方世玉》《洪熙官》《精武门》《新碧血剑》等，并点名甄子丹、梁家辉、元彪、刘青云等曾在此拍摄[A·景区官网]；另有"30 多部"的口径[C]。南方日报因此称它"影视城"[B]。诗人韦丘咏百页剑门："万把青铜剑，锋芒指夜天，将军何处去，战马系槽前。"[C·去哪儿游记引]</p>
-        <p><b>讲给孩子听：</b>站在百页剑门前把那首诗念一遍，再问一个问题：导演为什么挑这里拍武侠片？（提示：石峰像剑戟、像军阵，是天然的"布景"。）让哥用手机找一个"电影海报"的角度，给弟拍一张"群演剧照"。</p>
+      <div class="culture-card" id="culture-sail">
+        <div class="culture-card-head"><div class="c-icon">⛵</div><h4>一片海，怎么成了运动员的训练场？</h4></div>
+        <p><b>背景：</b>官方原文："这里的海域，水浪动静适合帆船，帆板运动，现建成广东省海上运动训练基地"[A·官网]；1996 年亚太帆板锦标赛暨奥运精英赛、2002 年全国九运会帆船赛在此举行，2010 年广州亚运会海上项目分赛区也在这里[A]。注意：网络流传"国家帆板队训练基地"的说法未核到原始出处，本页不采用。</p>
+        <p><b>讲给孩子听：</b>帆板没有发动机，全靠风：帆像竖起来的飞机机翼，风绕过帆面两侧产生压力差，把板往前"推"。给哥的题：看运动员为什么身体往后仰？（把帆的拉力用体重平衡掉）给弟的题：数一数水面上帆板和帆船谁多——为什么训练基地两种都要？</p>
       </div>
-      <div class="culture-card" id="culture-sharen">
-        <div class="culture-card-head"><div class="c-icon">🌿</div><h4>春砂仁：写在地名里的药香</h4></div>
-        <p><b>背景：</b>阳春有"中国春砂仁之乡"之誉，春砂仁是"四大南药"之一，俗话说"北洋参南砂仁"；春城街道蟠龙村金花坑的温度、湿度和土壤给了它极高的药用价值。阳春全市春砂仁种植面积超过 9.51 万亩，2024 年鲜果产量 7.3 万吨[B·南方日报]。春砂仁蒸排骨是阳春传统药膳名菜。地名的一种说法是"漠水之阳、四季如春"[A·景区官网]。</p>
-        <p><b>讲给孩子听：</b>点菜时找一道春砂仁入馔的菜（比如春砂仁蒸排骨），先闻一闻那股辛香，再想想：砂仁是一种长得像姜的草本植物，为什么偏偏在阳春长得最好？（提示：它喜欢温暖湿润、怕暴晒——正是石头山脚下水汽充足的环境。）再认一个字："垌"，田垌的垌，石林又叫"莲花垌"，说的是六峰围出的一小片平地。</p>
+      <div class="culture-card" id="culture-paotai">
+        <div class="culture-card-head"><div class="c-icon">🏯</div><h4>康熙年间修的"海防哨兵"</h4></div>
+        <p><b>背景：</b>遮浪炮台建于清康熙十年（1671 年），康熙五十六年（1717）添建驻兵营房，"是南中国要塞碣石卫（镇）所的沿海重要防御工事之一"，花岗岩护墙宽 2.2 米、面积 900 多平方米[A·官网]；近年修复并建起观海长廊与海防文化馆[A]。它的选址逻辑和今天一样：半岛顶端看得最远——350 年前的"雷达站"。</p>
+        <p><b>讲给孩子听：</b>登炮台数一数那十级石台阶[A]，再找找墙上的炮位开口：为什么开口朝海？给哥的题：碣石卫是什么？（明代海防卫所制——查一查"卫"相当于现在什么单位）给弟的题：在观海长廊找一艘船，说说它从哪个方向来。</p>
       </div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 8. 门票、开放时间与出发前核对 ===== -->
+  <!-- ===== 9. 门票、开放时间与出发前核对 ===== -->
   <section class="section" id="hours">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       门票、开放时间与出发前核对
     </h2>
-    <p class="section-desc">景区官网没有在线票价页，只有"凭票游览"的游客须知[A]；官网"最新动态"停在 2023-02-27[A]。所以这一节把<b>查得到的、口径冲突的、查不到的</b>分开列——查不到的，出发前打电话。</p>
+    <p class="section-desc">红海湾官网没有在线票价页，票价信息散见 OTA 与聚合摘要，<b>口径冲突已并列</b>；官网动态更新频率有限。这一节把<b>查得到的、口径冲突的、查不到的</b>分开列——查不到的，出发前打电话或以现场公示为准。</p>
     <div class="info-grid">
-      <div class="info-card"><h4>🎫 门票</h4><p>约 <b>40 元/人</b>：去哪儿"门票今日最低价 ¥40 起"[C]、tcmap"门票 40 元"[C]、南方+ 2024 年国庆攻略"原价 40 元、八折 32 元"[B]。游客评论"40 块玩两个景点"[C]。玻璃栈道、滑道是否含在票内未核到。节庆价参考：2026 年桃花节抖音早鸟票 9.9 元（3-07～3-22 限时）[B]。</p></div>
-      <div class="info-card"><h4>🕗 开放时间</h4><p>8:00–17:00（17:00 停止进入）[C·去哪儿]；另一口径 8:00–17:30[C·tcmap]；景区官网未载营业时间[A]。2025–2026 年闭园或检修公告未核到（未发现；侧面证据显示 2026 年 3 月与暑期正常运营[B]）。对本方案的含义：下午到的游客进不了龙宫岩，一日游必须上午到。</p></div>
-      <div class="info-card"><h4>📞 咨询电话（对外公示）</h4><p>0662-7823362（南方+ 2024 年国庆攻略[B]）；0662-6157688（景区官网《游客须知》[A]）；0662-7823188（景区官网页脚[A]）。出发前一天打一个，把下表"未核到"的项问清。</p></div>
-      <div class="info-card"><h4>🚗 停车与两个入口</h4><p>停车："免费"（2019 年游客评论[C]）与"小车 20 元/次、有新能源充电桩"（检索摘要[C]）冲突，以现场为准。石林与龙宫岩是两个独立入口、不互通，相距约 600 米～1 公里[C]——两个园区之间要开车或步行转场。</p></div>
+      <div class="info-card"><h4>🎫 门票（口径并列）</h4><p>遮浪浴场/景区：<b>10 元</b>（去哪儿在售[C]）／<b>16 元</b>（2025-05 攻略[C]）／<b>20 元最高限价、一票制</b>（2023-12 批复说法[C·二手聚合，原件未核到]）。南海观世音：36 元（在售[C]）与一票制说法相斥。炮台：未见票价公示（推断免费）。<b>按上限 20–36 元/人做预算。</b></p></div>
+      <div class="info-card"><h4>🕗 开放时间</h4><p>官网未载[A]；途牛标"全年全天开放"[C]——浴场本质是开放海岸，南海观世音等园区时段以现场为准。对本页的含义：一日版必须上午到（12 月 17:34 日落）。</p></div>
+      <div class="info-card"><h4>📞 咨询电话（对外公示）</h4><p>海逸大排档 0660-3400088[C·POI 目录级]（问营业与海鲜时价）；红宫红场 0660-6622370[C·本地宝]；保利希尔顿逸林 0660-3918888[C·官网]。景区总机未核到——出发前以"汕尾红海湾旅游区"官方渠道为准。</p></div>
+      <div class="info-card"><h4>🚗 停车与接驳</h4><p>官方称"停车配套持续补齐"[A]；收费攻略称约 10 元/车[C·待核]。节假日有景区接驳车串联[A·汕尾日报]——停不满就坐接驳。</p></div>
     </div>
     <div class="day-label">出发前核对清单（本页未核到的项）</div>
     <div class="table-scroll">
       <table class="plan-summary-table">
         <thead><tr><th>待核项</th><th>怎么核</th></tr></thead>
         <tbody>
-          <tr><td>学生／儿童门票优惠、是否需预约实名</td><td>致电景区 0662-7823362／0662-6157688</td></tr>
-          <tr><td>玻璃栈道、滑道的单项票价与当日是否开放</td><td>同上＋现场公示</td></tr>
-          <tr><td>漂流滑道冬季是否运营</td><td>同上</td></tr>
-          <tr><td>停车是否收费、有无充电桩</td><td>现场为准</td></tr>
-          <tr><td>西村→春湾实测里程、时长、过路费</td><td>出发前导航（本页里程时长为路线规划估算、过路费为推算）</td></tr>
-          <tr><td>候选餐馆当天是否营业、午市收市时间；展销中心周六是否开门</td><td>百度地图店铺页／到店电话（候选清单见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>）</td></tr>
-          <tr><td>湿地公园游船、3D 灯光夜景的时刻与票价</td><td>现场确认</td></tr>
-          <tr><td>凌霄岩、玉溪三洞现行票价</td><td>0662-7879126／0662-7878008</td></tr>
+          <tr><td>浴场/南海观世音现行票价与学生儿童优惠</td><td>现场公示／"汕尾红海湾旅游区"官方渠道电话</td></tr>
+          <tr><td>炮台、玻璃海、古堡是否免费及开放时段</td><td>现场公示（官方报道称多个景点免费[A]）</td></tr>
+          <tr><td>冲浪教学点名称、价位与安全资质</td><td>地图 App 现查＋现场确认（本页未核到）</td></tr>
+          <tr><td>停车收费与节假日车位</td><td>现场为准；备接驳车方案[A]</td></tr>
+          <tr><td>西村→遮浪实测里程、时长、过路费</td><td>出发前导航（本页为路线规划估算与推算）</td></tr>
+          <tr><td>高铁班次与接驳公交时刻（如选高铁）</td><td>12306 当日查询；接驳公交 70 分钟口径[A]以当日为准</td></tr>
+          <tr><td>候选餐馆当天营业与海鲜时价</td><td>海逸大排档 0660-3400088／地图店铺页（候选见<a class="in-doc-link" href="#dining">吃什么 ↓</a>）</td></tr>
+          <tr><td>住宿周六家庭房实价与房型</td><td>希尔顿 0660-3918888／各平台当日挂牌（候选见<a class="in-doc-link" href="#hotels">住宿 ↓</a>）</td></tr>
+          <tr><td>潮汐时刻（风车岛赶海）</td><td>潮汐表 App／现场告示</td></tr>
+          <tr><td>海珍酒楼是否在业</td><td>行前电话（存疑信号见<a class="in-doc-link" href="#dining">吃什么 ↓</a>）</td></tr>
         </tbody>
       </table>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 9. 天气与出行窗口 ===== -->
+  <!-- ===== 10. 天气与季节窗口 ===== -->
   <section class="section" id="weather">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      天气与出行窗口
+      天气与季节窗口
     </h2>
-    <p class="section-desc">阳春在粤西内陆、漠阳江中上游，冬凉夏热、雨量充沛；溶洞冬暖夏凉、不受降雨影响，石林则是越晴朗越出片。下列为常年值与分季建议，临近出行以实时预报为准。</p>
+    <p class="section-desc">汕尾属亚热带季风气候、海洋性明显，"温暖多雨，夏长冬短"；全市年平均气温 22.8℃，降雨集中在 4–9 月（占 94.8%），常年约 5 个台风、初台 6 月下旬[A·汕尾市政府"自然地理"]。红海湾年均温约 21.3–22.6℃（官网两页微差[A·并列]）。下列为常年值与分季建议，临近出行以实时预报为准。</p>
     <div class="info-grid">
-      <div class="info-card"><h4>🌡 气温（常年）</h4><p>阳江年平均气温 22.5℃；1 月最冷，月平均 15.1℃；7–8 月月平均约 28℃[A·中国天气网]。冬季白天在石林步行体感舒适，早晚需加外套。</p></div>
-      <div class="info-card"><h4>🌧 降水与日照</h4><p>阳江多年平均年降水量近 2500 毫米，"夏秋季多台风雨"，"全年无霜期约 350 天，偶有低温霜冻"[A·中国天气网]；阳春市 2025 年实测降水 2158.8 毫米、日照 1584.0 小时[A·阳春市统计局]。</p></div>
-      <div class="info-card"><h4>🏘 春湾镇口径</h4><p>年平均 22℃、年降雨量 2400 毫米、年日照 1700 小时[C·tcmap]。近期预报参考（天气网 2026-12-10）：12-12 小雨 17–21℃，12-19 小雨转多云 16–21℃[C]——小雨不影响成行，大雨改期。</p></div>
+      <div class="info-card"><h4>🌡 气温（常年月度）</h4><p>12–2 月 15.5–16.9℃；3–5 月 19.2→25.2℃；6–9 月 26.7–27.7℃；10–11 月 24.3/20.9℃[C·ERA5 常年值]。冬季白天海边体感舒适、早晚偏凉——薄外套必带。</p></div>
+      <div class="info-card"><h4>🌊 海温与下海窗口</h4><p>海温（2025 月均[C·Open-Meteo Marine]）：12 月约 20.4℃、1–3 月 16.5–18.9℃、<b>5–10 月 26.2–28.8℃</b>。"适宜下海月份 5–10 月"为通行说法[C·口径标注]；12 月能下水但凉、1–2 月基本不戏水。</p></div>
+      <div class="info-card"><h4>🌀 台风季</h4><p>常年约 5 个台风影响、初台平均 6 月下旬[A·市府]；2026-07-26 强台风"红霞"过境时"红海湾风大浪急"[B·央视]为近期实例。7–9 月出发前查中央气象台台风预警，预警日改期。</p></div>
+      <div class="info-card"><h4>🏘 12 月中旬实况参考</h4><p>2026-12-11–17 汕尾预报：最高 17–26℃、最低 14–20℃[C·Open-Meteo 预报，2026-12-11]——白天温和、偶有降雨过程。冬季日落 17:34–17:35[C·sunrise-sunset.org]，行程必须控返程。</p></div>
     </div>
     <div class="day-label">分季建议</div>
     <div class="table-scroll">
       <table class="plan-summary-table">
         <thead><tr><th>季节</th><th>体验</th><th>建议</th></tr></thead>
         <tbody>
-          <tr><td><b>11 月–次年 2 月</b></td><td>凉爽、人少；日落早（17:50–18:25）</td><td><b>最推荐</b>的舒适窗口；严格 14:15–14:30 返程</td></tr>
-          <tr><td><b>3 月</b></td><td>桃花节（2026 年第十四届 3 月 7 日开幕[B]），桃花林 40 亩三千多株[A]；节庆期间游客超 6 万人次[A]；日落 18:38</td><td>观感最好但人多、停车与排队风险高；想清静避开节庆周末</td></tr>
-          <tr><td><b>4–5 月</b></td><td>湿润多雨，回南天与晨雾风险</td><td>出发前看预警；晨雾影响高速车速</td></tr>
-          <tr><td><b>6–9 月</b></td><td>炎热，多雷雨与台风雨</td><td>溶洞是正午的好去处，石林暴晒；按天气临时决定</td></tr>
+          <tr><td><b>3–4 月</b></td><td>回暖、海温渐升、人少</td><td><b>优窗口</b>（下海临界）；雨雾天看预警</td></tr>
+          <tr><td><b>5–10 月</b></td><td>下海黄金窗（海温 26–29℃）；7–9 月台风风险</td><td>戏水主窗口；盯台风预警；正午避晒（§11.3）</td></tr>
+          <tr><td><b>11–12 月</b></td><td>白天温和、海温约 20℃、日落早（17:34）</td><td>能下水但凉；改礁石/人文/观赛为主；<b>严格控返程</b></td></tr>
+          <tr><td><b>1–2 月</b></td><td>最凉（15.5–16.9℃）、人最少</td><td>不下水；观鸟（大湖鸟岛候鸟季）＋人文线组合</td></tr>
         </tbody>
       </table>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 10. 实用贴士与风险 ===== -->
+  <!-- ===== 11. 实用贴士与风险 ===== -->
   <section class="section" id="tips">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       实用贴士与风险
     </h2>
-    <p class="section-desc">第一次跑这条线的家庭最容易踩的坑，提前排掉（通用口径；具体规则以景区与导航当日为准）。</p>
+    <p class="section-desc">第一次跑这条线的家庭最容易踩的坑，提前排掉（通用口径；具体规则以景区、导航与现场当日为准）。</p>
     <div class="tips-box">
-      <div class="tips-box-title">🎒 装备与随身清单（要点）</div>
+      <div class="tips-box-title">🎒 装备与随身清单（海边特化）</div>
       <ul>
-        <li><b>车上</b>：前一晚加满油／充满电（春湾镇加油站与充电桩信息未核到）；导航预存"春湾风景区"与备选南线；服务区休整写进计划，不省。</li>
-        <li><b>穿着</b>：冬季白天石林步行舒适、早晚凉——薄外套；<b>防滑鞋</b>（龙宫岩洞内地面湿滑）；怕脏的备一双替换鞋袜。</li>
-        <li><b>雨具</b>：折叠伞或轻便雨衣——小雨不影响溶洞，石林雨雾天另有"水墨山水"的观感[C]。</li>
-        <li><b>吃的</b>：一人一份干粮与水（镇上餐馆少、午市收得早，多数 14:00 前后收市[C]）；保温杯。</li>
-        <li><b>其他</b>：充电宝、少量现金（小镇停车场可能只收现金）、垃圾袋。</li>
+        <li><b>车上</b>：前一晚加满油/充满电；导航预存"遮浪旅游区/红海湾旅游区游客中心"与备选线；服务区休整写进计划。</li>
+        <li><b>海滩</b>：泳衣泳镜、浴巾、沙滩玩具、防晒（冬季也要）、涉水鞋（礁石区防滑）；孩子多带一套干衣。</li>
+        <li><b>药品</b>：创可贴（礁石刮伤）、晕车药、肠胃药（生腌风险）、驱蚊液。</li>
+        <li><b>吃的</b>：车上干粮与水（大排档等位时垫肚子）；保温杯。</li>
+        <li><b>其他</b>：充电宝、少量现金（停车场/小摊）、垃圾袋、望远镜（观鸟/看帆板）。</li>
       </ul>
     </div>
     <div class="tips-box" style="margin-top:1rem;" id="risk-list">
       <div class="tips-box-title">⚠️ 风险清单（如实列）</div>
       <ul>
-        <li><b>驾驶疲劳是第一风险</b>——往返 5–6 小时由一位家长承担：前一晚早睡、服务区必休整；有第二位能轮换最好。</li>
-        <li><b>时间风险集中在返程</b>——按路线规划畅顺档，12 月"日落前到家"的余量约 45 分钟，但导航预估变长就会收窄；守 14:30 止损线（路况差时 14:15），不加点。</li>
-        <li><b>洞内安全</b>——龙宫岩限流 50 人/次；遇突然停电原地等候工作人员带出；不触摸洞内供电线路和灯光[A]。</li>
-        <li><b>玻璃栈道</b>——距地约 120 米[A]；当日是否开放、是否另收费、有无年龄身高限制未核到；恐高者与低龄儿童不上。</li>
-        <li><b>票务口径</b>——学生／儿童优惠、玻璃栈道单项价、停车是否收费均有冲突或空白；按最坏价做预算，以现场公示为准。</li>
-        <li><b>服务口碑</b>——2018–2019 年的游客评论提到售票服务态度、龙宫岩出口段的推销[C]；提前给孩子打预防针，出口段直接走。</li>
-        <li><b>旺季人流</b>——桃花节周末与节假日限流、排队会吃掉时间（2024 年国庆曾推门票八折[B]）。</li>
-        <li><b>信息时效</b>——景区官网动态止于 2023-02-27[A]；票价、活动、开放情况以电话与现场为准。</li>
+        <li><b>驾驶疲劳是第一风险</b>——单程 3.4 小时、两日往返约 7 小时由一位家长承担：服务区必休整、前一晚早睡；有第二位能轮换最好，否则考虑高铁备选（成本更高，见<a class="in-doc-link" href="#route">交通 ↓</a>）。</li>
+        <li><b>夜路偏差明牌</b>——方案 C（12 月到家天黑后 40–70 分钟）与方案 B 冬季版（约 1.5 小时）有夜路段；不接受就用方案 A 或 B 的"冬季替代"行。</li>
+        <li><b>海浪与离岸流</b>——只在浴场平缓区下水；"一边浪大"的那片海观景不下水；孩子下水家长一对一盯守。</li>
+        <li><b>台风季</b>——7–9 月出发前查台风预警（"红霞"过境先例[B]）；预警日改期不硬跑。</li>
+        <li><b>票务口径</b>——浴场 10/16/20 元三说、南海观世音 36 vs 一票制 20 相斥：按上限做预算、现场问清（见<a class="in-doc-link" href="#hours">票务 ↓</a>）。</li>
+        <li><b>餐饮坑</b>——海鲜先问时价再下单、看着称重；"两套菜单"单源说法[C]按"先问价"自我保护；"虾姑膏"低价多为香精[C]。</li>
+        <li><b>旺季人流</b>——暑期与节假日浴场人多[C·暑期报道[A]]：早到抢车位、用接驳车。</li>
+        <li><b>信息时效</b>——票价、营业、班次、接驳均为 2026-12-11 口径：以出行当日为准；官网动态更新有限[A]。</li>
       </ul>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 11. 待圈定事项 ===== -->
+  <!-- ===== 12. 待圈定事项 ===== -->
   <section class="section" id="pending">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -1716,19 +1559,21 @@
     </h2>
     <p class="section-desc">能调研的这页都调研了，剩下的 6 件事需要圈定后才能定案出行。</p>
     <div class="info-grid">
-      <div class="info-card"><h4>① 选方案</h4><p>A 一日纯玩／B 一日双点／C 加一晚。核心取舍："周六一天"与"玩得从容"二选一。</p></div>
-      <div class="info-card"><h4>② 择定周六</h4><p>看前两天的天气预报与导航路况；12 月–1 月优先晴天，守 14:15–14:30 返程。</p></div>
-      <div class="info-card"><h4>③ 是否接受 07:00 出发</h4><p>方案 A 的前提；做不到就选方案 C。</p></div>
-      <div class="info-card"><h4>④ 午餐与顺序</h4><p>镇上午餐 12:00（14:30 返程），还是先龙宫岩后午餐（12:50 午餐、13:45 返程）；在 9 家候选餐馆里选一家（见<a class="in-doc-link" href="#dining">吃什么与手信 ↓</a>）。</p></div>
-      <div class="info-card"><h4>⑤ 出发前电话核对</h4><p>门票与学生优惠、玻璃栈道开放与票价、停车——0662-7823362／0662-6157688；核对清单见<a class="in-doc-link" href="#hours">票务时间 ↓</a>。</p></div>
-      <div class="info-card"><h4>⑥ 与其他候选的关系</h4><p>本页是一日游候选，不与既有的春节候选方案、邮轮候选比选——取舍属单独决策，本页不推翻既有结论。</p></div>
+      <div class="info-card"><h4>① 选方案</h4><p>A 两日一夜经典（推荐）／B 两日加金町湾／C 一日对照。核心取舍："玩得从容＋不赶夜路"（A）vs"多收一个片区"（B·冬季有夜路）vs"只有一天"（C·硬伤明牌）。</p></div>
+      <div class="info-card"><h4>② 择定周末</h4><p>通用版口径：3–4 月或 5–10 月（下海窗口）最理想；11–2 月执行则按"不下海"配置（礁石＋人文＋观赛）；7–9 月盯台风。</p></div>
+      <div class="info-card"><h4>③ 走廊确认</h4><p>自驾（推荐：4 口成本约一半）或高铁（仅一人驾驶时）；确认后按对应时间骨架执行。</p></div>
+      <div class="info-card"><h4>④ 住宿圈定</h4><p>方案 A→遮浪片区（海景湾/南澳）；方案 B→金町湾（希尔顿逸林/海景公寓）；出发前电话确认家庭房（候选见<a class="in-doc-link" href="#hotels">住宿 ↓</a>）。</p></div>
+      <div class="info-card"><h4>⑤ 出发前电话/导航核对</h4><p>票价与开放、停车、餐馆营业、潮汐、酒店房型——清单见<a class="in-doc-link" href="#hours">票务时间 ↓</a>。</p></div>
+      <div class="info-card"><h4>⑥ 与其他候选的关系</h4><p>本页是周末候选，不与既有的春节候选方案、邮轮候选比选——取舍属单独决策，本页不推翻既有结论。</p></div>
     </div>
     <div class="tips-box" style="margin-top:1rem;">
       <div class="tips-box-title">🔍 来源与口径声明</div>
       <ul>
-        <li>核实日期 <b>2026-12-10</b>；来源分级 [A] 官方／政府／景区官网（春湾风景区官网、阳春市政府门户网站、阳江市政府门户网站、中国天气网、阳春市统计局等）、[B] 主流媒体（南方日报、南方+、南方网、中国城市报、阳江日报、INFO Guangdong 等）、[C] OTA·攻略·聚合站与平台（去哪儿、tcmap、天气网、sunrise-sunset.org、百度地图店铺页与相册、新浪号文章配图、携程游记等）；里程与时长取自开放路网路线规划 OSRM（2026-12-10，不含实时路况）。</li>
-        <li>标"估算"的里程、时长、费用为算术推演；标"未核到"的事项见<a class="in-doc-link" href="#hours">核对清单 ↓</a>，出发前以电话、现场公示与导航为准。</li>
-        <li>完整调研稿（含逐点档案、冲突项并列、来源链接）见 <b>四季景点/待出行方案/阳春春湾石林一日游调研与周边景点分析（周六通用版）.md</b>。</li>
+        <li>核实日期 <b>2026-12-11</b>；来源分级 [A] 官方／政府／景区官网（红海湾开发区官网 hhw.gov.cn、汕尾市政府门户网、海丰县政府网、深汕网、汕尾市地方文献库、12306 官方接口、汕尾市监局、中国天气系口径）、[B] 主流媒体（南方日报、央视、羊城晚报、人民网、南方+等）、[C] OTA·攻略·聚合站与公开 API（去哪儿、携程、Trip.com、本地宝、头条攻略、OSRM、sunrise-sunset.org、Open-Meteo、百度/必应检索摘要等）。</li>
+        <li>里程与时长取自开放路网路线规划 OSRM（2026-12-11，不含实时路况；起点为西村片区代表点，不代表具体住址）；高铁班次票价为 12306 官方接口参照值（2026-12-12 实查）——<b>均以出行当日为准</b>。</li>
+        <li>标"估算"的里程、时长、费用为算术推演；标"未核到"的事项见<a class="in-doc-link" href="#hours">核对清单 ↓</a>；口径冲突处一律并列、不取其一。</li>
+        <li>配图说明：页内图片为政府网站公开图、官方专题与媒体公开报道配图、免费图库与平台公开图（来源见各图说明；平台图版权归原上传者，仅作家庭出行规划参考），非 AI 生成、非本站实拍；行程未执行，出行后按项目流程以实拍替换。</li>
+        <li>完整调研稿（含逐点档案、冲突项并列、来源清单）见 <b>四季景点/待出行方案/汕尾红海湾旅游攻略与周边景点分析（通用版）.md</b>。</li>
       </ul>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
@@ -1737,9 +1582,9 @@
   <!-- ===== FOOTER ===== -->
   <footer>
     <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 阳春春湾石林一日游（周六通用版规划页）</div>
-    <div class="footer-version">荔湾西村 ⇄ 阳春春湾 · 周六一日往返 · v1.5 · 2026-12-10</div>
-    <div class="footer-version" style="margin-top:.3rem;">配图说明：页内图片为景区官网公开图、政府网站与媒体公开报道配图、网页公开配图、免费图库与平台店铺相册实拍图（来源见各图说明；店铺相册图版权归原上传者，仅作家庭出行规划参考），非 AI 生成、非本站实拍；行程未执行，出行后按项目流程以实拍替换。</div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 汕尾红海湾（通用版规划页）</div>
+    <div class="footer-version">荔湾西村 ⇄ 汕尾红海湾遮浪 · 周末两日一夜 · v1.0 · 2026-12-11</div>
+    <div class="footer-version" style="margin-top:.3rem;">配图说明：页内图片为政府网站公开图、官方专题与媒体公开报道配图、免费图库与平台公开图（来源见各图说明；平台图版权归原上传者，仅作家庭出行规划参考），非 AI 生成、非本站实拍；行程未执行，出行后按项目流程以实拍替换。</div>
   </footer>
 
   <!-- ===== 全屏灯箱遮罩（§14.13；点图放大，箭头、键盘或左右滑动切换）===== -->
@@ -1780,10 +1625,6 @@
       }
 
       // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
-      // 约定：画廊(.media-gallery)内的图片即「该卡片对应的图片文件夹内容」。
-      //   - 若其中某张命名为 index.*，自动作为主图(.media-cover)。
-      //   - 若漏命名 index.*（常见），回退为画廊第一张作为主图。
-      //   - 点击缩略图切换主图；当前主图从缩略图条隐藏，避免与首图重复。
       function baseNameOf(src) {
         var m = /[\\/]([^\\/]+)$/.exec(src || '');
         var f = m ? m[1] : (src || '');
@@ -1792,14 +1633,13 @@
       function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
       document.querySelectorAll('.media-cover').forEach(function (cover) {
         var coverImg = cover.querySelector('img'); if (!coverImg) return;
-        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card');
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card, .hotel-card');
         if (!host) host = cover.parentElement;
         var gallery = host && host.querySelector('.media-gallery');
         if (!gallery) return;
         var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
         if (!thumbs.length) return;
 
-        // 解析首图：优先 index.*；缺失则取第一张（作者可调整顺序选择「合适」的图）
         var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
 
         function applyCover(thumb) {
@@ -1808,11 +1648,11 @@
           var visible = 0;
           thumbs.forEach(function (t) {
             var isCov = (t === thumb);
-            t.classList.toggle('is-cover', isCov); // 当前主图缩略图高亮（保持可见，不隐藏）
+            t.classList.toggle('is-cover', isCov);
             t.classList.toggle('active', isCov);
             if (!isCov) visible++;
           });
-          gallery.style.display = visible ? '' : 'none'; // 仅剩首图一张时隐藏整条
+          gallery.style.display = visible ? '' : 'none';
         }
         applyCover(coverThumb);
 
@@ -1831,12 +1671,8 @@
         var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
         var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
         var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
-        // 统一取解析后的地址（.src 属性值）：封面图切换后浏览器会把它的 src 属性写成绝对地址，
-        // 按 getAttribute 原值比对会让同一张图被当成两张（首图在灯箱里出现两次）
         function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
 
-        // 同宿主卡内的图 + 视频聚合（去重）。顺序以缩略图条为准（页面上看到的顺序），封面图不在缩略图条里时排在其后：
-        // 点缩略图时画廊逻辑已先把封面换成被点的那张，若仍「封面排首位」，被点的图会被排到第 1 位，计数恒为 1、切换顺序整体轮转
         function collect(host) {
           var list = [], seen = {};
           function push(src, alt, video, cap) {
@@ -1878,7 +1714,6 @@
           idx = 0;
           items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
           render();
-          // 封面上的键盘左右键在部分模板另有切图逻辑：开灯箱时移开焦点，避免一次按键触发两处
           if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
           mask.classList.add('open');
         }
@@ -1905,10 +1740,9 @@
           if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
         }, { passive: true });
 
-        // 接线：封面图 / 缩略图 / 视频点击均开灯箱（缩略图仍同时切换封面，两条链路互不冲突）
         var hosts = new Set();
         document.querySelectorAll('.media-cover').forEach(function (c) {
-          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card') || c.parentElement;
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card, .hotel-card') || c.parentElement;
           if (!h || hosts.has(h)) return;
           hosts.add(h);
           var ci = h.querySelector('.media-cover img');
@@ -1941,32 +1775,24 @@
         document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
         window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
         setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
-        // 方案切换后原隐藏面板里的表格刚刚有了尺寸，主动同步一次（否则要等到下一次 resize 才会出现提示）
         var sp = window.switchPlan;
         if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
-        // 内容高度变化（lazy 图加载撑开版面）后复核
         if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] }); }
       })();
-      // ===== 锚点落点校正（本页补充；写法移植自延吉子站，并按本页实测补强，SPEC-033 v2，km 2026-12-06 裁定）=====
-      // 模板的锚点跳转是"点一次、滚一次"；本页配图为 lazy 加载，读者刚打开就点导航或用 …/index.html#planA 这类深链进来时，
-      // 滚动途中图片陆续加载把版面撑高，按那一刻算的落点会被推偏。这里记下最近的锚点目标，等滚动停稳后开始盯：
-      // 目标被图片撑得往下走了，就跟着对齐一次；读者一旦自己动手就立即停手，约 5 秒后自动结束。（写法取余荫山房子站 v2 加固定稿）
+      // ===== 锚点落点校正（写法移植自余荫山房 v2 加固定稿；TD-030 口径）=====
       (function () {
         var target = null, until = 0, gen = 0;
         var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
-        // 被藏起来（display:none）的元素没有排版盒，量出来的位置全是 0——不能拿它当目标
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
-        function stop() { gen++; target = null; }                 // gen 递增：这一轮排下的所有回调随之作废
+        function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
         function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
-        // 对齐用瞬时定位（本页 html 设了平滑滚动；若也走动画，复查时分不清"自己还在滚"和"读者在滚"）
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
           window.scrollTo(0, y);
           de.style.scrollBehavior = prev;
         }
-        // 等滚动停下来（连续几次位置不变）再做第一次对齐；不猜平滑滚动要多久
         function whenSettled(my) {
           var last = null, still = 0;
           (function poll() {
@@ -1979,17 +1805,11 @@
         }
         function realign(my) {
           if (my !== gen || !target || expired()) return;
-          if (!rendered(target)) { stop(); return; }             // 目标已被藏起来（如切到了方案 B）：没有可对齐的位置，收手
+          if (!rendered(target)) { stop(); return; }
           var y = yNow(), want = wantY();
-          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }   // 已对齐：只盯着
-          // 当前位置和自己上一次停下的地方对不上 → 不是我们动的 → 是别人在滚（读者，或别的脚本）→ 停手
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
           if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
-          // 落在目标下方：图片只会把目标往下推、不会往上拉，所以这不是被推偏。分两种——
-          // 点之前视口在落点上方（fromAbove）时，页面自己只可能停在落点或落点上方，停在下方就是冲过了头 → 拉回来；
-          // 点之前视口已经在目标里或下方时，这是模板按"离哪条边近"自己的落点（如从页面下半部点导航，落在节尾）→ 尊重它，不往上拉
           if (want < y - 3 && !realign.fromAbove) { stop(); return; }
-          // 分两步：先挪 1 像素，把可能还在跑的平滑滚动动画掐断；等三帧，让页面这边读到浏览器的真实滚动位置，再一步对齐。
-          // （本页实测的教训：动画进行中直接对齐，浏览器会把动画那一帧的余量叠上去——页面冲过目标几十像素）
           jump(y > 0 ? y - 1 : y + 1);
           var n = 0;
           (function frame() {
@@ -2004,22 +1824,18 @@
         function arm(el) {
           gen++; target = el; until = performance.now() + 5000;
           realign.lastSet = undefined;
-          // 记下这一刻视口是否在落点上方（目标的落点 = 目标顶 − 80px）；目标此刻还藏着就当不是
           var r = rendered(el) ? el.getBoundingClientRect() : null;
           realign.fromAbove = !!(r && r.top > -77);
           whenSettled(gen);
         }
-        window.__armAnchor = arm;                      // 模板「看完整游记」按钮的挂载点；本骨架系无游记门控（TD-023），arm 仅由锚点点击与冷启动深链调用
+        window.__armAnchor = arm;
         document.addEventListener('click', function (e) {
           var a = e.target.closest && e.target.closest('a[href^="#"]');
           var hash = a && a.getAttribute('href');
           var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
-          if (el) arm(el); else stop();                // 点了别处：读者已经翻篇，这一轮不再接管
+          if (el) arm(el); else stop();
         }, true);
-        // 读者一旦主动操作（滚轮 / 触摸 / 按键 / 鼠标按下）就彻底停手，本轮不再接管
         ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
-        // 冷启动深链（如 …/index.html#planB）：浏览器原生片段滚动发生在 lazy 图加载之前，页面 load 后同样盯一轮；
-        // #planA/#planB/#planC 由模板的方案切换脚本负责，不在此列
         var h0 = window.location.hash;
         if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
           var el0 = document.getElementById(h0.substring(1));
@@ -2080,7 +1896,7 @@
       updateLogo();
 
       // ===== 入场动画（含记录核心模块：.log-chapter / .food-card）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .food-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .food-card, .hotel-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
     })();
