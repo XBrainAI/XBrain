@@ -761,8 +761,9 @@ window.prevImage = function(){ if(!currentGallery) return; currentIndex = (curre
 - **现象**：`.culture-grid`/`.spots-grid`/`.info-grid` 的 `1fr` 轨道会被卡片内 `.media-gallery` 横向缩略条的**最小内容宽度**撑爆——grid item 默认 `min-width:auto` 不许收缩，7 张缩略图（7×84px＋间隙 ≈671px）把整卡连同媒体封面横向推到视口外约 296px，移动端表现为「图偏移、截断」。画廊 ≤3 图（<300px）时永不触发——**画廊越长越易踩，新站必须预防而非等复现**。
 - **硬规则**：凡使用这三类网格的页面，一行兜底（可直接复制）：
   ```css
-  .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+  .info-grid > *, .spots-grid > *, .culture-grid > *, .food-grid > *, .hotel-grid > * { min-width: 0; }
   ```
+  > 2026-12-11 扩类：`.food-grid`/`.hotel-grid` 入列（SPEC-048 第 4 代模板已内置两行兜底；TD-022 清算口径）。
 - **根因记忆点**：`overflow-x:auto` 的 flex 条**不会**自动把祖先 grid item 的自动最小值归零；`min-width:0` 必须打在**网格直接子项**上，打在画廊自身无效。
 
 ### 14.12 媒体封面一律 contain 完整显示（16/10 定框 + cover 属废弃形态 · 2026-11-01 用户裁决）
