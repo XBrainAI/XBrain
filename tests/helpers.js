@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 /** 文件系统遍历时一律跳过的目录名（任一层级命中即剪枝） */
 const EXCLUDE_DIRS = new Set([
   'node_modules', '.git', 'dist', '.workbuddy', 'tests', '__pycache__',
+  '.migration-backup', // SPEC-049 改造备份区（.gitignore 登记、km 确认后删除；非仓库内容，副本相对链接必然失配）
 ]);
 
 /** 递归列出指定扩展名文件（返回绝对路径数组） */
