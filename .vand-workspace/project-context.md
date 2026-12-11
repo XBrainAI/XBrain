@@ -2270,27 +2270,34 @@ footer .footer-version {
 ## 14. 标准子站模板（攻略型 / 纯游记型）
 
 > 2026-08-10 评审确定两套互补模板，取代此前"每个子站自行设计"的松散约定（§4.2「无统一模板」不再适用于新子站）：
-> - **攻略 / 规划型** `site-template.html`：陌生 / 远 / 复杂、需提前规划的出行（周末家庭游、多方案亲子游）。
+> - **攻略 / 规划型** `site-template.html`：陌生 / 远 / 复杂、需提前规划的出行（周末家庭游、多方案亲子游）——**2026-12-11 km 裁定并采纳第 4 代基础通用模板（SPEC-048）**：后续新建此类子站一律以此为基线编制、出行后补游记与后续修订均沿用同模板（铁律见 §14.1.2）。
 > - **纯游记 / 记录型** `site-template-travelogue.html`：熟悉 / 去过 / 近 / 简单、事前不规划、事后记录（2026-08-11 新增）。
 > 候选 B（`kit/`）、候选 C（`site-template-themed.html`）、`CANDIDATES.md` 已于评审后清理，不作为常驻文件。
 
 ### 14.1 模板位置与组成
 
-- **攻略型正式模板**：`home/src/site-template.html` —— 复制即用（8 段结构 + 多方案切换）。
+- **攻略型正式模板（第 4 代基础通用模板）**：`home/src/site-template.html` —— 复制即用（双读者三段式：宣传页为面 · 攻略折叠为层 · 游记压轴；R1–R7 修订与规划页/完成页配置表见模板头注；基线对照件 `site-template-baseline.html` 只读参考、勿直接建站）。
 - **纯游记型模板**：`home/src/site-template-travelogue.html` —— 复制即用（轻量结构，暖色皮肤）。
 - **模板 hub 文档**：`home/src/README.md`（两套模板用法、占位符、硬规则、"何时用哪个"、标题映射）。
 - **占位图**：`home/src/assets/ph1..6.svg`，预览用，正式子站须替换为真实图片；`home/src/assets/index.svg` 为首图占位演示（命名 `index.*` 会被自动选为主图，缺失则回退画廊第一张）。
 
-### 14.1.1 模板选型决策（hybrid 页防回归）
+### 14.1.1 模板选型决策（hybrid 页防回归 · 2026-12-11 第 4 代口径改写）
 
-按「是否含方案切换 + 已执行游记」选骨架，避免 花都周末家庭游-new 踩过的「游记实录不跟随已执行方案」回归：
+> 本节随 km 采纳第 4 代基础通用模板（SPEC-048）改写：**门控机制（游记默认隐藏、跟随已执行方案显隐）为旧版规划型模板机制，第 4 代已废除**——游记改为「完成页槽」：规划期整章省略，出行后补全、压轴常驻展开，无任何门控脚本。存量门控系站维护仍按本节末口径。
 
-- **纯记录、无方案切换** → 纯游记模板 `home/src/site-template-travelogue.html`（其 `#log` 常驻顶部、无门控，本就如此）。
-- **多方案切换 + 已执行游记实录（hybrid，如花都-new）** → **必须以规划型模板 `home/src/site-template.html` 为骨架**。该模板已内置「游记跟随已执行方案」门控，复制即用：
-  - 结构顺序：`#plans`(约 470) → `#log`(约 587, 默认 `hidden`) → `#food`(约 635, 默认 `hidden`)，**游记在方案之后且默认隐藏**；
-  - 门控 JS：`getExecutedPlanId`(760) / `updateTravelogueGate`(766) / `switchPlan`(784，内部调 `updateTravelogueGate`) / `syncTravelogueNav`(805) / `initGate`(818) / 导航拦截(906，点 `#log`/`#food` 若 `hidden` 先 `switchPlan(已执行方案)`)；
-  - 已执行方案按钮加 `data-executed="true"`（模板 491 行示例），邮戳由 `.plan-stamp` 渲染（§14.6.1 规则 5）。
-- ⚠️ **严禁先以纯游记模板为骨架、事后补 `#plans`**：纯游记模板把 `#log` 置于顶部且常驻可见、无门控 JS，补 plans 后极易漏接门控（花都-new 曾因此踩坑，门控细则见 §14.6.1 规则 7）。
+- **纯记录、无方案切换** → 纯游记模板 `home/src/site-template-travelogue.html`（其 `#log` 常驻顶部，本就如此）。
+- **攻略 / 规划型（含 hybrid：多方案＋已执行游记）** → **第 4 代 `home/src/site-template.html`**。两态照模板头注「规划页 / 完成页 配置表」：规划页删游记章（导航同步删）；出行后补游记＝完成页配置（游记章补全＋印章 `has-stamp`＋已执行旗），**不需要也不得引入门控 JS**（`setView`/`localStorage`/`hidden` 门控均为废弃形态）。
+- ⚠️ **严禁先以纯游记模板为骨架、事后补 `#plans`**（花都-new 曾踩坑，见 §14.6.1 规则 7）；也不得在第 4 代骨架上重造门控。
+- **存量门控系站**（花都-new、佛冈等旧规划模板系页面）：继续按原门控约定维护（`getExecutedPlanId`/`updateTravelogueGate`/`switchPlan` 内调门控/`syncTravelogueNav`/`initGate`/导航拦截；`#log`/`#food` 位于 `#plans` 之后且默认 `hidden`；已执行方案按钮 `data-executed="true"`），不强制回迁第 4 代——回迁节奏由 km 另行裁定（SPEC-048 §1.7）。
+
+### 14.1.2 新站一律用第 4 代基线（2026-12-11 km 裁定，随 SPEC-048 采纳）
+
+km 原话（2026-12-11，SPEC-048 交付采纳）："采纳这个基线模板。需要后续新建子站，子站完成后补游记，全部都自动遵循触发按这个模版编制、修订子站。"
+
+- **新建攻略/规划型子站**：一律以 `home/src/site-template.html`（第 4 代）为基线编制——双读者三段式＋槽位选配照头注配置表；换肤三令牌照 §14.4 与头注换肤指南；绑定规格时以本条为版式契约依据（绑定判定扫到相似规格时，SPEC-048 §5.1 采纳行即本铁律的规格侧锚点）。
+- **出行完成后补游记**＝完成页配置（游记压轴章补全＋印章/已执行旗），沿用同模板同骨架，不换模板、不加门控。
+- **子站后续修订**（补游记之外的内容修订）同样以该模板口径为准：16px/44px/锚点校正/折叠收纳/媒体主机等内置件不得回退。
+- 轻记录型（生活点滴等）仍走 travelogue 模板；存量 21 站回迁不在本裁定内（SPEC-048 §1.7，节奏另定）。
 
 ### 14.2 模板已内置的结构（无需再设计）
 
@@ -2359,7 +2366,7 @@ footer .footer-version {
 5. **已执行方案邮戳 = 红色圆形 + 执行日期**：`data-executed="true"` 的方案按钮，其 `.plan-stamp` 必须是**红色（`#e0322f`）圆形邮戳**（双环：`border` 外圈 + `::before` 内圈，`border-radius:50%`，`transform:rotate(-14deg)` 拟手盖），内含「已完成」+ 执行日期（如 `2026.07.11`）。**不要用**原来"细虚线小方章 + 主题蓝 + 隐藏首图缩略图"样式（太小不显眼）。布局上给 `.plan-btn[data-executed="true"]` 加 `padding-right:4.8rem` 留出右上角圆形空间，邮戳 `position:absolute; top:.5rem; right:.5rem`（`pointer-events:none` 不挡点击）。模板 `site-template.html` 的邮戳日期用 `{{执行日期}}` 占位，克隆时填真实出行日。
 6. **视频首屏预览（不播放即显首帧）= `preload="metadata"` + 不设 `poster`**：参考「古埃及展南沙周末家庭游」子站（8/2 13:00–15:30 南沙天后宫·风铃视频）已验证实现——`<video controls preload="metadata">` **不设 `poster`** 时，浏览器原生把视频**第一帧**当封面显示，无需 ffmpeg 抽帧、无需 poster 图。**严禁 `poster` 指向 `.mp4`**（`poster` 只能接收图片 URL，指向视频文件无效 → 整块黑屏；深圳页曾因此 14 个视频全黑）。若确需自定义首帧，`poster` 须指向真实 `.jpg`/`.png` 首帧图，否则一律省略 `poster`。`.log-video` CSS 的 `background:#000` 仅作首帧加载前的瞬间底色，首帧就绪即被覆盖。
 
-7. **游记跟随「已执行」方案（hybrid 页必须接线，否则回归）**：若子站同时含「方案切换」（`switchPlan` + `data-executed="true"` 方案按钮）与「游记实录」（`#log`/`#food`），必须按规划型模板 `site-template.html` 约定接线，否则会出现"游记实录不跟随已执行方案"的回归。四点硬约束：① `#log`/`#food` 在 DOM 中必须位于 `#plans` **之后**（不是顶部）；② 默认带 `hidden`，仅当 `data-executed` 的方案被 `switchPlan` 选中才显（`updateTravelogueGate(planId)` 用 `getExecutedPlanId()` 比对显隐）；③ `switchPlan` 内调用 `updateTravelogueGate`，加载时执行 `syncTravelogueNav()` + `initGate` 同步；④ 导航点击 `#log`/`#food` 时若 `target.hidden`，先 `switchPlan(已执行方案)` 再滚动。⚠️ **易错根因**：直接以纯游记模板 `site-template-travelogue.html` 为骨架、事后补 `#plans` 时，原模板把 `#log` 放在顶部且常驻可见、无门控 JS——必须显式改造（移动到 `#plans` 之后 + 加 `hidden` + 接门控 JS），否则即违反本规则（花都周末家庭游-new 曾踩此坑）。未执行的纯规划页应直接删掉 `data-executed` 与 `#log`/`#food`（相关导航由 `syncTravelogueNav` 自动隐藏）。
+7. **游记跟随「已执行」方案（hybrid 页必须接线，否则回归）**（2026-12-11 注：本条适用于**存量门控系站**的维护；第 4 代新站游记为完成页槽、无门控，见 §14.1.1/§14.1.2）：若子站同时含「方案切换」（`switchPlan` + `data-executed="true"` 方案按钮）与「游记实录」（`#log`/`#food`），必须按规划型模板 `site-template.html` 约定接线，否则会出现"游记实录不跟随已执行方案"的回归。四点硬约束：① `#log`/`#food` 在 DOM 中必须位于 `#plans` **之后**（不是顶部）；② 默认带 `hidden`，仅当 `data-executed` 的方案被 `switchPlan` 选中才显（`updateTravelogueGate(planId)` 用 `getExecutedPlanId()` 比对显隐）；③ `switchPlan` 内调用 `updateTravelogueGate`，加载时执行 `syncTravelogueNav()` + `initGate` 同步；④ 导航点击 `#log`/`#food` 时若 `target.hidden`，先 `switchPlan(已执行方案)` 再滚动。⚠️ **易错根因**：直接以纯游记模板 `site-template-travelogue.html` 为骨架、事后补 `#plans` 时，原模板把 `#log` 放在顶部且常驻可见、无门控 JS——必须显式改造（移动到 `#plans` 之后 + 加 `hidden` + 接门控 JS），否则即违反本规则（花都周末家庭游-new 曾踩此坑）。未执行的纯规划页应直接删掉 `data-executed` 与 `#log`/`#food`（相关导航由 `syncTravelogueNav` 自动隐藏）。
 
 ### 14.6.2 游记编排规则（主题优先 + 连续时段归并）
 
@@ -2409,7 +2416,7 @@ PINNED：作者显式锚定的章节边界（如 {清晨退潮, 清晨最后一�
 - [ ] **竖屏图检查**：`.media-cover` 容器未被固定高度硬裁（依赖模板 `img-portrait` + `syncOrient`）。
 - [ ] **视频不在画廊内**：`<video>` 不出现在 `.media-gallery` 中。
 - [ ] **内嵌脚本语法**：提取末段 `<script>` 喂 `node --check` 通过。
-- [ ] **门控标志**：`#log` / `#food` 若按 recap 门控，`hidden` 属性正确；`goToLog()` 等门控函数已定义。
+- [ ] **门控标志**：`#log` / `#food` 若按 recap 门控，`hidden` 属性正确；`goToLog()` 等门控函数已定义。（第 4 代新站无门控，跳过本项——§14.1.2）
 - [ ] ⚠️ **沙箱 heredoc 陷阱**：Bash heredoc 中反斜杠会被沙箱转义、破坏正则/JS；验证/拼接脚本优先用 Write 写成 `.py`/`.js` 文件再执行，避免内联转义出错。
 - [ ] ⚠️ **超大单文件 HTML 写入（Write 400 长度超限）**：单文件子站（如 1700+ 行）一次 `Write` 可能触发 `400 input length too long` 被截断，留下悬空标签。规避/恢复：分多次写入（首段 `Write` + 后续段用 `Edit` 续写），或截断后读尾 + 分段 `Edit` 补全；每阶段结束校验 `<div>`/`<section>` 配平与末段 `<script>` 过 `node --check`（见上文各项）。
 
