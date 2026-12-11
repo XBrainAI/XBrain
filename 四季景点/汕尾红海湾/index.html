@@ -2,30 +2,24 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 汕尾红海湾（通用版规划页 · v1.0 · 2026-12-11）
+  XBrain · 四季景点 · 汕尾红海湾（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
   ----------------------------------------------------------------------------
-  派生规则（SPEC-047）：
-    1. 本页由阳春春湾石林一日游页 v1.5 骨架派生（其自身承 SPEC-044 v4–v6 已裁定结构：
-       方案面板＝day-label＋四列行程表＋费用表、完整时间线＋图库、两日 day-divider、
-       锚点落点校正器 v2；基线取 4c83e7b 提交版，非工作区 v2.0 宣传页版式）。
-    2. 新增住宿候选节（#hotels，hotel-card 体例派生自惠东子站，图接入灯箱接线）；
-       周边景点/吃什么/人文/票务/天气/贴士/待圈定各节按本目的地内容重写。
-    3. 三方案 A/B/C 形态并举（两日经典／两日加金町湾／一日对照），km 在成稿内圈定。
-    4. 无游记节、无"已完成"印章（行程未执行，TD-023 既定路径）；不改 src/ 模板内核。
-    5. 换肤「红湾霞海」：落日珊瑚砂橙＋湾海青蓝，只动 --accent / --accent2 / --hero-grad
-       与底色三令牌。
-    6. 页内先行达标（TD-021/029/030/034 口径）：文字令牌不透明、正文 var(--text)、
-       移动端正文 ≥16px、可点元素 ≥44px、无 Google Fonts 外链、锚点落点校正 v2 加固定稿。
-    7. 配图为政府网站公开图、官方专题与媒体公开报道配图、免费图库与平台公开图
-       （来源与「非本站实拍」口径随 alt 保留）；出处复核与弃用留痕见调研稿附录 C；
-       逐张视觉复核义务经 TD 登记（本会话无图片输入）。
+  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B1 批件：版面骨架（CSS/JS/头注）换为
+     src/site-template.html 第 4 代（规划页配置）；攻略层决策件自改造前 v1.0 页逐字
+     提取收纳（方案区/交通研判/周边档案/住宿候选/餐饮候选/人文/票务/天气/贴士/待圈定）；
+     宣传层（hero/速览条/怎么玩时刻条/孩子钩子/带什么/三案对比卡）自旧站既有文字提炼，
+     短句均可溯源（文案零虚构）；媒体资产原位零改动、引用保持站内相对路径
+     （hero 复用站内既有官网图，零新增文件）；皮肤 :root 整块照抄旧站（「红湾霞海」）。
+  规划页配置（模板 D8 配置表）：游记实录章无（TD-023）、美食发现用实物图墙＋候选折叠、
+     待圈定折叠块保留；「行程未执行」声明沿用旧站页脚同义表述。
+  改造前整站备份：.migration-backup/汕尾红海湾-261211/（删除仅经 km 显式确认）。
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>汕尾红海湾 · 周末两天一夜 · XBrain</title>
-  <style>
+<style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* ===== 主题令牌（换肤只需改这里）===== */
@@ -108,23 +102,44 @@
     .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
     .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
 
-    /* ===== HERO ===== */
-    .hero {
-      position: relative; z-index: 1; min-height: 58vh; min-height: 58dvh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-      padding: 5.5rem 1.5rem 3rem; background: var(--hero-grad);
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
     }
-    .hero-tag { display: inline-block; padding: .3rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .7rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1rem; }
-    .hero-title { font-family: 'Noto Serif SC', serif; font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 900; letter-spacing: 3px; margin-bottom: .8rem; line-height: 1.3; }
-    .hero-title span { color: var(--accent); text-shadow: 0 0 30px var(--accent-glow); }
-    .hero-subtitle { font-size: clamp(.85rem, 1.5vw, 1.1rem); font-weight: 300; color: var(--text-dim); letter-spacing: 2px; margin-bottom: .8rem; }
-    .hero-line { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 0 auto 1.2rem; }
-    .hero-quick { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: .5rem; }
-    .hero-quick span { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 20px; padding: .4rem 1rem; font-size: .82rem; color: var(--text-dim); }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #d99a3e); color: #22160a; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(240,179,90,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(240,179,90,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #22160a; background: linear-gradient(160deg, #e8b04e, #c98a2e); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(240,179,90,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
 
     /* ===== SECTIONS ===== */
     .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
-    .section-title { font-family: 'Noto Serif SC', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
     .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
     .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
     section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
@@ -136,11 +151,13 @@
     .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
     .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
 
-    /* ===== SPOT CARDS ===== */
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
     .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
-    .spot-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
     .spot-card.visible { opacity: 1; transform: translateY(0); }
-    .spot-card-header { padding: 1.2rem 1.2rem 0; }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
     .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
     .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
     .spot-card-body { padding: .5rem 1.2rem; }
@@ -153,12 +170,10 @@
     .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
     .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
 
-    /* ===== 媒体组件（req#2）：主图 + 缩略图切换 ===== */
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
     .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
     .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
-    /* 封面完整显示不裁切（§14.12，2026-11-01 用户裁决）：不设固定比例，横竖图一律 contain；原 16:10 定框 + cover 会裁掉横图上下缘 */
     .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
-    /* 竖屏图（高>宽）自适应类：contain 下已冗余，保留兼容（§14.12 取舍说明） */
     .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
     .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
     .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
@@ -166,14 +181,12 @@
     .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
     .media-gallery img:active { transform: scale(.94); }
     .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
-    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); } /* 当前封面缩略图保持可见并高亮（不隐藏，否则缩略图条永远少一张） */
-    /* 在卡片/时间线内嵌时的边距适配 */
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
     .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
     .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
 
     /* ===== CULTURE CARDS ===== */
     .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
-    /* 网格子项允许收缩：防止媒体画廊条（多缩略图）的 min-content 把 1fr 轨道撑出视口（移动端图偏移/截断根因；§14.11，2026-11-01 固化） */
     .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
     .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
     .culture-card.visible { opacity: 1; transform: translateY(0); }
@@ -190,35 +203,8 @@
     .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
     .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
     .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
-    /* 已执行方案：红色圆形邮戳（含执行日期，req#7） */
-    .plan-btn .plan-stamp {
-      position: absolute; top: .5rem; right: .5rem;
-      width: 72px; height: 72px; border-radius: 50%;
-      border: 2.5px solid #e0322f;
-      background: rgba(224,50,47,.05);
-      color: #e0322f;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transform: rotate(-14deg); line-height: 1.15; pointer-events: none;
-    }
-    .plan-btn .plan-stamp::before {
-      content: ""; position: absolute; inset: 5px;
-      border: 1px solid rgba(224,50,47,.5); border-radius: 50%;
-    }
-    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
-    .plan-btn .plan-stamp .stamp-date {
-      font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative;
-      margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55);
-    }
-
-    /* ===== PLAN CONTENT ===== */
     .plan-content { display: none; }
     .plan-content.active { display: block; animation: fadeIn .5s ease; }
-
-    /* 执行方案「回顾布局」：轻量、不重复放图（真实照片唯一归属 #log/#food） */
-    .recap-hero { width: 100%; border-radius: 14px; overflow: hidden; margin: 0 0 1.1rem; border: 1px solid var(--accent-border); }
-    .recap-hero img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
-    .btn-tolog { display: inline-flex; align-items: center; gap: .4rem; margin: .2rem 0 1.4rem; padding: .7rem 1.2rem; background: var(--accent-glow); border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; font-weight: 700; font-size: .92rem; cursor: pointer; font-family: inherit; transition: all .25s ease; }
-    .btn-tolog:hover { background: rgba(100,180,255,.2); transform: translateY(-1px); }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     /* ===== PLAN SUMMARY TABLE ===== */
@@ -230,7 +216,7 @@
     .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
     .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
 
-    /* ===== TIMELINE（按时间点展开，req#3/#5）===== */
+    /* ===== TIMELINE ===== */
     .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
     .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
     .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
@@ -258,35 +244,83 @@
     .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
 
     /* ====================================================================== */
-    /* === 记录核心模块 CSS（源自 site-template-travelogue-core.html · COPY BLOCK 1/3，请勿另写）=== */
-    /* —— 游记实录：按时间/站点拆章 —— */
-    .log-chapter { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; padding: 1.4rem; margin-bottom: 1.4rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
-    .log-chapter.visible { opacity: 1; transform: translateY(0); }
-    .chapter-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; flex-wrap: wrap; }
-    .chapter-time { font-size: .72rem; font-weight: 700; color: #1a1208; background: var(--accent); padding: .22rem .65rem; border-radius: 10px; white-space: nowrap; }
-    .chapter-title { font-family: 'Noto Serif SC', serif; font-size: 1.15rem; font-weight: 700; color: var(--text); }
-    .log-chapter p { font-size: .92rem; color: var(--text-dim); line-height: 1.78; margin-bottom: .7rem; }
-    .log-chapter p:last-of-type { margin-bottom: 0; }
-    .chapter-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
-    .chapter-tag { display: inline-block; padding: .12rem .55rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
-    .chapter-tag.eat { border-color: #f0a500; color: #ffc24d; }
-    .chapter-tag.view { border-color: #4da6ff; color: #80bfff; }
-    .chapter-tag.kid { border-color: #66cc66; color: #80ff80; }
-    .chapter-tag.free { border-color: var(--success); color: var(--success); }
-    .chapter-tag.park { border-color: #4fd6c8; color: #7fe6da; }
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(240,179,90,.10), rgba(127,196,178,.06) 55%, transparent); border-top: 1px solid rgba(240,179,90,.35); border-bottom: 1px solid rgba(240,179,90,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,196,178,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #06231d; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,196,178,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    /* —— 美食 & 随手发现 —— */
-    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
-    .food-card.visible { opacity: 1; transform: translateY(0); }
-    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; display: flex; align-items: center; gap: .4rem; }
-    .food-card p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
-    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
-    /* === END 记录核心模块 CSS ============================================== */
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
 
-    /* ===== 全屏灯箱（§14.13 图文子站默认要求；参考实现：清远佛冈子站，2026-11-01 同步入模板）=====
-       守 project-context §14 六条铁律：不锁 body 滚动（遮罩自抗穿透）/ 遮罩显式满幅 / 箭头≥48px 恒在屏内 /
-       触控横滑 >45px 切图 / 安全区避让 / 只信 touch 与 :active。行为契约见 §14.13。 */
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
     .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
     .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
     .lightbox-mask.open { display: flex; }
@@ -312,51 +346,31 @@
     footer a { color: var(--accent); text-decoration: none; }
     footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
 
-    /* ===== 本页补充：触控目标不小于 44px（project-context §6.9 ③；照 SPEC-029 先例，模板层面差距见 TD-021）=====
-       实测模板默认样式下，移动端下拉菜单项高 33px、「返回顶部」高 36px、页脚入口高 20px，均低于 44px；在本页补足。
-       品牌标识链接高 36px 属全站统一的品牌组件，本页不改。 */
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
     .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
     @media (max-width: 640px) {
       .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
-      .in-doc-link { padding: 13px 5px; margin: -13px -5px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
       footer a { padding: 13px 4px; margin: -13px -4px; }
     }
 
-    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3；模板层面差距另行登记）=====
-       模板的 --text-dim / --text-hint 是 rgba 半透明写法，且 .section-desc、.info-card p、.food-card p、.tips-box li 等
-       正文段落用了 --text-dim——README §7.2/§7.3 明令禁止（用户曾报"看不见"）。本页用页内样式覆盖：
-       令牌改不透明 hex；README §7.3 点名的正文选择器一律改用 var(--text)；表格单元格与点位正文一并提亮。 */
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
     :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
-    .section-desc, .info-card p, .info-card li, .food-card p, .tips-box li, .hero-quick span,
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
     .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
     .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
     .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
-    /* 仅保留给真正的次要标注 */
     footer, .footer-version { color: var(--text-hint); }
-    /* 美食章节的小标题 */
-    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
-    /* 市集小节里的小标题（市场名）与不拆行短语 */
-    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
-    .nb { white-space: nowrap; }
-    /* ===== 本页补充：锚点落点不被固定导航条盖住 =====
-       模板只给 section / .spot-card / .culture-card 设了 scroll-margin-top；页内目录、提示框等带 id 的块没有，
-       跳转后标题会顶在视口 0px 处、被 48px 高的固定导航条盖住。统一给所有带 id 的块留出导航高度。 */
-    [id] { scroll-margin-top: 80px; }
-    /* 章节目录：每行一条、行高够手指点 */
-    .toc-list { list-style: none; padding-left: 0; }
-    .toc-list li { padding: .3rem 0; border-bottom: 1px dashed var(--accent-border); }
-    .toc-list li:last-child { border-bottom: 0; }
-    /* 舱型对比表里的档位行强调与手信卡兼容位 */
-    .food-card .carry { margin-top: .35rem; }
-    .food-card.carry-ok .carry { color: var(--success); }
-    .food-card.carry-no .carry { color: #ff9b9b; }
-    /* 带图的美食卡：图片贴边、与卡内文字留出间距 */
-    .food-card .media-cover { margin: .5rem -.4rem 0; border-radius: 8px; }
-    .food-card .media-gallery { padding: 8px 0 0; }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
 
-    /* ===== 本页补充：窄屏表格横滑提示 =====
-       模板表格 min-width:520px，≤640px 时在 .table-scroll 内横向滚动（模板既有设计）。提示仅在"窄屏 + 表格确实溢出"时
-       由脚本加 .is-scrollable 显示：右缘渐隐暗示右侧还有内容，滑到末端后撤掉。不改变表格本身尺寸。 */
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
     .table-scroll { position: relative; }
     .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
       font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
@@ -364,84 +378,118 @@
       background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
     @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
 
-    /* ===== 本页补充（TD-021 页内先行）：移动端正文 ≥16px =====
-       规划页正文在手机上是主要阅读面；body 15px 与 .85rem 系（约 13.6px）在 390px 视口偏小。
-       显式规则把移动端正文提到 16px——桌面端维持模板尺寸不变。 */
-    @media (max-width: 640px) {
-      body { font-size: 16px; }
-      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
-      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
-      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
-      .hero-quick span { font-size: 1rem; }
-      .plan-summary-table { font-size: 1rem; }
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
     }
 
     /* ===== 响应式 ===== */
     @media (max-width: 640px) {
       .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
-      .nav-inner { display: none; }
-      .nav-hamburger { display: flex; }
-      .nav-mobile-dropdown { display: flex; }
-      .hero { min-height: 46vh; padding: 70px 1rem 2rem; }
       .section { padding: 2rem 1rem; }
       .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
       .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
       .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
       .xbrain-brand svg { width: 26px; height: 26px; }
       .xbrain-brand .xbrain-text { font-size: 13px; }
     }
-      /* ===== 本页补充（SPEC-044 v2）：吃什么与手信——实物图墙与饭店候选卡 =====
-       实物图墙：复用配图组件的灯箱接线（.media-cover＋.media-gallery），把缩略条排成网格、每格配 figcaption 写菜名与产地；
-       封面位只作接线用、不显示（点任一格子开灯箱，箭头／左右键在全部实物图间切换）。
-       饭店候选卡：复用 .spot-card，两列排布（窄屏一列），封面按 4:3 统一高度显示（点开灯箱看完整原图）。
-       文字一律用不透明令牌（TD-029）；窄屏正文与图注提到 16px（TD-021 页内先行，补名单项、未放宽既有名单）。 */
-    .dish-wall .media-cover { display: none; }
-    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
-    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
-    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
-    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
-    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
-    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-    .rest-grid > * { min-width: 0; }
-    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
-    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
-    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
-    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
-    .rest-meta li b { font-weight: 700; color: var(--accent); }
-    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
-    .rest-table td { vertical-align: top; }
-    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
     @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
       .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
       .rest-grid { grid-template-columns: 1fr; }
       .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
       .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
     }
 
-
-    /* ===== 住宿候选卡（SPEC-047 增补；hotel-card 体例派生自惠东子站，图包 .media-block 接入灯箱接线）===== */
-    .hotel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
-    .hotel-grid > * { min-width: 0; } /* §14.11 网格子项允许收缩 */
-    .hotel-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
-    .hotel-card h4 { font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
-    .hotel-badge { font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
-    .hotel-badge.gold { color: var(--warn); border-color: rgba(255, 209, 102, .4); }
-    .hotel-card .media-block { margin: .2rem 0 .1rem; border-radius: 10px; }
-    .hotel-card ul { padding-left: 1.1rem; }
-    .hotel-card li { font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
-    .hotel-price { font-size: .83rem; color: var(--accent); font-weight: 700; }
-    .hotel-note { font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
-    .hotel-note b { color: var(--warn); font-weight: 600; }
-    @media (max-width: 640px) {
-      .hotel-card h4, .hotel-card li, .hotel-badge, .hotel-price, .hotel-note, .hero-subtitle { font-size: 1rem; }
-    }
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
     </style>
 </head>
-
-<body>
-  <!-- ===== XBrain Logo（IP 规范）===== -->
-<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+  <body>
+  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
@@ -485,23 +533,20 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-    <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV ===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
       <a href="#top">首页</a>
-      <a href="#overview">速览</a>
-      <a href="#route">交通</a>
+      <a href="#strip">速览</a>
       <a href="#spots">红海湾</a>
-      <a href="#nearby">周边景点</a>
-      <a href="#hotels">住宿</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#hotels">住哪里</a>
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
-      <a href="#dining">吃什么</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">票务时间</a>
-      <a href="#weather">天气窗口</a>
       <a href="#tips">贴士风险</a>
-      <a href="#pending">待圈定</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -509,110 +554,63 @@
     <div class="nav-mobile-dropdown" id="navMobile">
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
-      <a href="#overview">行程速览</a>
-      <a href="#route">交通与双走廊研判</a>
+      <a href="#strip">速览</a>
       <a href="#spots">红海湾总览</a>
-      <a href="#nearby">周边关联景点</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么与手信</a>
       <a href="#hotels">住宿候选</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案 A/B/C</a>
-      <a href="#dining">吃什么与手信</a>
-      <a href="#culture">人文背景·讲给孩子听</a>
-      <a href="#hours">门票、开放时间与核对</a>
-      <a href="#weather">天气与季节窗口</a>
-      <a href="#tips">实用贴士与风险</a>
+      <a href="#route">怎么去（双走廊研判）</a>
+      <a href="#nearby">周边关联景点</a>
+      <a href="#dining">餐饮候选一览</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">门票与核对</a>
+      <a href="#weather">天气窗口</a>
+      <a href="#tips">贴士与风险</a>
       <a href="#pending">待圈定事项</a>
     </div>
   </nav>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="top">
-    <span class="hero-tag">汕尾 · 红海湾 · 周末两日 · 4 口之家 · 首次到访</span>
-    <h1 class="hero-title">红海湾 · 周末<span>两天一夜</span></h1>
-    <p class="hero-subtitle">国家 4A 级"遮浪奇观"——一道半岛隔开两片海，"常年一边波涛汹涌，一边风平浪静"；广东省海上运动训练基地、免费开放的玻璃海与古堡咖啡。本页回答一个问题：从广州荔湾西村出发，两天一夜怎么玩、自驾还是高铁、周边还能顺什么（规划页：行程未执行，核实日期 2026-12-11）</p>
-    <div class="hero-line"></div>
-    <div class="hero-quick">
-      <span>🏖 国家 4A（2016 年评定）· 粤东麒麟角</span><span>🎫 浴场约 ¥10–20 · 南海观世音 36 元（口径并列）</span><span>🚗 荔湾西村 ⇄ 遮浪 单程 292 公里 · 畅顺约 3 小时 24 分（路线规划估算）</span><span>🚄 广州东 → 汕尾 1.5 小时级 ＋ 接驳公交约 70 分钟</span><span>👨‍👩‍👦‍👦 4 口 · 全家首次到访</span><span>📌 待圈定 6 项</span>
+  <!-- ===== 宣传 HERO ===== -->
+  <section class="fhero" id="top">
+    <img class="fhero-bg" src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网遮浪奇观页配图；非本站实拍）" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">遮浪</span>
+      <span class="fh-vline">波涛汹涌 · 风平浪静 · 粤东麒麟角</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">汕尾 · 红海湾 · 周末两日 · 4 口之家 · 首次到访</span>
+      <h1 class="fh-title">红海湾 · 周末<span>两天一夜</span></h1>
+      <p class="fh-slogan">国家 4A 级<em>「遮浪奇观」</em>——一道半岛隔开两片海，"常年一边波涛汹涌，一边风平浪静"；广东省海上运动训练基地、免费开放的玻璃海与古堡咖啡。</p>
+      <div class="fh-chips">
+        <span class="fh-chip">🏖 国家 4A（2016 年评定）· 粤东麒麟角</span>
+        <span class="fh-chip">🎫 浴场约 ¥10–20 · 南海观世音 36 元（口径并列）</span>
+        <span class="fh-chip">🚗 荔湾西村 ⇄ 遮浪 单程 <b>292 公里</b> · 畅顺约 <b>3 小时 24 分</b>（路线规划估算）</span>
+        <span class="fh-chip">🚄 广州东 → 汕尾 1.5 小时级 ＋ 接驳公交约 70 分钟</span>
+        <span class="fh-chip">👨‍👩‍👦‍👦 4 口 · 全家首次到访 · 待圈定 6 项</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+      </div>
     </div>
   </section>
 
-  <!-- ===== 1. 行程速览 ===== -->
-  <section class="section" id="overview">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      行程速览（结论先行）
-    </h2>
-    <p class="section-desc">这页回答一个问题：<b>从广州荔湾西村去汕尾红海湾，值不值得去、什么时候去、怎么走、周边还能顺什么。</b>同行口径 4 口（2 夫妇＋哥·中学生、弟·小学生），全家首次到访；核实日期 <b>2026-12-11</b>。票价、班次、开放时间都是动态信息，一律以出行当日官方公告与导航为准。文中来源分级：<b>[A]</b> 官方／政府／景区官网　<b>[B]</b> 主流媒体　<b>[C]</b> OTA·攻略·聚合站。</p>
-    <div class="info-grid">
-      <div class="info-card"><h4>🧭 一句话结论：推荐两天一夜</h4><p>单程 292 公里、畅顺约 3 小时 24 分（路线规划估算，不含实时路况）。一日往返车上近 7 小时、12 月到家在天黑后（日落 17:34）——<b>自驾两日一夜是唯一同时满足"玩得从容＋不赶夜路"的形态</b>；一日对照版如实保留见<a class="in-doc-link" href="#plans">方案 C ↓</a>。</p></div>
-      <div class="info-card"><h4>🏖 红海湾是什么</h4><p>遮浪奇观景区为国家 4A 级旅游景区（2016 年 8 月评定）[A]，半岛如屏障隔开东西风浪——东沙滩约 1.39 公里、西沙滩约 0.95 公里，"常年一边波涛汹涌，一边风平浪静"[A]；素称"粤东麒麟角"。详见<a class="in-doc-link" href="#spots">红海湾总览 ↓</a>。</p></div>
-      <div class="info-card"><h4>🎫 门票与时间</h4><p>浴场/景区口径并列：10 元（去哪儿在售）/16 元（2025-05 攻略）/20 元最高限价批复（2023-12，原件未核到）；南海观世音 36 元（在售）与"一票制 20 元"表述相斥[C]；炮台未见票价公示。开放时间官方未载、途牛标"全天开放"[C]。出发前核对清单见<a class="in-doc-link" href="#hours">票务时间 ↓</a>。</p></div>
-      <div class="info-card"><h4>🚗 vs 🚄 走廊怎么选</h4><p>自驾往返油费＋过路费约 <b>¥580–650</b>（推算）；高铁 4 口约 ¥1270–1460（含接驳）——<b>4 口家庭自驾成本约一半、总耗时相近</b>[C·路线规划与 12306 参照]。双走廊并列研判见<a class="in-doc-link" href="#route">交通 ↓</a>。</p></div>
-      <div class="info-card"><h4>💰 费用量级（4 口，估算）</h4><p>A 两日一夜经典约 <b>¥1,200–2,000</b>（含住宿一晚）｜B 两日加金町湾约 ¥1,200–2,100｜C 一日对照约 ¥700–1,100。明细见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p></div>
-      <div class="info-card"><h4>🗺 周边怎么取舍</h4><p>风车岛、后澳玻璃海、炮台都在遮浪域内顺路；<b>金町湾在回程方向，是周日第二模块的最优解</b>；凤山祖庙＋二马路（市区人文美食线）次之；莲花山、大湖、鲘门各需另半天以上。逐点档案见<a class="in-doc-link" href="#nearby">周边景点 ↓</a>。</p></div>
-      <div class="info-card"><h4>📅 什么时间去</h4><p>下海黄金窗 5–10 月（海温 26–29℃[C]）；3–4 月回暖人少；11–12 月白天温和、能下水但凉，且日落早（17:34）必须控返程；1–2 月最凉、人最少。分季建议见<a class="in-doc-link" href="#weather">天气窗口 ↓</a>。</p></div>
-      <div class="info-card"><h4>🚫 否决条件</h4><p>①台风预警日（7–9 月台风季，常年约 5 个[A]）；②大雨、寒潮预警日；③单驾驶员家庭选择一日往返版（疲劳＋夜路双重风险）。满足任一条改期或改形态。</p></div>
+  <!-- ===== 速览条 ===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>在哪</small><b>汕尾市城区遮浪街道</b><span>距广州约 292 公里（路线规划估算）</span></div>
+      <div class="fs-item"><small>玩什么</small><b>海滩＋礁石人文</b><span>遮浪奇观一湾两海 · 省帆板训练基地</span></div>
+      <div class="fs-item"><small>花多久</small><b>周末两天一夜</b><span>自驾单程约 3 小时 24 分</span></div>
+      <div class="fs-item"><small>花多少</small><b>约 ¥1,200–2,000</b><span>方案 A 4 口估算（含住一晚）</span></div>
+      <div class="fs-item"><small>适合谁</small><b>想玩海也看人文的家</b><span>一日对照版硬伤如实保留（方案 C）</span></div>
     </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
+  </div>
 
-  <!-- ===== 2. 怎么去（交通与双走廊研判） ===== -->
-  <section class="section" id="route">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      怎么去（自驾与高铁双走廊研判）
-    </h2>
-    <p class="section-desc">本目的地同时具备自驾与高铁两条走廊（汕尾站为广汕/汕汕高铁交汇站）——这与阳春一线"只能自驾"不同。<b>里程与时长取自路线规划（2026-12-11，不含实时路况）；班次与票价为 12306 官方接口参照值（2026-12-12 周六实查），以出行当日为准</b>；起点取西村片区代表点，不代表具体住址。</p>
-    <div class="info-grid">
-      <div class="info-card"><h4>🛣 自驾主推（4 口口径）</h4><p>荔湾西村 → 济广高速 G35（约 95 公里）→ 广惠高速（约 57 公里）→ 沈海高速 G15 深汕段 → <b>红海湾大道</b> → 遮浪。路线规划约 <b>292 公里、畅顺约 3 小时 24 分</b>[C·OSRM]；备选经深圳外环接 G15 约 298 公里、约 3 小时 30 分。含服务区休整 15 分钟按 3 小时 40 分排表。深汕西高速改扩建 2023-08 大桥合龙[B]，全线通车情况未核到，以导航为准。</p></div>
-      <div class="info-card"><h4>🚄 高铁备选</h4><p>广汕高铁 2023-09-26 开通[A·央视]。参照班次（二等座）：G3042 广州东 07:17→汕尾 08:40（147 元）、G8426 08:15→09:45（147 元）、G6600 08:25→10:12（162 元）、D7148 06:33→08:09（136 元）[A·12306 参照]。汕尾站→遮浪约 25.4 公里、畅顺约 21 分钟[C·OSRM]；<b>高铁站直达红海湾旅客中心的接驳公交约 70 分钟（试运营）</b>[A·汕尾日报]；打车约 45–70 元/程（推算）。</p></div>
-      <div class="info-card"><h4>📏 费用对比（4 口，推算）</h4><p>自驾：油费往返约 ¥350（292×2 公里×8L/100km×约 7.5 元/L）＋过路费约 ¥225–300（高速段按 0.45–0.6 元/公里推算，费率官方原文未核到）＝<b>约 ¥580–650</b>。高铁：8 票×147≈¥1176＋接驳 4 程≈¥180–280＝<b>约 ¥1270–1460</b>。历时相近——<b>自驾全面占优</b>；高铁只在"仅一人可驾驶/避开长途疲劳"时考虑。</p></div>
-      <div class="info-card"><h4>🅿 停车与接驳</h4><p>官方口径"停车配套持续补齐"[A]，收费未核到（攻略称约 10 元/车[C]待核）；节假日景区内有接驳车串联各点[A·汕尾日报]。旺季自驾建议早到，停不满时用接驳。</p></div>
-    </div>
-
-    <div class="day-label">与家庭出游习惯逐条对照（两日形态，偏差如实列）</div>
-    <div class="table-scroll">
-      <table class="plan-summary-table">
-        <thead><tr><th>家庭习惯</th><th>两日方案（A/B）</th><th>对照结论</th></tr></thead>
-        <tbody>
-          <tr><td>接受 07:00–07:30 出发，避开周六出城高峰</td><td>周六 07:30 出发</td><td><b>一致</b></td></tr>
-          <tr><td>希望 14:00–15:00 返程</td><td>周日 13:00–14:00 出发返穗</td><td><b>基本一致</b>（比一日版余量大）</td></tr>
-          <tr><td>不赶夜路</td><td>周日 13:30 前出发 → 天黑前到家（日落 17:34）</td><td><b>一致</b>；方案 B 冬季版有一段夜路——偏差如实声明</td></tr>
-          <tr><td>核心时段 09:30–12:30 放主景点</td><td>周六下午首玩＋周日 09:00–12:00 主景点</td><td>一致（两日形态核心时段翻倍）</td></tr>
-          <tr><td>午餐 12:30 左右；13:00–15:00 低电量期</td><td>到达日 12:00 午餐 → 13:30–15:00 入住休整</td><td>一致（§11.2 入住后置＋休整）</td></tr>
-          <tr><td>一天一个模块优先</td><td>周六红海湾一个模块、周日第二模块</td><td>一致（§11.10）</td></tr>
-          <tr><td>酒店是目的地本身</td><td>遮浪住景区门口，用泳池/海滩配套</td><td>一致（§11.2）</td></tr>
-          <tr><td>热门景点开园即入</td><td>周日 09:00 到风车岛/南海观世音</td><td><b>一致</b>（两日形态做得到）</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="day-label">最晚返程时刻算式（周日·自驾）</div>
-    <div class="tips-box">
-      <div class="tips-box-title">⏱ 最晚从遮浪发车时刻 ＝ 日落时刻 − 车程 3 小时 24 分 − 到家缓冲</div>
-      <ul>
-        <li>2026-12-13：日落 17:34 → 天黑前到家须 <b>14:10 前</b>出发；含暮光约 30 分钟，14:40 前出发天全黑前到家</li>
-        <li>2026-12-20：日落 17:36 → 最晚 14:12（暮光档 14:42）</li>
-        <li>2027-03-14：日落 18:26 → 最晚 15:02（暮光档 15:32）</li>
-        <li>2027-06-13：日落 19:14 → 最晚 15:50（余量充足，方案 B 冬季夜路偏差在夏季消失）</li>
-        <li>日落数据取 sunrise-sunset.org 天文算法[C]（遮浪约 22.66°N／115.56°E，2026-12-11 实算 17:34:05）。方案 A 周日 13:00 出发，对 12 月提前约 70 分钟。</li>
-      </ul>
-    </div>
-
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">🛑 止损线与降级预案</div>
-      <ul>
-        <li><b>前一晚</b>：台风、大雨、寒潮预警，或导航预估单程超 4 小时 15 分 → 改期。</li>
-        <li><b>周六 10:30</b> 仍未过深汕段 → 午餐改快餐、压缩海滩时长，入住照旧。</li>
-        <li><b>周日 12:30</b> 仍未上车 → 削掉第二模块直接返穗。</li>
-        <li><b>风浪大</b>（台风余波/冬季季风）→ 海滩戏水改炮台＋海边街＋人文线，不下水。</li>
-        <li><b>返程拥堵</b> → 按导航改走备选线（深圳外环接 G15），服务区休整 15 分钟，不抢时间。</li>
-        <li><b>停车满</b> → 用景区接驳车[A]，或改停旅客中心乘公交接驳。</li>
-      </ul>
-    </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <!-- ===== 3. 红海湾总览 ===== -->
+  <!-- ===== 红海湾总览（5 卡逐字平移＋排名徽章与一句话亮点为宣传层提炼） ===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -621,6 +619,7 @@
     <p class="section-desc">遮浪奇观景区在汕尾市城区遮浪街道，三面环海；核心是一道突出的半岛把东西两片海隔开——"东面延岸沙滩约长 1.39 公里，西面延岸沙滩约 0.95 公里，常年一边波涛汹涌，一边风平浪静"[A·官网]。配图为红海湾开发区官网、汕尾市政府网公开图与图库/平台公开图（来源见各图说明），<b>非本站实拍</b>；沙滩人像是旺季景象，淡季人流以现场为准。</p>
     <div class="spots-grid">
       <div class="spot-card" id="spot-zhelang">
+        <span class="rank-badge">壹</span>
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
           <div class="media-cover"><img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网遮浪奇观页配图；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
@@ -633,6 +632,7 @@
             <img src="遮浪半岛/后澳玻璃海-官方文章图2.jpg" alt="官方文章图：后澳"玻璃海"海岸礁石（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
+        <p class="rank-hook">「一道半岛隔开两片海——一边浪大看浪，一边风平下水」</p>
         <div class="spot-card-header"><h4>遮浪海滩 · 海滨浴场</h4><span class="spot-card-dist">东沙滩 1.39km ＋ 西沙滩 0.95km · 主玩 · 半天</span></div>
         <div class="spot-card-body"><p>沙滩坡度 2° 以内、沙细金黄，"既可以卷起裤脚，在浅滩上享受舒适的细沙脚底按摩"[A·官网]；全年适宜和较适宜游泳的天数比例达 73%、海水国家一类水质[A]。<b>两片沙滩性格不同</b>：一边浪大适合看浪听涛，一边风平适合下水——到了现场按当天风向选边。后澳"玻璃海"（田寮村）"不用出国、不用门票……景美且免费"[A·汕尾日报]，可爬礁石俯拍、赶海。</p></div>
         <div class="spot-card-footer"><span class="spot-tag recommended">主景点</span><span class="spot-tag kid">戏水首选</span><span class="spot-tag">免费打卡点</span></div>
@@ -640,6 +640,7 @@
       </div>
 
       <div class="spot-card" id="spot-gubao">
+        <span class="rank-badge">贰</span>
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
           <div class="media-cover"><img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上废弃混凝土建筑与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
@@ -650,6 +651,7 @@
             <img src="遮浪半岛/遮浪渔村-港湾渔船俯瞰.jpg" alt="图库示意：渔村港湾与渔船俯瞰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
+        <p class="rank-hook">「古堡落日位——12 月 17:34，古堡方向正对西沉太阳」</p>
         <div class="spot-card-header"><h4>海上古堡 · 海边街 · 咖啡带</h4><span class="spot-card-dist">遮浪半岛东端 · 落日位 · 1–2 小时</span></div>
         <div class="spot-card-body"><p>古堡是波浪能发电试验站旧址，按"修旧如旧"改造为<b>古堡咖啡</b>＋观光特色景点[A·官网]；"位于遮浪半岛最东端，岩石遍布、风高浪急"[A]。海边街近 100 间闲置民居改造为"咖啡＋文旅"空间[A]，与红坎咖啡一条街、彩虹连岛路连成步行带[A]——是傍晚看落日的位置（12 月日落 17:34，古堡方向正对西沉太阳）。</p></div>
         <div class="spot-card-footer"><span class="spot-tag free">免费观景</span><span class="spot-tag recommended">落日机位</span><span class="spot-tag kid">咖啡休闲</span></div>
@@ -657,6 +659,7 @@
       </div>
 
       <div class="spot-card" id="spot-paotai">
+        <span class="rank-badge">叁</span>
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
           <div class="media-cover"><img src="遮浪半岛/炮台公园-海边刻石.jpg" alt="图库示意：炮台公园海边刻石（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
@@ -665,6 +668,7 @@
             <img src="遮浪半岛/灯塔岛-黄昏海中灯塔.jpg" alt="图库示意：黄昏海中灯塔亮灯（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
+        <p class="rank-hook">「康熙十年（1671）的海防炮台——登顶十级石阶，远眺灯塔岛」</p>
         <div class="spot-card-header"><h4>遮浪炮台 · 灯塔岛</h4><span class="spot-card-dist">遮浪半岛 · 海防人文 · 30–60 分钟</span></div>
         <div class="spot-card-body"><p>遮浪炮台为清康熙十年（1671）建置的海防炮台，"是南中国要塞碣石卫（镇）所的沿海重要防御工事之一"，花岗岩护墙宽 2.2 米；近年修复并建观海长廊、海防文化馆与观赏平台[A·官网]——登顶正面十级石砌台阶，强度中等。<b>灯塔岛（遮浪岩）</b>为广东省十大美丽海岛[A]，隔海相望；登岛开放方式未核到，远眺即可。</p></div>
         <div class="spot-card-footer"><span class="spot-tag recommended">人文</span><span class="spot-tag kid">登顶观海</span><span class="spot-tag">免费（推断）</span></div>
@@ -672,6 +676,7 @@
       </div>
 
       <div class="spot-card" id="spot-guanyin">
+        <span class="rank-badge">肆</span>
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
           <div class="media-cover"><img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
@@ -680,6 +685,7 @@
             <img src="南海观世音/打石澳海岸-官方文章图2.jpg" alt="官方文章图：红海湾海岸风光（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
+        <p class="rank-hook">「打石澳礁石海岸——礁石、浪涛与观音文化组合」</p>
         <div class="spot-card-header"><h4>南海观世音景区（打石澳）</h4><span class="spot-card-dist">遮浪半岛东侧 · 礁石海岸 · 1–1.5 小时</span></div>
         <div class="spot-card-body"><p>官网列其组成为观音宫、观涛阁、甘露泉、佛印石等[A·官网]，是半岛东侧的礁石海岸人文带——礁石、浪涛与观音文化组合。票价口径并列：去哪儿在售 36 元[C]；另有"一票制 20 元最高限价"的批复说法[C·二手聚合，原件未核到]——两说相斥，<b>以现场公示为准</b>。开放时间官方未载[C]。</p></div>
         <div class="spot-card-footer"><span class="spot-tag recommended">礁石观景</span><span class="spot-tag warn">票价口径并列</span></div>
@@ -687,6 +693,7 @@
       </div>
 
       <div class="spot-card" id="spot-surf">
+        <span class="rank-badge">伍</span>
         <div class="media-block" style="border:0;border-radius:0;margin:0;">
           <div class="media-cover"><img src="冲浪帆板/帆船赛-红海湾赛场1.jpg" alt="官网图：十五运会帆船赛红海湾赛场（红海湾开发区官网图片新闻；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
@@ -699,6 +706,7 @@
             <img src="冲浪帆板/风筝冲浪-沙滩金滩.jpg" alt="图库示意：沙滩风筝冲浪（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
+        <p class="rank-hook">「省海上运动训练基地——从 1996 亚太帆板赛到 2010 亚运分赛区」</p>
         <div class="spot-card-header"><h4>帆板与冲浪 · 海上运动</h4><span class="spot-card-dist">省海上运动训练基地 · 观赛/体验 · 1–2 小时</span></div>
         <div class="spot-card-body"><p>"这里的海域，水浪动静适合帆船，帆板运动，现建成<b>广东省海上运动训练基地</b>"[A·官网]；1996 年亚太帆板锦标赛、2002 年九运会帆船赛在此举行，2010 年广州亚运会海上项目分赛区[A]。官方旅游文章亦以冲浪为专题推介[A·市政府网]；2025 年"跳岛、冲浪"宠粉活动[A·市政府网]。冬季季风期湾外浪况更佳的说法未核到权威表述——冲浪教学点名称与价位未核到，出行前以地图 App 现查。</p></div>
         <div class="spot-card-footer"><span class="spot-tag recommended">观察赛</span><span class="spot-tag kid">孩子看帆板</span><span class="spot-tag warn">教学点待核</span></div>
@@ -708,174 +716,72 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 4. 周边关联景点 ===== -->
-  <section class="section" id="nearby">
+  <!-- ===== 怎么玩（方案 A 骨架时刻条） ===== -->
+  <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      周边关联景点（同行程可行性分级）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      两天怎么玩（推荐方案 · 方案 A 骨架）
     </h2>
-    <p class="section-desc">"周边能不能串进行程"按车程与返程时刻分三级：<b>顺路可加</b>（遮浪域内或回程方向）／<b>需另半天</b>（市区方向与更远）／<b>另安排一日</b>（海丰方向）。距离与车程凡无来源数字的均为估算，排程以导航实测为准。</p>
-    <div class="day-label">同行程可行性分级总表</div>
-    <div class="table-scroll">
-      <table class="plan-summary-table">
-        <thead><tr><th>可行性</th><th>景点</th><th>位置</th><th>距遮浪</th><th>一句话</th></tr></thead>
-        <tbody>
-          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>风车岛</td><td>城区施公寮与田下山之间[C]</td><td>约 10 公里（估算）</td><td>免费；海上公路限速 30；礁石滩＋风车群，宜退潮</td></tr>
-          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>后澳玻璃海</td><td>遮浪田寮村</td><td>遮浪域内</td><td>免费[A]；礁石俯拍、沙滩秋千、赶海</td></tr>
-          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>古堡咖啡＋海边街</td><td>遮浪半岛东端</td><td>遮浪域内</td><td>波浪能站旧址改造[A]；落日位</td></tr>
-          <tr><td style="white-space:nowrap"><b>顺路可加（回程方向）</b></td><td>金町湾</td><td>城区马宫街道[C]</td><td>约 35 公里（估算）</td><td>免费 7 公里海岸[C]；省"十五五"十大度假目的地[A]；回广州顺路</td></tr>
-          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>凤山祖庙＋妈祖文化广场</td><td>市区品清湖畔</td><td>约 25–30 公里/40 分钟（估算）</td><td>明崇祯九年（1636）建[C]；妈祖石像 16.83 米[C]；门票 10/15 元两说并列</td></tr>
-          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>二马路美食街</td><td>市区骑楼老街</td><td>约 25 公里（估算）</td><td>"吃在二马路"[C]；见<a class="in-doc-link" href="#dining">吃什么 ↓</a></td></tr>
-          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>大湖滨海生态旅游区</td><td>海丰县大湖镇[A]</td><td>约 40 公里（估算）</td><td>大德古渔港、鸟岛（省级鸟类保护区）、大湖沙滩</td></tr>
-          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>鲘门·百安半岛（深汕）</td><td>深汕鲘门镇东端[C]</td><td>约 40–50 公里（估算）</td><td>"沙质细白，海水清澈"[C]；"广东第一鲜"；高铁鲘门站</td></tr>
-          <tr><td style="white-space:nowrap"><b>另安排一日</b></td><td>莲花山·鸡鸣寺</td><td>海丰北部</td><td>约 60 公里/1.5 小时（估算）</td><td>主峰 1337.3 米"粤东第一峰"[C]；寺 1633 年建；门票未核到</td></tr>
-          <tr><td style="white-space:nowrap"><b>另安排一日（红色人文）</b></td><td>红宫红场＋彭湃故居</td><td>海丰县城</td><td>约 45 公里（估算）</td><td>1961 年首批全国文保；免费预约制[C]；电话 0660-6622370[C]</td></tr>
-          <tr><td style="white-space:nowrap"><b>可选项</b></td><td>铜鼎山旅游区</td><td>城区红草镇[C]</td><td>约 30 公里（估算）</td><td>成人 20/儿童 13 元[C]；卡丁车、玻璃桥</td></tr>
-          <tr><td style="white-space:nowrap"><b>跨市对照（不纳入）</b></td><td>盐洲岛</td><td>惠州惠东</td><td>约 100 公里/1.5 小时[C]</td><td>跨市，与"一天一个模块"冲突——只作对照</td></tr>
-        </tbody>
-      </table>
+    <p class="section-desc">八个节点看完两天节奏——每个节点该干什么、为什么这么排，一句话说清。完整行程表、方案 B（加金町湾）与方案 C（一日对照）在下方「行程方案」区。</p>
+    <div class="day-label">DAY 1 · 周六 · 荔湾西村 → 遮浪</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">07:30</div><h4>西村出发</h4><p>赶在出城高峰前上高速，含服务区休整 15 分钟。</p></div>
+      <div class="fday-item"><div class="fday-t">12:00</div><h4>遮浪午餐</h4><p>海鲜大排档第一顿；行李上车不搬，入住后置（§11.2）。</p></div>
+      <div class="fday-item"><div class="fday-t">15:30</div><h4>海滩戏水</h4><p>日头偏西再下水；沙滩坡度 2° 以内，哥弟戏水首选。</p></div>
+      <div class="fday-item"><div class="fday-t">17:00</div><h4>海边街·古堡落日</h4><p>12 月日落 17:34，古堡方向正对西沉太阳。</p></div>
+      <div class="fday-item"><div class="fday-t">18:00</div><h4>夜市晚餐</h4><p>通南路夜市约 19:00 后更热闹；两日形态才吃得到。</p></div>
     </div>
-
-    <div class="spots-grid">
-      <div class="spot-card" id="nb-jintingwan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="金町湾/金町湾-沙滩碧海.jpg" alt="官方文章图：金町湾沙滩（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="金町湾/金町湾-沙滩碧海.jpg" alt="官方文章图：金町湾沙滩（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="金町湾/金町湾-滨海白色建筑黄昏.jpg" alt="图库示意：滨海白色层叠建筑黄昏（建筑设计图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="金町湾/汕尾周末海景-官方文章图.jpg" alt="官方文章图：汕尾周末海景（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>金町湾 · 回程顺路第二模块</h4><span class="spot-card-dist">城区马宫街道 · 免费海滩 · 1.5–2 小时</span></div>
-        <div class="spot-card-body"><p>约 7 公里海岸线的公共海滩，免费；帆船体验约 80 元/人（可选）、自带帐篷免费[C·本地宝]。"礼堂日落"是标志性机位[C·攻略]。2026-11 入选省文旅"十五五"规划十大旅游度假目的地，片区"交通接驳、慢行步道、停车配套等基础设施将持续补齐"[A·汕尾日报]。<b>位置在回广州方向</b>——周日退房后顺路加玩再上高速，是两日行程第二模块的最优解。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag recommended">回程顺路</span><span class="spot-tag kid">沙滩收尾</span></div>
-        <div class="spot-hours"><b>提示：</b>冬季版把金町湾压缩到 1 小时、15:00 前离湾，可保天黑前到家（见<a class="in-doc-link" href="#plans">方案 B ↓</a>）。</div>
-      </div>
-
-      <div class="spot-card" id="nb-fengshan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/妈祖石像-广场雕像.jpg" alt="图库示意：妈祖石像与广场（图库用户图，底座题刻"世界和平颂女神"；凤山妈祖像口径待目检确认；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="周边景点/妈祖石像-广场雕像.jpg" alt="图库示意：妈祖石像与广场（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/妈祖巡安-海丰民俗1.jpg" alt="官方文章图：海丰妈祖绕境巡安民俗（海丰县政府网配图；民俗活动示意，非凤山祖庙本体；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/妈祖巡安-海丰民俗2.jpg" alt="官方文章图：妈祖巡安民俗活动（海丰县政府网配图；民俗活动示意；非本站实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>凤山祖庙 ＋ 妈祖文化广场</h4><span class="spot-card-dist">市区品清湖畔 · 妈祖人文 · 1–1.5 小时</span></div>
-        <div class="spot-card-body"><p>凤山祖庙始建于明崇祯九年（1636 年）[C]，山腰妈祖石像高 16.83 米[C]，与品清湖畔的妈祖文化广场一体——是汕尾"妈祖文化"主场（南方日报列红海湾景点亦有"天后宫"[B]）。门票口径并列：10 元（携程摘要，或仅登像收费）vs 15 元（本地宝，本会话复核）；开放 8:00–17:30 与 8:30–18:00 两说并列[C]——以现场为准。4A 评定的官方稿未核到。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">人文</span><span class="spot-tag kid">登像观湖</span><span class="spot-tag warn">票价两说</span></div>
-        <div class="spot-hours"><b>提示：</b>雨天替代模块首选（有殿内内容）；与二马路美食街同在市区，可合并半天（人文＋美食）。</div>
-      </div>
-
-      <div class="spot-card" id="nb-fengchedao">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/风车岛方向-礁石海水风机.jpg" alt="图库示意：礁石海岸与远处风力发电机（图库用户图；风车岛方向示意，非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="周边景点/风车岛方向-礁石海水风机.jpg" alt="图库示意：礁石海岸与远处风力发电机（图库用户图；风车岛方向示意）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>风车岛</h4><span class="spot-card-dist">城区施公寮 · 距遮浪约 10 公里（估算）· 1–1.5 小时</span></div>
-        <div class="spot-card-body"><p>在施公寮与田下山之间[C·百科＋必应 POI]（属遮浪方向的施公寮半岛，不在大湖方向——调研纠偏），免费开放；海上公路限速 30[C]，礁石滩＋风车群是主要看点，<b>退潮时滩涂礁石更出效果</b>[C]。官网把风车岛列入红海湾九个网红打卡点[A]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag recommended">周日上午位</span><span class="spot-tag kid">赶海观景</span></div>
-        <div class="spot-hours"><b>提示：</b>风大时注意保暖；海上公路按限速慢行；潮汐时刻出发前查（退潮更佳）。</div>
-      </div>
-
-      <div class="spot-card" id="nb-dahu">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/大湖-滨海生态湿地.jpg" alt="官方文章图：大湖滨海生态湿地（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="周边景点/大湖-滨海生态湿地.jpg" alt="官方文章图：大湖滨海生态湿地（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/大湖鸟岛-观鸟官方文章图1.jpg" alt="官方文章图：大湖鸟岛观鸟（汕尾市政府网观鸟文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/大湖鸟岛-观鸟官方文章图2.jpg" alt="官方文章图：候鸟与湿地（汕尾市政府网观鸟文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/大湖镇-滨海旅游.jpg" alt="官方文章图：大湖镇滨海旅游（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/大湖-房车露营基地.jpg" alt="官方文章图：大湖房车露营基地（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>大湖滨海生态旅游区 · 需另半天</h4><span class="spot-card-dist">海丰县大湖镇[A] · 约 40 公里（估算）· 半天</span></div>
-        <div class="spot-card-body"><p>大德古渔港、鸟岛（省级鸟类保护区——官方观鸟专题推介地[A·市政府网]）与大湖沙滩；官方口径"25 公里旅游公路串联七个景区"[A·海丰县政府系]。<b>方向在东偏北</b>，与回程不顺路，作两日行程会挤掉返程余量——列入"下次半天"清单。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag kid">观鸟研学</span><span class="spot-tag">方向不顺</span></div>
-        <div class="spot-hours"><b>提示：</b>观鸟季以冬季为佳（候鸟），带望远镜更佳； 与红宫红场可组"海丰一日"另排。</div>
-      </div>
-
-      <div class="spot-card" id="nb-lianhua">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/莲花山-碧水青山.jpg" alt="官方文章图：莲花山碧水青山（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="周边景点/莲花山-碧水青山.jpg" alt="官方文章图：莲花山碧水青山（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/莲花山-茶田花海.jpg" alt="官方文章图：莲花山茶田花海（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/莲花村-生态旅游区.jpg" alt="官方文章图：莲花村生态旅游区（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>莲花山 · 鸡鸣寺 · 另安排一日</h4><span class="spot-card-dist">海丰北部 · 约 60 公里/1.5 小时（估算）· 半天–一天</span></div>
-        <div class="spot-card-body"><p>莲花山主峰海拔 1337.3 米，称"粤东第一峰"[C]；鸡鸣寺 1633 年建、全天开放，莲花大佛高 9.98 米[C·本地宝]；周边有莲花村生态旅游区与茶田花海[A·海丰县政府系]。门票未核到。山海组合的海丰北部线，与海滩行程气质不同——留作另一次的"山日"。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag kid">森林徒步</span><span class="spot-tag">另排一天</span></div>
-        <div class="spot-hours"><b>提示：</b>山路行车留足时间；寺庙饮食以现场为准。</div>
-      </div>
-
-      <div class="spot-card" id="nb-honggong">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/红宫红场-红色线路.jpg" alt="官方文章图：海丰红色旅游线路（红宫红场方向；海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="周边景点/红宫红场-红色线路.jpg" alt="官方文章图：海丰红色旅游线路（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/红宫红场-红色文化.jpg" alt="官方文章图：海丰红色文化场馆（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/田墘红楼.jpg" alt="官网图：田墘红楼（红海湾开发区官网配图；非本站实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>红宫红场 ＋ 彭湃故居 · 红色人文</h4><span class="spot-card-dist">海丰县城 · 免费预约制 · 2–3 小时</span></div>
-        <div class="spot-card-body"><p>红宫红场旧址 1961 年被列为第一批全国重点文物保护单位，<b>免费但需提前预约</b>[C·本地宝，本会话复核]；红宫红场 8:30–17:30（17:00 停止入场），彭湃故居 9:00–17:00（16:30 停入）；咨询电话 0660-6622370[C]；地址海丰县城（"人民南路 13 号"与"红场路 13 号"两说，以现场为准）。红海湾域内的田墘红楼、东尾红色文化旅游区（3A）[A]是同主题的近点补充。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费预约</span><span class="spot-tag recommended">人文研学</span><span class="spot-tag">哥的近代史课</span></div>
-        <div class="spot-hours"><b>提示：</b>附属馆周一闭馆口径[C]出发前查公众号；预约渠道以官方公众号为准。</div>
-      </div>
-
-      <div class="spot-card" id="nb-shiqu">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/品清湖-海滨栈道.jpg" alt="图库示意：品清湖海滨栈道与城市远景（图库用户图；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="周边景点/品清湖-海滨栈道.jpg" alt="图库示意：海滨木栈道与城市远景（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/品清湖-海岸凉亭礁石.jpg" alt="图库示意：海岸凉亭与礁石（百度百科词条图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/品清湖-湖畔音乐会.jpg" alt="官方文章图：品清湖畔音乐会（汕尾市政府网文化艺术栏配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/汕尾秋晚-品清湖官方文章图.jpg" alt="官方文章图：品清湖秋晚（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/汕尾站-站台列车.jpg" alt="媒体图：汕尾站站台（人民网广东频道配图；非本站实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>市区傍晚线：品清湖 · 妈祖广场 · 二马路</h4><span class="spot-card-dist">汕尾市区 · 傍晚闲逛 · 1.5–2 小时</span></div>
-        <div class="spot-card-body"><p>品清湖是城中海湾，环湖栈道与妈祖文化广场适合傍晚散步；湖畔不时有音乐会等文旅活动[A·市政府网]。"住在金町湾，玩在红海湾，吃在二马路"[C]——晚饭接<a class="in-doc-link" href="#dining">二马路 ↓</a>。高铁抵达家庭的汕尾站接驳亦经此方向[A·汕尾日报]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费散步</span><span class="spot-tag kid">环湖骑行</span><span class="spot-tag">雨天替代</span></div>
-        <div class="spot-hours"><b>提示：</b>该线只在两日方案的傍晚/周日有空时加；罗马广场等点位未核到。</div>
-      </div>
-
-      <div class="spot-card" id="nb-houmen">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="周边景点/汕尾渔港-日落渔船.jpg" alt="图库示意：日落渔港与渔船民居（携程图库；鲘门渔港方向示意，非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="周边景点/汕尾渔港-日落渔船.jpg" alt="图库示意：日落渔港与渔船民居（携程图库；方向示意，非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/汕尾渔港-港湾木渔船.jpg" alt="图库示意：港湾木渔船（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/汕尾开渔季-官方文章图1.jpg" alt="官方文章图：开渔季（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="周边景点/汕尾海上游-官方文章图1.jpg" alt="官方文章图：汕尾海上游（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>鲘门 · 百安半岛（深汕）· 需另半天</h4><span class="spot-card-dist">深汕特别合作区鲘门镇 · 约 40–50 公里（估算）· 半天</span></div>
-        <div class="spot-card-body"><p>百安村三面环海，"沙质细白，海水清澈"[C·百科]；鲘门誉"广东第一鲜"，海鲜综合市场距沙滩约 4 公里[C]；有高铁鲘门站与温泉度假配套[C]。开渔季（2025-08-16 官方文旅活动[A]）与渔港题材是摄影好时机。深圳方向的深汕站点位（如具体沙滩名目）未逐点核实，属盲区。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag kid">赶海买鲜</span><span class="spot-tag">需另半天</span></div>
-        <div class="spot-hours"><b>提示：</b>买海鲜注意公平秤与"虾姑膏"低价香精坑（见<a class="in-doc-link" href="#dining">吃什么 ↓</a>避坑）。</div>
-      </div>
+    <div class="day-label">DAY 2 · 周日 · 风车岛 → 返穗</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">09:00</div><h4>风车岛</h4><p>礁石滩＋风车群，退潮更佳；备选南海观世音。</p></div>
+      <div class="fday-item"><div class="fday-t">13:00</div><h4>准时返程</h4><p>止损线——天黑前到家余量约 40–70 分钟。</p></div>
+      <div class="fday-item"><div class="fday-t">16:30</div><h4>到家</h4><p>畅顺档 16:30 前后、一般路况 17:00 前，全程无夜路。</p></div>
     </div>
-
-    <div class="tips-box">
-      <div class="tips-box-title">🧭 取舍结论</div>
-      <ul>
-        <li><b>两日行程（方案 A）</b>：红海湾本域（海滩＋古堡＋海边街＋炮台＋南海观世音＋风车岛）已满；周日第二模块选风车岛（顺路）。</li>
-        <li><b>回程顺路（方案 B）</b>：金町湾在回广州方向，退房后顺路加玩再上高速——是第二模块的最优解；凤山祖庙＋二马路作雨天替代。</li>
-        <li><b>另安排</b>：莲花山＋鸡鸣寺（山日）；红宫红场＋彭湃故居＋大湖（海丰一日·免费人文）；鲘门百安（深汕鲜味半天）。广州⇄汕尾沿线（如惠州双月湾）快览也要 2 小时级，不建议本次顺路加。</li>
-      </ul>
-    </div>
+    <p class="fday-note">⏱ 为什么守 13:00？12 月日落 17:34、单程车程约 3.5 小时——算式与止损线见<a class="in-doc-link" href="#route">「怎么去」折叠块 ↓</a>；方案 B 与方案 C 见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 5. 住宿候选 ===== -->
+  <!-- ===== 吃什么（实物图墙；候选与一览表在攻略层折叠） ===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      吃什么与手信
+    </h2>
+    <p class="section-desc">汕尾是"中国海鲜美食之都"[C·市旅游协会口径]：海鲜大排档是正餐主场，粿品小吃是下午茶与夜市主角，遮浪本地还有自己的四样特色（政府源）。这一节先给实物图墙，再给餐饮候选。名称、地址与价位取自政府页面、媒体报道与攻略公开信息（2026-12-11 访问）；<b>评分数据因平台登录墙未能取得——全节不作"口碑/好评"表述，只列"候选"</b>，出发前以地图 App 现查为准。</p>
+    <div class="day-label">汕尾味道 · 实物图对照（点图放大）</div>
+    <div class="media-block dish-wall">
+      <div class="media-cover"><img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝鲜蚝（搜狐美食报道配图；非本站实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery dish-grid">
+        <figure><img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝（搜狐《又肥又嫩又鲜，广东最蚝的地方》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>晨洲蚝</b>红草镇晨洲村 · 地理标志鲜蚝</figcaption></figure>
+        <figure><img src="吃什么与手信/晨洲蚝美食文化节-新浪报道.jpg" alt="媒体图：晨洲蚝美食文化节现场（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>晨洲蚝文化节</b>开蚝节庆场景</figcaption></figure>
+        <figure><img src="吃什么与手信/煎蚝烙-搜狐潮汕美食文.jpg" alt="媒体图：煎蚝烙（搜狐潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>蚝仔烙</b>大排档必点 · 蘸鱼露</figcaption></figure>
+        <figure><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文1.jpg" alt="媒体图：生腌海鲜（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>生腌海鲜</b>"毒药"级鲜 · 配白粥 · 孩子浅尝</figcaption></figure>
+        <figure><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文2.jpg" alt="媒体图：生腌海鲜拼盘（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>生腌拼盘</b>肠胃弱慎点</figcaption></figure>
+        <figure><img src="吃什么与手信/大排档海鲜菜-新浪报道配图.jpg" alt="媒体图：大排档生腌蟹与煎蟹拼桌（新浪潮汕大排档报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>大排档海鲜菜</b>生腌蟹/煎蟹 · 时价先问</figcaption></figure>
+        <figure><img src="吃什么与手信/汕尾海鲜-海鲜之都报道.jpg" alt="媒体图：汕尾海鲜（"海鲜之都"报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>汕尾海鲜</b>当日渔获 · 白灼最稳</figcaption></figure>
+        <figure><img src="吃什么与手信/海鲜砂锅粥-新浪配图.jpg" alt="媒体图：海鲜砂锅粥（新浪配图；潮汕通类示意，非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海鲜砂锅粥</b>夜宵/晚餐主食位</figcaption></figure>
+        <figure><img src="吃什么与手信/汕尾薄饼-新浪美食文配图.jpg" alt="媒体图：汕尾薄饼（新浪《这六种汕尾特色美食》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>薄饼</b>现烙包卷 · 咸甜两吃</figcaption></figure>
+        <figure><img src="吃什么与手信/鲘门薄饼-深汕政府专题.jpg" alt="官方专题图：鲘门薄饼（深汕网《寻味深汕·可甜可盐的鲘门薄饼》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>鲘门薄饼</b>深汕方向 · 甜口特色</figcaption></figure>
+        <figure><img src="吃什么与手信/一佳菜粿-二马路店铺图.jpg" alt="店铺图示意：二马路菜粿店铺图（去哪儿店铺页公开图，主题据店铺名；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>菜粿</b>二马路 · 蒸煎皆可</figcaption></figure>
+        <figure><img src="吃什么与手信/汕尾咸茶-市地方文献库.jpg" alt="文献库图：汕尾咸茶（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>咸茶/菜茶</b>海陆丰待客茶俗</figcaption></figure>
+        <figure><img src="吃什么与手信/海丰小米-新浪美食文配图.jpg" alt="媒体图：海丰小米（薯粉饺）（新浪海丰美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海丰小米</b>薯粉饺 · 蘸辣酱油</figcaption></figure>
+        <figure><img src="吃什么与手信/鼠曲粿-新浪新闻大图.jpg" alt="媒体图：鼠曲粿（新浪新闻大图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>鼠壳粿</b>粿类 · 草本香气</figcaption></figure>
+        <figure><img src="吃什么与手信/层糕粿-新浪特色美食文.jpg" alt="媒体图：层糕粿（新浪特色美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>层糕粿</b>层层米糕 · 淋酱油</figcaption></figure>
+        <figure><img src="吃什么与手信/虎噉金针菜-市地方文献库.jpg" alt="文献库图：虎噉金针菜（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>虎噉金针菜</b>地理标志 · 约 25 元/包</figcaption></figure>
+        <figure><img src="吃什么与手信/海味干虾-图库示意.jpg" alt="图库示意：海味干虾（Pixabay 免费图库；通类示意，非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海味干货</b>手信主打 · 虾干鱿鱼干</figcaption></figure>
+        <figure><img src="吃什么与手信/二马路美食街-新浪报道图1.jpg" alt="媒体图：二马路美食街街景（新浪美食街报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>二马路</b>骑楼老街美食街</figcaption></figure>
+        <figure><img src="吃什么与手信/二马路美食街-新浪报道图2.jpg" alt="媒体图：二马路街景（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>夜市出摊</b>约 19:00 后[C]</figcaption></figure>
+      </div>
+    </div>
+    <p class="rest-note">图注口径：晨洲蚝/薄饼/咸茶/小米/粿类为汕尾本地特色（市旅游协会口径与政府文献库）；砂锅粥、蚝烙、生腌为潮汕通类图（页面如实标注"通类示意"）；遮浪本地四样特色为政府源——<b>遮浪玛仔、遮浪排骨饺、田墘卷粿、田墘甜薄饼</b>[A·汕尾市政府视频栏目]，到遮浪找小馆时点名字。</p>
+    <p class="rest-note">餐饮候选卡与一览表（含避坑注记）在<a class="in-doc-link" href="#dining">下方攻略区折叠块 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 住哪里（住宿候选逐字平移；锚名沿用旧站 #hotels——旧深链兼容） ===== -->
   <section class="section" id="hotels">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
       住宿候选（两日一夜 · 家庭 2 大 2 小）
     </h2>
     <p class="section-desc">选店口径（§11.2）：<b>近海滩 · 方便活动 · 有泳池/亲子配套优先，档次不刻意追求</b>。以下为 2026-12-11 联网核实（Trip.com 酒店列表与官网渠道），价位为公开挂牌参照、周六普遍上浮，<b>以出行当日为准</b>；不代订。<b>配图说明：仅保利希尔顿逸林取得官网图（6 张）；其余 4 家的可用实景图未核到（OTA 图均低于入库门槛）——照"无可靠实景图不配图"先例不配图</b>，字段如实列。</p>
@@ -963,7 +869,98 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 6. 行程方案 ===== -->
+  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+      讲给孩子听（出发前 4 个小故事）
+    </h2>
+    <p class="section-desc">出发前，把这四个故事讲给哥和弟——到了红海湾，大海就不只是大海。每个故事都有现场小任务。</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">🌊</div><h4>一道半岛，隔开两片海</h4><p>"常年一边波涛汹涌，一边风平浪静"。<br>现场任务：做"两面派"实验——浪大的一边数十秒浪头，风平的一边看倒影。</p><a href="#culture-zhelang">完整故事与实验 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🌅</div><h4>红海湾为什么是"红"的？</h4><p>落日把海湾染红，是写在夕阳里的"瑞利散射"。<br>现场任务：拍一张最"红"的海湾照片，回家投屏评选。</p><a href="#culture-name">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">⛵</div><h4>帆板没有发动机</h4><p>帆像竖起来的飞机机翼，风绕过帆面把板往前"推"。<br>现场任务：数一数帆板和帆船谁多、运动员为什么后仰。</p><a href="#culture-sail">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏯</div><h4>康熙年间的"海防哨兵"</h4><p>1671 年建的炮台，350 年前的"雷达站"。<br>现场任务：登顶数十级石阶，找炮位开口为什么朝海。</p><a href="#culture-paotai">完整故事 ↓</a></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 带什么（轻量条） ===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      出发带什么（一分钟点完）
+    </h2>
+    <div class="fbring">
+      <span>🧥 <b>薄外套</b>——早晚海边偏凉</span>
+      <span>🩱 <b>泳衣泳镜·浴巾</b>——浴场戏水标配，孩子多带一套干衣</span>
+      <span>👟 <b>涉水鞋</b>——礁石区防滑</span>
+      <span>🧴 <b>防晒</b>——冬季海边也要</span>
+      <span>💊 <b>创可贴·晕车药·肠胃药</b>——礁石刮伤与生腌风险</span>
+      <span>🔋 <b>充电宝·少量现金·望远镜</b>——小摊停车与观鸟看帆板</span>
+    </div>
+    <p class="fday-note">完整的装备清单与 8 条风险提示在<a class="in-doc-link" href="#tips">「贴士与风险」折叠块 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——方案对比、时间闭合、费用、止损线、住宿选型、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（旧「行程速览」8 卡逐字平移） ===== -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc">这页回答一个问题：<b>从广州荔湾西村去汕尾红海湾，值不值得去、什么时候去、怎么走、周边还能顺什么。</b>同行口径 4 口（2 夫妇＋哥·中学生、弟·小学生），全家首次到访；核实日期 <b>2026-12-11</b>。票价、班次、开放时间都是动态信息，一律以出行当日官方公告与导航为准。文中来源分级：<b>[A]</b> 官方／政府／景区官网　<b>[B]</b> 主流媒体　<b>[C]</b> OTA·攻略·聚合站。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🧭 一句话结论：推荐两天一夜</h4><p>单程 292 公里、畅顺约 3 小时 24 分（路线规划估算，不含实时路况）。一日往返车上近 7 小时、12 月到家在天黑后（日落 17:34）——<b>自驾两日一夜是唯一同时满足"玩得从容＋不赶夜路"的形态</b>；一日对照版如实保留见<a class="in-doc-link" href="#plans">方案 C ↓</a>。</p></div>
+      <div class="info-card"><h4>🏖 红海湾是什么</h4><p>遮浪奇观景区为国家 4A 级旅游景区（2016 年 8 月评定）[A]，半岛如屏障隔开东西风浪——东沙滩约 1.39 公里、西沙滩约 0.95 公里，"常年一边波涛汹涌，一边风平浪静"[A]；素称"粤东麒麟角"。详见<a class="in-doc-link" href="#spots">红海湾总览 ↓</a>。</p></div>
+      <div class="info-card"><h4>🎫 门票与时间</h4><p>浴场/景区口径并列：10 元（去哪儿在售）/16 元（2025-05 攻略）/20 元最高限价批复（2023-12，原件未核到）；南海观世音 36 元（在售）与"一票制 20 元"表述相斥[C]；炮台未见票价公示。开放时间官方未载、途牛标"全天开放"[C]。出发前核对清单见<a class="in-doc-link" href="#hours">票务时间 ↓</a>。</p></div>
+      <div class="info-card"><h4>🚗 vs 🚄 走廊怎么选</h4><p>自驾往返油费＋过路费约 <b>¥580–650</b>（推算）；高铁 4 口约 ¥1270–1460（含接驳）——<b>4 口家庭自驾成本约一半、总耗时相近</b>[C·路线规划与 12306 参照]。双走廊并列研判见<a class="in-doc-link" href="#route">交通 ↓</a>。</p></div>
+      <div class="info-card"><h4>💰 费用量级（4 口，估算）</h4><p>A 两日一夜经典约 <b>¥1,200–2,000</b>（含住宿一晚）｜B 两日加金町湾约 ¥1,200–2,100｜C 一日对照约 ¥700–1,100。明细见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p></div>
+      <div class="info-card"><h4>🗺 周边怎么取舍</h4><p>风车岛、后澳玻璃海、炮台都在遮浪域内顺路；<b>金町湾在回程方向，是周日第二模块的最优解</b>；凤山祖庙＋二马路（市区人文美食线）次之；莲花山、大湖、鲘门各需另半天以上。逐点档案见<a class="in-doc-link" href="#nearby">周边景点 ↓</a>。</p></div>
+      <div class="info-card"><h4>📅 什么时间去</h4><p>下海黄金窗 5–10 月（海温 26–29℃[C]）；3–4 月回暖人少；11–12 月白天温和、能下水但凉，且日落早（17:34）必须控返程；1–2 月最凉、人最少。分季建议见<a class="in-doc-link" href="#weather">天气窗口 ↓</a>。</p></div>
+      <div class="info-card"><h4>🚫 否决条件</h4><p>①台风预警日（7–9 月台风季，常年约 5 个[A]）；②大雨、寒潮预警日；③单驾驶员家庭选择一日往返版（疲劳＋夜路双重风险）。满足任一条改期或改形态。</p></div>
+    </div>
+    <div class="day-label">三个方案怎么选（点开看完整行程表与时间线 ↓）</div>
+    <div class="cmp-grid">
+      <div class="cmp-card recommended">
+        <span class="cmp-flag">推荐</span>
+        <h4>方案 A · 两日一夜经典</h4>
+        <div class="cmp-line">出发／返程：周六 <b>07:30</b> → 周日 <b>13:00</b> 返程</div>
+        <div class="cmp-line">到家：约 <b>16:30–17:00</b>（天黑前，全程无夜路）</div>
+        <div class="cmp-line">费用：约 <b>¥1,200–2,000</b>（含住一晚）</div>
+        <div class="cmp-line">一句话：唯一同时满足"玩得从容＋不赶夜路＋吃得到夜市"的形态</div>
+        <a href="#plans">看完整行程表与时间线 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 B · 两日加金町湾（回程顺路）</h4>
+        <div class="cmp-line">周日 <b>16:15</b> 上高速 → <b>19:00–19:20</b> 到家</div>
+        <div class="cmp-line">费用：约 <b>¥1,200–2,100</b></div>
+        <div class="cmp-line">一句话：多收一个滨海片区·回程顺路；冬季有一段夜路（明牌偏差）</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 C · 一日往返（对照版）</h4>
+        <div class="cmp-line">出发／返程：<b>07:00</b> → <b>14:30</b> 准时返程</div>
+        <div class="cmp-line">到家：18:10–18:40（<b>天黑后 40–70 分钟</b>）</div>
+        <div class="cmp-line">费用：约 <b>¥700–1,100</b></div>
+        <div class="cmp-line">一句话：车比玩多一倍以上·硬伤如实呈现的对照锚点</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 行程方案（逐字平移） ===== -->
   <section class="section" id="plans">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1282,40 +1279,242 @@
     </div>
   </section>
 
-  <!-- ===== 7. 吃什么与手信 ===== -->
-  <section class="section" id="dining">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      吃什么与手信
-    </h2>
-    <p class="section-desc">汕尾是"中国海鲜美食之都"[C·市旅游协会口径]：海鲜大排档是正餐主场，粿品小吃是下午茶与夜市主角，遮浪本地还有自己的四样特色（政府源）。这一节先给实物图墙，再给餐饮候选。名称、地址与价位取自政府页面、媒体报道与攻略公开信息（2026-12-11 访问）；<b>评分数据因平台登录墙未能取得——全节不作"口碑/好评"表述，只列"候选"</b>，出发前以地图 App 现查为准。</p>
-    <div class="day-label">汕尾味道 · 实物图对照（点图放大）</div>
-    <div class="media-block dish-wall">
-      <div class="media-cover"><img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝鲜蚝（搜狐美食报道配图；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery dish-grid">
-        <figure><img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝（搜狐《又肥又嫩又鲜，广东最蚝的地方》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>晨洲蚝</b>红草镇晨洲村 · 地理标志鲜蚝</figcaption></figure>
-        <figure><img src="吃什么与手信/晨洲蚝美食文化节-新浪报道.jpg" alt="媒体图：晨洲蚝美食文化节现场（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>晨洲蚝文化节</b>开蚝节庆场景</figcaption></figure>
-        <figure><img src="吃什么与手信/煎蚝烙-搜狐潮汕美食文.jpg" alt="媒体图：煎蚝烙（搜狐潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>蚝仔烙</b>大排档必点 · 蘸鱼露</figcaption></figure>
-        <figure><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文1.jpg" alt="媒体图：生腌海鲜（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>生腌海鲜</b>"毒药"级鲜 · 配白粥 · 孩子浅尝</figcaption></figure>
-        <figure><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文2.jpg" alt="媒体图：生腌海鲜拼盘（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>生腌拼盘</b>肠胃弱慎点</figcaption></figure>
-        <figure><img src="吃什么与手信/大排档海鲜菜-新浪报道配图.jpg" alt="媒体图：大排档生腌蟹与煎蟹拼桌（新浪潮汕大排档报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>大排档海鲜菜</b>生腌蟹/煎蟹 · 时价先问</figcaption></figure>
-        <figure><img src="吃什么与手信/汕尾海鲜-海鲜之都报道.jpg" alt="媒体图：汕尾海鲜（"海鲜之都"报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>汕尾海鲜</b>当日渔获 · 白灼最稳</figcaption></figure>
-        <figure><img src="吃什么与手信/海鲜砂锅粥-新浪配图.jpg" alt="媒体图：海鲜砂锅粥（新浪配图；潮汕通类示意，非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海鲜砂锅粥</b>夜宵/晚餐主食位</figcaption></figure>
-        <figure><img src="吃什么与手信/汕尾薄饼-新浪美食文配图.jpg" alt="媒体图：汕尾薄饼（新浪《这六种汕尾特色美食》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>薄饼</b>现烙包卷 · 咸甜两吃</figcaption></figure>
-        <figure><img src="吃什么与手信/鲘门薄饼-深汕政府专题.jpg" alt="官方专题图：鲘门薄饼（深汕网《寻味深汕·可甜可盐的鲘门薄饼》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>鲘门薄饼</b>深汕方向 · 甜口特色</figcaption></figure>
-        <figure><img src="吃什么与手信/一佳菜粿-二马路店铺图.jpg" alt="店铺图示意：二马路菜粿店铺图（去哪儿店铺页公开图，主题据店铺名；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>菜粿</b>二马路 · 蒸煎皆可</figcaption></figure>
-        <figure><img src="吃什么与手信/汕尾咸茶-市地方文献库.jpg" alt="文献库图：汕尾咸茶（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>咸茶/菜茶</b>海陆丰待客茶俗</figcaption></figure>
-        <figure><img src="吃什么与手信/海丰小米-新浪美食文配图.jpg" alt="媒体图：海丰小米（薯粉饺）（新浪海丰美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海丰小米</b>薯粉饺 · 蘸辣酱油</figcaption></figure>
-        <figure><img src="吃什么与手信/鼠曲粿-新浪新闻大图.jpg" alt="媒体图：鼠曲粿（新浪新闻大图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>鼠壳粿</b>粿类 · 草本香气</figcaption></figure>
-        <figure><img src="吃什么与手信/层糕粿-新浪特色美食文.jpg" alt="媒体图：层糕粿（新浪特色美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>层糕粿</b>层层米糕 · 淋酱油</figcaption></figure>
-        <figure><img src="吃什么与手信/虎噉金针菜-市地方文献库.jpg" alt="文献库图：虎噉金针菜（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>虎噉金针菜</b>地理标志 · 约 25 元/包</figcaption></figure>
-        <figure><img src="吃什么与手信/海味干虾-图库示意.jpg" alt="图库示意：海味干虾（Pixabay 免费图库；通类示意，非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海味干货</b>手信主打 · 虾干鱿鱼干</figcaption></figure>
-        <figure><img src="吃什么与手信/二马路美食街-新浪报道图1.jpg" alt="媒体图：二马路美食街街景（新浪美食街报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>二马路</b>骑楼老街美食街</figcaption></figure>
-        <figure><img src="吃什么与手信/二马路美食街-新浪报道图2.jpg" alt="媒体图：二马路街景（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>夜市出摊</b>约 19:00 后[C]</figcaption></figure>
+  <!-- ===== 攻略层折叠块 ===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下八块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+    <details class="fold" id="route">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="fd-t">怎么去（自驾与高铁双走廊研判）</span>
+      <span class="fd-hint">自驾 · 高铁 · 费用对比 · 止损线</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">本目的地同时具备自驾与高铁两条走廊（汕尾站为广汕/汕汕高铁交汇站）——这与阳春一线"只能自驾"不同。<b>里程与时长取自路线规划（2026-12-11，不含实时路况）；班次与票价为 12306 官方接口参照值（2026-12-12 周六实查），以出行当日为准</b>；起点取西村片区代表点，不代表具体住址。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🛣 自驾主推（4 口口径）</h4><p>荔湾西村 → 济广高速 G35（约 95 公里）→ 广惠高速（约 57 公里）→ 沈海高速 G15 深汕段 → <b>红海湾大道</b> → 遮浪。路线规划约 <b>292 公里、畅顺约 3 小时 24 分</b>[C·OSRM]；备选经深圳外环接 G15 约 298 公里、约 3 小时 30 分。含服务区休整 15 分钟按 3 小时 40 分排表。深汕西高速改扩建 2023-08 大桥合龙[B]，全线通车情况未核到，以导航为准。</p></div>
+      <div class="info-card"><h4>🚄 高铁备选</h4><p>广汕高铁 2023-09-26 开通[A·央视]。参照班次（二等座）：G3042 广州东 07:17→汕尾 08:40（147 元）、G8426 08:15→09:45（147 元）、G6600 08:25→10:12（162 元）、D7148 06:33→08:09（136 元）[A·12306 参照]。汕尾站→遮浪约 25.4 公里、畅顺约 21 分钟[C·OSRM]；<b>高铁站直达红海湾旅客中心的接驳公交约 70 分钟（试运营）</b>[A·汕尾日报]；打车约 45–70 元/程（推算）。</p></div>
+      <div class="info-card"><h4>📏 费用对比（4 口，推算）</h4><p>自驾：油费往返约 ¥350（292×2 公里×8L/100km×约 7.5 元/L）＋过路费约 ¥225–300（高速段按 0.45–0.6 元/公里推算，费率官方原文未核到）＝<b>约 ¥580–650</b>。高铁：8 票×147≈¥1176＋接驳 4 程≈¥180–280＝<b>约 ¥1270–1460</b>。历时相近——<b>自驾全面占优</b>；高铁只在"仅一人可驾驶/避开长途疲劳"时考虑。</p></div>
+      <div class="info-card"><h4>🅿 停车与接驳</h4><p>官方口径"停车配套持续补齐"[A]，收费未核到（攻略称约 10 元/车[C]待核）；节假日景区内有接驳车串联各点[A·汕尾日报]。旺季自驾建议早到，停不满时用接驳。</p></div>
+    </div>
+
+    <div class="day-label">与家庭出游习惯逐条对照（两日形态，偏差如实列）</div>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>家庭习惯</th><th>两日方案（A/B）</th><th>对照结论</th></tr></thead>
+        <tbody>
+          <tr><td>接受 07:00–07:30 出发，避开周六出城高峰</td><td>周六 07:30 出发</td><td><b>一致</b></td></tr>
+          <tr><td>希望 14:00–15:00 返程</td><td>周日 13:00–14:00 出发返穗</td><td><b>基本一致</b>（比一日版余量大）</td></tr>
+          <tr><td>不赶夜路</td><td>周日 13:30 前出发 → 天黑前到家（日落 17:34）</td><td><b>一致</b>；方案 B 冬季版有一段夜路——偏差如实声明</td></tr>
+          <tr><td>核心时段 09:30–12:30 放主景点</td><td>周六下午首玩＋周日 09:00–12:00 主景点</td><td>一致（两日形态核心时段翻倍）</td></tr>
+          <tr><td>午餐 12:30 左右；13:00–15:00 低电量期</td><td>到达日 12:00 午餐 → 13:30–15:00 入住休整</td><td>一致（§11.2 入住后置＋休整）</td></tr>
+          <tr><td>一天一个模块优先</td><td>周六红海湾一个模块、周日第二模块</td><td>一致（§11.10）</td></tr>
+          <tr><td>酒店是目的地本身</td><td>遮浪住景区门口，用泳池/海滩配套</td><td>一致（§11.2）</td></tr>
+          <tr><td>热门景点开园即入</td><td>周日 09:00 到风车岛/南海观世音</td><td><b>一致</b>（两日形态做得到）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="day-label">最晚返程时刻算式（周日·自驾）</div>
+    <div class="tips-box">
+      <div class="tips-box-title">⏱ 最晚从遮浪发车时刻 ＝ 日落时刻 − 车程 3 小时 24 分 − 到家缓冲</div>
+      <ul>
+        <li>2026-12-13：日落 17:34 → 天黑前到家须 <b>14:10 前</b>出发；含暮光约 30 分钟，14:40 前出发天全黑前到家</li>
+        <li>2026-12-20：日落 17:36 → 最晚 14:12（暮光档 14:42）</li>
+        <li>2027-03-14：日落 18:26 → 最晚 15:02（暮光档 15:32）</li>
+        <li>2027-06-13：日落 19:14 → 最晚 15:50（余量充足，方案 B 冬季夜路偏差在夏季消失）</li>
+        <li>日落数据取 sunrise-sunset.org 天文算法[C]（遮浪约 22.66°N／115.56°E，2026-12-11 实算 17:34:05）。方案 A 周日 13:00 出发，对 12 月提前约 70 分钟。</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🛑 止损线与降级预案</div>
+      <ul>
+        <li><b>前一晚</b>：台风、大雨、寒潮预警，或导航预估单程超 4 小时 15 分 → 改期。</li>
+        <li><b>周六 10:30</b> 仍未过深汕段 → 午餐改快餐、压缩海滩时长，入住照旧。</li>
+        <li><b>周日 12:30</b> 仍未上车 → 削掉第二模块直接返穗。</li>
+        <li><b>风浪大</b>（台风余波/冬季季风）→ 海滩戏水改炮台＋海边街＋人文线，不下水。</li>
+        <li><b>返程拥堵</b> → 按导航改走备选线（深圳外环接 G15），服务区休整 15 分钟，不抢时间。</li>
+        <li><b>停车满</b> → 用景区接驳车[A]，或改停旅客中心乘公交接驳。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="nearby">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span class="fd-t">周边关联景点（同行程可行性分级）</span>
+      <span class="fd-hint">分级总表 11 点 · 金町湾 / 凤山祖庙 / 风车岛 / 海丰线</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">"周边能不能串进行程"按车程与返程时刻分三级：<b>顺路可加</b>（遮浪域内或回程方向）／<b>需另半天</b>（市区方向与更远）／<b>另安排一日</b>（海丰方向）。距离与车程凡无来源数字的均为估算，排程以导航实测为准。</p>
+    <div class="day-label">同行程可行性分级总表</div>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>可行性</th><th>景点</th><th>位置</th><th>距遮浪</th><th>一句话</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>风车岛</td><td>城区施公寮与田下山之间[C]</td><td>约 10 公里（估算）</td><td>免费；海上公路限速 30；礁石滩＋风车群，宜退潮</td></tr>
+          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>后澳玻璃海</td><td>遮浪田寮村</td><td>遮浪域内</td><td>免费[A]；礁石俯拍、沙滩秋千、赶海</td></tr>
+          <tr><td style="white-space:nowrap"><b>顺路可加</b></td><td>古堡咖啡＋海边街</td><td>遮浪半岛东端</td><td>遮浪域内</td><td>波浪能站旧址改造[A]；落日位</td></tr>
+          <tr><td style="white-space:nowrap"><b>顺路可加（回程方向）</b></td><td>金町湾</td><td>城区马宫街道[C]</td><td>约 35 公里（估算）</td><td>免费 7 公里海岸[C]；省"十五五"十大度假目的地[A]；回广州顺路</td></tr>
+          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>凤山祖庙＋妈祖文化广场</td><td>市区品清湖畔</td><td>约 25–30 公里/40 分钟（估算）</td><td>明崇祯九年（1636）建[C]；妈祖石像 16.83 米[C]；门票 10/15 元两说并列</td></tr>
+          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>二马路美食街</td><td>市区骑楼老街</td><td>约 25 公里（估算）</td><td>"吃在二马路"[C]；见<a class="in-doc-link" href="#dining">吃什么 ↓</a></td></tr>
+          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>大湖滨海生态旅游区</td><td>海丰县大湖镇[A]</td><td>约 40 公里（估算）</td><td>大德古渔港、鸟岛（省级鸟类保护区）、大湖沙滩</td></tr>
+          <tr><td style="white-space:nowrap"><b>需另半天</b></td><td>鲘门·百安半岛（深汕）</td><td>深汕鲘门镇东端[C]</td><td>约 40–50 公里（估算）</td><td>"沙质细白，海水清澈"[C]；"广东第一鲜"；高铁鲘门站</td></tr>
+          <tr><td style="white-space:nowrap"><b>另安排一日</b></td><td>莲花山·鸡鸣寺</td><td>海丰北部</td><td>约 60 公里/1.5 小时（估算）</td><td>主峰 1337.3 米"粤东第一峰"[C]；寺 1633 年建；门票未核到</td></tr>
+          <tr><td style="white-space:nowrap"><b>另安排一日（红色人文）</b></td><td>红宫红场＋彭湃故居</td><td>海丰县城</td><td>约 45 公里（估算）</td><td>1961 年首批全国文保；免费预约制[C]；电话 0660-6622370[C]</td></tr>
+          <tr><td style="white-space:nowrap"><b>可选项</b></td><td>铜鼎山旅游区</td><td>城区红草镇[C]</td><td>约 30 公里（估算）</td><td>成人 20/儿童 13 元[C]；卡丁车、玻璃桥</td></tr>
+          <tr><td style="white-space:nowrap"><b>跨市对照（不纳入）</b></td><td>盐洲岛</td><td>惠州惠东</td><td>约 100 公里/1.5 小时[C]</td><td>跨市，与"一天一个模块"冲突——只作对照</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="spots-grid">
+      <div class="spot-card" id="nb-jintingwan">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="金町湾/金町湾-沙滩碧海.jpg" alt="官方文章图：金町湾沙滩（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="金町湾/金町湾-沙滩碧海.jpg" alt="官方文章图：金町湾沙滩（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="金町湾/金町湾-滨海白色建筑黄昏.jpg" alt="图库示意：滨海白色层叠建筑黄昏（建筑设计图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="金町湾/汕尾周末海景-官方文章图.jpg" alt="官方文章图：汕尾周末海景（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>金町湾 · 回程顺路第二模块</h4><span class="spot-card-dist">城区马宫街道 · 免费海滩 · 1.5–2 小时</span></div>
+        <div class="spot-card-body"><p>约 7 公里海岸线的公共海滩，免费；帆船体验约 80 元/人（可选）、自带帐篷免费[C·本地宝]。"礼堂日落"是标志性机位[C·攻略]。2026-11 入选省文旅"十五五"规划十大旅游度假目的地，片区"交通接驳、慢行步道、停车配套等基础设施将持续补齐"[A·汕尾日报]。<b>位置在回广州方向</b>——周日退房后顺路加玩再上高速，是两日行程第二模块的最优解。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag recommended">回程顺路</span><span class="spot-tag kid">沙滩收尾</span></div>
+        <div class="spot-hours"><b>提示：</b>冬季版把金町湾压缩到 1 小时、15:00 前离湾，可保天黑前到家（见<a class="in-doc-link" href="#plans">方案 B ↓</a>）。</div>
+      </div>
+
+      <div class="spot-card" id="nb-fengshan">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/妈祖石像-广场雕像.jpg" alt="图库示意：妈祖石像与广场（图库用户图，底座题刻"世界和平颂女神"；凤山妈祖像口径待目检确认；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/妈祖石像-广场雕像.jpg" alt="图库示意：妈祖石像与广场（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/妈祖巡安-海丰民俗1.jpg" alt="官方文章图：海丰妈祖绕境巡安民俗（海丰县政府网配图；民俗活动示意，非凤山祖庙本体；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/妈祖巡安-海丰民俗2.jpg" alt="官方文章图：妈祖巡安民俗活动（海丰县政府网配图；民俗活动示意；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>凤山祖庙 ＋ 妈祖文化广场</h4><span class="spot-card-dist">市区品清湖畔 · 妈祖人文 · 1–1.5 小时</span></div>
+        <div class="spot-card-body"><p>凤山祖庙始建于明崇祯九年（1636 年）[C]，山腰妈祖石像高 16.83 米[C]，与品清湖畔的妈祖文化广场一体——是汕尾"妈祖文化"主场（南方日报列红海湾景点亦有"天后宫"[B]）。门票口径并列：10 元（携程摘要，或仅登像收费）vs 15 元（本地宝，本会话复核）；开放 8:00–17:30 与 8:30–18:00 两说并列[C]——以现场为准。4A 评定的官方稿未核到。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">人文</span><span class="spot-tag kid">登像观湖</span><span class="spot-tag warn">票价两说</span></div>
+        <div class="spot-hours"><b>提示：</b>雨天替代模块首选（有殿内内容）；与二马路美食街同在市区，可合并半天（人文＋美食）。</div>
+      </div>
+
+      <div class="spot-card" id="nb-fengchedao">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/风车岛方向-礁石海水风机.jpg" alt="图库示意：礁石海岸与远处风力发电机（图库用户图；风车岛方向示意，非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/风车岛方向-礁石海水风机.jpg" alt="图库示意：礁石海岸与远处风力发电机（图库用户图；风车岛方向示意）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>风车岛</h4><span class="spot-card-dist">城区施公寮 · 距遮浪约 10 公里（估算）· 1–1.5 小时</span></div>
+        <div class="spot-card-body"><p>在施公寮与田下山之间[C·百科＋必应 POI]（属遮浪方向的施公寮半岛，不在大湖方向——调研纠偏），免费开放；海上公路限速 30[C]，礁石滩＋风车群是主要看点，<b>退潮时滩涂礁石更出效果</b>[C]。官网把风车岛列入红海湾九个网红打卡点[A]。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag recommended">周日上午位</span><span class="spot-tag kid">赶海观景</span></div>
+        <div class="spot-hours"><b>提示：</b>风大时注意保暖；海上公路按限速慢行；潮汐时刻出发前查（退潮更佳）。</div>
+      </div>
+
+      <div class="spot-card" id="nb-dahu">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/大湖-滨海生态湿地.jpg" alt="官方文章图：大湖滨海生态湿地（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/大湖-滨海生态湿地.jpg" alt="官方文章图：大湖滨海生态湿地（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/大湖鸟岛-观鸟官方文章图1.jpg" alt="官方文章图：大湖鸟岛观鸟（汕尾市政府网观鸟文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/大湖鸟岛-观鸟官方文章图2.jpg" alt="官方文章图：候鸟与湿地（汕尾市政府网观鸟文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/大湖镇-滨海旅游.jpg" alt="官方文章图：大湖镇滨海旅游（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/大湖-房车露营基地.jpg" alt="官方文章图：大湖房车露营基地（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>大湖滨海生态旅游区 · 需另半天</h4><span class="spot-card-dist">海丰县大湖镇[A] · 约 40 公里（估算）· 半天</span></div>
+        <div class="spot-card-body"><p>大德古渔港、鸟岛（省级鸟类保护区——官方观鸟专题推介地[A·市政府网]）与大湖沙滩；官方口径"25 公里旅游公路串联七个景区"[A·海丰县政府系]。<b>方向在东偏北</b>，与回程不顺路，作两日行程会挤掉返程余量——列入"下次半天"清单。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">观鸟研学</span><span class="spot-tag">方向不顺</span></div>
+        <div class="spot-hours"><b>提示：</b>观鸟季以冬季为佳（候鸟），带望远镜更佳； 与红宫红场可组"海丰一日"另排。</div>
+      </div>
+
+      <div class="spot-card" id="nb-lianhua">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/莲花山-碧水青山.jpg" alt="官方文章图：莲花山碧水青山（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/莲花山-碧水青山.jpg" alt="官方文章图：莲花山碧水青山（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/莲花山-茶田花海.jpg" alt="官方文章图：莲花山茶田花海（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/莲花村-生态旅游区.jpg" alt="官方文章图：莲花村生态旅游区（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>莲花山 · 鸡鸣寺 · 另安排一日</h4><span class="spot-card-dist">海丰北部 · 约 60 公里/1.5 小时（估算）· 半天–一天</span></div>
+        <div class="spot-card-body"><p>莲花山主峰海拔 1337.3 米，称"粤东第一峰"[C]；鸡鸣寺 1633 年建、全天开放，莲花大佛高 9.98 米[C·本地宝]；周边有莲花村生态旅游区与茶田花海[A·海丰县政府系]。门票未核到。山海组合的海丰北部线，与海滩行程气质不同——留作另一次的"山日"。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">森林徒步</span><span class="spot-tag">另排一天</span></div>
+        <div class="spot-hours"><b>提示：</b>山路行车留足时间；寺庙饮食以现场为准。</div>
+      </div>
+
+      <div class="spot-card" id="nb-honggong">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/红宫红场-红色线路.jpg" alt="官方文章图：海丰红色旅游线路（红宫红场方向；海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/红宫红场-红色线路.jpg" alt="官方文章图：海丰红色旅游线路（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/红宫红场-红色文化.jpg" alt="官方文章图：海丰红色文化场馆（海丰县政府网配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/田墘红楼.jpg" alt="官网图：田墘红楼（红海湾开发区官网配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>红宫红场 ＋ 彭湃故居 · 红色人文</h4><span class="spot-card-dist">海丰县城 · 免费预约制 · 2–3 小时</span></div>
+        <div class="spot-card-body"><p>红宫红场旧址 1961 年被列为第一批全国重点文物保护单位，<b>免费但需提前预约</b>[C·本地宝，本会话复核]；红宫红场 8:30–17:30（17:00 停止入场），彭湃故居 9:00–17:00（16:30 停入）；咨询电话 0660-6622370[C]；地址海丰县城（"人民南路 13 号"与"红场路 13 号"两说，以现场为准）。红海湾域内的田墘红楼、东尾红色文化旅游区（3A）[A]是同主题的近点补充。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费预约</span><span class="spot-tag recommended">人文研学</span><span class="spot-tag">哥的近代史课</span></div>
+        <div class="spot-hours"><b>提示：</b>附属馆周一闭馆口径[C]出发前查公众号；预约渠道以官方公众号为准。</div>
+      </div>
+
+      <div class="spot-card" id="nb-shiqu">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/品清湖-海滨栈道.jpg" alt="图库示意：品清湖海滨栈道与城市远景（图库用户图；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/品清湖-海滨栈道.jpg" alt="图库示意：海滨木栈道与城市远景（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/品清湖-海岸凉亭礁石.jpg" alt="图库示意：海岸凉亭与礁石（百度百科词条图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/品清湖-湖畔音乐会.jpg" alt="官方文章图：品清湖畔音乐会（汕尾市政府网文化艺术栏配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾秋晚-品清湖官方文章图.jpg" alt="官方文章图：品清湖秋晚（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾站-站台列车.jpg" alt="媒体图：汕尾站站台（人民网广东频道配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>市区傍晚线：品清湖 · 妈祖广场 · 二马路</h4><span class="spot-card-dist">汕尾市区 · 傍晚闲逛 · 1.5–2 小时</span></div>
+        <div class="spot-card-body"><p>品清湖是城中海湾，环湖栈道与妈祖文化广场适合傍晚散步；湖畔不时有音乐会等文旅活动[A·市政府网]。"住在金町湾，玩在红海湾，吃在二马路"[C]——晚饭接<a class="in-doc-link" href="#dining">二马路 ↓</a>。高铁抵达家庭的汕尾站接驳亦经此方向[A·汕尾日报]。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费散步</span><span class="spot-tag kid">环湖骑行</span><span class="spot-tag">雨天替代</span></div>
+        <div class="spot-hours"><b>提示：</b>该线只在两日方案的傍晚/周日有空时加；罗马广场等点位未核到。</div>
+      </div>
+
+      <div class="spot-card" id="nb-houmen">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="周边景点/汕尾渔港-日落渔船.jpg" alt="图库示意：日落渔港与渔船民居（携程图库；鲘门渔港方向示意，非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="周边景点/汕尾渔港-日落渔船.jpg" alt="图库示意：日落渔港与渔船民居（携程图库；方向示意，非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾渔港-港湾木渔船.jpg" alt="图库示意：港湾木渔船（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾开渔季-官方文章图1.jpg" alt="官方文章图：开渔季（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+            <img src="周边景点/汕尾海上游-官方文章图1.jpg" alt="官方文章图：汕尾海上游（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>鲘门 · 百安半岛（深汕）· 需另半天</h4><span class="spot-card-dist">深汕特别合作区鲘门镇 · 约 40–50 公里（估算）· 半天</span></div>
+        <div class="spot-card-body"><p>百安村三面环海，"沙质细白，海水清澈"[C·百科]；鲘门誉"广东第一鲜"，海鲜综合市场距沙滩约 4 公里[C]；有高铁鲘门站与温泉度假配套[C]。开渔季（2025-08-16 官方文旅活动[A]）与渔港题材是摄影好时机。深圳方向的深汕站点位（如具体沙滩名目）未逐点核实，属盲区。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">赶海买鲜</span><span class="spot-tag">需另半天</span></div>
+        <div class="spot-hours"><b>提示：</b>买海鲜注意公平秤与"虾姑膏"低价香精坑（见<a class="in-doc-link" href="#dining">吃什么 ↓</a>避坑）。</div>
       </div>
     </div>
-    <p class="rest-note">图注口径：晨洲蚝/薄饼/咸茶/小米/粿类为汕尾本地特色（市旅游协会口径与政府文献库）；砂锅粥、蚝烙、生腌为潮汕通类图（页面如实标注"通类示意"）；遮浪本地四样特色为政府源——<b>遮浪玛仔、遮浪排骨饺、田墘卷粿、田墘甜薄饼</b>[A·汕尾市政府视频栏目]，到遮浪找小馆时点名字。</p>
-    <div class="info-grid">
+
+    <div class="tips-box">
+      <div class="tips-box-title">🧭 取舍结论</div>
+      <ul>
+        <li><b>两日行程（方案 A）</b>：红海湾本域（海滩＋古堡＋海边街＋炮台＋南海观世音＋风车岛）已满；周日第二模块选风车岛（顺路）。</li>
+        <li><b>回程顺路（方案 B）</b>：金町湾在回广州方向，退房后顺路加玩再上高速——是第二模块的最优解；凤山祖庙＋二马路作雨天替代。</li>
+        <li><b>另安排</b>：莲花山＋鸡鸣寺（山日）；红宫红场＋彭湃故居＋大湖（海丰一日·免费人文）；鲘门百安（深汕鲜味半天）。广州⇄汕尾沿线（如惠州双月湾）快览也要 2 小时级，不建议本次顺路加。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮候选一览（组织者工作面）</span>
+      <span class="fd-hint">候选卡 6 家 · 一览表 · 避坑注记</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<div class="info-grid">
       <div class="info-card"><h4>🦪 遮浪吃海鲜的现实</h4><p>遮浪区域大排档人均约 80 元[C·攻略泛称]；点菜三口诀：<b>看当日渔获、时价先问清、称重看着称</b>。攻略另有"两套菜单"（游客价/熟客价）的单源说法[C·遮浪海鲜城]，未获店家回应——按"先问价再落座"自我保护。</p></div>
       <div class="info-card"><h4>🍲 市区正餐位</h4><p>海珍酒楼（三和路）是第一批"汕尾老字号"官方认定[B·南方+ 2021]，但网络有"停业了吗"存疑信号未获答案——行前电话核；海珍城宴会中心（四十年品牌、潮汕菜优选潮店入围[B·南方+ 2025]）适合宴席正餐。牛腩火锅（裕丰建设路二分店、张发记 11:00–21:30[C]）是换口味选项。</p></div>
       <div class="info-card"><h4>🎁 手信</h4><p>海味干货（鱿鱼干/虾干/鱼胶/干贝，几十至上百元）；地理标志：晨洲蚝、红海湾紫海胆、虎噉金针菜（约 25 元/包）、公平牛肉干（约 45 元/斤）、陆河青梅[C]。<b>避坑：</b>"虾姑膏"低于 80 元/瓶多为香精[C·攻略]。购买店名未核到——干货档多在二马路街区与鲘门综合市场（推断），比价后下手。</p></div>
@@ -1421,16 +1620,17 @@
         </tbody>
       </table>
     </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <!-- ===== 8. 人文背景 ===== -->
-  <section class="section" id="culture">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      人文背景 · 讲给孩子听
-    </h2>
-    <p class="section-desc">出发前，把这四个故事讲给哥和弟——到了红海湾，大海就不只是大海。</p>
+    </div>
+  </details>
+  <details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">人文背景 · 讲给孩子听</span>
+      <span class="fd-hint">4 个故事 · 每个含现场小任务</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">出发前，把这四个故事讲给哥和弟——到了红海湾，大海就不只是大海。</p>
     <div class="culture-grid">
       <div class="culture-card" id="culture-zhelang">
         <div class="culture-card-head"><div class="c-icon">🌊</div><h4>一道半岛，隔开两片海</h4></div>
@@ -1453,16 +1653,17 @@
         <p><b>讲给孩子听：</b>登炮台数一数那十级石台阶[A]，再找找墙上的炮位开口：为什么开口朝海？给哥的题：碣石卫是什么？（明代海防卫所制——查一查"卫"相当于现在什么单位）给弟的题：在观海长廊找一艘船，说说它从哪个方向来。</p>
       </div>
     </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <!-- ===== 9. 门票、开放时间与出发前核对 ===== -->
-  <section class="section" id="hours">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      门票、开放时间与出发前核对
-    </h2>
-    <p class="section-desc">红海湾官网没有在线票价页，票价信息散见 OTA 与聚合摘要，<b>口径冲突已并列</b>；官网动态更新频率有限。这一节把<b>查得到的、口径冲突的、查不到的</b>分开列——查不到的，出发前打电话或以现场公示为准。</p>
+    </div>
+  </details>
+  <details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="fd-t">门票、开放时间与出发前核对</span>
+      <span class="fd-hint">票务口径并列 · 核对清单 10 项</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">红海湾官网没有在线票价页，票价信息散见 OTA 与聚合摘要，<b>口径冲突已并列</b>；官网动态更新频率有限。这一节把<b>查得到的、口径冲突的、查不到的</b>分开列——查不到的，出发前打电话或以现场公示为准。</p>
     <div class="info-grid">
       <div class="info-card"><h4>🎫 门票（口径并列）</h4><p>遮浪浴场/景区：<b>10 元</b>（去哪儿在售[C]）／<b>16 元</b>（2025-05 攻略[C]）／<b>20 元最高限价、一票制</b>（2023-12 批复说法[C·二手聚合，原件未核到]）。南海观世音：36 元（在售[C]）与一票制说法相斥。炮台：未见票价公示（推断免费）。<b>按上限 20–36 元/人做预算。</b></p></div>
       <div class="info-card"><h4>🕗 开放时间</h4><p>官网未载[A]；途牛标"全年全天开放"[C]——浴场本质是开放海岸，南海观世音等园区时段以现场为准。对本页的含义：一日版必须上午到（12 月 17:34 日落）。</p></div>
@@ -1487,16 +1688,17 @@
         </tbody>
       </table>
     </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <!-- ===== 10. 天气与季节窗口 ===== -->
-  <section class="section" id="weather">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      天气与季节窗口
-    </h2>
-    <p class="section-desc">汕尾属亚热带季风气候、海洋性明显，"温暖多雨，夏长冬短"；全市年平均气温 22.8℃，降雨集中在 4–9 月（占 94.8%），常年约 5 个台风、初台 6 月下旬[A·汕尾市政府"自然地理"]。红海湾年均温约 21.3–22.6℃（官网两页微差[A·并列]）。下列为常年值与分季建议，临近出行以实时预报为准。</p>
+    </div>
+  </details>
+  <details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="fd-t">天气与季节窗口</span>
+      <span class="fd-hint">常年口径 · 分季建议 4 档</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">汕尾属亚热带季风气候、海洋性明显，"温暖多雨，夏长冬短"；全市年平均气温 22.8℃，降雨集中在 4–9 月（占 94.8%），常年约 5 个台风、初台 6 月下旬[A·汕尾市政府"自然地理"]。红海湾年均温约 21.3–22.6℃（官网两页微差[A·并列]）。下列为常年值与分季建议，临近出行以实时预报为准。</p>
     <div class="info-grid">
       <div class="info-card"><h4>🌡 气温（常年月度）</h4><p>12–2 月 15.5–16.9℃；3–5 月 19.2→25.2℃；6–9 月 26.7–27.7℃；10–11 月 24.3/20.9℃[C·ERA5 常年值]。冬季白天海边体感舒适、早晚偏凉——薄外套必带。</p></div>
       <div class="info-card"><h4>🌊 海温与下海窗口</h4><p>海温（2025 月均[C·Open-Meteo Marine]）：12 月约 20.4℃、1–3 月 16.5–18.9℃、<b>5–10 月 26.2–28.8℃</b>。"适宜下海月份 5–10 月"为通行说法[C·口径标注]；12 月能下水但凉、1–2 月基本不戏水。</p></div>
@@ -1515,16 +1717,17 @@
         </tbody>
       </table>
     </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <!-- ===== 11. 实用贴士与风险 ===== -->
-  <section class="section" id="tips">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      实用贴士与风险
-    </h2>
-    <p class="section-desc">第一次跑这条线的家庭最容易踩的坑，提前排掉（通用口径；具体规则以景区、导航与现场当日为准）。</p>
+    </div>
+  </details>
+  <details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span class="fd-t">实用贴士与风险</span>
+      <span class="fd-hint">装备清单 · 风险清单 8 条</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">第一次跑这条线的家庭最容易踩的坑，提前排掉（通用口径；具体规则以景区、导航与现场当日为准）。</p>
     <div class="tips-box">
       <div class="tips-box-title">🎒 装备与随身清单（海边特化）</div>
       <ul>
@@ -1548,16 +1751,17 @@
         <li><b>信息时效</b>——票价、营业、班次、接驳均为 2026-12-11 口径：以出行当日为准；官网动态更新有限[A]。</li>
       </ul>
     </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <!-- ===== 12. 待圈定事项 ===== -->
-  <section class="section" id="pending">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      待圈定事项（km 决策清单）
-    </h2>
-    <p class="section-desc">能调研的这页都调研了，剩下的 6 件事需要圈定后才能定案出行。</p>
+    </div>
+  </details>
+  <details class="fold" id="pending">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span class="fd-t">待圈定事项（km 决策清单）</span>
+      <span class="fd-hint">6 项待圈定 · 来源声明</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">能调研的这页都调研了，剩下的 6 件事需要圈定后才能定案出行。</p>
     <div class="info-grid">
       <div class="info-card"><h4>① 选方案</h4><p>A 两日一夜经典（推荐）／B 两日加金町湾／C 一日对照。核心取舍："玩得从容＋不赶夜路"（A）vs"多收一个片区"（B·冬季有夜路）vs"只有一天"（C·硬伤明牌）。</p></div>
       <div class="info-card"><h4>② 择定周末</h4><p>通用版口径：3–4 月或 5–10 月（下海窗口）最理想；11–2 月执行则按"不下海"配置（礁石＋人文＋观赛）；7–9 月盯台风。</p></div>
@@ -1576,10 +1780,10 @@
         <li>完整调研稿（含逐点档案、冲突项并列、来源清单）见 <b>四季景点/待出行方案/汕尾红海湾旅游攻略与周边景点分析（通用版）.md</b>。</li>
       </ul>
     </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
+    </div>
+  </details>
+  </div>
 
-  <!-- ===== FOOTER ===== -->
   <footer>
     <div class="footer-line"></div>
     <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 汕尾红海湾（通用版规划页）</div>
@@ -1587,8 +1791,7 @@
     <div class="footer-version" style="margin-top:.3rem;">配图说明：页内图片为政府网站公开图、官方专题与媒体公开报道配图、免费图库与平台公开图（来源见各图说明；平台图版权归原上传者，仅作家庭出行规划参考），非 AI 生成、非本站实拍；行程未执行，出行后按项目流程以实拍替换。</div>
   </footer>
 
-  <!-- ===== 全屏灯箱遮罩（§14.13；点图放大，箭头、键盘或左右滑动切换）===== -->
-<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
@@ -1598,8 +1801,33 @@
     <div class="lb-cap" id="lbCap"></div>
   </div>
 
-<script>
+
+
+  <script>
     (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
       // ===== 方案切换（源自古埃及展）=====
       var PLAN_IDS = ['planA', 'planB', 'planC'];
       window.switchPlan = function (planId, skipScroll) {
@@ -1633,7 +1861,7 @@
       function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
       document.querySelectorAll('.media-cover').forEach(function (cover) {
         var coverImg = cover.querySelector('img'); if (!coverImg) return;
-        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card, .hotel-card');
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
         if (!host) host = cover.parentElement;
         var gallery = host && host.querySelector('.media-gallery');
         if (!gallery) return;
@@ -1663,7 +1891,7 @@
         });
       });
 
-      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动（遮罩自抗穿透）=====
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
       (function () {
         var mask = document.getElementById('lightboxMask');
         if (!mask) return;
@@ -1742,7 +1970,7 @@
 
         var hosts = new Set();
         document.querySelectorAll('.media-cover').forEach(function (c) {
-          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card, .hotel-card') || c.parentElement;
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
           if (!h || hosts.has(h)) return;
           hosts.add(h);
           var ci = h.querySelector('.media-cover img');
@@ -1758,6 +1986,16 @@
               e.preventDefault();
               open(h, srcOf(v.querySelector('source') || v));
             });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
           });
         });
       })();
@@ -1777,9 +2015,11 @@
         setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
         var sp = window.switchPlan;
         if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
-        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] }); }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
       })();
-      // ===== 锚点落点校正（写法移植自余荫山房 v2 加固定稿；TD-030 口径）=====
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
       (function () {
         var target = null, until = 0, gen = 0;
         var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
@@ -1836,11 +2076,12 @@
           if (el) arm(el); else stop();
         }, true);
         ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
         var h0 = window.location.hash;
         if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
           var el0 = document.getElementById(h0.substring(1));
           if (el0) {
-            var start = function () { setTimeout(function () { arm(el0); }, 300); };
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
             if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
           }
         }
@@ -1895,11 +2136,9 @@
       window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
       updateLogo();
 
-      // ===== 入场动画（含记录核心模块：.log-chapter / .food-card）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .food-card, .hotel-card');
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
     })();
-  </script>
-</body>
-</html>
+    </script>
