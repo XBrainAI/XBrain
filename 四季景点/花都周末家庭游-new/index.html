@@ -2,30 +2,26 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 花都周末家庭游-new（游记型重编 · 2026-08-12）
+  XBrain · 四季景点 · 花都周末家庭游-new（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
   ----------------------------------------------------------------------------
-  派生自 src/site-template-travelogue.html（纯游记模板），并按需求保留了旧站
-  「花都周末家庭游」的专属规划内容（方案 A-E、景点、人文、酒店、预算、贴士、
-  QA、路线、开放时间）。所有图文均按 src 规范还原：
-    - 配图统一用 .media-block（首图自动解析 index.* 优先，点击缩略图切换）；
-    - 视频首屏用 <video preload="metadata"> 不设 poster（本子站无视频）；
-    - 已完成方案用红色圆形邮戳（plan-stamp）；
-    - 竖屏图由 syncOrient() 自动完整显示。
-  内容源：花都周末家庭游-new/游记/README.MD（出行日期 + 简介）。
+  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
+     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（预算对比／您的疑问 · 解答／路线概览／人文背景 · 给孩子的解说／营业时间 &amp; 行程复核／实用贴士）
+     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
+     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
+     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
+     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
+     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
+  改造前整站备份：.migration-backup/花都周末家庭游-new-261211/（删除仅经 km 显式确认）。
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>花都周末家庭游 · 7/25 当天往返游记 · XBrain</title>
-  <meta property="og:image" content="index.html.jpeg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <style>
+<style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* ===== 主题令牌（暖色游记皮肤；并补充旧站组件所需 --xb-* 令牌）===== */
+    /* ===== 主题令牌（换肤只需改这里）===== */
     :root {
       --xb-deep: #0a0a1a;
       --xb-mid: #14101f;
@@ -94,7 +90,7 @@
     /* ===== TOP NAV（固定 + 移动汉堡）===== */
     .top-nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
-      background: rgba(10,10,26,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--accent-border);
       display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
     }
@@ -102,52 +98,87 @@
     .nav-inner::-webkit-scrollbar { display: none; }
     .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
     .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
-    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(10,10,26,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
     .nav-mobile-dropdown.open { transform: translateY(0); }
     .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
-    .top-nav a:hover { color: var(--text); background: rgba(255,180,100,.08); }
-    .top-nav a.active { color: var(--accent); background: rgba(255,180,100,.12); }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
     .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
     .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
 
-    /* ===== HERO ===== */
-    .hero {
-      position: relative; z-index: 1; min-height: 56vh; min-height: 56dvh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-      padding: 5.5rem 1.5rem 3rem;
-      background: linear-gradient(rgba(10,10,26,.74), rgba(10,10,26,.9)), var(--hero-grad), url('index.png') center/cover no-repeat;
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
     }
-    .hero-tag { display: inline-block; padding: .3rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .7rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1rem; }
-    .hero-title { font-family: 'Noto Serif SC', serif; font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 900; letter-spacing: 3px; margin-bottom: .8rem; line-height: 1.3; }
-    .hero-title span { color: var(--accent); text-shadow: 0 0 30px var(--accent-glow); }
-    .hero-subtitle { font-size: clamp(.85rem, 1.5vw, 1.1rem); font-weight: 300; color: var(--text-dim); letter-spacing: 2px; margin-bottom: .8rem; }
-    .hero-line { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 0 auto 1.2rem; }
-    .hero-quick { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: .5rem; }
-    .hero-quick span { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 20px; padding: .4rem 1rem; font-size: .82rem; color: var(--text-dim); }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #d99a3e); color: #22160a; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(240,179,90,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(240,179,90,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #22160a; background: linear-gradient(160deg, #e8b04e, #c98a2e); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(240,179,90,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
 
     /* ===== SECTIONS ===== */
     .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
-    .section-title { font-family: 'Noto Serif SC', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
     .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
     .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
-    section[id] { scroll-margin-top: 80px; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
 
-    /* ===== INFO GRID / QUICK FACTS ===== */
+    /* ===== INFO GRID ===== */
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
     .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
     .info-card.visible { opacity: 1; transform: translateY(0); }
     .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
     .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
-    .info-card .fact-row { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
-    .info-card .fact-row:last-child { border-bottom: 0; }
-    .info-card .fact-row .k { color: var(--text-hint); }
-    .info-card .fact-row .v { color: var(--text); text-align: right; }
 
-    /* ===== 媒体组件：主图 + 缩略图切换 ===== */
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
     .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
-    .media-cover { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: rgba(255,180,100,.05); border-bottom: 1px solid var(--accent-border); }
-    .media-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .media-cover.img-portrait { aspect-ratio: auto; display: flex; align-items: center; justify-content: center; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
     .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
     .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
     .media-gallery::-webkit-scrollbar { display: none; }
@@ -155,10 +186,316 @@
     .media-gallery img:active { transform: scale(.94); }
     .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
     .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
-    .log-video { width: 100%; border-radius: 12px; margin: .6rem 0 .2rem; background: #000; display: block; border: 1px solid var(--accent-border); }
-    .log-video-cap { font-size: .74rem; color: var(--text-hint); margin-bottom: .8rem; }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
 
-    /* === 游记核心模块 CSS（源自 site-template-travelogue-core.html）=== */
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(240,179,90,.10), rgba(127,196,178,.06) 55%, transparent); border-top: 1px solid rgba(240,179,90,.35); border-bottom: 1px solid rgba(240,179,90,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,196,178,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #06231d; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,196,178,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+    .info-card .fact-row { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+    .info-card .fact-row:last-child { border-bottom: 0; }
+    .info-card .fact-row .k { color: var(--text-hint); }
+    .info-card .fact-row .v { color: var(--text); text-align: right; }
     .log-chapter { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; padding: 1.4rem; margin-bottom: 1.4rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
     .log-chapter.visible { opacity: 1; transform: translateY(0); }
     .chapter-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; flex-wrap: wrap; }
@@ -174,132 +511,23 @@
     .chapter-tag.free { border-color: var(--success); color: var(--success); }
     .chapter-tag.park { border-color: #4fd6c8; color: #7fe6da; }
     .chapter-tag.drive { border-color: #4da6ff; color: #80bfff; }
-
-    /* ===== 美食 & 随手发现 ===== */
-    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
-    .food-card.visible { opacity: 1; transform: translateY(0); }
-    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; display: flex; align-items: center; gap: .4rem; }
-    .food-card p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
-    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
-    /* === END 游记核心模块 CSS ============================================== */
-
-    /* ===== 实用信息 TIPS BOX ===== */
-    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
     .tips-box.danger { border-color: rgba(255,107,107,.4); background: rgba(40,20,22,.4); }
-    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; display: flex; align-items: center; gap: .4rem; }
-    .tips-box ul { padding-left: 1.2rem; }
-    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
-
-    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
-    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-    .in-doc-link:hover { color: var(--accent2); }
-    .section-backtop { text-align: center; margin-top: 1.5rem; }
-    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
-    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
-    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
-    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
-    .back-link { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.6rem; border: 1px solid var(--accent-border); border-radius: 10px; color: var(--accent2); text-decoration: none; font-size: .9rem; transition: all .2s; }
-    .back-link:hover { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
-    .section.center { text-align: center; }
-
-    /* ============================================================
-       以下为旧站专属规划内容组件（按 src 规范重排，复用设计令牌）
-       ============================================================ */
-
-    /* ===== 计划选择（方案 A-E + E1）===== */
-    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin-bottom: 1.6rem; }
-    .plan-btn { position: relative; text-align: left; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem 1rem; cursor: pointer; color: var(--text-dim); transition: all .2s; font-family: inherit; }
-    .plan-btn:hover { border-color: var(--accent); color: var(--text); }
-    .plan-btn.active { border-color: var(--accent); background: rgba(255,180,100,.10); color: var(--text); box-shadow: 0 0 0 1px var(--accent) inset; }
-    .plan-btn .plan-name { display: block; font-weight: 700; font-size: .9rem; color: var(--text); margin-bottom: .25rem; }
-    .plan-btn .plan-desc { display: block; font-size: .74rem; line-height: 1.45; color: var(--text-dim); }
-    .plan-content { display: none; }
-    .plan-content.active { display: block; animation: fadeUp .4s ease; }
-    [hidden] { display: none !important; } /* 游记门控：#log/#food 默认 hidden，仅在已执行方案激活时由 JS 移除 hidden */
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-
-    /* 红色圆形邮戳（已完成方案）*/
-    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 62px; height: 62px; border-radius: 50%; border: 2.5px solid #e0322f; color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); pointer-events: none; background: rgba(224,50,47,.06); box-shadow: 0 0 0 2px rgba(224,50,47,.28) inset; letter-spacing: .5px; }
-    .plan-btn .plan-stamp::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 1px solid rgba(224,50,47,.5); }
-    .plan-btn .plan-stamp .stamp-main { font-size: .72rem; font-weight: 800; }
-    .plan-btn .plan-stamp .stamp-date { font-size: .56rem; opacity: .85; margin-top: 1px; }
-    .plan-btn[data-executed="true"] { padding-right: 4.8rem; }
-
-    /* 行程总表 */
-    .plan-summary { margin-bottom: 1.2rem; }
-    .day-label { font-weight: 700; color: var(--accent); font-size: .95rem; margin: 1rem 0 .4rem; }
-    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; margin-bottom: .4rem; }
-    .plan-summary-table th { text-align: left; padding: .5rem .55rem; color: var(--text-hint); border-bottom: 1px solid var(--accent-border); font-weight: 500; }
-    .plan-summary-table td { padding: .5rem .55rem; border-bottom: 1px solid rgba(255,180,100,.10); color: var(--text); vertical-align: top; }
-    .plan-summary-table tr:last-child td { border-bottom: 0; }
-
-    /* 时间线 */
-    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.4rem 0 1rem; }
-    .day-divider .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-border), transparent); }
-    .day-divider .day-badge { font-size: .82rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
     .timeline { position: relative; padding-left: 1.4rem; }
     .timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); }
-    .timeline-item { position: relative; margin-bottom: 1.3rem; }
-    .timeline-dot { position: absolute; left: -1.4rem; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--xb-mid), 0 0 0 5px var(--accent-border); }
-    .timeline-time { font-size: .76rem; font-weight: 700; color: var(--accent2); margin-bottom: .3rem; }
-    .timeline-content { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1rem 1.1rem; }
-    .timeline-content h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .45rem; }
-    .timeline-content h5 { font-size: .95rem; font-weight: 700; color: var(--accent); margin: .9rem 0 .4rem; }
-    .timeline-content p { font-size: .88rem; color: var(--text-dim); line-height: 1.75; }
-    .timeline-content ol, .timeline-content ul { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
-    .timeline-content li { font-size: .86rem; color: var(--text-dim); line-height: 1.7; margin: .3rem 0; }
-    .timeline-content .red { color: #ff8a8a; font-weight: 700; }
-    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; }
-    .timeline-tag { display: inline-block; padding: .12rem .55rem; border-radius: 999px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
-    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
-    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
-    .timeline-tag.hotel { border-color: #4fd6c8; color: #7fe6da; }
-    .timeline-tag.drive { border-color: #4da6ff; color: #80bfff; }
-    .timeline-tag.recommended, .timeline-tag.free { border-color: var(--success); color: var(--success); }
-    /* 时间线内的媒体块去边框、贴合卡片 */
-    .timeline-content .media-block { border: 0; border-radius: 10px; margin: .7rem 0 0; }
-
-    /* ===== 景点 / 酒店 卡片 ===== */
-    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .spot-card, .hotel-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; }
-    .spot-card .media-block, .hotel-card .media-block { border: 0; border-radius: 0; margin: 0; }
-    .spot-card .media-cover, .hotel-card .media-cover { border-bottom: 1px solid var(--accent-border); }
     .spot-card-header, .hotel-card-header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding: .9rem 1rem .2rem; }
     .spot-card-header h4, .hotel-card-header h4 { font-size: 1rem; font-weight: 700; color: var(--text); }
     .spot-card-dist, .hotel-stars { font-size: .74rem; color: var(--accent2); white-space: nowrap; }
     .spot-card-body, .hotel-card-content p { font-size: .84rem; color: var(--text-dim); line-height: 1.65; padding: .3rem 1rem; }
-    .spot-hours { font-size: .76rem; color: var(--text-hint); padding: .4rem 1rem; line-height: 1.5; }
     .spot-card-footer, .hotel-card-content .tips { display: flex; flex-wrap: wrap; gap: .3rem; padding: .4rem 1rem 1rem; }
-    .spot-tag { display: inline-block; padding: .12rem .55rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
-    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); }
     .spot-tag.new, .spot-tag.free { border-color: var(--success); color: var(--success); }
     .hotel-card-content .tips { font-size: .76rem; color: var(--accent2); }
-
-    /* ===== 人文卡片 ===== */
-    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; padding: 1.1rem 1.2rem; }
-    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
-    .culture-card-head .c-icon { font-size: 1.3rem; }
-    .culture-card-head h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); }
     .culture-tag { margin-left: auto; font-size: .68rem; padding: .12rem .55rem; border-radius: 4px; border: 1px solid var(--accent-border); color: var(--accent2); }
-    .culture-card h5 { font-size: .92rem; font-weight: 700; color: var(--accent); margin: .8rem 0 .3rem; }
-    .culture-card p { font-size: .84rem; color: var(--text-dim); line-height: 1.7; }
-    .culture-card ul { margin: .3rem 0 .2rem 1.2rem; padding: 0; }
-    .culture-card li { font-size: .82rem; color: var(--text-dim); line-height: 1.7; margin: .3rem 0; }
-    .culture-card li b { color: var(--text); }
-
-    /* ===== QA ===== */
     .qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
     .qa-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; }
     .qa-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); margin-bottom: .5rem; }
     .qa-card p { font-size: .85rem; color: var(--text-dim); line-height: 1.7; }
     .qa-card .highlight { color: var(--accent); font-weight: 600; }
     .qa-card .green { color: var(--success); font-weight: 600; }
-
-    /* ===== 路线 ===== */
     .route-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; padding: 1.2rem; }
     .route-info { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
     .route-info-item { text-align: center; }
@@ -308,8 +536,6 @@
     .route-arrow { color: var(--text-dim); font-size: 1.1rem; }
     .route-tips { margin-top: 1rem; font-size: .85rem; color: var(--text-dim); line-height: 1.8; }
     .route-tips strong { color: var(--text); }
-
-    /* ===== 营业时间 / 预算 表格 ===== */
     .hours-table td:nth-child(2), .hours-table td:nth-child(3) { font-size: .8rem; }
     .budget-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .budget-table { width: 100%; border-collapse: collapse; font-size: .8rem; min-width: 720px; }
@@ -317,8 +543,6 @@
     .budget-table td { padding: .55rem .55rem; border-bottom: 1px solid rgba(255,180,100,.10); color: var(--text-dim); vertical-align: top; }
     .budget-table tr.total td { color: var(--accent); font-weight: 700; border-top: 1px solid var(--accent-border); }
     .budget-note { font-size: .76rem; color: var(--text-hint); margin-top: .8rem; line-height: 1.6; }
-
-    /* ===== 台风影响评估（专属）===== */
     .typhoon-note { margin-top: 1.5rem; padding: 1.2rem 1.4rem; border: 1px solid rgba(255,150,100,0.35); border-radius: 14px; background: rgba(40,22,28,0.4); }
     .typhoon-note h4 { font-size: 1.08rem; font-weight: 700; color: #ffd9b0; margin: 0 0 .25rem; }
     .typhoon-note .tf-sub { color: rgba(200,210,230,0.6); font-size: .8rem; margin: 0 0 .9rem; line-height: 1.5; }
@@ -342,8 +566,9 @@
     .tf-ul { margin: .4rem 0 .2rem 1.1rem; padding: 0; }
     .tf-ul li { color: var(--text); line-height: 1.7; margin: .4rem 0; font-size: .88rem; }
     .tf-ul li b { color: #fff; }
+    
 
-    /* ===== 响应式 ===== */
+    
     @media (max-width: 640px) {
       .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
       .nav-inner { display: none; }
@@ -356,11 +581,11 @@
       .xbrain-brand svg { width: 26px; height: 26px; }
       .xbrain-brand .xbrain-text { font-size: 13px; }
     }
-  </style>
+        /* ===== 触控适配（模板 §6.9 44px 标准；内容不动）===== */
+    @media (max-width: 1024px) { .spot-card-dist { font-size: 1rem; } .plan-summary-table tbody td, .plan-summary-table, .hours-table td { font-size: 1rem !important; } }
+    </style>
 </head>
-
-<body>
-  <!-- ===== XBrain Logo（IP 规范）===== -->
+  <body>
   <a class="xbrain-brand" href="../index.html" title="XBrain · 景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -410,88 +635,82 @@
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
       <a href="#top">首页</a>
-      <a href="#summary">行程总览</a>
-      <a href="#log">游记实录</a>
-      <a href="#food">美食发现</a>
-      <a href="#spots">景点总览</a>
-      <a href="#plans">出行方案</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hotels">酒店推荐</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+' + NAV_HOTELS + '
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
       <a href="#budget">预算对比</a>
-      <a href="#tips">实用贴士</a>
-      <a href="#qa">疑问解答</a>
+      <a href="#qa">您的疑问</a>
       <a href="#route">路线概览</a>
-      <a href="#hours">开放时间</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
     <div class="nav-mobile-dropdown" id="navMobile">
-      <a class="back" href="../index.html">← 返回景点导航</a>
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
-      <a href="#summary">行程总览</a>
-      <a href="#log">游记实录</a>
-      <a href="#food">美食发现</a>
-      <a href="#spots">景点总览</a>
-      <a href="#plans">出行方案</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hotels">酒店推荐</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+' + NAV_HOTELS + '
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案</a>
       <a href="#budget">预算对比</a>
-      <a href="#tips">实用贴士</a>
-      <a href="#qa">疑问解答</a>
+      <a href="#qa">您的疑问</a>
       <a href="#route">路线概览</a>
-      <a href="#hours">开放时间</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
     </div>
   </nav>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="top">
-    <span class="hero-tag">2026-07-25 · 当天往返 · 避台风</span>
-    <h1 class="hero-title">花都<span>周末家庭游</span></h1>
-    <p class="hero-subtitle">荔湾君荟名轩 → 花都融创文旅城 · 融创为核心 + 周边顺道亲子之旅</p>
-    <div class="hero-line"></div>
-    <div class="hero-quick">
-      <span>📅 2026-07-25（周六）</span>
-      <span>👨‍👩‍👧‍👦 2 大 2 小</span>
-      <span>🚗 自驾（粤 A·713KW）</span>
-      <span>🌤️ 台风「红霞」外围</span>
+  <!-- ===== 宣传 HERO ===== -->
+  <section class="fhero" id="top">
+    <img class="fhero-bg" src="融创文旅城/index.png" alt="融创文旅城" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">花都</span>
+      <span class="fh-vline">融创雪世界 · 矿物园 · 圆玄道观</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">当天往返 · 自驾约 50km · 已执行 2026-07-25</span>
+      <h1 class="fh-title">雪世界＋<span>矿物</span>（当天往返）</h1>
+      <p class="fh-slogan">卡在台风外围「<em>最安全窗口</em>」——石头记矿物园（室内馆）＋融创茂室内项目零风雨影响，15:50 前离花都赶在风雨前。</p>
+      <div class="fh-chips">
+        <span class="fh-chip">❄️ 融创雪世界——台风天里的<b>室内主场</b></span>
+        <span class="fh-chip">🦴 石头记<b>矿物园（室内馆）</b>顺路</span>
+        <span class="fh-chip">⛈️ 卡在台风「红霞」外围<b>最安全窗口</b></span>
+        <span class="fh-chip">✅ 方案 E1 已完成 <b>2026.07.25</b></span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+      </div>
     </div>
   </section>
 
-  <!-- ===== 1. 行程总览 ===== -->
-  <section class="section" id="summary">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      行程总览
-    </h2>
-    <p class="section-desc">7/25 台风「红霞」正面袭粤，原两日方案改「当天往返、不订酒店」，由粤 A·713KW 自驾完成一次花都亲子打卡。全天 91.4 km，行车记录与实地照片相互印证。</p>
-    <div class="info-grid">
-      <div class="info-card">
-        <h4>关键信息</h4>
-        <div class="fact-row"><span class="k">日期</span><span class="v">2026-07-25 周六</span></div>
-        <div class="fact-row"><span class="k">同行</span><span class="v">2 大 2 小</span></div>
-        <div class="fact-row"><span class="k">交通</span><span class="v">自驾（约 50km）</span></div>
-        <div class="fact-row"><span class="k">耗时</span><span class="v">约 10.5 小时</span></div>
-        <div class="fact-row"><span class="k">花费</span><span class="v">约 ¥1,440（无酒店）</span></div>
-      </div>
-      <div class="info-card">
-        <h4>一句话路线</h4>
-        <p>君荟名轩 → 圆玄道观晨游 → 石头记矿物园（室内馆）→ 融创茂室内项目 → 当日返程。卡在台风外围「最安全窗口」，室内场馆零风雨影响。</p>
-      </div>
-      <div class="info-card">
-        <h4>当天天气</h4>
-        <p>台风「红霞」7/25 白天处于外围下沉气流，花都高温闷热、风雨未到；25 日夜风雨抵穗、26 日全天为主要影响日。当天往返版 15:50 前离花都，赶在风雨前回家（回忆性备注，非出行前预警）。</p>
-      </div>
+  <!-- ===== 速览条 ===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>在哪</small><b>广州花都（珠三角）</b><span>君荟名轩出发 · 自驾约 50km</span></div>
+      <div class="fs-item"><small>玩什么</small><b>融创四大馆＋石头记矿物园</b><span>雪/水/体育/乐园 · 圆玄道观 · 资政大夫祠</span></div>
+      <div class="fs-item"><small>花多久</small><b>当天往返</b><span>约 10.5 小时</span></div>
+      <div class="fs-item"><small>花多少</small><b>各案预算见「费用估算」折叠</b><span>budget 节口径逐案对照</span></div>
+      <div class="fs-item"><small>适合谁</small><b>台风季想全室内玩的家</b><span>已实地执行——游记实录在页尾</span></div>
     </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
+  </div>
 
-  <!-- ===== 2. 游记实录（核心：方案 E1 实况）===== -->
-
-  <!-- ===== 4. 景点总览 ===== -->
+  <!-- ===== 必玩（整节逐字平移） ===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       景点推荐
     </h2>
     <p class="section-desc">融创为核心，周边顺道景点一览（已排除九龙湖/塱头/红山/花都湖/清远长隆/古龙峡/碧水湾）。</p>
@@ -620,10 +839,230 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 5. 出行方案（专属：A-E + E1）===== -->
+  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      一天怎么玩（方案 E1 雪世界+矿物·当天往返骨架 · 已完成）
+    </h2>
+    <p class="section-desc">逐段首列看节奏。六个方案在下方「行程方案」区切换；执行实录见页尾「游记实录」。</p>
+    <div class="day-label">DAY 1 · 周六</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">07:00</div><h4>君荟名轩出发</h4><p>君荟名轩出发（自驾）</p></div>
+      <div class="fday-item"><div class="fday-t">08:00</div><h4>融创茂早餐 + 行李寄存</h4><p>融创茂早餐 + 行李寄存（各馆约 10:00 开园）</p></div>
+      <div class="fday-item"><div class="fday-t">10:00</div><h4>融创乐园</h4><p>融创乐园（室外六大主题区）</p></div>
+    </div>
+    <div class="day-label">DAY 2 · 周日</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">08:30</div><h4>酒店早餐</h4><p>酒店早餐</p></div>
+      <div class="fday-item"><div class="fday-t">09:00</div><h4>退房 + 融创茂闲逛</h4><p>退房 + 融创茂闲逛</p></div>
+      <div class="fday-item"><div class="fday-t">10:00</div><h4>水世界 + 体育世界</h4><p>水世界 + 体育世界（室内）</p></div>
+    </div>
+    <p class="fday-note">⏱ 为什么选 E1？雪世界＋石头记全室内，当天往返避台风——完整逐段表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <section class="section" id="hotels">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+      酒店推荐
+    </h2>
+    <p class="section-desc">融创周边步行/车程15分钟内高品质住宿，各方案入住首选</p>
+
+      <div class="spots-grid">
+        <div class="hotel-card">
+          <div class="media-block">
+            <div class="media-cover"><img src="酒店/施柏阁大观.png" alt="施柏阁大观酒店" loading="lazy" decoding="async"></div>
+            <div class="media-gallery"><img src="酒店/施柏阁大观.png" alt="施柏阁大观酒店" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="hotel-card-content">
+            <div class="hotel-card-header"><h4>广州施柏阁大观酒店</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
+            <p>豪华型·民国官邸风·评分4.8·广东滑雪酒店榜No.2。凤凰北路75号，中心湖畔，步行5分钟至融创茂。167间客房，最小50㎡带阳台，全湖景。</p>
+            <div class="tips">参考起价 ¥735/晚 · 方案A/D 推荐（步行直达各馆）</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="media-block">
+            <div class="media-cover"><img src="酒店/堇山.png" alt="融创堇山酒店" loading="lazy" decoding="async"></div>
+            <div class="media-gallery"><img src="酒店/堇山.png" alt="融创堇山酒店" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="hotel-card-content">
+            <div class="hotel-card-header"><h4>广州融创堇山酒店</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
+            <p>豪华度假型·评分4.6+·文旅城内。凤凰北路69号，步行直达各业态。岭南西关大屋风情，348间客房，湖景/乐园景可选。</p>
+            <div class="tips">参考价 ¥600–900/晚 · 各方案通用（最省步行）</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="media-block">
+            <div class="media-cover"><img src="酒店/花间堂悦雪.png" alt="融创花间堂悦雪" loading="lazy" decoding="async"></div>
+            <div class="media-gallery"><img src="酒店/花间堂悦雪.png" alt="融创花间堂悦雪" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="hotel-card-content">
+            <div class="hotel-card-header"><h4>广州融创花间堂·悦雪</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
+            <p>亲子度假酒店（华住·花间堂）·评分4.6·广东滑雪酒店榜No.3。距文旅城核心驾车约5.7km，亲子家庭首选，亲子设施齐全。</p>
+            <div class="tips">参考价 ¥700–1000/晚 · 方案D 轻奢亲子首选</div>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="media-block">
+            <div class="media-cover"><img src="酒店/皇冠假日.png" alt="花都皇冠假日酒店" loading="lazy" decoding="async"></div>
+            <div class="media-gallery"><img src="酒店/皇冠假日.png" alt="花都皇冠假日酒店" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="hotel-card-content">
+            <div class="hotel-card-header"><h4>广州花都皇冠假日酒店</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
+            <p>国际五星（洲际集团）·评分4.7·迎宾大道189号。距融创直线约6.5km，驾车约15分钟；距白云机场约15分钟。园林式户外泳池。</p>
+            <div class="tips">参考价 ¥600–800/晚 · 想远离乐园喧闹可选</div>
+          </div>
+        </div>
+      </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+      讲给孩子听（出发前 5 个小故事）
+    </h2>
+    <p class="section-desc">读懂脚下这片土地，才能理解矿物、道观与祠堂。每个故事都有现场小任务。</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">🏚️</div><h4>洪秀全故居</h4><p>洪秀全故居——太平天国起点。</p><a href="#culture-hongxiuquan">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏛️</div><h4>资政大夫祠</h4><p>资政大夫祠——清代祠堂建筑群。</p><a href="#culture-zizheng">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">⛩️</div><h4>圆玄道观</h4><p>圆玄道观——晨游首站。</p><a href="#culture-yuanxuan">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🦴</div><h4>石头记矿物园</h4><p>石头记矿物园——室内矿物科普。</p><a href="#culture-stone">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏰</div><h4>广州曼古园</h4><p>广州曼古园——泰式园景。</p><a href="#culture-mangu">完整故事 ↓</a></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 带什么（轻量条） ===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      出发带什么（一分钟点完）
+    </h2>
+    <div class="fbring">
+      <span>❄️ <b>雪世界装备</b>——雪服手套现场租（室内零下）</span>
+      <span>🦴 <b>矿物园</b>——室内馆，风雨无影响</span>
+      <span>⛩️ <b>圆玄道观</b>——晨游首站开门即入</span>
+      <span>⛈️ <b>台风口径</b>——15:50 前离花都赶在风雨前</span>
+      <span>🚗 <b>自驾</b>——约 50km 当天往返</span>
+    </div>
+    <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <section class="section" id="food">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      美食 & 随手发现
+    </h2>
+    <p class="section-desc">当天往返以室内用餐为主，融创茂餐饮选择最多；顺路尝了花都本地风味。</p>
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>🍽️ 融创茂餐饮</h4>
+        <p>约 34 万㎡ 商业、60+ 餐饮（粤式、火锅、亲子餐厅），室内空调舒适，避开正午暴晒，顺便逛「海上丝路」主题街区。当天往返版午餐 + 午休合并于此。</p>
+        <div class="price">人均 ¥40–80 · 室内首选</div>
+      </div>
+      <div class="food-card">
+        <h4>🍱 酒店自助晚餐</h4>
+        <p>热食、海鲜、甜品、小孩爱的水果档一应俱全（两日方案体验）。省去再找餐厅的麻烦，吃饱喝足再去看夜景。</p>
+        <div class="price">参考 ¥150–200/人 · 方案 A/D/E</div>
+      </div>
+      <div class="food-card">
+        <h4>🥘 花都本地菜</h4>
+        <p>花都烧骨、山水豆腐等本地风味，返程前就近补给，小孩吃饱再上路。</p>
+        <div class="price">人均 ¥50–90 · 本地风味</div>
+      </div>
+      <div class="food-card">
+        <h4>🥭 曼古园芒果糯米饭</h4>
+        <p>泰式风情夜市小吃（弹性备选 / 方案 E 夜景段）。一秒穿越清迈的街头味道。</p>
+        <div class="price">小吃价 · 免费入园夜拍</div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+  <!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、交通核证、错峰策略、费用量级、天气预案、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（旧「行程速览」逐字平移） ===== -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc">7/25 台风「红霞」正面袭粤，原两日方案改「当天往返、不订酒店」，由粤 A·713KW 自驾完成一次花都亲子打卡。全天 91.4 km，行车记录与实地照片相互印证。</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>关键信息</h4>
+        <div class="fact-row"><span class="k">日期</span><span class="v">2026-07-25 周六</span></div>
+        <div class="fact-row"><span class="k">同行</span><span class="v">2 大 2 小</span></div>
+        <div class="fact-row"><span class="k">交通</span><span class="v">自驾（约 50km）</span></div>
+        <div class="fact-row"><span class="k">耗时</span><span class="v">约 10.5 小时</span></div>
+        <div class="fact-row"><span class="k">花费</span><span class="v">约 ¥1,440（无酒店）</span></div>
+      </div>
+      <div class="info-card">
+        <h4>一句话路线</h4>
+        <p>君荟名轩 → 圆玄道观晨游 → 石头记矿物园（室内馆）→ 融创茂室内项目 → 当日返程。卡在台风外围「最安全窗口」，室内场馆零风雨影响。</p>
+      </div>
+      <div class="info-card">
+        <h4>当天天气</h4>
+        <p>台风「红霞」7/25 白天处于外围下沉气流，花都高温闷热、风雨未到；25 日夜风雨抵穗、26 日全天为主要影响日。当天往返版 15:50 前离花都，赶在风雨前回家（回忆性备注，非出行前预警）。</p>
+      </div>
+    </div>
+
+    <div class="day-label">六个方案怎么选（点开看完整逐段表 ↓）</div>
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <h4>方案A · 融创全能</h4>
+        <div class="cmp-line">雪/水/体育/乐园<b>四大馆全覆盖</b>＋石头记矿物园顺路</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案B · 人文历史</h4>
+        <div class="cmp-line">融创＋<b>洪秀全故居</b>＋资政大夫祠研学</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案C · 自然亲子</h4>
+        <div class="cmp-line">融创水世界/体育＋<b>香草世界</b>农趣</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案D · 轻奢度假</h4>
+        <div class="cmp-line">雪世界＋大马戏＋酒吧街＋<b>七溪地</b>芳香收尾</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案E · 雪世界+人文夜景</h4>
+        <div class="cmp-line">雪世界＋石头记矿物科普＋圆玄·资政古建 · 当天往返</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card recommended">
+        <span class="cmp-flag">推荐</span>
+        <h4>方案E1 · 雪世界+矿物(当天往返)</h4>
+        <div class="cmp-line">雪世界＋石头记室内＋圆玄·资政古建 · <b>当天往返避台风</b></div>
+        <div class="cmp-line"><b>已完成 2026.07.25</b>——实录见页尾游记</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 行程方案（整节逐字平移） ===== -->
   <section class="section" id="plans">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       方案选择
     </h2>
     <p class="section-desc">以融创为核心，组合 5 条不同风格的 2 天 1 夜线路 + 1 条当天往返避台风线。点击下方切换查看（均已排除已去/不考虑景点）。方案 E1 已于 2026-07-25 实际执行。</p>
@@ -649,7 +1088,7 @@
         <span class="plan-name">方案E · 雪世界+人文夜景</span>
         <span class="plan-desc">雪世界 + 石头记矿物科普<br>+ 圆玄·资政古建 · 当天往返</span>
       </button>
-      <button class="plan-btn active" data-executed="true" onclick="switchPlan('planE1')">
+      <button class="plan-btn has-stamp active" data-executed="true" onclick="switchPlan('planE1')">
         <span class="plan-name">方案E1 · 雪世界+矿物(当天往返)</span>
         <span class="plan-desc">雪世界 + 石头记室内<br>+ 圆玄·资政古建 · 当天往返避台风</span>
         <span class="plan-stamp"><span class="stamp-main">已完成</span><span class="stamp-date">2026.07.25</span></span>
@@ -1271,12 +1710,282 @@
         </ul>
       </div>
     </div>
-    </section>
-  <section class="section" id="log" hidden>
+  </section>
+
+  <!-- ===== 攻略层折叠块 ===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下六块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+  <details class="fold" id="budget">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span class="fd-t">预算对比</span>
+      <span class="fd-hint">各案费用估算</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">4口之家（2大2小）2天1夜 费用横向估算，单位为人民币（参考值，节假日波动较大）</p>
+
+      <div class="budget-wrap">
+        <table class="budget-table">
+          <thead>
+            <tr><th>费用项目</th><th>方案A · 融创全能</th><th>方案B · 人文历史</th><th>方案C · 自然亲子</th><th>方案D · 轻奢度假</th><th>方案E · 雪世界+人文夜景</th><th>方案E1 · 雪世界+矿物(当天往返)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>门票（4人）</td><td>¥1,900</td><td>¥1,100</td><td>¥1,200</td><td>¥2,000</td><td>¥1,000</td><td>¥1,000</td></tr>
+            <tr><td>住宿（1晚）</td><td>¥800</td><td>¥800</td><td>¥800</td><td>¥900</td><td>¥800</td><td>¥0</td></tr>
+            <tr><td>餐饮（2天）</td><td>¥700</td><td>¥700</td><td>¥700</td><td>¥700</td><td>¥700</td><td>¥350</td></tr>
+            <tr><td>油费 + 过路</td><td>¥90</td><td>¥90</td><td>¥90</td><td>¥90</td><td>¥90</td><td>¥90</td></tr>
+            <tr class="total"><td>合计估算</td><td>¥3,490</td><td>¥2,690</td><td>¥2,790</td><td>¥3,690</td><td>¥2,590</td><td>¥1,440</td></tr>
+            <tr><td>核心体验</td><td>四大馆全覆盖</td><td>融创+人文研学</td><td>融创+香草农趣</td><td>雪世界+大马戏</td><td>雪世界+矿物科普+道教+泰式夜景</td><td>雪世界+矿物科普+道教（当天往返·无酒店）</td></tr>
+            <tr><td>适合家庭</td><td>想一次玩遍</td><td>偏大宝研学</td><td>低龄戏水</td><td>慢节奏度假</td><td>玩雪+人文（道教）+夜景</td><td>玩雪+人文（道教）+避台风险</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="budget-note">注：门票为 2大2小 估算（雪世界/水世界/体育世界按成人+儿童优惠计，乐园免费入园、石头记/圆玄/洪秀全/资政/香草/七溪地多为低价或免费，大马戏单列）。住宿按融创周边亲子酒店平日价估算，节假日上浮明显。所有数字为出行参考，预订请以各平台当日为准。</p>
+    </div>
+  </details>
+  <details class="fold" id="qa">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span class="fd-t">您的疑问 · 解答</span>
+      <span class="fd-hint">常见问答</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">基于您的家庭情况和核心需求（融创为核心、住一晚、周边顺道），先解答最关心的几个问题</p>
+
+      <div class="qa-grid">
+        <div class="qa-card">
+          <h4>🏔️ 融创四大馆怎么选？</h4>
+          <p>花都融创文旅城由<span class="highlight">雪世界（热雪奇迹）、水世界、体育世界、融创乐园</span>四大核心 + 融创茂（商业）、酒店群、滨湖酒吧街、大剧院组成。乐园<span class="green">免费入园</span>、单项或套票收费；雪/水/体育三大馆需单独购票。<strong>建议分两天玩</strong>，不必一天赶完。</p>
+        </div>
+        <div class="qa-card">
+          <h4>❄️ 雪世界适合小孩吗？</h4>
+          <p><span class="highlight">非常适合！</span>华南最大室内滑雪场，四季恒温 -4至-6℃，有娱雪区（7大项目）+ 滑雪道。提供儿童雪具与教练，<span class="green">3岁+</span>即可玩娱雪。票内含雪服（免费），记得带厚袜子。</p>
+        </div>
+        <div class="qa-card">
+          <h4>🌊 水世界 / 体育世界呢？</h4>
+          <p>水世界是<span class="green">室内恒温水上乐园</span>（大喇叭、巨浪湾、4D水影院），全年可玩；体育世界主打<span class="green">疯狂卡丁</span>双层赛道等20+运动项目，男孩尤其喜欢。两者都在室内，不受天气影响，适合当"备选雨天方案"。</p>
+        </div>
+        <div class="qa-card">
+          <h4>🚗 君荟名轩出发方便吗？</h4>
+          <p><span class="highlight">很近！</span>荔湾君荟名轩 → 花都融创文旅城（凤凰北路78号）约 <span class="green">50km / 1小时</span>（广清高速或机场高速）。周六 07:00 前出发可完美避开出城早高峰；周日 14:00 后返程避开晚高峰，<strong>比去深圳轻松太多</strong>。</p>
+        </div>
+        <div class="qa-card">
+          <h4>🗺️ 周边哪些值得顺道？</h4>
+          <p>融创周边 20–40 分钟车程内，<span class="highlight">未去过的</span>有：石头记矿物园（AAAA）、圆玄道观（AAAA）、洪秀全故居（AAA）、香草世界、曼古园（泰式）、资政大夫祠、七溪地（芳香）、宝桑园（蚕桑）。本攻略五个方案各挑一条顺路线。</p>
+        </div>
+        <div class="qa-card">
+          <h4>🚫 哪些已排除？</h4>
+          <p><span class="highlight">已去过</span>：九龙湖·阿那亚、塱头古村、红山村、花都湖、清远长隆。<span class="highlight">本次不考虑</span>：古龙峡（漂流）、碧水湾温泉（从化）。这些景点本次行程一律不安排，避免重复。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+  <details class="fold" id="route">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      <span class="fd-t">路线概览</span>
+      <span class="fd-hint">动线口径</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">广州荔湾君荟名轩自驾至花都融创文旅城，4口之家周末 2天1夜</p>
+
+      <div class="route-card">
+        <div class="route-info">
+          <div class="route-info-item"><div class="label">出发</div><div class="value">君荟名轩</div></div>
+          <div class="route-arrow">→</div>
+          <div class="route-info-item"><div class="label">核心</div><div class="value">融创文旅城</div></div>
+          <div class="route-arrow">→</div>
+          <div class="route-info-item"><div class="label">顺道</div><div class="value">周边景点</div></div>
+          <div class="route-arrow">→</div>
+          <div class="route-info-item"><div class="label">返程</div><div class="value">君荟名轩</div></div>
+        </div>
+        <div class="route-tips">
+          <strong>去程路线：</strong>君荟名轩 → 内环路/广清高速连接线 → 广清高速（G0421）或机场高速 → 山前大道/凤凰北路出口 → 融创文旅城（约50km，1小时）<br>
+          <strong>返程路线：</strong>同去程反向，周日 14:00–15:00 出发，约 15:00–16:00 到家，小孩还能吃晚饭、不误周一<br>
+          <strong>高速费用：</strong>往返约 ¥30–50（花都近，远低于去深圳）&nbsp;&nbsp;|&nbsp;&nbsp;<strong>油费估算：</strong>约 ¥60–90（往返）<br>
+          <strong>停车提示：</strong>入住融创酒店一般含免费停车；融创茂/各馆地下车库约 ¥10–20/次<br>
+          <strong style="color:var(--xb-warn)">⚡ 避堵策略：</strong>周六 07:00 前出发（避开出城早高峰）+ 周日 14:00 后返程（避开返城晚高峰），双向错峰，不赶夜路
+        </div>
+      </div>
+    </div>
+  </details>
+  <details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">人文背景 · 给孩子的解说</span>
+      <span class="fd-hint">5 个故事 · 讲给孩子听</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">融创周边不止好玩，更藏着历史、建筑、宗教与地质的故事。下面把每个景点"为什么值得看、能讲给孩子什么"说清楚，出游前读一遍，孩子看景就不只是看热闹。</p>
+
+      <div class="culture-grid">
+        <div class="culture-card" id="culture-hongxiuquan">
+          <div class="culture-card-head"><div class="c-icon">🏛️</div><h4>洪秀全故居</h4><span class="culture-tag">近代史 · 农民起义</span></div>
+          <h5>背景</h5>
+          <p>洪秀全（1814–1864），广东花县（今花都）官禄㘵村人，就出生在这座客家小院。青年时多次赴广州应试屡试不中，受基督教小册《劝世良言》启发，创立"拜上帝会"。1851年于广西金田村起义，建号太平天国、自称天王；1853年攻占南京改名天京并定都，推行"有田同耕、有饭同食"的《天朝田亩制度》，后期洪仁玕提出主张学习西方的《资政新篇》。1864年天京陷落，运动失败。</p>
+          <h5>讲给孩子听</h5>
+          <ul>
+            <li>洪秀全小时候也像你一样读书、下田，他考了<b>4次"秀才"都没考上</b>，心里不服气，就想：为什么不建一个人人平等的新世界？</li>
+            <li>金田起义像一场超大规模的"集结号"，很多人跟着他，想<b>吃饱饭、有地种</b>。</li>
+            <li>他们定都南京（天京），想实现"天下一家、共享太平"。</li>
+            <li>为什么失败？内部闹矛盾（"天京事变"兄弟相争），外面清军和洋枪队一起打，<b>光有勇气不够，还要团结和办法</b>。</li>
+          </ul>
+        </div>
+
+        <div class="culture-card" id="culture-zizheng">
+          <div class="culture-card-head"><div class="c-icon">🏯</div><h4>资政大夫祠</h4><span class="culture-tag">岭南古建 · 非遗</span></div>
+          <h5>背景</h5>
+          <p>位于新华街三华村，是清代为纪念徐氏先祖徐方正（诰授资政大夫）等而建的祠堂建筑群，今与"广州市花都区博物馆"同址。建筑以"三雕两塑一彩"著称——砖雕、木雕、石雕，灰塑、陶塑，再加彩绘，是岭南民间建筑艺术的集大成者。其中<b>灰塑</b>是岭南特有的室外装饰工艺，用石灰、草纸等拌成，在屋脊墙头现场塑形，色彩鲜亮又耐风吹雨打。</p>
+          <h5>讲给孩子听</h5>
+          <ul>
+            <li>祠堂是过去大家族"开会 + 祭祖"的地方，像一个家族的礼堂。</li>
+            <li>抬头看屋脊：那些立体小人、花鸟是<b>"灰塑"</b>，工匠用特殊材料现场捏出来，几百年都不掉色。</li>
+            <li>砖雕是在青砖上像刻印章一样镂空雕刻；木雕讲的是戏文故事。</li>
+            <li>比一比：这和北方四合院、安徽马头墙有什么不一样？（岭南更繁复、重装饰、爱用吉祥图案）</li>
+            <li>小任务：数数屋脊上有几种动物，说说它们代表什么好兆头。</li>
+          </ul>
+        </div>
+
+        <div class="culture-card" id="culture-yuanxuan">
+          <div class="culture-card-head"><div class="c-icon">☯️</div><h4>圆玄道观</h4><span class="culture-tag">道教文化</span></div>
+          <h5>背景</h5>
+          <p>20世纪90年代由香港圆玄学院等出资兴建，是华南规模较大的道教宫观之一。主体建筑仿北京天坛祈年殿（三清殿，人称"广州小天坛"），八角三重檐、圆形大厅、高近30米；另有<b>18.8米老子青铜立像</b>、仿圆明园十二生肖铜像喷泉、元辰宝殿（供奉六十甲子神）。道观倡导"道、儒、释"三教同源，也做安老、助学等公益。</p>
+          <h5>讲给孩子听</h5>
+          <ul>
+            <li>道教是中国人自己的本土宗教，尊老子为祖师，讲"<b>道法自然</b>""上善若水"。</li>
+            <li>三清殿为什么是圆的？古人认为"<b>天圆地方</b>"，圆顶像天、方形像地。</li>
+            <li>老子写了《道德经》，里面有"千里之行，始于足下"。</li>
+            <li>十二生肖喷泉：子鼠丑牛寅虎……你属什么？找找对应的生肖铜像。</li>
+            <li>太极图：黑白两条鱼抱成圆，意思是凡事都有正反两面、互相转化。</li>
+          </ul>
+        </div>
+
+        <div class="culture-card" id="culture-stone">
+          <div class="culture-card-head"><div class="c-icon">💎</div><h4>石头记矿物园</h4><span class="culture-tag">地质科普</span></div>
+          <h5>背景</h5>
+          <p>花都珠宝城大观园路1号，是以奇石、化石、宝石、矿物为主题的4A级游乐园。地上"芝麻开门"奇石公园有91颗各重1.5吨的石球垒成的金字塔、亿万年树龄的"木化石"森林；地下"神秘宝藏"有夜明珠、<b>满汉全席奇石宴</b>（用石头雕成一桌菜肴）、世界最大天然水晶观音、水晶船"海洋之梦"等。</p>
+          <h5>讲给孩子听</h5>
+          <ul>
+            <li>石头从哪里来？地球内部岩浆冷却→<b>岩浆岩</b>；泥沙层层沉积→<b>沉积岩</b>；高温高压变身→<b>变质岩</b>。</li>
+            <li>水晶为什么是六角柱？矿物会按固定几何形状长成"<b>晶体</b>"，水晶是二氧化硅的晶体。</li>
+            <li>化石是远古动植物的"石头照片"：木化石曾是参天大树，被泥沙掩埋后慢慢石化。</li>
+            <li>夜明珠为什么发光？有些矿物含<b>荧光物质</b>，在暗处会亮。</li>
+            <li>小实验：带块磁铁，看哪些石头能被吸住（含铁）；用放大镜看水晶的棱角。</li>
+          </ul>
+        </div>
+
+        <div class="culture-card" id="culture-mangu">
+          <div class="culture-card-head"><div class="c-icon">🛕</div><h4>广州曼古园</h4><span class="culture-tag">东南亚文化</span></div>
+          <h5>背景</h5>
+          <p>花都平步大道西大观园路5号，一座以泰式建筑与佛教艺术为主题的免费园区。金碧辉煌的泰式佛塔、宫殿、四面佛、大象雕塑，夜晚灯光亮起宛如曼谷街头，是了解泰国（上座部佛教）文化与中国—东盟民间交流的轻松窗口。</p>
+          <h5>讲给孩子听</h5>
+          <ul>
+            <li>泰国主要信仰佛教（上座部佛教），金色佛塔用来供奉舍利、礼佛；<b>四面佛</b>代表平安、事业、爱情、健康四个心愿。</li>
+            <li>为什么是金色？金色象征庄严与光明，和我们故宫红墙金瓦一样，都表示"重要"。</li>
+            <li>大象在泰国是吉祥、力量的象征（就像我们的龙）。</li>
+            <li>对比：道观（圆玄）、佛寺（曼古）、祠堂（资政）有什么不同？它们分别是道教、佛教、宗族文化的代表。</li>
+            <li>小任务：数数园里出现几种动物雕塑，说说它们在泰国文化里的意思。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+  <details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="fd-t">营业时间 &amp; 行程复核</span>
+      <span class="fd-hint">总表 · 待核清单</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">基于 2026-07 各平台在售信息核对；各馆分时段开放，具体以出行当日景区官方公告为准。下表为各景点/场馆真实营业（开放）时间与门票参考。</p>
+
+      <table class="plan-summary-table hours-table">
+        <thead><tr><th>景点 / 场馆</th><th>营业 / 开放时间</th><th>门票参考</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>融创乐园</td><td>约 10:00–21:00</td><td>免费入园；套票/单项另购</td><td>夜场灯光演艺另计；个别平台显示11:00开园</td></tr>
+          <tr><td>热雪奇迹（雪世界）</td><td>7-8月: 周一至五 10:00–21:30（19:30停售/20:30停入园）；周六日 09:30–22:00（20:00停售/21:00停入园）；娱雪区至18:00</td><td>娱雪票约¥198起</td><td>室内-4至-6℃；票含雪服+雪鞋+储物柜；🅿️ 融创茂(¥4/30min≈¥8/h, 24h封顶¥64; 会员首小时免费)</td></tr>
+          <tr><td>融创水世界</td><td>约 10:30–21:00（夜场）</td><td>约¥109起</td><td>室内恒温；部分时段/冬季限开，出行前确认</td></tr>
+          <tr><td>融创体育世界</td><td>10:00–21:00</td><td>约¥30起/单项</td><td>室内；疯狂卡丁单次约¥120</td></tr>
+          <tr><td>石头记矿物园</td><td>9:00–18:00（地下宝藏）；地上奇石公园至21:00</td><td>成人¥55</td><td>仅地上公园免票；亲子矿物科普；🅿️ 园区停车场(¥5-10/次)</td></tr>
+          <tr><td>洪秀全故居</td><td>9:00–17:00（16:30停入）</td><td>免费</td><td>⚠️ 周一闭馆（节假日除外）</td></tr>
+          <tr><td>资政大夫祠（区博物馆）</td><td>约 9:00–17:00</td><td>免费</td><td>⚠️ 周一闭馆；灰塑·砖雕·木雕；🅿️ 祠内北侧/新街大道9号</td></tr>
+          <tr><td>圆玄道观</td><td>8:00–17:00（16:30停入）</td><td>¥15–20</td><td>仿天坛三清殿；1.3m以下免票；🅿️ 道观东停车场(¥5/次,约200位)</td></tr>
+          <tr><td>花都香草世界</td><td>9:00–18:00</td><td>低价/免费</td><td>可驾车入园</td></tr>
+          <tr><td>世间香境·七溪地</td><td>8:00–18:00</td><td>约¥40–70</td><td>芳香秘境；非遗制香</td></tr>
+          <tr><td>宝桑园</td><td>9:00–17:30</td><td>低价</td><td>蚕桑文化；弹性备选</td></tr>
+          <tr><td>广州曼古园</td><td>9:00–22:00</td><td>免费</td><td>泰式风情；夜景美；弹性备选</td></tr>
+        </tbody>
+      </table>
+
+      <div class="tips-box" style="margin-top:1.5rem;">
+        <div class="tips-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+          行程复核结论（已据此修正）
+        </div>
+        <ul>
+          <li><strong>核心修正：</strong>原行程将融创乐园/雪世界/体育世界写成 08:00「开园即入」、水世界 08:00 进场——但各馆实际约 <strong>10:00 开园</strong>（水世界约 10:30）。已统一改为 10:00 进馆，早到 1–2 小时改安排在<strong>融创茂早餐 + 行李寄存 + 开园前缓冲</strong>，既避出城高峰又不白等。</li>
+          <li><strong>夜间场馆：</strong>雪世界/水世界/体育世界均营业至 21:00 后，夜场与大马戏（19:30–21:30）安排合理。</li>
+          <li><strong>人文景点：</strong>洪秀全故居、资政大夫祠均为 9:00–17:00 且<strong>周一闭馆</strong>；方案B 安排在周日白天，时段合理。若出行日恰逢周一，需整体顺延或改其他方案。</li>
+          <li><strong>周边顺路：</strong>石头记（9:00–18:00）、香草世界（9:00–18:00）、七溪地（8:00–18:00）时段均匹配，无需调整。</li>
+          <li><strong>避坑：</strong>水世界为室内恒温水乐园，冬季或部分日期可能限开，出行前请在官方渠道确认当日是否开放。</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+  <details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <span class="fd-t">实用贴士</span>
+      <span class="fd-hint">贴士</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">基于 km 家庭 4口亲子游经验</p>
+
+      <div class="tips-box">
+        <div class="tips-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          亲子出行节奏
+        </div>
+        <ul>
+          <li><strong>早出发、早返程：</strong>周六 07:00 前从君荟名轩出发，避开出城早高峰；周日 14:00 后返程，约15:00–16:00到家，不赶夜路、不误周一。</li>
+          <li><strong>酒店后置：</strong>自驾行李全程放车上，玩完景点再去酒店入住，行李从车上搬入房间；入住后让小孩洗澡小睡恢复体力。</li>
+          <li><strong>避开正午暴晒：</strong>13:00–15:00 安排在室内（雪世界/水世界/体育世界/融创茂）或午休；户外周边景点优先上午。</li>
+          <li><strong>雪世界准备：</strong>票内含雪服+雪具（免费），自备厚袜子+防水手套；3岁+可玩娱雪区，滑雪请教练。</li>
+          <li><strong>开园即入：</strong>融创乐园/各馆早到人流少、体验佳；确认是否支持当日二次入园，方便回酒店午休。</li>
+        </ul>
+      </div>
+
+      <div class="tips-box danger" style="margin-top: 1rem;">
+        <div class="tips-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          避坑提醒
+        </div>
+        <ul>
+          <li><strong>门票分开买：</strong>融创乐园免费入园、雪/水/体育/大马戏单独购票，建议提前在官方渠道买套票更划算，避免现场排队。</li>
+          <li><strong>不要贪多：</strong>四大馆一天玩不完也不建议硬塞，按方案分两天，小孩体力有限，悠闲深度好过走马观花。</li>
+          <li><strong>周边景点免费/低价居多：</strong>石头记、圆玄、洪秀全、资政、香草、七溪地多数低价或免费，顺路安排性价比高。</li>
+          <li><strong>已排除景点不安排：</strong>九龙湖/塱头/红山/花都湖/清远长隆已去过；古龙峡(漂流)/碧水湾(从化温泉)本次不考虑，勿误排。</li>
+          <li><strong>天气备选：</strong>若遇雨天，雪世界/水世界/体育世界均为室内，可把室外乐园/周边段替换为室内馆。</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+  </div>
+
+  <!-- ===== 游记实录（整节逐字平移 · 完成页压轴不折叠） ===== -->
+  <section class="section" id="log">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
       游记实录
     </h2>
+    
     <p class="section-desc">方案 E1 实况（7/25 当天往返）。根据粤 A·713KW 行车记录修正后的真实执行记录：06:52 出发，经西湾大厦短停后北上花都；先后停靠圆玄道观、石头记矿物园、融创茂，17:27 回到荔湾。</p>
 
     <!-- 出发 -->
@@ -1375,443 +2084,310 @@
     </div>
 
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  
   </section>
-  <section class="section" id="food" hidden>
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2v0a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      美食 & 随手发现
-    </h2>
-    <p class="section-desc">当天往返以室内用餐为主，融创茂餐饮选择最多；顺路尝了花都本地风味。</p>
-    <div class="food-grid">
-      <div class="food-card">
-        <h4>🍽️ 融创茂餐饮</h4>
-        <p>约 34 万㎡ 商业、60+ 餐饮（粤式、火锅、亲子餐厅），室内空调舒适，避开正午暴晒，顺便逛「海上丝路」主题街区。当天往返版午餐 + 午休合并于此。</p>
-        <div class="price">人均 ¥40–80 · 室内首选</div>
-      </div>
-      <div class="food-card">
-        <h4>🍱 酒店自助晚餐</h4>
-        <p>热食、海鲜、甜品、小孩爱的水果档一应俱全（两日方案体验）。省去再找餐厅的麻烦，吃饱喝足再去看夜景。</p>
-        <div class="price">参考 ¥150–200/人 · 方案 A/D/E</div>
-      </div>
-      <div class="food-card">
-        <h4>🥘 花都本地菜</h4>
-        <p>花都烧骨、山水豆腐等本地风味，返程前就近补给，小孩吃饱再上路。</p>
-        <div class="price">人均 ¥50–90 · 本地风味</div>
-      </div>
-      <div class="food-card">
-        <h4>🥭 曼古园芒果糯米饭</h4>
-        <p>泰式风情夜市小吃（弹性备选 / 方案 E 夜景段）。一秒穿越清迈的街头味道。</p>
-        <div class="price">小吃价 · 免费入园夜拍</div>
-      </div>
-    </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-    <!-- ===== 人文背景 ===== -->
-    <section class="section" id="culture">
-      <h2 class="section-title">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        人文背景 · 给孩子的解说
-      </h2>
-      <p class="section-desc">融创周边不止好玩，更藏着历史、建筑、宗教与地质的故事。下面把每个景点"为什么值得看、能讲给孩子什么"说清楚，出游前读一遍，孩子看景就不只是看热闹。</p>
-
-      <div class="culture-grid">
-        <div class="culture-card" id="culture-hongxiuquan">
-          <div class="culture-card-head"><div class="c-icon">🏛️</div><h4>洪秀全故居</h4><span class="culture-tag">近代史 · 农民起义</span></div>
-          <h5>背景</h5>
-          <p>洪秀全（1814–1864），广东花县（今花都）官禄㘵村人，就出生在这座客家小院。青年时多次赴广州应试屡试不中，受基督教小册《劝世良言》启发，创立"拜上帝会"。1851年于广西金田村起义，建号太平天国、自称天王；1853年攻占南京改名天京并定都，推行"有田同耕、有饭同食"的《天朝田亩制度》，后期洪仁玕提出主张学习西方的《资政新篇》。1864年天京陷落，运动失败。</p>
-          <h5>讲给孩子听</h5>
-          <ul>
-            <li>洪秀全小时候也像你一样读书、下田，他考了<b>4次"秀才"都没考上</b>，心里不服气，就想：为什么不建一个人人平等的新世界？</li>
-            <li>金田起义像一场超大规模的"集结号"，很多人跟着他，想<b>吃饱饭、有地种</b>。</li>
-            <li>他们定都南京（天京），想实现"天下一家、共享太平"。</li>
-            <li>为什么失败？内部闹矛盾（"天京事变"兄弟相争），外面清军和洋枪队一起打，<b>光有勇气不够，还要团结和办法</b>。</li>
-          </ul>
-        </div>
-
-        <div class="culture-card" id="culture-zizheng">
-          <div class="culture-card-head"><div class="c-icon">🏯</div><h4>资政大夫祠</h4><span class="culture-tag">岭南古建 · 非遗</span></div>
-          <h5>背景</h5>
-          <p>位于新华街三华村，是清代为纪念徐氏先祖徐方正（诰授资政大夫）等而建的祠堂建筑群，今与"广州市花都区博物馆"同址。建筑以"三雕两塑一彩"著称——砖雕、木雕、石雕，灰塑、陶塑，再加彩绘，是岭南民间建筑艺术的集大成者。其中<b>灰塑</b>是岭南特有的室外装饰工艺，用石灰、草纸等拌成，在屋脊墙头现场塑形，色彩鲜亮又耐风吹雨打。</p>
-          <h5>讲给孩子听</h5>
-          <ul>
-            <li>祠堂是过去大家族"开会 + 祭祖"的地方，像一个家族的礼堂。</li>
-            <li>抬头看屋脊：那些立体小人、花鸟是<b>"灰塑"</b>，工匠用特殊材料现场捏出来，几百年都不掉色。</li>
-            <li>砖雕是在青砖上像刻印章一样镂空雕刻；木雕讲的是戏文故事。</li>
-            <li>比一比：这和北方四合院、安徽马头墙有什么不一样？（岭南更繁复、重装饰、爱用吉祥图案）</li>
-            <li>小任务：数数屋脊上有几种动物，说说它们代表什么好兆头。</li>
-          </ul>
-        </div>
-
-        <div class="culture-card" id="culture-yuanxuan">
-          <div class="culture-card-head"><div class="c-icon">☯️</div><h4>圆玄道观</h4><span class="culture-tag">道教文化</span></div>
-          <h5>背景</h5>
-          <p>20世纪90年代由香港圆玄学院等出资兴建，是华南规模较大的道教宫观之一。主体建筑仿北京天坛祈年殿（三清殿，人称"广州小天坛"），八角三重檐、圆形大厅、高近30米；另有<b>18.8米老子青铜立像</b>、仿圆明园十二生肖铜像喷泉、元辰宝殿（供奉六十甲子神）。道观倡导"道、儒、释"三教同源，也做安老、助学等公益。</p>
-          <h5>讲给孩子听</h5>
-          <ul>
-            <li>道教是中国人自己的本土宗教，尊老子为祖师，讲"<b>道法自然</b>""上善若水"。</li>
-            <li>三清殿为什么是圆的？古人认为"<b>天圆地方</b>"，圆顶像天、方形像地。</li>
-            <li>老子写了《道德经》，里面有"千里之行，始于足下"。</li>
-            <li>十二生肖喷泉：子鼠丑牛寅虎……你属什么？找找对应的生肖铜像。</li>
-            <li>太极图：黑白两条鱼抱成圆，意思是凡事都有正反两面、互相转化。</li>
-          </ul>
-        </div>
-
-        <div class="culture-card" id="culture-stone">
-          <div class="culture-card-head"><div class="c-icon">💎</div><h4>石头记矿物园</h4><span class="culture-tag">地质科普</span></div>
-          <h5>背景</h5>
-          <p>花都珠宝城大观园路1号，是以奇石、化石、宝石、矿物为主题的4A级游乐园。地上"芝麻开门"奇石公园有91颗各重1.5吨的石球垒成的金字塔、亿万年树龄的"木化石"森林；地下"神秘宝藏"有夜明珠、<b>满汉全席奇石宴</b>（用石头雕成一桌菜肴）、世界最大天然水晶观音、水晶船"海洋之梦"等。</p>
-          <h5>讲给孩子听</h5>
-          <ul>
-            <li>石头从哪里来？地球内部岩浆冷却→<b>岩浆岩</b>；泥沙层层沉积→<b>沉积岩</b>；高温高压变身→<b>变质岩</b>。</li>
-            <li>水晶为什么是六角柱？矿物会按固定几何形状长成"<b>晶体</b>"，水晶是二氧化硅的晶体。</li>
-            <li>化石是远古动植物的"石头照片"：木化石曾是参天大树，被泥沙掩埋后慢慢石化。</li>
-            <li>夜明珠为什么发光？有些矿物含<b>荧光物质</b>，在暗处会亮。</li>
-            <li>小实验：带块磁铁，看哪些石头能被吸住（含铁）；用放大镜看水晶的棱角。</li>
-          </ul>
-        </div>
-
-        <div class="culture-card" id="culture-mangu">
-          <div class="culture-card-head"><div class="c-icon">🛕</div><h4>广州曼古园</h4><span class="culture-tag">东南亚文化</span></div>
-          <h5>背景</h5>
-          <p>花都平步大道西大观园路5号，一座以泰式建筑与佛教艺术为主题的免费园区。金碧辉煌的泰式佛塔、宫殿、四面佛、大象雕塑，夜晚灯光亮起宛如曼谷街头，是了解泰国（上座部佛教）文化与中国—东盟民间交流的轻松窗口。</p>
-          <h5>讲给孩子听</h5>
-          <ul>
-            <li>泰国主要信仰佛教（上座部佛教），金色佛塔用来供奉舍利、礼佛；<b>四面佛</b>代表平安、事业、爱情、健康四个心愿。</li>
-            <li>为什么是金色？金色象征庄严与光明，和我们故宫红墙金瓦一样，都表示"重要"。</li>
-            <li>大象在泰国是吉祥、力量的象征（就像我们的龙）。</li>
-            <li>对比：道观（圆玄）、佛寺（曼古）、祠堂（资政）有什么不同？它们分别是道教、佛教、宗族文化的代表。</li>
-            <li>小任务：数数园里出现几种动物雕塑，说说它们在泰国文化里的意思。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-    </section>
-
-    <!-- ===== 酒店推荐 ===== -->
-    <section class="section" id="hotels">
-      <h2 class="section-title">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
-        酒店推荐
-      </h2>
-      <p class="section-desc">融创周边步行/车程15分钟内高品质住宿，各方案入住首选</p>
-
-      <div class="spots-grid">
-        <div class="hotel-card">
-          <div class="media-block">
-            <div class="media-cover"><img src="酒店/施柏阁大观.png" alt="施柏阁大观酒店" loading="lazy" decoding="async"></div>
-            <div class="media-gallery"><img src="酒店/施柏阁大观.png" alt="施柏阁大观酒店" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="hotel-card-content">
-            <div class="hotel-card-header"><h4>广州施柏阁大观酒店</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
-            <p>豪华型·民国官邸风·评分4.8·广东滑雪酒店榜No.2。凤凰北路75号，中心湖畔，步行5分钟至融创茂。167间客房，最小50㎡带阳台，全湖景。</p>
-            <div class="tips">参考起价 ¥735/晚 · 方案A/D 推荐（步行直达各馆）</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <div class="media-block">
-            <div class="media-cover"><img src="酒店/堇山.png" alt="融创堇山酒店" loading="lazy" decoding="async"></div>
-            <div class="media-gallery"><img src="酒店/堇山.png" alt="融创堇山酒店" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="hotel-card-content">
-            <div class="hotel-card-header"><h4>广州融创堇山酒店</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
-            <p>豪华度假型·评分4.6+·文旅城内。凤凰北路69号，步行直达各业态。岭南西关大屋风情，348间客房，湖景/乐园景可选。</p>
-            <div class="tips">参考价 ¥600–900/晚 · 各方案通用（最省步行）</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <div class="media-block">
-            <div class="media-cover"><img src="酒店/花间堂悦雪.png" alt="融创花间堂悦雪" loading="lazy" decoding="async"></div>
-            <div class="media-gallery"><img src="酒店/花间堂悦雪.png" alt="融创花间堂悦雪" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="hotel-card-content">
-            <div class="hotel-card-header"><h4>广州融创花间堂·悦雪</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
-            <p>亲子度假酒店（华住·花间堂）·评分4.6·广东滑雪酒店榜No.3。距文旅城核心驾车约5.7km，亲子家庭首选，亲子设施齐全。</p>
-            <div class="tips">参考价 ¥700–1000/晚 · 方案D 轻奢亲子首选</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <div class="media-block">
-            <div class="media-cover"><img src="酒店/皇冠假日.png" alt="花都皇冠假日酒店" loading="lazy" decoding="async"></div>
-            <div class="media-gallery"><img src="酒店/皇冠假日.png" alt="花都皇冠假日酒店" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="hotel-card-content">
-            <div class="hotel-card-header"><h4>广州花都皇冠假日酒店</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
-            <p>国际五星（洲际集团）·评分4.7·迎宾大道189号。距融创直线约6.5km，驾车约15分钟；距白云机场约15分钟。园林式户外泳池。</p>
-            <div class="tips">参考价 ¥600–800/晚 · 想远离乐园喧闹可选</div>
-          </div>
-        </div>
-      </div>
-      <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-    </section>
-
-    <!-- ===== 预算对比 ===== -->
-    <section class="section" id="budget">
-      <h2 class="section-title">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        预算对比
-      </h2>
-      <p class="section-desc">4口之家（2大2小）2天1夜 费用横向估算，单位为人民币（参考值，节假日波动较大）</p>
-
-      <div class="budget-wrap">
-        <table class="budget-table">
-          <thead>
-            <tr><th>费用项目</th><th>方案A · 融创全能</th><th>方案B · 人文历史</th><th>方案C · 自然亲子</th><th>方案D · 轻奢度假</th><th>方案E · 雪世界+人文夜景</th><th>方案E1 · 雪世界+矿物(当天往返)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>门票（4人）</td><td>¥1,900</td><td>¥1,100</td><td>¥1,200</td><td>¥2,000</td><td>¥1,000</td><td>¥1,000</td></tr>
-            <tr><td>住宿（1晚）</td><td>¥800</td><td>¥800</td><td>¥800</td><td>¥900</td><td>¥800</td><td>¥0</td></tr>
-            <tr><td>餐饮（2天）</td><td>¥700</td><td>¥700</td><td>¥700</td><td>¥700</td><td>¥700</td><td>¥350</td></tr>
-            <tr><td>油费 + 过路</td><td>¥90</td><td>¥90</td><td>¥90</td><td>¥90</td><td>¥90</td><td>¥90</td></tr>
-            <tr class="total"><td>合计估算</td><td>¥3,490</td><td>¥2,690</td><td>¥2,790</td><td>¥3,690</td><td>¥2,590</td><td>¥1,440</td></tr>
-            <tr><td>核心体验</td><td>四大馆全覆盖</td><td>融创+人文研学</td><td>融创+香草农趣</td><td>雪世界+大马戏</td><td>雪世界+矿物科普+道教+泰式夜景</td><td>雪世界+矿物科普+道教（当天往返·无酒店）</td></tr>
-            <tr><td>适合家庭</td><td>想一次玩遍</td><td>偏大宝研学</td><td>低龄戏水</td><td>慢节奏度假</td><td>玩雪+人文（道教）+夜景</td><td>玩雪+人文（道教）+避台风险</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="budget-note">注：门票为 2大2小 估算（雪世界/水世界/体育世界按成人+儿童优惠计，乐园免费入园、石头记/圆玄/洪秀全/资政/香草/七溪地多为低价或免费，大马戏单列）。住宿按融创周边亲子酒店平日价估算，节假日上浮明显。所有数字为出行参考，预订请以各平台当日为准。</p>
-      <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-    </section>
-
-    <!-- ===== 实用贴士 ===== -->
-    <section class="section" id="tips">
-      <h2 class="section-title">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
-        实用贴士
-      </h2>
-      <p class="section-desc">基于 km 家庭 4口亲子游经验</p>
-
-      <div class="tips-box">
-        <div class="tips-box-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          亲子出行节奏
-        </div>
-        <ul>
-          <li><strong>早出发、早返程：</strong>周六 07:00 前从君荟名轩出发，避开出城早高峰；周日 14:00 后返程，约15:00–16:00到家，不赶夜路、不误周一。</li>
-          <li><strong>酒店后置：</strong>自驾行李全程放车上，玩完景点再去酒店入住，行李从车上搬入房间；入住后让小孩洗澡小睡恢复体力。</li>
-          <li><strong>避开正午暴晒：</strong>13:00–15:00 安排在室内（雪世界/水世界/体育世界/融创茂）或午休；户外周边景点优先上午。</li>
-          <li><strong>雪世界准备：</strong>票内含雪服+雪具（免费），自备厚袜子+防水手套；3岁+可玩娱雪区，滑雪请教练。</li>
-          <li><strong>开园即入：</strong>融创乐园/各馆早到人流少、体验佳；确认是否支持当日二次入园，方便回酒店午休。</li>
-        </ul>
-      </div>
-
-      <div class="tips-box danger" style="margin-top: 1rem;">
-        <div class="tips-box-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          避坑提醒
-        </div>
-        <ul>
-          <li><strong>门票分开买：</strong>融创乐园免费入园、雪/水/体育/大马戏单独购票，建议提前在官方渠道买套票更划算，避免现场排队。</li>
-          <li><strong>不要贪多：</strong>四大馆一天玩不完也不建议硬塞，按方案分两天，小孩体力有限，悠闲深度好过走马观花。</li>
-          <li><strong>周边景点免费/低价居多：</strong>石头记、圆玄、洪秀全、资政、香草、七溪地多数低价或免费，顺路安排性价比高。</li>
-          <li><strong>已排除景点不安排：</strong>九龙湖/塱头/红山/花都湖/清远长隆已去过；古龙峡(漂流)/碧水湾(从化温泉)本次不考虑，勿误排。</li>
-          <li><strong>天气备选：</strong>若遇雨天，雪世界/水世界/体育世界均为室内，可把室外乐园/周边段替换为室内馆。</li>
-        </ul>
-      </div>
-      <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-    </section>
-
-    <!-- ===== 疑问解答 ===== -->
-    <section class="section" id="qa">
-      <h2 class="section-title">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        您的疑问 · 解答
-      </h2>
-      <p class="section-desc">基于您的家庭情况和核心需求（融创为核心、住一晚、周边顺道），先解答最关心的几个问题</p>
-
-      <div class="qa-grid">
-        <div class="qa-card">
-          <h4>🏔️ 融创四大馆怎么选？</h4>
-          <p>花都融创文旅城由<span class="highlight">雪世界（热雪奇迹）、水世界、体育世界、融创乐园</span>四大核心 + 融创茂（商业）、酒店群、滨湖酒吧街、大剧院组成。乐园<span class="green">免费入园</span>、单项或套票收费；雪/水/体育三大馆需单独购票。<strong>建议分两天玩</strong>，不必一天赶完。</p>
-        </div>
-        <div class="qa-card">
-          <h4>❄️ 雪世界适合小孩吗？</h4>
-          <p><span class="highlight">非常适合！</span>华南最大室内滑雪场，四季恒温 -4至-6℃，有娱雪区（7大项目）+ 滑雪道。提供儿童雪具与教练，<span class="green">3岁+</span>即可玩娱雪。票内含雪服（免费），记得带厚袜子。</p>
-        </div>
-        <div class="qa-card">
-          <h4>🌊 水世界 / 体育世界呢？</h4>
-          <p>水世界是<span class="green">室内恒温水上乐园</span>（大喇叭、巨浪湾、4D水影院），全年可玩；体育世界主打<span class="green">疯狂卡丁</span>双层赛道等20+运动项目，男孩尤其喜欢。两者都在室内，不受天气影响，适合当"备选雨天方案"。</p>
-        </div>
-        <div class="qa-card">
-          <h4>🚗 君荟名轩出发方便吗？</h4>
-          <p><span class="highlight">很近！</span>荔湾君荟名轩 → 花都融创文旅城（凤凰北路78号）约 <span class="green">50km / 1小时</span>（广清高速或机场高速）。周六 07:00 前出发可完美避开出城早高峰；周日 14:00 后返程避开晚高峰，<strong>比去深圳轻松太多</strong>。</p>
-        </div>
-        <div class="qa-card">
-          <h4>🗺️ 周边哪些值得顺道？</h4>
-          <p>融创周边 20–40 分钟车程内，<span class="highlight">未去过的</span>有：石头记矿物园（AAAA）、圆玄道观（AAAA）、洪秀全故居（AAA）、香草世界、曼古园（泰式）、资政大夫祠、七溪地（芳香）、宝桑园（蚕桑）。本攻略五个方案各挑一条顺路线。</p>
-        </div>
-        <div class="qa-card">
-          <h4>🚫 哪些已排除？</h4>
-          <p><span class="highlight">已去过</span>：九龙湖·阿那亚、塱头古村、红山村、花都湖、清远长隆。<span class="highlight">本次不考虑</span>：古龙峡（漂流）、碧水湾温泉（从化）。这些景点本次行程一律不安排，避免重复。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 路线概览 ===== -->
-    <section class="section" id="route">
-      <h2 class="section-title">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        路线概览
-      </h2>
-      <p class="section-desc">广州荔湾君荟名轩自驾至花都融创文旅城，4口之家周末 2天1夜</p>
-
-      <div class="route-card">
-        <div class="route-info">
-          <div class="route-info-item"><div class="label">出发</div><div class="value">君荟名轩</div></div>
-          <div class="route-arrow">→</div>
-          <div class="route-info-item"><div class="label">核心</div><div class="value">融创文旅城</div></div>
-          <div class="route-arrow">→</div>
-          <div class="route-info-item"><div class="label">顺道</div><div class="value">周边景点</div></div>
-          <div class="route-arrow">→</div>
-          <div class="route-info-item"><div class="label">返程</div><div class="value">君荟名轩</div></div>
-        </div>
-        <div class="route-tips">
-          <strong>去程路线：</strong>君荟名轩 → 内环路/广清高速连接线 → 广清高速（G0421）或机场高速 → 山前大道/凤凰北路出口 → 融创文旅城（约50km，1小时）<br>
-          <strong>返程路线：</strong>同去程反向，周日 14:00–15:00 出发，约 15:00–16:00 到家，小孩还能吃晚饭、不误周一<br>
-          <strong>高速费用：</strong>往返约 ¥30–50（花都近，远低于去深圳）&nbsp;&nbsp;|&nbsp;&nbsp;<strong>油费估算：</strong>约 ¥60–90（往返）<br>
-          <strong>停车提示：</strong>入住融创酒店一般含免费停车；融创茂/各馆地下车库约 ¥10–20/次<br>
-          <strong style="color:var(--xb-warn)">⚡ 避堵策略：</strong>周六 07:00 前出发（避开出城早高峰）+ 周日 14:00 后返程（避开返城晚高峰），双向错峰，不赶夜路
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 营业时间 & 行程复核 ===== -->
-    <section class="section" id="hours">
-      <h2 class="section-title">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        营业时间 &amp; 行程复核
-      </h2>
-      <p class="section-desc">基于 2026-07 各平台在售信息核对；各馆分时段开放，具体以出行当日景区官方公告为准。下表为各景点/场馆真实营业（开放）时间与门票参考。</p>
-
-      <table class="plan-summary-table hours-table">
-        <thead><tr><th>景点 / 场馆</th><th>营业 / 开放时间</th><th>门票参考</th><th>备注</th></tr></thead>
-        <tbody>
-          <tr><td>融创乐园</td><td>约 10:00–21:00</td><td>免费入园；套票/单项另购</td><td>夜场灯光演艺另计；个别平台显示11:00开园</td></tr>
-          <tr><td>热雪奇迹（雪世界）</td><td>7-8月: 周一至五 10:00–21:30（19:30停售/20:30停入园）；周六日 09:30–22:00（20:00停售/21:00停入园）；娱雪区至18:00</td><td>娱雪票约¥198起</td><td>室内-4至-6℃；票含雪服+雪鞋+储物柜；🅿️ 融创茂(¥4/30min≈¥8/h, 24h封顶¥64; 会员首小时免费)</td></tr>
-          <tr><td>融创水世界</td><td>约 10:30–21:00（夜场）</td><td>约¥109起</td><td>室内恒温；部分时段/冬季限开，出行前确认</td></tr>
-          <tr><td>融创体育世界</td><td>10:00–21:00</td><td>约¥30起/单项</td><td>室内；疯狂卡丁单次约¥120</td></tr>
-          <tr><td>石头记矿物园</td><td>9:00–18:00（地下宝藏）；地上奇石公园至21:00</td><td>成人¥55</td><td>仅地上公园免票；亲子矿物科普；🅿️ 园区停车场(¥5-10/次)</td></tr>
-          <tr><td>洪秀全故居</td><td>9:00–17:00（16:30停入）</td><td>免费</td><td>⚠️ 周一闭馆（节假日除外）</td></tr>
-          <tr><td>资政大夫祠（区博物馆）</td><td>约 9:00–17:00</td><td>免费</td><td>⚠️ 周一闭馆；灰塑·砖雕·木雕；🅿️ 祠内北侧/新街大道9号</td></tr>
-          <tr><td>圆玄道观</td><td>8:00–17:00（16:30停入）</td><td>¥15–20</td><td>仿天坛三清殿；1.3m以下免票；🅿️ 道观东停车场(¥5/次,约200位)</td></tr>
-          <tr><td>花都香草世界</td><td>9:00–18:00</td><td>低价/免费</td><td>可驾车入园</td></tr>
-          <tr><td>世间香境·七溪地</td><td>8:00–18:00</td><td>约¥40–70</td><td>芳香秘境；非遗制香</td></tr>
-          <tr><td>宝桑园</td><td>9:00–17:30</td><td>低价</td><td>蚕桑文化；弹性备选</td></tr>
-          <tr><td>广州曼古园</td><td>9:00–22:00</td><td>免费</td><td>泰式风情；夜景美；弹性备选</td></tr>
-        </tbody>
-      </table>
-
-      <div class="tips-box" style="margin-top:1.5rem;">
-        <div class="tips-box-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
-          行程复核结论（已据此修正）
-        </div>
-        <ul>
-          <li><strong>核心修正：</strong>原行程将融创乐园/雪世界/体育世界写成 08:00「开园即入」、水世界 08:00 进场——但各馆实际约 <strong>10:00 开园</strong>（水世界约 10:30）。已统一改为 10:00 进馆，早到 1–2 小时改安排在<strong>融创茂早餐 + 行李寄存 + 开园前缓冲</strong>，既避出城高峰又不白等。</li>
-          <li><strong>夜间场馆：</strong>雪世界/水世界/体育世界均营业至 21:00 后，夜场与大马戏（19:30–21:30）安排合理。</li>
-          <li><strong>人文景点：</strong>洪秀全故居、资政大夫祠均为 9:00–17:00 且<strong>周一闭馆</strong>；方案B 安排在周日白天，时段合理。若出行日恰逢周一，需整体顺延或改其他方案。</li>
-          <li><strong>周边顺路：</strong>石头记（9:00–18:00）、香草世界（9:00–18:00）、七溪地（8:00–18:00）时段均匹配，无需调整。</li>
-          <li><strong>避坑：</strong>水世界为室内恒温水乐园，冬季或部分日期可能限开，出行前请在官方渠道确认当日是否开放。</li>
-        </ul>
-      </div>
-      <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-    </section>
-
-    <!-- ===== 返回四季景点 ===== -->
-    <section class="section center">
-      <a class="back-link" href="../index.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-        返回四季景点
-      </a>
-    </section>
-
   <footer style="position:relative;z-index:1;text-align:center;padding:2.5rem 1.25rem 4rem;color:var(--text-hint);font-size:13px;letter-spacing:1px;">
     <div style="width:30px;height:1px;background:var(--accent-border);margin:0 auto .8rem;"></div>
     <p style="margin-top:.4rem;font-size:11px;color:rgba(255,255,255,.25);font-family:monospace;letter-spacing:.5px;">v20260812-huadu-new</p>
   </footer>
 
+  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  
+
   <script>
-  (function () {
-    // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
-    function baseNameOf(src){ var m=/[\\/]([^\\/]+)$/.exec(src||''); var f=m?m[1]:(src||''); return f.replace(/\.[^.]+$/,''); }
-    function isIndexImg(img){ return baseNameOf(img.getAttribute('src'))==='index'; }
-    document.querySelectorAll('.media-cover').forEach(function(cover){
-      var coverImg=cover.querySelector('img'); if(!coverImg) return;
-      function syncOrient(){ var nw=coverImg.naturalWidth,nh=coverImg.naturalHeight; if(nw&&nh) cover.classList.toggle('img-portrait',nh>nw); }
-      coverImg.addEventListener('load',syncOrient);
-      var host=cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card');
-      if(!host) host=cover.parentElement;
-      var gallery=host&&host.querySelector('.media-gallery'); if(!gallery){ syncOrient(); return; }
-      var thumbs=Array.prototype.slice.call(gallery.querySelectorAll('img')); if(!thumbs.length) return;
-      var coverThumb=thumbs.filter(isIndexImg)[0]||thumbs[0];
-      function applyCover(thumb){
-        coverImg.src=thumb.src; if(thumb.alt) coverImg.alt=thumb.alt;
-        syncOrient();
-        var visible=0;
-        thumbs.forEach(function(t){ var isCov=(t===thumb); t.classList.toggle('is-cover',isCov); t.classList.toggle('active',isCov); if(!isCov) visible++; });
-        gallery.style.display=visible?'':'none';
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
       }
-      applyCover(coverThumb);
-      gallery.addEventListener('click',function(e){ var thumb=e.target.closest('img'); if(!thumb||!gallery.contains(thumb)) return; applyCover(thumb); });
-    });
-
-    // ===== 入场动画 =====
-    var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .food-card, .hotel-card, .qa-card, .tips-box');
-    var observer = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(function(el){ observer.observe(el); });
-
-    // ===== 执行方案 & 游记联动（模板 req#7）：游记仅在「已执行」方案激活时显示 =====
-    function getExecutedPlanId() {
-      var b = document.querySelector('.plan-btn[data-executed="true"]');
-      if (!b) return null;
-      var m = b.getAttribute('onclick') ? b.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
-      return m ? m[1] : null;
-    }
-    function updateTravelogueGate(planId) {
-      var executedId = getExecutedPlanId();
-      var show = (planId === executedId);
-      ['log', 'food'].forEach(function (id) {
-        var s = document.getElementById(id);
-        if (s) s.hidden = !show;
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
       });
-      return show;
-    }
-    function syncTravelogueNav() {
-      var ex = getExecutedPlanId();
-      document.querySelectorAll('#navInner a[href="#log"], #navInner a[href="#food"], #navMobile a[href="#log"], #navMobile a[href="#food"]').forEach(function (a) { a.style.display = ex ? '' : 'none'; });
-    }
-    window.goToLog = function () {
-      var ex = getExecutedPlanId();
-      if (ex) { var el = document.getElementById(ex); if (el && !el.classList.contains('active')) switchPlan(ex); }
-      var log = document.getElementById('log');
-      if (log && !log.hidden) log.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
 
-    // ===== 方案切换（同源：已执行方案激活时显游记）=====
-    window.switchPlan = function(id){
-      document.querySelectorAll('.plan-content').forEach(function(c){ c.classList.toggle('active', c.id===id); });
-      document.querySelectorAll('.plan-btn').forEach(function(b){ b.classList.toggle('active', (b.getAttribute('onclick')||'').indexOf("'"+id+"'")>=0); });
-      updateTravelogueGate(id);
-      if (window.history && window.history.replaceState) window.history.replaceState(null,'', '#'+id);
-    };
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
 
-    // ===== 初始化：同步已执行方案的游记门控与导航 =====
-    syncTravelogueNav();
-    (function initGate(){
-      var active = document.querySelector('.plan-btn.active');
-      var initId = null;
-      if (active) { var m = active.getAttribute('onclick') ? active.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null; initId = m ? m[1] : null; }
-      if (initId) updateTravelogueGate(initId);
-    })();
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
 
-    // ===== 顶部导航 =====
-    (function(){
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
       var navLinks = document.querySelectorAll('#navInner a');
       var mobileLinks = document.querySelectorAll('#navMobile a');
       var sections = [];
@@ -1823,39 +2399,46 @@
       function setActiveNav() {
         var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
         var current = '';
-        sections.forEach(function (s) { if (s.el.hidden) return; if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
         navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
         mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
       }
       var navTicking = false;
       window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
       setActiveNav();
-      var navToggle = document.getElementById('navToggle');
-      var navMobile = document.getElementById('navMobile');
-      var hamburgerIcon = document.getElementById('hamburgerIcon');
-      var menuOpen = false;
-      function closeMenu() { if (!menuOpen) return; menuOpen=false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML='<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
       navToggle.addEventListener('click', function (e) {
-        e.stopPropagation();
-        menuOpen=!menuOpen; navMobile.classList.toggle('open',menuOpen);
-        if(menuOpen){ hamburgerIcon.innerHTML='<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'; }
-        else { hamburgerIcon.innerHTML='<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
       });
-      var anchors = document.querySelectorAll('a[href^="#"]');
-      anchors.forEach(function (a) {
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
           var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
           var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
-          // 游记/美食 跟在已执行方案后：若当前隐藏，先激活执行方案以显示
-          if ((id === 'log' || id === 'food') && target.hidden) { var ex = getExecutedPlanId(); if (ex) switchPlan(ex); }
-          e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' });
-          if (window.history && window.history.pushState) window.history.pushState(null,'',hash);
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
           closeMenu();
         });
       });
       document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
     })();
-  })();
-  </script>
-</body>
-</html>
+    </script>
