@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · src/site-template-v5-test.html · 四季景点基础通用模板 · 第 5 代【测试版·未切换】
+  （SPEC-054 · 2026-12-12）
+  ----------------------------------------------------------------------------
+  ⚠ 测试版：本文件由第 4 代 src/site-template.html 复制而来，只重写了家人层开头
+     （页首 → 速览 → 必玩榜 → 怎么玩 → 吃什么 → 住哪里 → 讲给孩子 → 带什么）；
+     决策分界、攻略折叠层、游记槽、灯箱、方案切换、锚点校正等逐字保留。
+     km 审核通过并完成版本切换之前：新建子站仍以 src/site-template.html（第 4 代）为基线，
+     勿直接用本文件建站；本文件不改第 4 代任何一行。
+
+  ▎为什么改（km 2026-12-12）：第 4 代子站已明显变好，但开头「先看玩什么」对家庭里只管玩的
+     成员仍不够友好、简洁、吸引。潮汕站手机实测（390×844）：家人层 13793px≈16 屏，
+     一张景点卡约两屏，首屏是压在大图上的整屏文字，景点正文还带着 [A][B][C] 溯源标记。
+
+  ▎标杆取用（2026-12-12 调研，页面原文证据见 SPEC-054 §5.2；只取信息形态，不取平台指标）：
+    携程   目的地页「必玩／必吃／必逛」三页签，条目＝名称＋一句理由（"历史悠久，建筑结构独特"）；
+           景点榜带名次（"必打卡景点榜 No.3"）与人群标签（亲子／夜游／免费）→ V4、V6、V9
+    马蜂窝 大图＋地名；顶部横滑页签；「最热景点」两列图墙；简介截断、细节按需展开 → V1、V3、V4
+    去哪儿 「名称：一句特色＋位置／提示」；行程卡「第一天走…第二天去…」→ V5
+    未取用：评分／点评数／月销／已售——家庭站点没有对应事实来源，不编造。
+
+  ▎家人层修订 V1–V9（相对第 4 代；第 4 代 R1–R8 与配置表见下节，仍是骨架说明）：
+    V1 页首减负：标语改一句期待；短胶囊 ≤4 个、每个 ≤12 字；车次号／总价／客流策略句移出页首。
+    V2 速览四格：玩几天／怎么去／住哪里／花多少——手机 2×2、桌面一行，不再留空格色块。
+    V3 手机吸顶页签：宽 ≤1024 一排可横滑页签、随滚动高亮；滚到组织者区即随容器滚走。
+    V4 必玩榜＝图墙＋点开细看：图墙每格＝名次＋图＋名称＋一句理由（≤18 字）；点图全屏翻看、
+       点文字跳到「怎么玩」；「怎么玩」默认收起，展开＝标签（≤3）＋图（≥3 张不同图片文件）
+       ＋白话要点（≤3 条）；票价·开放·预约·人流·待核口径收进二级折叠的「组织者备注」；
+       图片与信息声明收进默认收起的「图片与信息说明」。
+    V5 七天一览：每天一张行卡＝Day 徽章＋日期＋一句主题（≤14 字）＋2–4 个「时间 地点」
+       ＋「吃的」一行；到达日与返程日也各占一行（多方案站取推荐方案）。
+    V6 必吃榜：图墙每格＝图＋菜名＋一句话（≤16 字）＋哪天或在哪里吃。
+    V7 住哪里：每段住宿一张紧凑卡＝位置＋几晚＋一句亮点＋关键条件标签；预订细则折叠。
+    V8 细节：节标题换行后文字起点对齐；家人层正文不带 [A][B][C]；手机正文 ≥16px、
+       可点目标 ≥44px、文字令牌不透明（承第 4 代内置件，新组件在样式表末尾重申）。
+    V9 标签与文案口径：标签只取「孩子最爱／老人好走／夜景／免费／雨天也行／哪天去」，每条 ≤3 个，
+       逐个按站内既有事实判定；名次＝现站景点节排列顺序（不另设评价）；一句理由、要点、主题句
+       全部改写自站内既有事实——不新增事实、不编造评分或点评数。
+
+  ▎家人层填写口径（硬口径）：写给人看的三句话——到了看什么玩什么／老人孩子怎么走／什么时候去。
+     组织者才需要的数字（票价、优待、预约、人流、待核口径）一律进「组织者备注」原文平移，不删。
+     现站家人层的每一条事实都必须在新页面找得到（默认可见或在折叠里）。
+
+  ▎栏目裁剪（同步三处：本节 HTML、顶部导航、手机页签 .ftabs——不留点不动的锚点）：
+     一日游无住宿 → 删 #stay 整节；站点无美食安排 → 删 #eat 整节；
+     必玩条数 4–8、必吃条数 4–9（超出并入「怎么玩」或攻略层）；多方案站「怎么玩」取推荐方案，
+       其余方案在攻略层「行程方案」切换。规划页／完成页配置照第 4 代表格。
+
+  ▎使用三步（与第 4 代同）：① 复制本文件到子站目录改名 index.html；② 换肤三令牌＋按配置表裁剪槽位；
+     ③ 全文替换 {{...}} 占位（h1 的 {{属地名}} 取门户 SITES 标题的「·」前缀，见 R8），
+     图片改真实路径并写全 alt 来源口径；每格图与「怎么玩」卡合计 ≥3 张不同图片文件（§14.16.2）。
+  ============================================================================
+  ▎以下为第 4 代头注（原样保留——D1–D10 诉求、规划页／完成页配置表、R1–R8 仍是本模板的骨架说明）
+  ----------------------------------------------------------------------------
+  ⭐ 升格自「阳春春湾石林一日游 v2.0」双读者版面（SPEC-046 采纳版；基线快照见
+     site-template-baseline.html）；本文件在其上按 11 个已完成站结构分析做七项修订。
+     轻记录型站点（生活点滴等）仍用 site-template-travelogue.html，勿用本模板。
+
+  ▎底层诉求（11 已完成站结构扫描归纳，证据见 SPEC-048 §5.2）与修订映射：
+    D1 双读者（km 三轮迭代终局）→ 版式主轴：前半宣传页（家人）＋后半攻略折叠层（组织者）＋实录压轴；
+    D2 结构家族 → 三段骨架＋槽位可裁剪（住哪里/决策地图/酒店选型＝可选块）；
+    D3 决策工具族 → 方案区（selector＋A/B/C＋共同首日）＋折叠块（路线/周边/票务/天气/贴士/待圈定）；
+    D4 实录族 → R2 游记模块（log-entry/视频/偏差盒）＋ R3 已执行印章；
+    D5 讲给孩子听 → 钩子卡（宣传层）＋全卡（攻略层 culture 折叠块）双层；
+    D6 餐饮两态 → 宣传层图墙/三卡＋攻略层候选卡与一览表；完成页加 food-grid 美食发现（注释示例）；
+    D7 媒体族 → media-block＋灯箱（含视频）＋图片墙＋来源/非实拍声明（alt 口径）；
+    D8 状态口径 → 下表配置；
+    D9 品牌与门户 → XBrain brand（IP 规范）＋ SITES 登记（cover 引站点内 index.html.jpg）＋三令牌换肤；
+    D10 移动与可访问基线 → 已固化：正文 ≥16px、触控 ≥44px、文字令牌不透明、锚点落点校正 v2、
+       窄屏表格横滑提示、无 Google Fonts 外链（TD-021/029/030/034 由此清偿）。
+
+  ▎规划页 / 完成页 配置（D8）：
+    | 槽位 | 规划页（行程未执行） | 完成页（已出行） |
+    | 决策结论首卡 | 一句话结论（成行条件） | 已执行档案条（日期·方案·同行） |
+    | 方案按钮 | 无印章 | has-stamp＋plan-stamp（已执行/日期） |
+    | 游记实录 #log | 整章删除（TD-023：勿留门控死锚点） | 保留、置于最后不折叠 |
+    | 美食发现 #food | 删除（用图墙＋候选） | 可选保留 food-grid |
+    | 待圈定 #pending | 保留（km 决策清单） | 删除 |
+    | footer 声明 | 出行后按项目流程以实拍替换 | 实拍来源口径 |
+
+  ▎第 4 代修订（相对基线）：
+    R1 宣传层槽位通用化：速览条/时刻条/钩子卡 auto-fit（项数不限）、时刻条按天分组、新增「住哪里」槽；
+    R2 实录模块：log-entry 系 CSS＋JS 媒体主机纳入 .log-entry/.log-chapter/.food-card（TD-032 清偿）＋视频灯箱接线；
+    R3 已执行印章：plan-stamp＋has-stamp 右侧留白（TD-033 清偿）；
+    R4 导航断点 ≤1024 收汉堡（TD-022 导航半项清偿；dish/food 网格 min-width:0 半项由基线清偿）；
+    R5 媒体主机选择器两处统一（含 .log-entry）；
+    R6 本头注（诉求分析＋配置表＋使用指南）；
+    R7 门户登记指引：SITES 条目（name/title/region/theme/type/hasLog/updated/cover/desc）＋封面截图 index.html.jpg。
+    R8 标题属地名槽＋内容数量级默认（SPEC-053 · 2026-12-12）：hero h1＝「{{属地名}}·{{主标题}}」＋强调段，
+       属地名取门户 SITES 标题的「·」前缀；样例景点卡/住宿卡＝3 个不同图片文件；#dining 每餐位 ≥2 家候选饭店
+       （口径全文见项目知识 §14.16 与 src/README.md §2/§4）。
+
+  ▎使用三步：① 复制本文件到子站目录改名 index.html；② 换肤三令牌＋按配置表裁剪槽位；
+     ③ 全文替换 {{...}} 占位（导航/hero/各节；h1 的 {{属地名}} 取门户 SITES 标题的「·」前缀，见 R8），
+     图片改真实路径并写全 alt 来源口径。
+  ============================================================================
+  -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>{{站点名}} · {{副题}} · XBrain</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #06110f;
+      --xb-mid: #0b1d1b;
+      --xb-light: #122a27;
+      --accent: #7fc4b2;            /* 石峰黛青（阳春春湾石林 ·「水墨峰林」水墨黛青底＋石青＋洞光琥珀） */
+      --accent2: #f0b35a;
+      --accent-glow: rgba(127, 196, 178, 0.15);
+      --accent-border: rgba(127, 196, 178, 0.22);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(40, 110, 96, 0.32) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(240, 179, 90, 0.10) 0%, transparent 40%);
+      --text: #e8ecf4;
+      --text-dim: rgba(200, 210, 230, 0.62);
+      --text-hint: rgba(200, 210, 230, 0.35);
+      --danger: #ff6b6b;
+      --warn: #f0b35a;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #d99a3e); color: #22160a; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(240,179,90,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(240,179,90,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #22160a; background: linear-gradient(160deg, #e8b04e, #c98a2e); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(240,179,90,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(240,179,90,.10), rgba(127,196,178,.06) 55%, transparent); border-top: 1px solid rgba(240,179,90,.35); border-bottom: 1px solid rgba(240,179,90,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,196,178,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #06231d; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,196,178,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    </style>
+</head>
+  <body>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+    
+
+    <!-- ===== TOP NAV（游玩组＋决策组；完成页加「游记」组尾链接；按站点改条目）===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
+      <a href="#tips">贴士风险</a>
+      <!-- 完成页追加：<a href="#log">游记</a> -->
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回{{频道名}}导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩榜</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案</a>
+      <a href="#tips">贴士与风险</a>
+    </div>
+  </nav>
+
+  <!-- ===== 宣传 HERO（V1 页首减负：标签行＋标题＋一句期待＋不超过 4 个短胶囊＋两个按钮。
+       车次号、总价、客流策略句不放这里——车次与策略在攻略层原文已有，总价放速览「花多少」。
+       花括号内为示例值：标签行一行放得下；一句期待 ≤28 字；胶囊每个 ≤12 字。）===== -->
+  <section class="fhero" id="top">
+    <img class="fhero-bg" src="assets/ph1.svg" alt="{{hero 大图描述（来源与「非本站实拍」口径）}}" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">{{印章二字}}</span>
+      <span class="fh-vline">{{竖排标语}}</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">{{7 天 6 晚 · 高铁直达 · 全家 7 人}}</span>
+      <!-- h1 属地名（四季景点子站硬规则 · SPEC-053，口径见项目知识 §14.16.1）：取门户 四季景点/index.html 里该站
+           SITES.title 的「·」前缀，逐字一致（门户「潮汕·错峰过年七日候选」→ h1「潮汕·两站舒缓线」）；
+           门户标题无「·」、或前缀是方案名时，取条目 region / 站名中的地名；站点无单一属地
+           则删去「{{属地名}}·」只留主题短语，并在所属规格留痕。 -->
+      <h1 class="fh-title">{{属地名}}·{{主标题}}<span>{{强调段}}</span></h1>
+      <p class="fh-slogan">{{看古桥拆桥、数石牌坊、吃七天不重样的本地菜}}</p>
+      <div class="fh-chips">
+        <span class="fh-chip">{{高铁 3 小时直达}}</span>
+        <span class="fh-chip">{{古城 3 晚＋市区 3 晚}}</span>
+        <span class="fh-chip">{{老人孩子都能同往}}</span>
+        <span class="fh-chip">{{过年看一场英歌舞}}</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 速览四格（V2：固定 4 项——玩几天／怎么去／住哪里／花多少；手机 2×2、桌面一行；每格三行都写短）===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>玩几天</small><b>{{7 天 6 晚}}</b><span>{{年廿六出发 · 初三回}}</span></div>
+      <div class="fs-item"><small>怎么去</small><b>{{高铁直达约 3 小时}}</b><span>{{落地租 7 座车}}</span></div>
+      <div class="fs-item"><small>住哪里</small><b>{{古城 3 晚＋市区 3 晚}}</b><span>{{只搬一次行李}}</span></div>
+      <div class="fs-item"><small>花多少</small><b>{{全家约 ¥1.2万–2.0万}}</b><span>{{估算，明细见组织者区}}</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 家人层容器（.fam）：吸顶页签装在首位，滚到决策分界即随容器滚走 ===== -->
+  <div class="fam">
+  <!-- ===== 手机吸顶页签（V3：宽 ≤1024 显示；按下方栏目增删，整节删除的栏目同步删这里；宽 >1024 不显示）===== -->
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；条数 4–8，名次＝组织者认定的值得程度）===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>{{站点名}}必玩榜</span>
+    </h2>
+    <p class="lead">{{导语 ≤30 字：这趟一共几个地方、按什么排名}}</p>
+    <div class="rwall">
+      <!-- 图格＝名次＋图＋名称＋一句理由（≤18 字，说这里最好玩的是什么）。点图全屏翻看该地方全部图；点文字跳到下方「怎么玩」卡并自动展开。
+           缩略图条在图格里视觉隐藏、只作全屏图源——与封面合计 ≥3 张不同图片文件（口径见项目知识 §14.16.2）。 -->
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="assets/ph1.svg" alt="{{图注（来源）}}" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="assets/ph1.svg" alt="{{图注}}" loading="lazy" decoding="async">
+          <img src="assets/ph2.svg" alt="{{图注}}" loading="lazy" decoding="async">
+          <img src="assets/ph3.svg" alt="{{图注}}" loading="lazy" decoding="async">
+        </div>
+        <a class="rt-text" href="#spot-a"><b>{{景点名}}</b><i>{{看古桥每天拆一次桥}}</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="assets/ph1.svg" alt="{{图注（来源）}}" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="assets/ph1.svg" alt="{{图注}}" loading="lazy" decoding="async">
+          <img src="assets/ph2.svg" alt="{{图注}}" loading="lazy" decoding="async">
+          <img src="assets/ph3.svg" alt="{{图注}}" loading="lazy" decoding="async">
+        </div>
+        <a class="rt-text" href="#spot-b"><b>{{景点名}}</b><i>{{一句理由 ≤18 字}}</i></a>
+      </div>
+      <!-- 3–N 同构（手机 2 列、桌面 4 列）-->
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">{{图片来源与非实拍声明、核实日期、票价与动态信息的口径——家人不需要先读的声明都放这里}}</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <!-- 「怎么玩」卡：默认收起。展开＝标签（≤3 个，取「孩子最爱／老人好走／夜景／免费／雨天也行／哪天去」）
+           ＋主图与缩略图条（≥3 张不同图片文件）＋白话要点（≤3 条、每条 ≤28 字：到了看什么玩什么／老人孩子怎么走／什么时候去）
+           ＋组织者备注（二级折叠，放票价、开放时间、预约、人流、待核口径的原文）。 -->
+      <details class="rc" id="spot-a">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>{{景点名}}</b><i>{{看古桥每天拆一次桥}}</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag recommended">老人好走</span><span class="spot-tag">Day 2 去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="assets/ph1.svg" alt="{{图注（来源）}}" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="assets/ph1.svg" alt="{{图注}}" loading="lazy" decoding="async">
+              <img src="assets/ph2.svg" alt="{{图注}}" loading="lazy" decoding="async">
+              <img src="assets/ph3.svg" alt="{{图注}}" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>{{到了看什么、玩什么（≤28 字）}}</li>
+            <li>{{老人孩子怎么走（≤28 字）}}</li>
+            <li>{{什么时候去最合适、注意什么（≤28 字）}}</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：票价 · 开放 · 预约 · 人流</summary>
+            <div class="org-body">{{原文平移：开放时间、门票与优待、预约方式、节假日人流数据、口径待核项}}</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-b">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>{{景点名}}</b><i>{{一句理由 ≤18 字}}</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">{{同构}}</div>
+      </details>
+      <!-- 3–N 同构 -->
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 怎么玩（V5 七天一览：每天一张行卡；到达日与返程日也各占一行；多方案站取推荐方案）===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>{{7}} 天怎么玩</span>
+    </h2>
+    <p class="lead">{{导语：这是推荐走法的骨架；完整逐时段表在下方「行程方案」}}</p>
+    <div class="fdays">
+      <!-- 每行＝Day 徽章＋日期（周几／农历）＋一句主题（≤14 字）＋2–4 个「时间 地点」（宽 >640 为胶囊，手机自动排成一行文字流）＋「吃的」一行 -->
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">{{2/2 周二 · 年廿六}}</span><b class="fd-theme">{{坐高铁去，晚上到酒店}}</b></div>
+        <div class="fd-steps"><span><b>{{15:27}}</b>{{广州出发}}</span><span><b>{{18:22}}</b>{{到达}}</span><span><b>{{20:30}}</b>{{入住}}</span></div>
+        <p class="fd-eat"><b>吃的：</b>{{车上晚餐（提前备好）}}</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 2</span><span class="fd-date">{{2/3 周三 · 年廿七}}</span><b class="fd-theme">{{一句主题 ≤14 字}}</b></div>
+        <div class="fd-steps"><span><b>{{10:00}}</b>{{景点 A}}</span><span><b>{{13:00}}</b>{{回酒店午休}}</span></div>
+        <p class="fd-eat"><b>吃的：</b>{{早／午／晚各吃什么}}</p>
+      </div>
+      <!-- DAY 3 … DAY N 同构（含返程日）-->
+    </div>
+    <p class="fday-note">想看每一段的完整时刻与为什么这么排：<a class="in-doc-link" href="#plans">行程方案 ↓</a></p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 吃什么（V6 必吃榜：图墙，每格＝图＋菜名＋一句话（≤16 字）＋哪天或在哪里吃；站点无美食安排时删本节并同步删导航与页签）===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>这趟必吃 {{6}} 样</span>
+    </h2>
+    <p class="lead">{{导语：这趟以吃闻名的是什么、在哪吃最集中}}</p>
+    <div class="ewall">
+      <!-- 每格＝图（点开全屏）＋菜名＋一句话（≤16 字）＋哪天吃或在哪里吃；格数 4–9 -->
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="assets/ph1.svg" alt="{{实物图注（来源）}}" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>{{菜名}}</b><span>{{一句话 ≤16 字}}</span><i>{{Day 2 · 西马路}}</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="assets/ph2.svg" alt="{{实物图注（来源）}}" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>{{菜名}}</b><span>{{一句话 ≤16 字}}</span><i>{{在哪吃}}</i></figcaption>
+      </figure>
+      <!-- 3–N 同构 -->
+    </div>
+    <p class="fday-note">每顿饭的候选饭店在组织者区：<a class="in-doc-link" href="#dining">候选饭店与一览表 ↓</a></p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 住哪里（V7：每段住宿一张紧凑卡——位置＋几晚＋一句亮点＋关键条件标签；预订细则折叠；一日游整节删除并同步删导航与页签）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里</span>
+    </h2>
+    <p class="lead">{{主推一句：住哪几段、为什么这么住}}</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>{{第几段 · 住哪个位置}}</h4>
+        <span class="stay-nights">{{3 晚 · 2/2–2/5}}</span>
+        <p>{{一句亮点＋关键条件：离景点多近、有没有车位和电梯}}</p>
+        <div class="rc-tags"><span class="spot-tag recommended">有车位</span><span class="spot-tag">电梯</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body">{{原文平移：价位带、房型搭配、预订口径}}</div></details>
+      </div>
+      <div class="stay-card">
+        <h4>{{第几段 · 住哪个位置}}</h4>
+        <span class="stay-nights">{{3 晚 · 2/5–2/8}}</span>
+        <p>{{一句亮点＋关键条件}}</p>
+        <div class="rc-tags"><span class="spot-tag recommended">{{关键条件}}</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body">{{原文平移}}</div></details>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡：一句话＋现场任务＋锚链攻略层全卡）===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg><span>讲给孩子听（出发前 {{4}} 个小故事）</span>
+    </h2>
+    <p class="lead">{{导语}}</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">{{⛰}}</div><h4>{{故事名}}</h4><p>{{一句话＋现场任务}}</p><a href="#culture">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">{{🕯}}</div><h4>{{故事名}}</h4><p>{{一句话＋任务}}</p><a href="#culture">完整故事 ↓</a></div>
+      <!-- 卡数不限（auto-fit）-->
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 带什么（轻量条 ≥5 项）===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>出发带什么（一分钟点完）</span>
+    </h2>
+    <div class="fbring">
+      <span>{{图标}} <b>{{装备}}</b>——{{一句理由}}</span>
+      <span>{{图标}} <b>{{装备}}</b>——{{理由}}</span>
+    </div>
+    <p class="fday-note">完整清单与风险提示在<a class="in-doc-link" href="#tips">「贴士与风险」↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
+
+  <!-- ===== 决策分界（紧凑条）===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——{{方案对比、时间闭合、费用、预案、核对清单}}，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（结论先行卡；完成页首卡改「已执行档案条」）===== -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc">{{本页回答的问题＋同行口径＋核实日期＋来源分级 [A]/[B]/[C]}}</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>{{🧭 一句话结论}}</h4><p>{{结论＋骨架时刻}}</p></div>
+      <div class="info-card"><h4>{{核心看点}}</h4><p>{{唯一性/组合逻辑}}</p></div>
+      <!-- 8 卡上下：结论/看点/门票时间/费用量级/周边取舍/实话（车比玩多类）/什么时间去/否决条件 -->
+    </div>
+    <div class="day-label">{{三案怎么选（点开看完整行程表与时间线 ↓）}}</div>
+    <div class="cmp-grid">
+      <div class="cmp-card recommended"><span class="cmp-flag">推荐</span><h4>方案 A · {{名}}</h4><div class="cmp-line">出发／返程：<b>{{时刻}}</b></div><div class="cmp-line">{{三行事实}}</div><a href="#plans">看完整行程表与时间线 ↓</a></div>
+      <div class="cmp-card"><h4>方案 B · {{名}}</h4><div class="cmp-line">{{事实行}}</div><a href="#plans">看完整 ↓</a></div>
+      <div class="cmp-card"><h4>方案 C · {{名}}</h4><div class="cmp-line">{{事实行}}</div><a href="#plans">看完整 ↓</a></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 行程方案（组织者核心工作区：selector＋A/B/C 面板；完成页按钮加 has-stamp＋印章）===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（{{三选一}} · {{口径}}）
+    </h2>
+    <p class="section-desc">{{取舍维度＋深链说明}}</p>
+    <div class="plan-selector">
+      <button class="plan-btn active" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · {{名}}（推荐）</span>
+        <span class="plan-desc">{{一句}}</span>
+        <!-- 完成页（R3）：
+        <button class="plan-btn active has-stamp" onclick="switchPlan('planC')">
+          <span class="plan-stamp"><span class="stamp-main">已执行</span><span class="stamp-date">2026-MM-DD</span></span> … -->
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planB')"><span class="plan-name">方案 B · {{名}}</span><span class="plan-desc">{{一句}}</span></button>
+      <button class="plan-btn" onclick="switchPlan('planC')"><span class="plan-name">方案 C · {{名}}</span><span class="plan-desc">{{一句}}</span></button>
+    </div>
+    <div class="plan-content active" id="planA">
+      <div class="plan-summary">
+        <div class="day-label">{{方案 A · 骨架}}</div>
+        <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead><tbody><tr><td>{{07:00}}</td><td>{{09:35}}</td><td>{{项目}}</td><td>{{2.6h}}</td></tr></tbody></table></div>
+        <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>费用（{{4 口}}，估算）</th><th>金额</th><th>假设</th></tr></thead><tbody><tr><td>{{项}}</td><td>{{¥}}</td><td>{{假设}}</td></tr></tbody></table></div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">{{方案 A · 一句}}</div><div class="line"></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">{{07:00}}</div><div class="timeline-content"><h4>{{节点}}</h4><p>{{正文}}</p><div class="timeline-tags"><span class="timeline-tag drive">{{标签}}</span></div><div class="media-cover"><img src="assets/ph3.svg" alt="{{图注}}" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="assets/ph3.svg" alt="{{图注}}" loading="lazy" decoding="async"></div></div></div>
+      </div>
+      <div class="tips-box"><div class="tips-box-title">方案 A 小结</div><ul><li><b>为何推荐</b>：{{}}</li><li><b>为何不选</b>：{{}}</li><li><b>适用条件</b>：{{}}</li></ul></div>
+    </div>
+    <!-- planB / planC 同构（多天＝多 day-label＋day-divider）-->
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 攻略层折叠块（details.fold ×N；包装器 position:static 勿删——导航高亮依赖文档坐标）===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下{{N}}块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+  <details class="fold" id="route">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="fd-t">{{怎么去（交通与可行性）}}</span>
+      <span class="fd-hint">{{路线 · 对照 · 算式 · 止损}}</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">{{路线概述与口径}}</p>
+      <div class="info-grid"><div class="info-card"><h4>{{🛣 主用路线}}</h4><p>{{路线}}</p></div></div>
+      <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>{{列}}</th></tr></thead><tbody><tr><td>{{行}}</td></tr></tbody></table></div>
+      <div class="tips-box"><div class="tips-box-title">{{止损线与降级预案}}</div><ul><li>{{条}}</li></ul></div>
+    </div>
+  </details>
+
+  <details class="fold" id="spots-detail">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="fd-t">{{景点餐厅总览（内部看点/动线/入园实操）}}</span>
+      <span class="fd-hint">{{看点卡 · 动线 · 实操}}</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">{{内部看点卡＋官方动线＋入园实操＋餐饮提示}}</div>
+  </details>
+
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">{{午餐饭店候选与手信}}</span>
+      <span class="fd-hint">{{候选卡 · 一览表}}</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <!-- 每餐位 ≥2 家候选饭店（逐餐候选一览：具名＋位置可核＋来源与访问日期；核不到的用「类型＋聚集区」口径，不编造店名）
+         饭店卡同样 ≥3 张实景图（门店或招牌菜品，图注标「示意非实拍」）——口径见项目知识 §14.16.2 / §14.16.3 -->
+    <div class="fold-body">{{候选卡 rest-grid＋一览表＋依据声明}}</div>
+  </details>
+
+  <details class="fold" id="maps">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span class="fd-t">{{决策地图（可选块）}}</span>
+      <span class="fd-hint">{{图 · SVG 链接}}</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">{{决策地图内容}}</div>
+  </details>
+
+  <details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">{{人文背景 · 讲给孩子听（完整版）}}</span>
+      <span class="fd-hint">{{N}} 个故事 · 每个含现场任务</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">{{culture-grid 全卡}}</div>
+  </details>
+
+  <details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="fd-t">{{票务、开放时间与核对}}</span>
+      <span class="fd-hint">{{票务卡 · 核对清单}}</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">{{票务卡＋核对清单表}}</div>
+  </details>
+
+  <details class="fold" id="hotel-decision">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="fd-t">{{酒店选型一页纸（可选块·多晚站点）}}</span>
+      <span class="fd-hint">{{选型表 · 裁决}}</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">{{选型表＋三派裁决}}</div>
+  </details>
+
+  <details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="fd-t">{{天气与出行窗口}}</span>
+      <span class="fd-hint">{{常年口径 · 分季建议}}</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">{{天气卡＋分季表}}</div>
+  </details>
+
+  <details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span class="fd-t">{{实用贴士与风险}}</span>
+      <span class="fd-hint">{{装备 · 风险清单}}</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">{{装备清单＋风险清单}}</div>
+  </details>
+
+  <details class="fold" id="pending">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span class="fd-t">{{待圈定事项（规划页保留·完成页删除）}}</span>
+      <span class="fd-hint">{{N}} 项待圈定 · 来源声明</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">{{待圈定卡＋来源与口径声明}}</div>
+  </details>
+
+  </div>
+
+  <!-- ===== 游记实录（R2 可选块：完成页保留并置于最后不折叠；规划页整章删除——TD-023 口径）===== -->
+  <section class="section" id="log">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      {{RECORD_HEADING：游记实录／生活实录}}
+    </h2>
+    <p class="section-desc">{{按时间/站点拆章导语；偏差如实记录}}</p>
+    <div class="timeline" id="log-body">
+      <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1</div><div class="line"></div></div>
+      <div class="log-entry">
+        <h4>{{HH:MM · 节点名}}</h4>
+        <p class="log-summary">{{实录正文}}</p>
+        <div class="media-block"><div class="media-cover"><img src="assets/ph1.svg" alt="{{实拍图注}}" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="assets/ph1.svg" alt="{{图注}}" loading="lazy" decoding="async"><img src="assets/ph2.svg" alt="{{图注}}" loading="lazy" decoding="async"></div></div>
+        <!-- 视频（R2/TD-032 口径：.log-video 由灯箱统一接线，点视频开全屏）：
+        <p class="log-video-cap">▶ {{视频标题}}</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="{{视频相对路径.mp4}}" type="video/mp4"></video> -->
+      </div>
+      <div class="tips-box"><div class="tips-box-title">{{与计划的偏差（如实记录）}}</div><ul><li>{{偏差条}}</li></ul></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 美食发现（完成页可选：food-grid；规划页删除）=====
+  <section class="section" id="food">
+    <h2 class="section-title">…美食发现…</h2>
+    <div class="food-grid">
+      <div class="food-card"><h4>{{店/菜名}}</h4><p>{{发现记}}</p><p class="price">{{人均}}</p></div>
+    </div>
+  </section> -->
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-line"></div>
+    <div>由 <a href="../index.html">XBrain · {{频道名}}</a> 生成 · {{站点名}}（{{页面形态}}）</div>
+    <div class="footer-version">{{出发地 ⇄ 目的地 · {{天数}}} · v{{版本}} · {{日期}}</div>
+    <div class="footer-version" style="margin-top:.3rem;">配图说明：{{来源与版权口径；非 AI 生成；规划页「出行后按项目流程以实拍替换」}}</div>
+  </footer>
+
+  <!-- ===== 全屏灯箱遮罩 ===== -->
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
+    })();
+    </script>
+</body>
+</html>
