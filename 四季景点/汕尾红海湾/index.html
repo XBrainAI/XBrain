@@ -2,24 +2,23 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 汕尾红海湾（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 汕尾红海湾 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B1 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件自改造前 v1.0 页逐字
-     提取收纳（方案区/交通研判/周边档案/住宿候选/餐饮候选/人文/票务/天气/贴士/待圈定）；
-     宣传层（hero/速览条/怎么玩时刻条/孩子钩子/带什么/三案对比卡）自旧站既有文字提炼，
-     短句均可溯源（文案零虚构）；媒体资产原位零改动、引用保持站内相对路径
-     （hero 复用站内既有官网图，零新增文件）；皮肤 :root 整块照抄旧站（「红湾霞海」）。
-  规划页配置（模板 D8 配置表）：游记实录章无（TD-023）、美食发现用实物图墙＋候选折叠、
-     待圈定折叠块保留；「行程未执行」声明沿用旧站页脚同义表述。
-  改造前整站备份：.migration-backup/汕尾红海湾-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：红湾霞海（承 v4 令牌：落日珊瑚珊瑚砂橙＋湾海青蓝）；原 v4 版式存档于本目录
+        index.v4.html（2026-12-13 备份，逐字节未动）
+  内容：家人层按 v4 事实重写（必玩榜 5 实体各 ≥3 图／吃什么与手信 ewall 图墙＋手信卡／
+        住宿候选 6 组）；攻略层自 v4 逐字平移（决策结论／行程方案 A/B/C／怎么去／周边／
+        人文／票务／天气／贴士／待圈定），#dining 按 V10 逐餐化重做（候选店名与位置
+        口径承 v4 不增不减）；住宿锚名 v4 为 #hotels——站内链接改指 #stay 并保留旧深链
+        兼容别名；媒体资产原位零改动、零新增图片，全部站内相对路径引用。
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>汕尾红海湾 · 周末两天一夜 · XBrain</title>
-<style>
+  <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* ===== 主题令牌（换肤只需改这里）===== */
@@ -37,7 +36,7 @@
       --text-dim: rgba(200, 210, 230, 0.62);
       --text-hint: rgba(200, 210, 230, 0.35);
       --danger: #ff6b6b;
-      --warn: #f0b35a;
+      --warn: #ffd166;
       --success: #5ee4a0;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -486,10 +485,230 @@
 
     /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 本页补充（潮汕家人版演示 · SPEC-054）：只加一条测试声明条；其余样式与 src/site-template-v5-test.html 一致 ===== */
+    .demo-banner { position: relative; z-index: 1; text-align: center; padding: .5rem 1rem; margin-top: 52px; background: var(--accent-glow); border-bottom: 1px solid var(--accent-border); font-size: .9rem; line-height: 1.55; color: var(--text); }
+    .demo-banner a { color: var(--accent2); font-weight: 700; }
+    @media (max-width: 640px) {
+      .demo-banner { margin-top: 48px; }
+      /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
+      .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与 src/site-template-v5-test.html 同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
-  <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+<body>
+<!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
@@ -533,20 +752,31 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+    
+
+    
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">红海湾</a>
+      <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
       <a href="#eat">吃什么</a>
-      <a href="#hotels">住哪里</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
+      <a href="#route">怎么去</a>
+      <a href="#nearby">周边景点</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">门票核对</a>
+      <a href="#weather">天气窗口</a>
       <a href="#tips">贴士风险</a>
+      <a href="#pending">待圈定</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -555,16 +785,17 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">红海湾总览</a>
+      <a href="#spots">红海湾必玩榜</a>
       <a href="#day">怎么玩</a>
       <a href="#eat">吃什么与手信</a>
-      <a href="#hotels">住宿候选</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案 A/B/C</a>
       <a href="#route">怎么去（双走廊研判）</a>
       <a href="#nearby">周边关联景点</a>
-      <a href="#dining">餐饮候选一览</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">门票与核对</a>
       <a href="#weather">天气窗口</a>
@@ -572,8 +803,7 @@
       <a href="#pending">待圈定事项</a>
     </div>
   </nav>
-
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
     <img class="fhero-bg" src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网遮浪奇观页配图；非本站实拍）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
@@ -582,213 +812,484 @@
       <span class="fh-vline">波涛汹涌 · 风平浪静 · 粤东麒麟角</span>
     </div>
     <div class="fhero-content">
-      <span class="fh-kicker">汕尾 · 红海湾 · 周末两日 · 4 口之家 · 首次到访</span>
+      <span class="fh-kicker">周末两天一夜 · 4 口之家 · 全家首次到访</span>
       <h1 class="fh-title">汕尾·红海湾周末<span>两天一夜</span></h1>
-      <p class="fh-slogan">国家 4A 级<em>「遮浪奇观」</em>——一道半岛隔开两片海，"常年一边波涛汹涌，一边风平浪静"；广东省海上运动训练基地、免费开放的玻璃海与古堡咖啡。</p>
+      <p class="fh-slogan">一道半岛隔开两片海，古堡正对日落</p>
       <div class="fh-chips">
-        <span class="fh-chip">🏖 国家 4A（2016 年评定）· 粤东麒麟角</span>
-        <span class="fh-chip">🎫 浴场约 ¥10–20 · 南海观世音 36 元（口径并列）</span>
-        <span class="fh-chip">🚗 荔湾西村 ⇄ 遮浪 单程 <b>292 公里</b> · 畅顺约 <b>3 小时 24 分</b>（路线规划估算）</span>
-        <span class="fh-chip">🚄 广州东 → 汕尾 1.5 小时级 ＋ 接驳公交约 70 分钟</span>
-        <span class="fh-chip">👨‍👩‍👦‍👦 4 口 · 全家首次到访 · 待圈定 6 项</span>
+        <span class="fh-chip">国家 4A · 粤东麒麟角</span>
+        <span class="fh-chip">一边浪大看浪，一边风平下水</span>
+        <span class="fh-chip">省海上运动训练基地</span>
+        <span class="fh-chip">玻璃海 · 古堡咖啡免费</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>汕尾市城区遮浪街道</b><span>距广州约 292 公里（路线规划估算）</span></div>
-      <div class="fs-item"><small>玩什么</small><b>海滩＋礁石人文</b><span>遮浪奇观一湾两海 · 省帆板训练基地</span></div>
-      <div class="fs-item"><small>花多久</small><b>周末两天一夜</b><span>自驾单程约 3 小时 24 分</span></div>
+      <div class="fs-item"><small>玩几天</small><b>周末两天一夜</b><span>自驾单程约 3 小时 24 分（路线规划估算）</span></div>
+      <div class="fs-item"><small>怎么去</small><b>自驾为主 · 高铁亦可</b><span>广州东 → 汕尾 1.5 小时级＋接驳公交约 70 分钟</span></div>
+      <div class="fs-item"><small>住哪里</small><b>推荐住遮浪片区</b><span>海景湾/南澳等候选；金町湾片区亦可</span></div>
       <div class="fs-item"><small>花多少</small><b>约 ¥1,200–2,000</b><span>方案 A 4 口估算（含住一晚）</span></div>
-      <div class="fs-item"><small>适合谁</small><b>想玩海也看人文的家</b><span>一日对照版硬伤如实保留（方案 C）</span></div>
     </div>
   </div>
+  <!-- ===== 家人层容器（.fam）：吸顶页签装在首位，滚到决策分界即随容器滚走 ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
 
-  <!-- ===== 红海湾总览（5 卡逐字平移＋排名徽章与一句话亮点为宣传层提炼） ===== -->
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次沿 v4 景点节排列：壹—伍）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      红海湾总览（遮浪半岛）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>红海湾必玩榜</span>
     </h2>
-    <p class="section-desc">遮浪奇观景区在汕尾市城区遮浪街道，三面环海；核心是一道突出的半岛把东西两片海隔开——"东面延岸沙滩约长 1.39 公里，西面延岸沙滩约 0.95 公里，常年一边波涛汹涌，一边风平浪静"[A·官网]。配图为红海湾开发区官网、汕尾市政府网公开图与图库/平台公开图（来源见各图说明），<b>非本站实拍</b>；沙滩人像是旺季景象，淡季人流以现场为准。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="spot-zhelang">
-        <span class="rank-badge">壹</span>
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网遮浪奇观页配图；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/海滨浴场-小镇遮阳伞俯瞰.jpg" alt="图库示意：海滨浴场小镇与遮阳伞沙滩俯瞰（携程图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/海滨浴场-沙滩彩色遮阳伞.jpg" alt="图库示意：浴场沙滩彩色遮阳伞（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/海滩-海浪与远处泳者.jpg" alt="图库示意：海浪轻拍沙滩与远处泳者（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/海滨浴场-旺季海滩航拍.jpg" alt="图库示意：旺季海滩人流航拍（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/后澳玻璃海-官方文章图1.jpg" alt="官方文章图：后澳"玻璃海"一带海岸（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/后澳玻璃海-官方文章图2.jpg" alt="官方文章图：后澳"玻璃海"海岸礁石（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">5 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/海滨浴场-沙滩彩色遮阳伞.jpg" alt="图库示意：浴场沙滩彩色遮阳伞（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/海滩-海浪与远处泳者.jpg" alt="图库示意：海浪轻拍沙滩与远处泳者（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/海滨浴场-小镇遮阳伞俯瞰.jpg" alt="图库示意：海滨浴场小镇与遮阳伞沙滩俯瞰（携程图库；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/海滨浴场-旺季海滩航拍.jpg" alt="图库示意：旺季海滩人流航拍（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/后澳玻璃海-官方文章图1.jpg" alt="官方文章图：后澳「玻璃海」一带海岸（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/后澳玻璃海-官方文章图2.jpg" alt="官方文章图：后澳「玻璃海」海岸礁石（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/后澳玻璃海-官方文章图3.jpg" alt="官方文章图：后澳「玻璃海」海岸（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
         </div>
-        <p class="rank-hook">「一道半岛隔开两片海——一边浪大看浪，一边风平下水」</p>
-        <div class="spot-card-header"><h4>遮浪海滩 · 海滨浴场</h4><span class="spot-card-dist">东沙滩 1.39km ＋ 西沙滩 0.95km · 主玩 · 半天</span></div>
-        <div class="spot-card-body"><p>沙滩坡度 2° 以内、沙细金黄，"既可以卷起裤脚，在浅滩上享受舒适的细沙脚底按摩"[A·官网]；全年适宜和较适宜游泳的天数比例达 73%、海水国家一类水质[A]。<b>两片沙滩性格不同</b>：一边浪大适合看浪听涛，一边风平适合下水——到了现场按当天风向选边。后澳"玻璃海"（田寮村）"不用出国、不用门票……景美且免费"[A·汕尾日报]，可爬礁石俯拍、赶海。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">主景点</span><span class="spot-tag kid">戏水首选</span><span class="spot-tag">免费打卡点</span></div>
-        <div class="spot-hours"><b>提示：</b>冬季下水体感偏凉（12 月海温约 20.4℃[C]），孩子上岸及时擦干保暖；浴场服务淡季可能缩水（未核到），以现场为准。</div>
+        <a class="rt-text" href="#spot-zhelang"><b>遮浪海滩 · 海滨浴场</b><i>一边浪大看浪，一边风平下水</i></a>
       </div>
-
-      <div class="spot-card" id="spot-gubao">
-        <span class="rank-badge">贰</span>
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上废弃混凝土建筑与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上废弃混凝土建筑与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/海上古堡-建筑前游客游览.jpg" alt="图库示意：海上古堡前游览的游客（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/海上古堡-旧建筑与碧蓝海景.jpg" alt="图库示意：旧建筑与碧蓝海景（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/遮浪海边街-滨海街景.jpg" alt="官网图：遮浪海边街（红海湾开发区官网海边街页配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/遮浪渔村-港湾渔船俯瞰.jpg" alt="图库示意：渔村港湾与渔船俯瞰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上废弃混凝土建筑与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上废弃混凝土建筑与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/海上古堡-建筑前游客游览.jpg" alt="图库示意：海上古堡前游览的游客（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/海上古堡-旧建筑与碧蓝海景.jpg" alt="图库示意：旧建筑与碧蓝海景（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/遮浪海边街-滨海街景.jpg" alt="官网图：遮浪海边街（红海湾开发区官网海边街页配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/遮浪渔村-港湾渔船俯瞰.jpg" alt="图库示意：渔村港湾与渔船俯瞰（图库用户图；非本站实拍）" loading="lazy" decoding="async">
         </div>
-        <p class="rank-hook">「古堡落日位——12 月 17:34，古堡方向正对西沉太阳」</p>
-        <div class="spot-card-header"><h4>海上古堡 · 海边街 · 咖啡带</h4><span class="spot-card-dist">遮浪半岛东端 · 落日位 · 1–2 小时</span></div>
-        <div class="spot-card-body"><p>古堡是波浪能发电试验站旧址，按"修旧如旧"改造为<b>古堡咖啡</b>＋观光特色景点[A·官网]；"位于遮浪半岛最东端，岩石遍布、风高浪急"[A]。海边街近 100 间闲置民居改造为"咖啡＋文旅"空间[A]，与红坎咖啡一条街、彩虹连岛路连成步行带[A]——是傍晚看落日的位置（12 月日落 17:34，古堡方向正对西沉太阳）。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费观景</span><span class="spot-tag recommended">落日机位</span><span class="spot-tag kid">咖啡休闲</span></div>
-        <div class="spot-hours"><b>提示：</b>"后澳玻璃海、海上古堡等多个景点免费"[A·汕尾日报]；古堡咖啡消费口径未核到。礁石区风大注意孩子离浪线远一点。</div>
+        <a class="rt-text" href="#spot-gubao"><b>海上古堡 · 海边街 · 咖啡带</b><i>古堡落日位 · 12 月 17:34</i></a>
       </div>
-
-      <div class="spot-card" id="spot-paotai">
-        <span class="rank-badge">叁</span>
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="遮浪半岛/炮台公园-海边刻石.jpg" alt="图库示意：炮台公园海边刻石（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="遮浪半岛/炮台公园-海边刻石.jpg" alt="图库示意：炮台公园海边刻石（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/炮台公园-礁石海岸.jpg" alt="图库示意：炮台公园礁石海岸与红花（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="遮浪半岛/灯塔岛-黄昏海中灯塔.jpg" alt="图库示意：黄昏海中灯塔亮灯（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="遮浪半岛/炮台公园-海边刻石.jpg" alt="图库示意：炮台公园海边刻石（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="遮浪半岛/炮台公园-海边刻石.jpg" alt="图库示意：炮台公园海边刻石（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/炮台公园-礁石海岸.jpg" alt="图库示意：炮台公园礁石海岸与红花（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/灯塔岛-黄昏海中灯塔.jpg" alt="图库示意：黄昏海中灯塔亮灯（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
         </div>
-        <p class="rank-hook">「康熙十年（1671）的海防炮台——登顶十级石阶，远眺灯塔岛」</p>
-        <div class="spot-card-header"><h4>遮浪炮台 · 灯塔岛</h4><span class="spot-card-dist">遮浪半岛 · 海防人文 · 30–60 分钟</span></div>
-        <div class="spot-card-body"><p>遮浪炮台为清康熙十年（1671）建置的海防炮台，"是南中国要塞碣石卫（镇）所的沿海重要防御工事之一"，花岗岩护墙宽 2.2 米；近年修复并建观海长廊、海防文化馆与观赏平台[A·官网]——登顶正面十级石砌台阶，强度中等。<b>灯塔岛（遮浪岩）</b>为广东省十大美丽海岛[A]，隔海相望；登岛开放方式未核到，远眺即可。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">人文</span><span class="spot-tag kid">登顶观海</span><span class="spot-tag">免费（推断）</span></div>
-        <div class="spot-hours"><b>提示：</b>炮台未见票价公示——推断免费、未核到；台阶湿滑时扶好护栏。与孩子讲炮台故事的卡片见<a class="in-doc-link" href="#culture">人文背景 ↓</a>。</div>
+        <a class="rt-text" href="#spot-paotai"><b>遮浪炮台 · 灯塔岛</b><i>康熙十年海防炮台 · 远眺灯塔岛</i></a>
       </div>
-
-      <div class="spot-card" id="spot-guanyin">
-        <span class="rank-badge">肆</span>
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="南海观世音/打石澳海岸-官方文章图1.jpg" alt="官方文章图：红海湾礁石海岸（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="南海观世音/打石澳海岸-官方文章图2.jpg" alt="官方文章图：红海湾海岸风光（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
+          <img src="南海观世音/打石澳海岸-官方文章图1.jpg" alt="官方文章图：红海湾礁石海岸（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="南海观世音/打石澳海岸-官方文章图2.jpg" alt="官方文章图：红海湾海岸风光（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/礁石海岸-沙滩圆礁石.jpg" alt="图库示意：沙滩与圆形礁石（图库用户图；礁石海岸示意，非本站实拍）" loading="lazy" decoding="async">
+          <img src="遮浪半岛/礁石海岸-海浪褐色礁石.jpg" alt="图库示意：海浪拍打褐色礁石（图库用户图；礁石海岸示意，非本站实拍）" loading="lazy" decoding="async">
         </div>
-        <p class="rank-hook">「打石澳礁石海岸——礁石、浪涛与观音文化组合」</p>
-        <div class="spot-card-header"><h4>南海观世音景区（打石澳）</h4><span class="spot-card-dist">遮浪半岛东侧 · 礁石海岸 · 1–1.5 小时</span></div>
-        <div class="spot-card-body"><p>官网列其组成为观音宫、观涛阁、甘露泉、佛印石等[A·官网]，是半岛东侧的礁石海岸人文带——礁石、浪涛与观音文化组合。票价口径并列：去哪儿在售 36 元[C]；另有"一票制 20 元最高限价"的批复说法[C·二手聚合，原件未核到]——两说相斥，<b>以现场公示为准</b>。开放时间官方未载[C]。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">礁石观景</span><span class="spot-tag warn">票价口径并列</span></div>
-        <div class="spot-hours"><b>提示：</b>礁石海岸湿滑，穿防滑鞋；观音像本体等具体景致的合格图源未核到，本卡配图以海岸地貌示意——以现场为准。</div>
+        <a class="rt-text" href="#spot-guanyin"><b>南海观世音（打石澳）</b><i>礁石海岸 · 观音文化组合</i></a>
       </div>
-
-      <div class="spot-card" id="spot-surf">
-        <span class="rank-badge">伍</span>
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="冲浪帆板/帆船赛-红海湾赛场1.jpg" alt="官网图：十五运会帆船赛红海湾赛场（红海湾开发区官网图片新闻；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="冲浪帆板/帆船赛-红海湾赛场1.jpg" alt="官网图：十五运会帆船赛红海湾赛场（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
-            <img src="冲浪帆板/帆船赛-红海湾赛场2.jpg" alt="官网图：帆船赛赛场海面（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
-            <img src="冲浪帆板/红海湾冲浪-官方文章图1.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="冲浪帆板/红海湾冲浪-官方文章图2.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="冲浪帆板/红海湾冲浪-官方文章图3.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="冲浪帆板/红海湾冲浪-官方文章图4.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
-            <img src="冲浪帆板/风筝冲浪-沙滩金滩.jpg" alt="图库示意：沙滩风筝冲浪（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="冲浪帆板/帆船赛-红海湾赛场1.jpg" alt="官网图：十五运会帆船赛红海湾赛场（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="冲浪帆板/帆船赛-红海湾赛场1.jpg" alt="官网图：十五运会帆船赛红海湾赛场（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+          <img src="冲浪帆板/帆船赛-红海湾赛场2.jpg" alt="官网图：帆船赛赛场海面（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+          <img src="冲浪帆板/红海湾冲浪-官方文章图1.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="冲浪帆板/红海湾冲浪-官方文章图2.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="冲浪帆板/红海湾冲浪-官方文章图3.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="冲浪帆板/红海湾冲浪-官方文章图4.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="冲浪帆板/红海湾冲浪-官方文章图5.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="冲浪帆板/红海湾冲浪-官方文章图6.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+          <img src="冲浪帆板/风筝冲浪-沙滩金滩.jpg" alt="图库示意：沙滩风筝冲浪（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
         </div>
-        <p class="rank-hook">「省海上运动训练基地——从 1996 亚太帆板赛到 2010 亚运分赛区」</p>
-        <div class="spot-card-header"><h4>帆板与冲浪 · 海上运动</h4><span class="spot-card-dist">省海上运动训练基地 · 观赛/体验 · 1–2 小时</span></div>
-        <div class="spot-card-body"><p>"这里的海域，水浪动静适合帆船，帆板运动，现建成<b>广东省海上运动训练基地</b>"[A·官网]；1996 年亚太帆板锦标赛、2002 年九运会帆船赛在此举行，2010 年广州亚运会海上项目分赛区[A]。官方旅游文章亦以冲浪为专题推介[A·市政府网]；2025 年"跳岛、冲浪"宠粉活动[A·市政府网]。冬季季风期湾外浪况更佳的说法未核到权威表述——冲浪教学点名称与价位未核到，出行前以地图 App 现查。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">观察赛</span><span class="spot-tag kid">孩子看帆板</span><span class="spot-tag warn">教学点待核</span></div>
-        <div class="spot-hours"><b>提示：</b>家庭下水以浴场平缓区为准，冲浪区留给孩子远观；训练船只活动时段远观不干扰。</div>
+        <a class="rt-text" href="#spot-surf"><b>帆板与冲浪 · 海上运动</b><i>省海上运动训练基地 · 看帆板</i></a>
       </div>
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">本节配图为红海湾开发区官网、汕尾市政府网公开图与图库/平台公开图（来源见各图说明），<b>非本站实拍</b>；沙滩人像是旺季景象，淡季人流以现场为准。核实日期 2026-12-11，票价与营业状态以官方当日公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-zhelang">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>遮浪海滩 · 海滨浴场</b><i>一边浪大看浪，一边风平下水</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">老人好走</span><span class="spot-tag">下午 15:30 后下水</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="遮浪半岛/遮浪奇观-半岛海湾全景.jpg" alt="官网图：遮浪奇观半岛与海湾全景（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/海滨浴场-小镇遮阳伞俯瞰.jpg" alt="图库示意：海滨浴场小镇与遮阳伞沙滩俯瞰（携程图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/海滨浴场-沙滩彩色遮阳伞.jpg" alt="图库示意：浴场沙滩彩色遮阳伞（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/海滩-海浪与远处泳者.jpg" alt="图库示意：海浪轻拍沙滩与远处泳者（搜狐图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/海滨浴场-旺季海滩航拍.jpg" alt="图库示意：旺季海滩人流航拍（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>沙滩坡度 2° 以内、沙细金黄，戏水首选</li>
+            <li>两片沙滩性格不同，按当天风向选边</li>
+            <li>后澳玻璃海免门票，可爬礁石俯拍、赶海</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：门票 · 水质 · 玻璃海 · 冬季口径</summary>
+            <div class="org-body"><p>东沙滩约 1.39 公里、西沙滩约 0.95 公里，"常年一边波涛汹涌，一边风平浪静"[A·官网]；全年适宜和较适宜游泳的天数比例达 73%、海水国家一类水质[A]。沙滩坡度 2° 以内，"既可以卷起裤脚，在浅滩上享受舒适的细沙脚底按摩"[A·官网]。</p><p>门票口径并列：10 元（去哪儿在售[C]）／16 元（2025-05 攻略[C]）／20 元最高限价批复（2023-12，原件未核到[C·二手聚合]）——按上限做预算、以现场公示为准。</p><p>后澳"玻璃海"（田寮村）"不用出国、不用门票……景美且免费"[A·汕尾日报]。提示：冬季下水体感偏凉（12 月海温约 20.4℃[C]），孩子上岸及时擦干保暖；浴场服务淡季可能缩水（未核到），以现场为准。原文出处：本站 v4「红海湾总览」壹号卡平移（2026-12-13）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-gubao">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>海上古堡 · 海边街 · 咖啡带</b><i>古堡落日位 · 12 月 17:34</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag">傍晚去</span><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上废弃混凝土建筑与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="遮浪半岛/海上古堡-海中废弃建筑.jpg" alt="图库示意：海上废弃混凝土建筑与海浪（百度百科词条图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/海上古堡-建筑前游客游览.jpg" alt="图库示意：海上古堡前游览的游客（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/海上古堡-旧建筑与碧蓝海景.jpg" alt="图库示意：旧建筑与碧蓝海景（图库用户图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/遮浪海边街-滨海街景.jpg" alt="官网图：遮浪海边街（红海湾开发区官网海边街页配图；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>波浪能发电试验站旧址改造的古堡咖啡</li>
+            <li>海边街近百间闲置民居改"咖啡＋文旅"空间</li>
+            <li>12 月日落 17:34，古堡方向正对西沉太阳</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：免费口径 · 落日位 · 安全</summary>
+            <div class="org-body"><p>古堡是波浪能发电试验站旧址，按"修旧如旧"改造为古堡咖啡＋观光特色景点[A·官网]；"位于遮浪半岛最东端，岩石遍布、风高浪急"[A]。海边街近 100 间闲置民居改造为"咖啡＋文旅"空间[A]，与红坎咖啡一条街、彩虹连岛路连成步行带[A]。</p><p>"后澳玻璃海、海上古堡等多个景点免费"[A·汕尾日报]；古堡咖啡消费口径未核到。傍晚看落日：12 月日落 17:34，古堡方向正对西沉太阳；礁石区风大注意孩子离浪线远一点。原文出处：本站 v4「红海湾总览」贰号卡平移（2026-12-13）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-paotai">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>遮浪炮台 · 灯塔岛</b><i>康熙十年海防炮台 · 远眺灯塔岛</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">免费（推断）</span><span class="spot-tag">周日备选</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="遮浪半岛/炮台公园-海边刻石.jpg" alt="图库示意：炮台公园海边刻石（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="遮浪半岛/炮台公园-海边刻石.jpg" alt="图库示意：炮台公园海边刻石（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/炮台公园-礁石海岸.jpg" alt="图库示意：炮台公园礁石海岸与红花（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/灯塔岛-黄昏海中灯塔.jpg" alt="图库示意：黄昏海中灯塔亮灯（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>康熙十年（1671）建置的海防炮台</li>
+            <li>登顶正面十级石砌台阶，强度中等</li>
+            <li>灯塔岛为省十大美丽海岛，隔海远眺</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：门票 · 开放 · 灯塔岛口径</summary>
+            <div class="org-body"><p>遮浪炮台为清康熙十年（1671）建置的海防炮台，"是南中国要塞碣石卫（镇）所的沿海重要防御工事之一"，花岗岩护墙宽 2.2 米；近年修复并建观海长廊、海防文化馆与观赏平台[A·官网]。</p><p>灯塔岛（遮浪岩）为广东省十大美丽海岛[A]，隔海相望；登岛开放方式未核到，远眺即可。炮台未见票价公示——推断免费、未核到；台阶湿滑时扶好护栏。与孩子讲炮台故事的完整版见<a class="in-doc-link" href="#culture">人文背景 ↓</a>。原文出处：本站 v4「红海湾总览」叁号卡平移（2026-12-13）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-guanyin">
+        <summary>
+          <span class="rc-rank">4</span>
+          <span class="rc-t"><b>南海观世音景区（打石澳）</b><i>礁石海岸 · 观音文化组合</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">周日备选</span><span class="spot-tag">上午去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="南海观世音/打石澳海岸-蓝天巨石浪花.jpg" alt="图库示意：打石澳一带礁石海岸（旅行社图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="南海观世音/打石澳海岸-官方文章图1.jpg" alt="官方文章图：红海湾礁石海岸（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="南海观世音/打石澳海岸-官方文章图2.jpg" alt="官方文章图：红海湾海岸风光（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/礁石海岸-沙滩圆礁石.jpg" alt="图库示意：沙滩与圆形礁石（图库用户图；礁石海岸示意，非本站实拍）" loading="lazy" decoding="async">
+              <img src="遮浪半岛/礁石海岸-海浪褐色礁石.jpg" alt="图库示意：海浪拍打褐色礁石（图库用户图；礁石海岸示意，非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>观音宫、观涛阁、甘露泉、佛印石等组成</li>
+            <li>半岛东侧礁石海岸＋观音文化组合</li>
+            <li>礁石海岸湿滑，给孩子备防滑鞋</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：票价两说 · 开放 · 配图口径</summary>
+            <div class="org-body"><p>官网列其组成为观音宫、观涛阁、甘露泉、佛印石等[A·官网]，是半岛东侧的礁石海岸人文带。</p><p>票价口径并列：去哪儿在售 36 元[C]；另有"一票制 20 元最高限价"的批复说法[C·二手聚合，原件未核到]——两说相斥，<b>以现场公示为准</b>。开放时间官方未载[C]。观音像本体等具体景致的合格图源未核到，本卡配图以海岸地貌示意——以现场为准。原文出处：本站 v4「红海湾总览」肆号卡平移（2026-12-13）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-surf">
+        <summary>
+          <span class="rc-rank">5</span>
+          <span class="rc-t"><b>帆板与冲浪 · 海上运动</b><i>省海上运动训练基地 · 看帆板</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="冲浪帆板/帆船赛-红海湾赛场1.jpg" alt="官网图：十五运会帆船赛红海湾赛场（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="冲浪帆板/帆船赛-红海湾赛场1.jpg" alt="官网图：十五运会帆船赛红海湾赛场（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+              <img src="冲浪帆板/帆船赛-红海湾赛场2.jpg" alt="官网图：帆船赛赛场海面（红海湾开发区官网；非本站实拍）" loading="lazy" decoding="async">
+              <img src="冲浪帆板/红海湾冲浪-官方文章图1.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="冲浪帆板/红海湾冲浪-官方文章图2.jpg" alt="官方文章图：红海湾冲浪（汕尾市政府网旅游文章配图；非本站实拍）" loading="lazy" decoding="async">
+              <img src="冲浪帆板/风筝冲浪-沙滩金滩.jpg" alt="图库示意：沙滩风筝冲浪（知乎专栏图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>广东省海上运动训练基地所在地</li>
+            <li>1996 亚太帆板赛、2010 亚运分赛区</li>
+            <li>孩子看帆板远观，家庭下水仍回浴场</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：基地沿革 · 冲浪教学点待核 · 安全</summary>
+            <div class="org-body"><p>"这里的海域，水浪动静适合帆船，帆板运动，现建成广东省海上运动训练基地"[A·官网]；1996 年亚太帆板锦标赛、2002 年九运会帆船赛在此举行，2010 年广州亚运会海上项目分赛区[A]。官方旅游文章亦以冲浪为专题推介[A·市政府网]；2025 年"跳岛、冲浪"宠粉活动[A·市政府网]。</p><p>冬季季风期湾外浪况更佳的说法未核到权威表述——冲浪教学点名称与价位未核到，出行前以地图 App 现查。家庭下水以浴场平缓区为准，冲浪区留给孩子远观；训练船只活动时段远观不干扰。原文出处：本站 v4「红海湾总览」伍号卡平移（2026-12-13）。</p></div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：一天一张行卡；推荐方案 A 骨架，方案 B/C 留在攻略层）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      两天怎么玩（推荐方案 · 方案 A 骨架）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>两天怎么玩</span>
     </h2>
-    <p class="section-desc">八个节点看完两天节奏——每个节点该干什么、为什么这么排，一句话说清。完整行程表、方案 B（加金町湾）与方案 C（一日对照）在下方「行程方案」区。</p>
-    <div class="day-label">DAY 1 · 周六 · 荔湾西村 → 遮浪</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:30</div><h4>西村出发</h4><p>赶在出城高峰前上高速，含服务区休整 15 分钟。</p></div>
-      <div class="fday-item"><div class="fday-t">12:00</div><h4>遮浪午餐</h4><p>海鲜大排档第一顿；行李上车不搬，入住后置（§11.2）。</p></div>
-      <div class="fday-item"><div class="fday-t">15:30</div><h4>海滩戏水</h4><p>日头偏西再下水；沙滩坡度 2° 以内，哥弟戏水首选。</p></div>
-      <div class="fday-item"><div class="fday-t">17:00</div><h4>海边街·古堡落日</h4><p>12 月日落 17:34，古堡方向正对西沉太阳。</p></div>
-      <div class="fday-item"><div class="fday-t">18:00</div><h4>夜市晚餐</h4><p>通南路夜市约 19:00 后更热闹；两日形态才吃得到。</p></div>
-    </div>
-    <div class="day-label">DAY 2 · 周日 · 风车岛 → 返穗</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">09:00</div><h4>风车岛</h4><p>礁石滩＋风车群，退潮更佳；备选南海观世音。</p></div>
-      <div class="fday-item"><div class="fday-t">13:00</div><h4>准时返程</h4><p>止损线——天黑前到家余量约 40–70 分钟。</p></div>
-      <div class="fday-item"><div class="fday-t">16:30</div><h4>到家</h4><p>畅顺档 16:30 前后、一般路况 17:00 前，全程无夜路。</p></div>
+    <p class="lead">推荐方案 A：周六住遮浪，周日风车岛后 13:00 返程</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">周六 · 荔湾西村 → 遮浪</span><b class="fd-theme">住遮浪：海滩＋古堡落日＋夜市</b></div>
+        <div class="fd-steps"><span><b>07:30</b>西村出发（避开出城高峰）</span><span><b>12:00</b>遮浪午餐</span><span><b>13:30</b>入住休整</span><span><b>15:30</b>海滩戏水</span><span><b>17:00</b>海边街 · 古堡落日</span><span><b>18:00</b>通南路夜市晚餐</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐海鲜大排档第一顿；夜市小吃四样（候选见<a class="in-doc-link" href="#dining">餐饮安排 ↓</a>）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 2</span><span class="fd-date">周日 · 风车岛 → 返穗</span><b class="fd-theme">风车岛后守 13:00 返程</b></div>
+        <div class="fd-steps"><span><b>09:00</b>风车岛（退潮更佳）</span><span><b>11:45</b>遮浪午餐</span><span><b>13:00</b>准时返程（止损线）</span><span><b>16:30–17:00</b>到家（天黑前）</span></div>
+        <p class="fd-eat"><b>吃的：</b>遮浪简单午餐＋补水买手信</p>
+      </div>
     </div>
     <p class="fday-note">⏱ 为什么守 13:00？12 月日落 17:34、单程车程约 3.5 小时——算式与止损线见<a class="in-doc-link" href="#route">「怎么去」折叠块 ↓</a>；方案 B 与方案 C 见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 吃什么（实物图墙；候选与一览表在攻略层折叠） ===== -->
+  <!-- ===== 吃什么与手信（V6：菜品图墙＋手信；§14.16.5 节名硬规则，内容承 v4 完整节）===== -->
   <section class="section" id="eat">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      吃什么与手信
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
     </h2>
-    <p class="section-desc">汕尾是"中国海鲜美食之都"[C·市旅游协会口径]：海鲜大排档是正餐主场，粿品小吃是下午茶与夜市主角，遮浪本地还有自己的四样特色（政府源）。这一节先给实物图墙，再给餐饮候选。名称、地址与价位取自政府页面、媒体报道与攻略公开信息（2026-12-11 访问）；<b>评分数据因平台登录墙未能取得——全节不作"口碑/好评"表述，只列"候选"</b>，出发前以地图 App 现查为准。</p>
-    <div class="day-label">汕尾味道 · 实物图对照（点图放大）</div>
-    <div class="media-block dish-wall">
-      <div class="media-cover"><img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝鲜蚝（搜狐美食报道配图；非本站实拍）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery dish-grid">
-        <figure><img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝（搜狐《又肥又嫩又鲜，广东最蚝的地方》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>晨洲蚝</b>红草镇晨洲村 · 地理标志鲜蚝</figcaption></figure>
-        <figure><img src="吃什么与手信/晨洲蚝美食文化节-新浪报道.jpg" alt="媒体图：晨洲蚝美食文化节现场（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>晨洲蚝文化节</b>开蚝节庆场景</figcaption></figure>
-        <figure><img src="吃什么与手信/煎蚝烙-搜狐潮汕美食文.jpg" alt="媒体图：煎蚝烙（搜狐潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>蚝仔烙</b>大排档必点 · 蘸鱼露</figcaption></figure>
-        <figure><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文1.jpg" alt="媒体图：生腌海鲜（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>生腌海鲜</b>"毒药"级鲜 · 配白粥 · 孩子浅尝</figcaption></figure>
-        <figure><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文2.jpg" alt="媒体图：生腌海鲜拼盘（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>生腌拼盘</b>肠胃弱慎点</figcaption></figure>
-        <figure><img src="吃什么与手信/大排档海鲜菜-新浪报道配图.jpg" alt="媒体图：大排档生腌蟹与煎蟹拼桌（新浪潮汕大排档报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>大排档海鲜菜</b>生腌蟹/煎蟹 · 时价先问</figcaption></figure>
-        <figure><img src="吃什么与手信/汕尾海鲜-海鲜之都报道.jpg" alt="媒体图：汕尾海鲜（"海鲜之都"报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>汕尾海鲜</b>当日渔获 · 白灼最稳</figcaption></figure>
-        <figure><img src="吃什么与手信/海鲜砂锅粥-新浪配图.jpg" alt="媒体图：海鲜砂锅粥（新浪配图；潮汕通类示意，非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海鲜砂锅粥</b>夜宵/晚餐主食位</figcaption></figure>
-        <figure><img src="吃什么与手信/汕尾薄饼-新浪美食文配图.jpg" alt="媒体图：汕尾薄饼（新浪《这六种汕尾特色美食》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>薄饼</b>现烙包卷 · 咸甜两吃</figcaption></figure>
-        <figure><img src="吃什么与手信/鲘门薄饼-深汕政府专题.jpg" alt="官方专题图：鲘门薄饼（深汕网《寻味深汕·可甜可盐的鲘门薄饼》配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>鲘门薄饼</b>深汕方向 · 甜口特色</figcaption></figure>
-        <figure><img src="吃什么与手信/一佳菜粿-二马路店铺图.jpg" alt="店铺图示意：二马路菜粿店铺图（去哪儿店铺页公开图，主题据店铺名；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>菜粿</b>二马路 · 蒸煎皆可</figcaption></figure>
-        <figure><img src="吃什么与手信/汕尾咸茶-市地方文献库.jpg" alt="文献库图：汕尾咸茶（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>咸茶/菜茶</b>海陆丰待客茶俗</figcaption></figure>
-        <figure><img src="吃什么与手信/海丰小米-新浪美食文配图.jpg" alt="媒体图：海丰小米（薯粉饺）（新浪海丰美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海丰小米</b>薯粉饺 · 蘸辣酱油</figcaption></figure>
-        <figure><img src="吃什么与手信/鼠曲粿-新浪新闻大图.jpg" alt="媒体图：鼠曲粿（新浪新闻大图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>鼠壳粿</b>粿类 · 草本香气</figcaption></figure>
-        <figure><img src="吃什么与手信/层糕粿-新浪特色美食文.jpg" alt="媒体图：层糕粿（新浪特色美食文配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>层糕粿</b>层层米糕 · 淋酱油</figcaption></figure>
-        <figure><img src="吃什么与手信/虎噉金针菜-市地方文献库.jpg" alt="文献库图：虎噉金针菜（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>虎噉金针菜</b>地理标志 · 约 25 元/包</figcaption></figure>
-        <figure><img src="吃什么与手信/海味干虾-图库示意.jpg" alt="图库示意：海味干虾（Pixabay 免费图库；通类示意，非本站实拍）" loading="lazy" decoding="async"><figcaption><b>海味干货</b>手信主打 · 虾干鱿鱼干</figcaption></figure>
-        <figure><img src="吃什么与手信/二马路美食街-新浪报道图1.jpg" alt="媒体图：二马路美食街街景（新浪美食街报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>二马路</b>骑楼老街美食街</figcaption></figure>
-        <figure><img src="吃什么与手信/二马路美食街-新浪报道图2.jpg" alt="媒体图：二马路街景（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"><figcaption><b>夜市出摊</b>约 19:00 后[C]</figcaption></figure>
-      </div>
+    <p class="lead">汕尾是「中国海鲜美食之都」——大排档是正餐主场，粿品是下午茶与夜市主角</p>
+    <div class="ewall">
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝鲜蚝（搜狐美食报道配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/晨洲生蚝-搜狐报道配图.jpg" alt="媒体图：晨洲生蚝（搜狐《又肥又嫩又鲜，广东最蚝的地方》配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>晨洲蚝</b><span>地理标志鲜蚝</span><i>红草镇晨洲村 · 大排档可点</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/晨洲蚝美食文化节-新浪报道.jpg" alt="媒体图：晨洲蚝美食文化节现场（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/晨洲蚝美食文化节-新浪报道.jpg" alt="媒体图：晨洲蚝美食文化节现场（新浪报道配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>晨洲蚝文化节</b><span>开蚝节庆场景</span><i>红草镇晨洲村</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/煎蚝烙-搜狐潮汕美食文.jpg" alt="媒体图：煎蚝烙（搜狐潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/煎蚝烙-搜狐潮汕美食文.jpg" alt="媒体图：煎蚝烙（搜狐潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>蚝仔烙</b><span>大排档必点 · 蘸鱼露</span><i>遮浪大排档晚餐</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文1.jpg" alt="媒体图：生腌海鲜（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/生腌海鲜-新浪潮汕美食文1.jpg" alt="媒体图：生腌海鲜（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>生腌海鲜</b><span>「毒药」级鲜 · 孩子浅尝</span><i>大排档 · 肠胃弱慎点</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/生腌海鲜-新浪潮汕美食文2.jpg" alt="媒体图：生腌海鲜拼盘（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/生腌海鲜-新浪潮汕美食文2.jpg" alt="媒体图：生腌海鲜拼盘（新浪潮汕美食文配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>生腌拼盘</b><span>肠胃弱慎点</span><i>大排档 · 配白粥</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/大排档海鲜菜-新浪报道配图.jpg" alt="媒体图：大排档生腌蟹与煎蟹拼桌（新浪潮汕大排档报道配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/大排档海鲜菜-新浪报道配图.jpg" alt="媒体图：大排档生腌蟹与煎蟹拼桌（新浪潮汕大排档报道配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>大排档海鲜菜</b><span>生腌蟹/煎蟹 · 时价先问</span><i>遮浪大排档</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/汕尾海鲜-海鲜之都报道.jpg" alt="媒体图：汕尾海鲜（「海鲜之都」报道配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/汕尾海鲜-海鲜之都报道.jpg" alt="媒体图：汕尾海鲜（海鲜之都报道配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>汕尾海鲜</b><span>当日渔获 · 白灼最稳</span><i>海鲜大排档正餐主场</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/海鲜砂锅粥-新浪配图.jpg" alt="媒体图：海鲜砂锅粥（新浪配图；潮汕通类示意，非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/海鲜砂锅粥-新浪配图.jpg" alt="媒体图：海鲜砂锅粥（新浪配图；潮汕通类示意，非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>海鲜砂锅粥</b><span>夜宵/晚餐主食位</span><i>夜市或大排档</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/汕尾薄饼-新浪美食文配图.jpg" alt="媒体图：汕尾薄饼（新浪《这六种汕尾特色美食》配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/汕尾薄饼-新浪美食文配图.jpg" alt="媒体图：汕尾薄饼（新浪《这六种汕尾特色美食》配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>薄饼</b><span>现烙包卷 · 咸甜两吃</span><i>夜市 · 约 19:00 后出摊</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/鲘门薄饼-深汕政府专题.jpg" alt="官方专题图：鲘门薄饼（深汕网《寻味深汕·可甜可盐的鲘门薄饼》配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/鲘门薄饼-深汕政府专题.jpg" alt="官方专题图：鲘门薄饼（深汕网《寻味深汕·可甜可盐的鲘门薄饼》配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>鲘门薄饼</b><span>甜口特色</span><i>深汕方向顺路</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/一佳菜粿-二马路店铺图.jpg" alt="店铺图示意：二马路菜粿店铺图（去哪儿店铺页公开图，主题据店铺名；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/一佳菜粿-二马路店铺图.jpg" alt="店铺图示意：二马路菜粿店铺图（去哪儿店铺页公开图，主题据店铺名；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>菜粿</b><span>蒸煎皆可</span><i>市区二马路</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/汕尾咸茶-市地方文献库.jpg" alt="文献库图：汕尾咸茶（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/汕尾咸茶-市地方文献库.jpg" alt="文献库图：汕尾咸茶（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>咸茶/菜茶</b><span>海陆丰待客茶俗</span><i>市区 · 大人社交</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/海丰小米-新浪美食文配图.jpg" alt="媒体图：海丰小米（薯粉饺）（新浪海丰美食文配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/海丰小米-新浪美食文配图.jpg" alt="媒体图：海丰小米（薯粉饺）（新浪海丰美食文配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>海丰小米</b><span>薯粉饺 · 蘸辣酱油</span><i>市区小吃店</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/鼠曲粿-新浪新闻大图.jpg" alt="媒体图：鼠曲粿（新浪新闻大图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/鼠曲粿-新浪新闻大图.jpg" alt="媒体图：鼠曲粿（新浪新闻大图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>鼠壳粿</b><span>粿类 · 草本香气</span><i>市区粿品小铺</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/层糕粿-新浪特色美食文.jpg" alt="媒体图：层糕粿（新浪特色美食文配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/层糕粿-新浪特色美食文.jpg" alt="媒体图：层糕粿（新浪特色美食文配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>层糕粿</b><span>层层米糕 · 淋酱油</span><i>市区粿品小铺</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/虎噉金针菜-市地方文献库.jpg" alt="文献库图：虎噉金针菜（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/虎噉金针菜-市地方文献库.jpg" alt="文献库图：虎噉金针菜（汕尾市地方文献库配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>虎噉金针菜</b><span>地理标志 · 约 25 元/包</span><i>手信 · 见下方手信卡</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/海味干虾-图库示意.jpg" alt="图库示意：海味干虾（Pixabay 免费图库；通类示意，非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/海味干虾-图库示意.jpg" alt="图库示意：海味干虾（Pixabay 免费图库；通类示意，非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>海味干货</b><span>手信主打 · 虾干鱿鱼干</span><i>二马路街区/鲘门市场</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/二马路美食街-新浪报道图1.jpg" alt="媒体图：二马路美食街街景（新浪美食街报道配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/二马路美食街-新浪报道图1.jpg" alt="媒体图：二马路美食街街景（新浪美食街报道配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>二马路</b><span>骑楼老街美食街</span><i>市区 · 需另半天</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="吃什么与手信/二马路美食街-新浪报道图2.jpg" alt="媒体图：二马路街景（新浪报道配图；非本站实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="吃什么与手信/二马路美食街-新浪报道图2.jpg" alt="媒体图：二马路街景（新浪报道配图；非本站实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>夜市出摊</b><span>约 19:00 后</span><i>夜市 · 晚餐后逛</i></figcaption>
+      </figure>
     </div>
-    <p class="rest-note">图注口径：晨洲蚝/薄饼/咸茶/小米/粿类为汕尾本地特色（市旅游协会口径与政府文献库）；砂锅粥、蚝烙、生腌为潮汕通类图（页面如实标注"通类示意"）；遮浪本地四样特色为政府源——<b>遮浪玛仔、遮浪排骨饺、田墘卷粿、田墘甜薄饼</b>[A·汕尾市政府视频栏目]，到遮浪找小馆时点名字。</p>
-    <p class="rest-note">餐饮候选卡与一览表（含避坑注记）在<a class="in-doc-link" href="#dining">下方攻略区折叠块 ↓</a>。</p>
+    <details class="fnote">
+      <summary>图注口径与遮浪本地特色</summary>
+      <div class="fnote-body">图注口径：晨洲蚝/薄饼/咸茶/小米/粿类为汕尾本地特色（市旅游协会口径与政府文献库）；砂锅粥、蚝烙、生腌为潮汕通类图（页面如实标注"通类示意"）；遮浪本地四样特色为政府源——<b>遮浪玛仔、遮浪排骨饺、田墘卷粿、田墘甜薄饼</b>[A·汕尾市政府视频栏目]，到遮浪找小馆时点名字。名称、地址与价位取自政府页面、媒体报道与攻略公开信息（2026-12-11 访问）。</div>
+    </details>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🎁 手信带什么</div>
+      <ul>
+        <li><b>海味干货</b>：鱿鱼干/虾干/鱼胶/干贝，几十至上百元——干货档多在二马路街区与鲘门综合市场（推断），比价后下手。</li>
+        <li><b>地理标志</b>：晨洲蚝、红海湾紫海胆、虎噉金针菜（约 25 元/包）、公平牛肉干（约 45 元/斤）、陆河青梅。</li>
+        <li><b>避坑：</b>"虾姑膏"低于 80 元/瓶多为香精——低价罐装不买。</li>
+      </ul>
+      <p class="meal-note">来源分级与避坑口径见下方攻略层<a class="in-doc-link" href="#dining">「餐饮安排」↓</a>（核实日期 2026-12-11）。</p>
+    </div>
+    <p class="fday-note">逐餐候选明细（3 个餐位 · 8 家候选）在<a class="in-doc-link" href="#dining">下方攻略区「餐饮安排」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 住哪里（住宿候选逐字平移；锚名沿用旧站 #hotels——旧深链兼容） ===== -->
-  <section class="section" id="hotels">
+  <!-- ===== 住哪里（V7：每段住宿一张紧凑卡＋预订细则折叠；候选 6 组逐字承 v4「住宿候选」节，锚名 v4 为 #hotels——旧深链兼容别名保留）===== -->
+  <section class="section" id="stay">
+    <span id="hotels" aria-hidden="true"></span>
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      住宿候选（两日一夜 · 家庭 2 大 2 小）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里（两日一夜 · 家庭 2 大 2 小）</span>
     </h2>
-    <p class="section-desc">选店口径（§11.2）：<b>近海滩 · 方便活动 · 有泳池/亲子配套优先，档次不刻意追求</b>。以下为 2026-12-11 联网核实（Trip.com 酒店列表与官网渠道），价位为公开挂牌参照、周六普遍上浮，<b>以出行当日为准</b>；不代订。<b>配图说明：仅保利希尔顿逸林取得官网图（6 张）；其余 4 家的可用实景图未核到（OTA 图均低于入库门槛）——照"无可靠实景图不配图"先例不配图</b>，字段如实列。</p>
-    <div class="hotel-grid">
-      <div class="hotel-card">
-        <h4>保利希尔顿逸林酒店 <span class="hotel-badge">高档型</span><span class="hotel-badge">4.4/5 · 6530 条[C]</span><span class="hotel-badge gold">家庭首选 · 配套稳</span></h4>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
+    <p class="lead">选店口径：近海滩 · 方便活动 · 有泳池/亲子配套优先，档次不刻意追求（2026-12-11 联网核实；价位以出行当日为准，不代订）</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>海景湾酒店（景区店）</h4>
+        <span class="stay-nights">遮浪片区 · 方案 A 首推</span>
+        <p>遮浪景区门口，泳池配套——遮浪片区评分最高（9.2/10 · 1195 条）；价位参照约 ¥110 起（Trip.com 港元报价换算，周六上浮）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="住宿候选/海景湾酒店_海景露台座椅_携程酒店图.jpg" alt="平台检索图：海景露台座椅远眺碧海（携程酒店频道检索图；出处未复核·非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/海景湾酒店_海景露台座椅_携程酒店图.jpg" alt="平台检索图：海景露台座椅远眺碧海（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
+            <img src="住宿候选/海景湾酒店_落地窗俯瞰海湾_携程酒店图.jpg" alt="平台检索图：室内落地窗俯瞰海湾渔船（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
+            <img src="住宿候选/海景湾酒店_海景卧室大床_携程酒店图.jpg" alt="平台检索图：海景卧室大床（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <details class="org"><summary>预订细则与口径</summary><div class="org-body"><p>位置与字段：遮浪景区门口，泳池配套[C·Trip.com]——方案 A（住遮浪）首推；评分 9.2/10 · 1195 条、约 ¥110 起（Trip.com 港元报价换算，周六上浮）；傍晚落日＋夜市步行可达。</p><p>配图为平台检索图（出处未复核，列入视觉补检清单）——以平台实拍与到店为准；价位以当日为准。原文出处：本站 v4「住宿候选」节平移（2026-12-13）。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>红海湾南澳酒店</h4>
+        <span class="stay-nights">遮浪片区 · 亲子细节</span>
+        <p>近泳场，"前台有小童用具"——低龄友好的细节分；9.0/10 · 195 条。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="住宿候选/红海湾南澳酒店_双床客房_携程酒店图.jpg" alt="平台检索图：红海湾南澳酒店双床客房（携程酒店频道检索图；出处未复核·非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/红海湾南澳酒店_双床客房_携程酒店图.jpg" alt="平台检索图：红海湾南澳酒店双床客房（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
+            <img src="住宿候选/红海湾南澳酒店_大堂前台_携程酒店图.jpg" alt="平台检索图：酒店大堂前台（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
+            <img src="住宿候选/红海湾南澳酒店_双床房花鸟壁画_携程酒店图.jpg" alt="平台检索图：双床房花鸟壁画（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <details class="org"><summary>预订细则与口径</summary><div class="org-body"><p>位置与字段：近泳场；"前台有小童用具"[C·Trip.com]；9.0/10 · 195 条；价位参照约 ¥189 起[C·Trip.com 换算]。</p><p>配图为平台检索图（出处未复核，列入视觉补检清单）——以平台实拍与到店为准；价位以当日为准。原文出处：本站 v4「住宿候选」节平移（2026-12-13）。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>夕畔落日海景酒店</h4>
+        <span class="stay-nights">遮浪片区 · 落日主题</span>
+        <p>海景房朝西——与"古堡落日"主题同频，房间内看落日的选择；9.0/10 · 535 条。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="住宿候选/夕畔落日酒店_海景房阳台_羊城晚报.jpg" alt="图库示意：海景房阳台远眺沙滩海洋（羊城晚报旅游频道图；出处未复核·非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/夕畔落日酒店_海景房阳台_羊城晚报.jpg" alt="图库示意：海景房阳台远眺沙滩海洋（羊城晚报旅游频道图；出处未复核）" loading="lazy" decoding="async">
+            <img src="住宿候选/夕畔落日酒店_海景双床客房_携程酒店图.jpg" alt="平台检索图：海景双床客房（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
+            <img src="住宿候选/夕畔落日酒店_夕照渔港海景_携程酒店图.jpg" alt="平台检索图：夕照渔港海景（携程酒店频道检索图；落日海景示意）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <details class="org"><summary>预订细则与口径</summary><div class="org-body"><p>位置与字段：海景房朝西（房间内看落日）[C·Trip.com]；9.0/10 · 535 条；价位参照约 ¥147 起[C·Trip.com 换算]。</p><p>配图为平台/媒体检索图（出处未复核，列入视觉补检清单）——以平台实拍与到店为准；价位以当日为准。原文出处：本站 v4「住宿候选」节平移（2026-12-13）。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>保利希尔顿逸林酒店</h4>
+        <span class="stay-nights">金町湾片区 · 方案 B 配套 · 家庭首选</span>
+        <p>保利金町湾度假区内，288 间房，"步行可达金町湾沙滩"、独立阳台海景房——配套稳，官网 0660-3918888 可核；4.4/5 · 6530 条。</p>
+        <div class="media-block">
           <div class="media-cover"><img src="住宿候选/保利希尔顿逸林-官网图1.jpg" alt="酒店官网图：保利希尔顿逸林外观（希尔顿中国官网公开图；非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
             <img src="住宿候选/保利希尔顿逸林-官网图1.jpg" alt="酒店官网图：保利希尔顿逸林外观（希尔顿中国官网；非本站实拍）" loading="lazy" decoding="async">
@@ -799,110 +1300,49 @@
             <img src="住宿候选/保利希尔顿逸林-官网图6.jpg" alt="酒店官网图：餐厅与公共区（希尔顿中国官网；非本站实拍）" loading="lazy" decoding="async">
           </div>
         </div>
-        <ul>
-          <li>保利金町湾度假区内，288 间房，<b>"步行可达金町湾沙滩"</b>；独立阳台海景房[C·官网]。</li>
-          <li>距市中心约 7 公里、高铁站约 15 公里[C·官网]——若选高铁走廊，回程顺路。</li>
-        </ul>
-        <div class="hotel-price">价位带以官网/OTA 当日挂牌为准（未记具体数字，防过期）</div>
-        <div class="hotel-note">官网公示座机 <b>0660-3918888</b>；家庭房型（2 大 2 小）预订前电话确认。住这里＝选方案 B（金町湾第二模块）的配套形态。</div>
+        <details class="org"><summary>预订细则与口径</summary><div class="org-body"><p>字段："步行可达金町湾沙滩"、独立阳台海景房[C·官网]；4.4/5 · 6530 条[C]；距市中心约 7 公里、高铁站约 15 公里[C·官网]——若选高铁走廊，回程顺路；官网公示座机 <b>0660-3918888</b>；家庭房型（2 大 2 小）预订前电话确认。住这里＝选方案 B（金町湾第二模块）的配套形态。价位带以官网/OTA 当日挂牌为准。</p><p>仅此店取得官网图（6 张）；其余候选的可用实景图未核到（OTA 图均低于入库门槛）——照"无可靠实景图不配图"先例处理。原文出处：本站 v4「住宿候选」节平移（2026-12-13）。</p></div></details>
       </div>
-      <div class="hotel-card">
-        <h4>海景湾酒店（景区店） <span class="hotel-badge">舒适型</span><span class="hotel-badge">9.2/10 · 1195 条[C]</span><span class="hotel-badge gold">遮浪片区评分最高</span></h4>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
-          <div class="media-cover"><img src="住宿候选/海景湾酒店_海景露台座椅_携程酒店图.jpg" alt="平台检索图：海景露台座椅远眺碧海（携程酒店频道检索图；出处未复核·非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="住宿候选/海景湾酒店_海景露台座椅_携程酒店图.jpg" alt="平台检索图：海景露台座椅远眺碧海" loading="lazy" decoding="async">
-            <img src="住宿候选/海景湾酒店_落地窗俯瞰海湾_携程酒店图.jpg" alt="平台检索图：室内落地窗俯瞰海湾渔船（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
-            <img src="住宿候选/海景湾酒店_海景卧室大床_携程酒店图.jpg" alt="平台检索图：海景卧室大床（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <ul>
-          <li>遮浪景区门口，泳池配套[C·Trip.com]——<b>方案 A（住遮浪）首推</b>。</li>
-          <li>价位参照：约起价折合约 ¥110 起（Trip.com 港元报价换算[C]，周六上浮）。</li>
-        </ul>
-        <div class="hotel-price">约 ¥110 起（换算参照）· 以当日为准</div>
-        <div class="hotel-note">配图为平台检索图（出处未复核，列入视觉补检清单）——以平台实拍与到店为准。</div>
-      </div>
-      <div class="hotel-card">
-        <h4>红海湾南澳酒店 <span class="hotel-badge">舒适型</span><span class="hotel-badge">9.0/10 · 195 条[C]</span><span class="hotel-badge gold">亲子细节</span></h4>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
-          <div class="media-cover"><img src="住宿候选/红海湾南澳酒店_双床客房_携程酒店图.jpg" alt="平台检索图：红海湾南澳酒店双床客房（携程酒店频道检索图；出处未复核·非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="住宿候选/红海湾南澳酒店_双床客房_携程酒店图.jpg" alt="平台检索图：双床客房" loading="lazy" decoding="async">
-            <img src="住宿候选/红海湾南澳酒店_大堂前台_携程酒店图.jpg" alt="平台检索图：酒店大堂前台（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
-            <img src="住宿候选/红海湾南澳酒店_双床房花鸟壁画_携程酒店图.jpg" alt="平台检索图：双床房花鸟壁画（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <ul>
-          <li>近泳场；<b>"前台有小童用具"</b>[C·Trip.com]——低龄友好的细节分。</li>
-          <li>价位参照：约 ¥189 起[C·Trip.com 换算]。</li>
-        </ul>
-        <div class="hotel-price">约 ¥189 起 · 以当日为准</div>
-        <div class="hotel-note">配图为平台检索图（出处未复核，列入视觉补检清单）——以平台实拍与到店为准。</div>
-      </div>
-      <div class="hotel-card">
-        <h4>夕畔落日海景酒店 <span class="hotel-badge">海景型</span><span class="hotel-badge">9.0/10 · 535 条[C]</span><span class="hotel-badge gold">落日主题</span></h4>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
-          <div class="media-cover"><img src="住宿候选/夕畔落日酒店_海景房阳台_羊城晚报.jpg" alt="图库示意：海景房阳台远眺沙滩海洋（羊城晚报旅游频道图；出处未复核·非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="住宿候选/夕畔落日酒店_海景房阳台_羊城晚报.jpg" alt="图库示意：海景房阳台远眺沙滩海洋" loading="lazy" decoding="async">
-            <img src="住宿候选/夕畔落日酒店_海景双床客房_携程酒店图.jpg" alt="平台检索图：海景双床客房（携程酒店频道检索图；出处未复核）" loading="lazy" decoding="async">
-            <img src="住宿候选/夕畔落日酒店_夕照渔港海景_携程酒店图.jpg" alt="平台检索图：夕照渔港海景（携程酒店频道检索图；落日海景示意）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <ul>
-          <li>海景房朝西——与"古堡落日"主题同频，房间内看落日的选择[C·Trip.com]。</li>
-          <li>价位参照：约 ¥147 起[C·Trip.com 换算]。</li>
-        </ul>
-        <div class="hotel-price">约 ¥147 起 · 以当日为准</div>
-        <div class="hotel-note">配图为平台/媒体检索图（出处未复核，列入视觉补检清单）——以平台实拍与到店为准。</div>
-      </div>
-      <div class="hotel-card">
-        <h4>保利金町湾海景公寓 <span class="hotel-badge">公寓型</span><span class="hotel-badge gold">两房一厅 · 家庭房型多</span></h4>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
+      <div class="stay-card">
+        <h4>保利金町湾海景公寓</h4>
+        <span class="stay-nights">金町湾片区 · 两房一厅</span>
+        <p>保利金町湾度假区内，距泳区约 250 米步行 3 分钟，<b>两房一厅房型多</b>。</p>
+        <div class="media-block">
           <div class="media-cover"><img src="住宿候选/金町湾海景公寓-平台产品图.jpg" alt="平台产品图：金町湾海景公寓（旅游平台公开产品图；出处未复核·非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="住宿候选/金町湾海景公寓-平台产品图.jpg" alt="平台产品图：金町湾海景公寓（旅游平台公开产品图；出处未复核；非本站实拍）" loading="lazy" decoding="async">
-            <img src="住宿候选/金町湾公寓海景阳台-平台产品图.jpg" alt="平台产品图：公寓海景阳台（旅游平台公开产品图；出处未复核；非本站实拍）" loading="lazy" decoding="async">
-            <img src="住宿候选/金町湾公寓_落地窗眺海客厅_Tripcom.jpg" alt="平台检索图：公寓客厅落地窗眺海棕榈（Trip.com 检索图；出处未复核·非本站实拍）" loading="lazy" decoding="async">
+            <img src="住宿候选/金町湾海景公寓-平台产品图.jpg" alt="平台产品图：金町湾海景公寓（旅游平台公开产品图；出处未复核）" loading="lazy" decoding="async">
+            <img src="住宿候选/金町湾公寓海景阳台-平台产品图.jpg" alt="平台产品图：公寓海景阳台（旅游平台公开产品图；出处未复核）" loading="lazy" decoding="async">
+            <img src="住宿候选/金町湾公寓_落地窗眺海客厅_Tripcom.jpg" alt="平台检索图：公寓客厅落地窗眺海棕榈（Trip.com 检索图；出处未复核）" loading="lazy" decoding="async">
           </div>
         </div>
-        <ul>
-          <li>保利金町湾度假区内，距泳区约 250 米步行 3 分钟，<b>两房一厅房型多</b>[C·Trip.com/平台产品页]。</li>
-        </ul>
-        <div class="hotel-price">以平台当日挂牌为准</div>
-        <div class="hotel-note">产品图为平台公开产品图（出处未复核，列入视觉补检清单）；预定前确认房型与楼层。</div>
+        <details class="org"><summary>预订细则与口径</summary><div class="org-body"><p>字段：两房一厅房型多[C·Trip.com/平台产品页]；距泳区约 250 米步行 3 分钟。产品图为平台公开产品图（出处未复核，列入视觉补检清单）；预定前确认房型与楼层；价位以平台当日挂牌为准。原文出处：本站 v4「住宿候选」节平移（2026-12-13）。</p></div></details>
       </div>
-      <div class="hotel-card">
-        <h4>维也纳酒店（红海湾店）＋民宿选项 <span class="hotel-badge">连锁/民宿</span><span class="hotel-badge">8.9/10 · 556 条[C]</span><span class="hotel-badge gold">备选池</span></h4>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
+      <div class="stay-card">
+        <h4>维也纳酒店（红海湾店）＋民宿选项</h4>
+        <span class="stay-nights">备选池 · 连锁＋民宿</span>
+        <p>维也纳（红海湾店）：泳池，约 ¥225 起，8.9/10 · 556 条；益秋民宿（遮浪店）步行 2 分钟到西海岸落日码头；碧绿庭民宿（水龟寮村东四巷 1-2 号）4.7/5 · 74 条。</p>
+        <div class="media-block">
           <div class="media-cover"><img src="住宿候选/维也纳酒店红海湾_双床客房_Tripadvisor.jpg" alt="平台检索图：维也纳酒店双床客房（Tripadvisor 检索图；出处未复核·非本站实拍）" loading="lazy" decoding="async"></div>
           <div class="media-gallery">
-            <img src="住宿候选/维也纳酒店红海湾_双床客房_Tripadvisor.jpg" alt="平台检索图：双床客房" loading="lazy" decoding="async">
+            <img src="住宿候选/维也纳酒店红海湾_双床客房_Tripadvisor.jpg" alt="平台检索图：维也纳酒店双床客房（Tripadvisor 检索图；出处未复核）" loading="lazy" decoding="async">
             <img src="住宿候选/维也纳酒店红海湾_夜色外观水池_Tripadvisor.jpg" alt="平台检索图：夜色酒店外观与水池（Tripadvisor 检索图；出处未复核）" loading="lazy" decoding="async">
             <img src="住宿候选/维也纳酒店红海湾_外观航拍_锦江WeHotel官网.jpg" alt="品牌官网图：维也纳国际酒店建筑外观航拍（锦江 WeHotel 官网品牌图；非红海湾店实拍核验）" loading="lazy" decoding="async">
           </div>
         </div>
-        <ul>
-          <li>维也纳（红海湾店）：泳池；约 ¥225 起[C·Trip.com 换算]。</li>
-          <li>益秋民宿（遮浪店）：渔村风情，步行 2 分钟到西海岸落日码头[C]；碧绿庭民宿：水龟寮村东四巷 1-2 号，4.7/5·74 条[C]。</li>
-        </ul>
-        <div class="hotel-price">连锁与民宿价位以当日为准</div>
-        <div class="hotel-note">配图为平台检索图＋品牌官网图（外观航拍为锦江品牌图、非红海湾店实拍核验；均列入视觉补检清单）——民宿类更建议出行前看平台实拍与最近点评。</div>
+        <details class="org"><summary>预订细则与口径</summary><div class="org-body"><p>字段：维也纳约 ¥225 起[C·Trip.com 换算]·8.9/10 · 556 条[C]；益秋民宿步行 2 分钟到西海岸落日码头[C]；碧绿庭民宿 4.7/5 · 74 条[C]。连锁与民宿价位以当日为准。配图为平台检索图＋品牌官网图（外观航拍为锦江品牌图、非红海湾店实拍核验；均列入视觉补检清单）——民宿类更建议出行前看平台实拍与最近点评。原文出处：本站 v4「住宿候选」节平移（2026-12-13）。</p></div></details>
       </div>
     </div>
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">🛏 选店结论（与方案联动）</div>
-      <ul>
+    <details class="fnote">
+      <summary>选店结论（与方案联动）· 行李口径</summary>
+      <div class="fnote-body"><ul>
         <li><b>方案 A（两日经典）</b>→ 住遮浪片区：海景湾（评分最高·泳池）或南澳酒店（亲子细节）；傍晚落日＋夜市步行可达。</li>
         <li><b>方案 B（加金町湾）</b>→ 住保利希尔顿逸林（配套稳·官网可核）或金町湾海景公寓（两房一厅）。</li>
         <li>行李全程放车上、入住后置（§11.2）：周六 15:00 前不进房，先玩再办入住。</li>
-      </ul>
-    </div>
+      </ul></div>
+    </details>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 讲给孩子听（钩子卡；v4 原文平移，完整故事在攻略层 #culture）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
@@ -918,7 +1358,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么（轻量条） ===== -->
+  <!-- ===== 带什么（轻量条；v4 原文平移）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -935,7 +1375,7 @@
     <p class="fday-note">完整的装备清单与 8 条风险提示在<a class="in-doc-link" href="#tips">「贴士与风险」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
     <span class="db-seal">给组织者</span>
@@ -992,7 +1432,6 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
   <!-- ===== 行程方案（逐字平移） ===== -->
   <section class="section" id="plans">
     <h2 class="section-title">
@@ -1050,7 +1489,7 @@
           <table class="plan-summary-table">
             <thead><tr><th>费用（4 口，估算）</th><th>金额</th><th>假设</th></tr></thead>
             <tbody>
-              <tr><td>住宿一晚</td><td>¥150–600</td><td>遮浪片区家庭房/两间（候选见<a class="in-doc-link" href="#hotels">住宿候选 ↓</a>）</td></tr>
+              <tr><td>住宿一晚</td><td>¥150–600</td><td>遮浪片区家庭房/两间（候选见<a class="in-doc-link" href="#stay">住宿候选 ↓</a>）</td></tr>
               <tr><td>门票</td><td>¥40–200</td><td>浴场 10–20 元×4（三口径并列）＋南海观世音/炮台 0–36×2；学生儿童优惠未核到</td></tr>
               <tr><td>油费</td><td>¥350</td><td>往返约 584 公里 × 约 8 升/100 公里 × 约 7.5 元/升</td></tr>
               <tr><td>过路费</td><td>¥225–300</td><td>约 ¥113–150 × 2（费率推算，以 ETC 实收为准）</td></tr>
@@ -1085,7 +1524,7 @@
           <div class="timeline-time">13:30–15:00</div>
           <div class="timeline-content">
             <h4>办理入住＋休整——低电量期不硬排</h4>
-            <p>§11.2/11.5 口径：入住后置、行李上车不搬；15:00 前后在酒店让哥弟洗澡小睡恢复体力，为傍晚海滩蓄电。酒店候选见<a class="in-doc-link" href="#hotels">住宿候选 ↓</a>（遮浪片区首推海景湾/南澳）。</p>
+            <p>§11.2/11.5 口径：入住后置、行李上车不搬；15:00 前后在酒店让哥弟洗澡小睡恢复体力，为傍晚海滩蓄电。酒店候选见<a class="in-doc-link" href="#stay">住宿候选 ↓</a>（遮浪片区首推海景湾/南澳）。</p>
             <div class="timeline-tags"><span class="timeline-tag free">酒店休整</span><span class="timeline-tag"> §11.2 入住后置</span></div>
           </div>
         </div>
@@ -1192,7 +1631,7 @@
           <table class="plan-summary-table">
             <thead><tr><th>费用（4 口，估算）</th><th>金额</th><th>假设</th></tr></thead>
             <tbody>
-              <tr><td>住宿一晚</td><td>¥300–800</td><td>保利希尔顿逸林/金町湾公寓（候选见<a class="in-doc-link" href="#hotels">住宿候选 ↓</a>）</td></tr>
+              <tr><td>住宿一晚</td><td>¥300–800</td><td>保利希尔顿逸林/金町湾公寓（候选见<a class="in-doc-link" href="#stay">住宿候选 ↓</a>）</td></tr>
               <tr><td>门票＋体验</td><td>¥40–360</td><td>南海观世音口径并列＋金町湾帆船 80×4 可选</td></tr>
               <tr><td>油费＋过路费</td><td>¥575–650</td><td>同方案 A（金町湾绕行增量忽略计）</td></tr>
               <tr><td>餐饮</td><td>¥300–500</td><td>两午一晚一早</td></tr>
@@ -1311,7 +1750,6 @@
       </div>
     </div>
   </section>
-
   <!-- ===== 攻略层折叠块 ===== -->
   <div class="section" style="padding-top:1.2rem; position:static;">
     <p class="section-desc" style="margin-bottom:1rem;">以下八块是完整攻略，默认折叠收纳——展开即完整原文。</p>
@@ -1544,137 +1982,169 @@
   <details class="fold" id="dining">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      <span class="fd-t">餐饮候选一览（组织者工作面）</span>
-      <span class="fd-hint">候选卡 6 家 · 一览表 · 避坑注记</span>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">3 个餐位 · 8 家候选（6 家带图）</span>
       <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
     </summary>
     <div class="fold-body">
-<div class="info-grid">
+<p class="section-desc">汕尾是"中国海鲜美食之都"[C·市旅游协会口径]：海鲜大排档是正餐主场，粿品小吃是下午茶与夜市主角，遮浪本地还有自己的四样特色（政府源）。名称、地址与价位取自政府页面、媒体报道与攻略公开信息（2026-12-11 访问）；<b>评分数据因平台登录墙未能取得——全节不作"口碑/好评"表述，只列"候选"</b>，出发前以地图 App 现查为准。</p>
+    <div class="info-grid">
       <div class="info-card"><h4>🦪 遮浪吃海鲜的现实</h4><p>遮浪区域大排档人均约 80 元[C·攻略泛称]；点菜三口诀：<b>看当日渔获、时价先问清、称重看着称</b>。攻略另有"两套菜单"（游客价/熟客价）的单源说法[C·遮浪海鲜城]，未获店家回应——按"先问价再落座"自我保护。</p></div>
       <div class="info-card"><h4>🍲 市区正餐位</h4><p>海珍酒楼（三和路）是第一批"汕尾老字号"官方认定[B·南方+ 2021]，但网络有"停业了吗"存疑信号未获答案——行前电话核；海珍城宴会中心（四十年品牌、潮汕菜优选潮店入围[B·南方+ 2025]）适合宴席正餐。牛腩火锅（裕丰建设路二分店、张发记 11:00–21:30[C]）是换口味选项。</p></div>
       <div class="info-card"><h4>🎁 手信</h4><p>海味干货（鱿鱼干/虾干/鱼胶/干贝，几十至上百元）；地理标志：晨洲蚝、红海湾紫海胆、虎噉金针菜（约 25 元/包）、公平牛肉干（约 45 元/斤）、陆河青梅[C]。<b>避坑：</b>"虾姑膏"低于 80 元/瓶多为香精[C·攻略]。购买店名未核到——干货档多在二马路街区与鲘门综合市场（推断），比价后下手。</p></div>
       <div class="info-card"><h4>🧒 孩子吃什么</h4><p>哥弟档：薄饼（现烙现包）、菜粿、小米（薯粉饺）、砂锅粥、白灼虾——口味稳、不辣；<b>生腌给孩子浅尝即止</b>（肠胃弱慎点是通行口径[C]）；咸茶是大人社交，孩子喝甜的九毛膏（8 元/杯[C]）。</p></div>
     </div>
 
-    <div class="day-label">餐饮候选 · 先看这 6 家</div>
-    <p class="rest-note">说明：这不是"口碑榜"。本批候选的 OTA 评分与评论数均未取得（Trip.com 餐厅频道无汕尾收录、百度地图/美团登录墙），<b>没有一家能以评分数据背书</b>。候选按四条筛出：①有可核对的地址或联系方式；②营业时段有来源；③有官方/媒体报道背书或特色明确；④字段如实标注数据完整度。电话只列对外公示座机，手机号不收录。</p>
-    <div class="rest-grid">
-      <div class="spot-card" id="rest-yuanfeng">
-        <div class="spot-card-header"><h4>源丰大排档</h4><span class="spot-card-dist">遮浪 · 海鲜大排档 · 人均 60–80 元</span></div>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
-          <div class="media-cover"><img src="吃什么与手信/源丰大排档_海胆虾仁炒饭_携程美食图.jpg" alt="品类示意：海胆虾仁炒饭（携程美食频道图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="吃什么与手信/源丰大排档_海胆虾仁炒饭_携程美食图.jpg" alt="品类示意：海胆虾仁炒饭" loading="lazy" decoding="async">
-            <img src="吃什么与手信/源丰大排档_海鲜盛宴皮皮虾扇贝_CSDN美食贴.jpg" alt="品类示意：餐桌海鲜盛宴（皮皮虾扇贝花蛤）（CSDN 美食贴图；品类示意·非本店实拍）" loading="lazy" decoding="async">
-            <img src="吃什么与手信/源丰大排档_白灼虾蘸料_携程美食图.jpg" alt="品类示意：白灼虾配蘸料（携程美食频道图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+    <div class="day-label">逐餐候选一览（点哪餐展开哪餐）</div>
+    <p class="meal-note">图片口径：下列图片为门店／招牌菜品类示意（来源见各图说明），<b>非本店实拍</b>，出行后替换；检索不到可靠图源的店显示「实景图待补」占位。</p>
+    <div class="meal-list">
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">午餐</span>
+          <span class="meal-loc">遮浪（方案 A）／金町湾（方案 B）</span>
+          <span class="meal-stores">源丰大排档／海逸大排档／遮浪海鲜城／金海岸海鲜餐厅</span>
+          <span class="meal-n">4 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：两天午餐（D1 12:00 到达午、D2 11:45 返程午）走方案 A 就在遮浪大排档——要字段最全选源丰（海胆炒饭、椒盐皮皮虾）、要行前电话确认选海逸（公示座机 0660-3400088）、两家人同行选海鲜城（宴席大厅式·先问价再落座）；走方案 B 的周日在金町湾吃金海岸（保利沙滩边·有包间）。</p>
+          <div class="meal-grid">
+            <div class="meal-card">
+              <h4>源丰大排档</h4>
+              <p class="meal-addr">遮浪镇（门牌未核到）· 人均 60–80 元（两说并列[C]）</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="吃什么与手信/源丰大排档_海胆虾仁炒饭_携程美食图.jpg" alt="品类示意：海胆虾仁炒饭（携程美食频道图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="吃什么与手信/源丰大排档_海胆虾仁炒饭_携程美食图.jpg" alt="品类示意：海胆虾仁炒饭（携程美食频道图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/源丰大排档_海鲜盛宴皮皮虾扇贝_CSDN美食贴.jpg" alt="品类示意：餐桌海鲜盛宴（皮皮虾扇贝花蛤）（CSDN 美食贴图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/源丰大排档_白灼虾蘸料_携程美食图.jpg" alt="品类示意：白灼虾配蘸料（携程美食频道图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">招牌：海胆炒饭、椒盐皮皮虾[C]；评分/电话未核到（平台登录墙）。<b>为何列入：</b>遮浪大排档中唯一同时有人均与招牌菜两个来源的店——第一顿海鲜的安全选择。</p>
+            </div>
+            <div class="meal-card">
+              <h4>海逸大排档</h4>
+              <p class="meal-addr">城区 S241 通南路，近遮浪旅游公交站[C·POI 目录]</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="吃什么与手信/海逸大排档_辣炒花蛤_凤凰网.jpg" alt="品类示意：辣炒花蛤（凤凰网美食图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="吃什么与手信/海逸大排档_辣炒花蛤_凤凰网.jpg" alt="品类示意：辣炒花蛤（凤凰网美食图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/海逸大排档_海鲜店霓虹夜景_高德地图.jpg" alt="品类示意：海鲜店霓虹招牌夜景（高德地图店铺图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/海逸大排档_夜市大排档围桌_新浪.jpg" alt="品类示意：夜市大排档围桌烟火（新浪网图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">电话：0660-3400088（公示座机[C·POI 目录级，2022 收录]）；人均/营业未核到。<b>为何列入：</b>本批<b>唯一有公示座机</b>的候选——行前电话确认营业与海鲜时价用它；紧邻通南路夜市带。</p>
+            </div>
+            <div class="meal-card">
+              <h4>遮浪海鲜城</h4>
+              <p class="meal-addr">红海湾遮浪（门牌未核到）· 宴席式大厅</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="吃什么与手信/遮浪海鲜城_宴会大厅圆桌_典華宴会厅.jpg" alt="品类示意：宴会大厅圆桌布置（典華宴会厅官网图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="吃什么与手信/遮浪海鲜城_宴会大厅圆桌_典華宴会厅.jpg" alt="品类示意：宴会大厅圆桌布置（典華宴会厅官网图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/遮浪海鲜城_蒜蓉粉丝蒸扇贝_海鲜水产批发.jpg" alt="品类示意：蒜蓉粉丝蒸扇贝（海鲜水产批发网站图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/遮浪海鲜城_避风塘炒蟹_潮新闻.jpg" alt="品类示意：避风塘炒蟹特写（潮新闻美食图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">格局：婚宴大厅式，"本地人婚宴圣地"[C·攻略]。<b>风险注记：</b>"两套菜单"（游客价/熟客价）为单一 C 级说法[C·攻略]——<b>未获店家回应，先问价再落座</b>；大厅式格局适合两家人同行。</p>
+            </div>
+            <div class="meal-card">
+              <h4>金海岸海鲜餐厅</h4>
+              <p class="meal-addr">金町湾 · 保利沙滩[C·百科词条级] · 有包间</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="吃什么与手信/金海岸餐厅_海景露台吧台_爱彼迎.jpg" alt="品类示意：海景露台吧台（平台公开图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="吃什么与手信/金海岸餐厅_海景露台吧台_爱彼迎.jpg" alt="品类示意：海景露台吧台（平台公开图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/金海岸餐厅_海滨露台餐厅_BaratTioman度假村.jpg" alt="品类示意：海滨露台餐厅（平台公开图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/金海岸餐厅_黄昏海滩烛光餐位_BlueSpice餐厅.jpg" alt="品类示意：黄昏海滩烛光餐位（平台公开图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">特色：360 度海景、有包间与室内外座位[C]；人均/电话未核到。<b>为何列入：</b>方案 B 周日午餐的定点——沙滩边正餐＋包间家庭聚餐位。</p>
+            </div>
           </div>
         </div>
-        <div class="spot-card-body">
-          <ul class="rest-meta">
-            <li><b>位置：</b>遮浪镇（门牌未核到）</li>
-            <li><b>人均：</b>约 60 元[C·头条 2025-05]／50–80 元[C·攻略]（并列）</li>
-            <li><b>招牌：</b>海胆炒饭、椒盐皮皮虾[C]</li>
-            <li><b>评分/电话：</b>未核到（平台登录墙）</li>
-          </ul>
-          <p><b>为何列入：</b>遮浪大排档中唯一同时有人均与招牌菜两个来源的店——第一顿海鲜的安全选择。</p>
-        </div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">字段最全</span><span class="spot-tag">海胆炒饭</span></div>
-      </div>
-      <div class="spot-card" id="rest-haiyi">
-        <div class="spot-card-header"><h4>海逸大排档</h4><span class="spot-card-dist">遮浪通南路（S241）· 近旅游公交站</span></div>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
-          <div class="media-cover"><img src="吃什么与手信/海逸大排档_辣炒花蛤_凤凰网.jpg" alt="品类示意：辣炒花蛤（凤凰网美食图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="吃什么与手信/海逸大排档_辣炒花蛤_凤凰网.jpg" alt="品类示意：辣炒花蛤" loading="lazy" decoding="async">
-            <img src="吃什么与手信/海逸大排档_海鲜店霓虹夜景_高德地图.jpg" alt="品类示意：海鲜店霓虹招牌夜景（高德地图店铺图；品类示意·非本店实拍）" loading="lazy" decoding="async">
-            <img src="吃什么与手信/海逸大排档_夜市大排档围桌_新浪.jpg" alt="品类示意：夜市大排档围桌烟火（新浪网图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+      </details>
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">晚餐</span>
+          <span class="meal-loc">遮浪 · 通南路夜市/大排档（D1 18:00）</span>
+          <span class="meal-stores">豪记海鲜大排档／明记大排档（名录级）</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：夜市约 19:00 后更热闹[C]——先逛摊吃小吃四样（菜茶、薄饼、生腌、九毛膏[C·攻略]，生腌孩子浅尝），落座正餐仍按「看渔获、问时价、看着称」三口诀。两家名录级候选均无可靠实景图（占位待补），行前用地图 App 现查营业。</p>
+          <div class="meal-grid">
+            <div class="meal-card">
+              <h4>豪记海鲜大排档</h4>
+              <p class="meal-addr">遮浪通南路 88-1 号[C]</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">蚝仔烙/白灼海虾/椒盐濑尿虾、人均约 85[C·携程]；携程标"暂停营业"——<b>传闻未获佐证，行前核实</b>。</p>
+            </div>
+            <div class="meal-card">
+              <h4>明记大排档</h4>
+              <p class="meal-addr">遮浪（门牌未核到）</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">与源丰并列提及[C]——仅名录级，字段未核到。</p>
+            </div>
           </div>
         </div>
-        <div class="spot-card-body">
-          <ul class="rest-meta">
-            <li><b>地址：</b>城区 S241 通南路，近遮浪旅游公交站[C·POI 目录]</li>
-            <li><b>电话：</b>0660-3400088（公示座机[C·POI 目录级，2022 收录]）</li>
-            <li><b>人均/营业：</b>未核到</li>
-          </ul>
-          <p><b>为何列入：</b>本批<b>唯一有公示座机</b>的候选——行前电话确认营业与海鲜时价用它。</p>
-        </div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">可电话确认</span><span class="spot-tag">通南路夜市带</span></div>
-      </div>
-      <div class="spot-card" id="rest-jinhaian">
-        <div class="spot-card-header"><h4>金海岸海鲜餐厅</h4><span class="spot-card-dist">金町湾 · 保利沙滩 · 有包间</span></div>
-        <div class="spot-card-body">
-          <ul class="rest-meta">
-            <li><b>位置：</b>保利金町湾沙滩[C·百科词条级]</li>
-            <li><b>特色：</b>360 度海景、有包间与室内外座位[C]</li>
-            <li><b>人均/电话：</b>未核到</li>
-          </ul>
-          <p><b>为何列入：</b>方案 B 周日午餐的定点——沙滩边正餐＋包间家庭聚餐位。</p>
-        </div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">方案 B 午餐位</span><span class="spot-tag kid">有包间</span></div>
-      </div>
-      <div class="spot-card" id="rest-haizhen">
-        <div class="spot-card-header"><h4>海珍酒楼</h4><span class="spot-card-dist">市区三和路 · 老字号正餐</span></div>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
-          <div class="media-cover"><img src="吃什么与手信/海珍酒楼_清蒸鱼葱椒_高德地图.jpg" alt="品类示意：清蒸鱼配葱丝红椒（高德地图店铺图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="吃什么与手信/海珍酒楼_清蒸鱼葱椒_高德地图.jpg" alt="品类示意：清蒸鱼配葱丝红椒" loading="lazy" decoding="async">
-            <img src="吃什么与手信/海珍酒楼_海鲜宴席蒜蓉鲍鱼_Tripcom.jpg" alt="品类示意：海鲜宴席上桌（Trip.com 餐厅频道图；品类示意·非本店实拍）" loading="lazy" decoding="async">
-            <img src="吃什么与手信/海珍酒楼_蒜蓉粉丝蒸生蚝_搜狐.jpg" alt="品类示意：蒜蓉粉丝蒸生蚝（搜狐美食图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+      </details>
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">机动餐位</span>
+          <span class="meal-loc">市区（顺路另半天/雨天替代 · 不落两日骨架）</span>
+          <span class="meal-stores">海珍酒楼／张发记牛腩店</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：只在"凤山祖庙＋二马路"市区线成行时用（见<a class="in-doc-link" href="#nearby">周边景点 ↓</a>）；连吃两顿海鲜后的换口味正餐位。</p>
+          <div class="meal-grid">
+            <div class="meal-card">
+              <h4>海珍酒楼</h4>
+              <p class="meal-addr">城区三和路（近南堤西路）[C·POI 目录]</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="吃什么与手信/海珍酒楼_清蒸鱼葱椒_高德地图.jpg" alt="品类示意：清蒸鱼配葱丝红椒（高德地图店铺图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="吃什么与手信/海珍酒楼_清蒸鱼葱椒_高德地图.jpg" alt="品类示意：清蒸鱼配葱丝红椒（高德地图店铺图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/海珍酒楼_海鲜宴席蒜蓉鲍鱼_Tripcom.jpg" alt="品类示意：海鲜宴席上桌（Trip.com 餐厅频道图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/海珍酒楼_蒜蓉粉丝蒸生蚝_搜狐.jpg" alt="品类示意：蒜蓉粉丝蒸生蚝（搜狐美食图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">背书：第一批"汕尾老字号"官方认定[B·南方+ 2021-05-31]。状态：<b>网络有"停业了吗"存疑信号未获答案——行前电话核实</b>。</p>
+            </div>
+            <div class="meal-card">
+              <h4>张发记牛腩店</h4>
+              <p class="meal-addr">市区（门牌未核到）</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="吃什么与手信/张发记牛腩_红烧牛腩炖萝卜_搜狐.jpg" alt="品类示意：红烧牛腩炖萝卜（搜狐美食图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="吃什么与手信/张发记牛腩_红烧牛腩炖萝卜_搜狐.jpg" alt="品类示意：红烧牛腩炖萝卜（搜狐美食图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/张发记牛腩_红烧牛腩汤_百度百科.jpg" alt="品类示意：红烧牛腩汤（百度百科词条图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  <img src="吃什么与手信/张发记牛腩_牛腩萝卜汤_搜狐.jpg" alt="品类示意：牛腩萝卜汤（搜狐美食图；品类示意·非本店实拍）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">营业：11:00–21:30[C·攻略 2025-03]；人均未核到。<b>为何列入：</b>连吃两顿海鲜后的换口味位；营业时段明确是本批字段最完整的小店。</p>
+            </div>
           </div>
         </div>
-        <div class="spot-card-body">
-          <ul class="rest-meta">
-            <li><b>地址：</b>城区三和路（近南堤西路）[C·POI 目录]</li>
-            <li><b>背书：</b>第一批"汕尾老字号"官方认定[B·南方+ 2021-05-31]</li>
-            <li><b>状态：</b><b>网络有"停业了吗"存疑信号未获答案——行前电话核实</b></li>
-          </ul>
-          <p><b>为何列入：</b>官方老字号认定是全部候选中最硬的背书；也如实带上存疑信号。</p>
-        </div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">官方老字号</span><span class="spot-tag warn">状态待核</span></div>
-      </div>
-      <div class="spot-card" id="rest-zhangfa">
-        <div class="spot-card-header"><h4>张发记牛腩店</h4><span class="spot-card-dist">市区 · 牛腩火锅换口味</span></div>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
-          <div class="media-cover"><img src="吃什么与手信/张发记牛腩_红烧牛腩炖萝卜_搜狐.jpg" alt="品类示意：红烧牛腩炖萝卜（搜狐美食图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="吃什么与手信/张发记牛腩_红烧牛腩炖萝卜_搜狐.jpg" alt="品类示意：红烧牛腩炖萝卜" loading="lazy" decoding="async">
-            <img src="吃什么与手信/张发记牛腩_红烧牛腩汤_百度百科.jpg" alt="品类示意：红烧牛腩汤（百度百科词条图；品类示意·非本店实拍）" loading="lazy" decoding="async">
-            <img src="吃什么与手信/张发记牛腩_牛腩萝卜汤_搜狐.jpg" alt="品类示意：牛腩萝卜汤（搜狐美食图；品类示意·非本店实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-body">
-          <ul class="rest-meta">
-            <li><b>营业：</b>11:00–21:30[C·攻略 2025-03]</li>
-            <li><b>位置：</b>市区（门牌未核到）</li>
-            <li><b>人均：</b>未核到</li>
-          </ul>
-          <p><b>为何列入：</b>连吃两顿海鲜后的换口味位；营业时段明确是本批字段最完整的小店。</p>
-        </div>
-        <div class="spot-card-footer"><span class="spot-tag">换口味</span><span class="spot-tag">营业时段明确</span></div>
-      </div>
-      <div class="spot-card" id="rest-zhelanghaicheng">
-        <div class="spot-card-header"><h4>遮浪海鲜城</h4><span class="spot-card-dist">遮浪 · 宴席式大厅</span></div>
-        <div class="media-block" style="border:0;border-radius:0;margin:.2rem 0 .1rem;">
-          <div class="media-cover"><img src="吃什么与手信/遮浪海鲜城_宴会大厅圆桌_典華宴会厅.jpg" alt="品类示意：宴会大厅圆桌布置（典華宴会厅官网图；品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="吃什么与手信/遮浪海鲜城_宴会大厅圆桌_典華宴会厅.jpg" alt="品类示意：宴会大厅圆桌布置" loading="lazy" decoding="async">
-            <img src="吃什么与手信/遮浪海鲜城_蒜蓉粉丝蒸扇贝_海鲜水产批发.jpg" alt="品类示意：蒜蓉粉丝蒸扇贝（海鲜水产批发网站图；品类示意·非本店实拍）" loading="lazy" decoding="async">
-            <img src="吃什么与手信/遮浪海鲜城_避风塘炒蟹_潮新闻.jpg" alt="品类示意：避风塘炒蟹特写（潮新闻美食图；品类示意·非本店实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-body">
-          <ul class="rest-meta">
-            <li><b>位置：</b>红海湾遮浪（门牌未核到）</li>
-            <li><b>格局：</b>婚宴大厅式，"本地人婚宴圣地"[C·攻略]</li>
-            <li><b>风险注记：</b>"两套菜单"（游客价/熟客价）为单一 C 级说法[C·攻略]——<b>未获店家回应，先问价再落座</b></li>
-          </ul>
-          <p><b>为何列入：</b>大厅式格局适合两家人同行；带上争议注记如实呈现。</p>
-        </div>
-        <div class="spot-card-footer"><span class="spot-tag">宴席大厅</span><span class="spot-tag warn">先问价再落座</span></div>
-      </div>
+      </details>
+      <p class="meal-none"><b>早餐</b> · 无馆餐安排——方案骨架为「早餐＋退房（行李上车）」，v4 未列候选店。</p>
     </div>
 
-    <div class="day-label">候选一览表（仅名录与可得字段·如实标注）</div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">其他吃法与名录（不落在固定餐位上）</div>
+      <ul>
+        <li><b>夜市小吃四样</b>：菜茶、薄饼、生腌、九毛膏[C·攻略]（生腌孩子浅尝即止）——通南路夜市（遮浪）或市区二马路。</li>
+        <li><b>二马路名录</b>：汕中路口薄饼（368 号，咸口约 15 元/卷[C]）、源记菜粿（162 号 vs"新城路"两说[C·冲突并列]，牛肉饼汤 10 元/碗）、德明菜粿（"40 年老字号"[C]）、大街菜茶（12 元/碗、深夜营[C]）、景记糖水九毛膏（8 元/杯[C]）、徐家生腌（739 号，傍晚/深夜[C]）；老字号名单：宗记甜品/明叔捞面/胜记卤水/阿嫲的味道/杯杯鲜果汁[C]。</li>
+        <li><b>遮浪一带名录</b>：新兴/星之辉（施公寮村委会东 200 米[C·POI]）/龙记/虹海/一口鲜/小海鲨——攻略名录[C]。</li>
+        <li><b>宴席与火锅备选</b>：海珍城宴会中心／海珍迎喜皇宫（四十年品牌、潮汕菜优选潮店入围[B·南方+ 2025]；市商务局活动场地[A·2023]）；裕丰牛腩火锅（建设路二分店，城区晚餐推荐[C·2024]）。</li>
+        <li><b>避坑注记</b>：遮浪忠兴渔港大排档 <b>2021-11 抽检杯具大肠菌群不合格[A·市监局]</b>——列为避坑提示，不作推荐；"两套菜单"单源说法[C]按"先问价"自我保护；"虾姑膏"低价多为香精[C]。</li>
+      </ul>
+    </div>
+
+    <div class="day-label" style="margin-top:1.2rem;">候选一览表（仅名录与可得字段·如实标注）</div>
     <div class="table-scroll">
       <table class="plan-summary-table">
         <thead><tr><th>店名</th><th>片区</th><th>可得字段</th><th>数据完整度</th></tr></thead>
@@ -1695,6 +2165,7 @@
         </tbody>
       </table>
     </div>
+    <p class="meal-note" style="margin-top:.8rem;">候选店名与位置取自本站 v4「餐饮候选一览（组织者工作面）」节逐条平移、口径不增不减（2026-12-11 核实口径）；评分数据因平台登录墙未取得——全节「候选」口径保留，出发前以地图 App 现查为准；营业状态以到店/电话为准。</p>
     </div>
   </details>
   <details class="fold" id="culture">
@@ -1757,7 +2228,7 @@
           <tr><td>西村→遮浪实测里程、时长、过路费</td><td>出发前导航（本页为路线规划估算与推算）</td></tr>
           <tr><td>高铁班次与接驳公交时刻（如选高铁）</td><td>12306 当日查询；接驳公交 70 分钟口径[A]以当日为准</td></tr>
           <tr><td>候选餐馆当天营业与海鲜时价</td><td>海逸大排档 0660-3400088／地图店铺页（候选见<a class="in-doc-link" href="#dining">吃什么 ↓</a>）</td></tr>
-          <tr><td>住宿周六家庭房实价与房型</td><td>希尔顿 0660-3918888／各平台当日挂牌（候选见<a class="in-doc-link" href="#hotels">住宿 ↓</a>）</td></tr>
+          <tr><td>住宿周六家庭房实价与房型</td><td>希尔顿 0660-3918888／各平台当日挂牌（候选见<a class="in-doc-link" href="#stay">住宿 ↓</a>）</td></tr>
           <tr><td>潮汐时刻（风车岛赶海）</td><td>潮汐表 App／现场告示</td></tr>
           <tr><td>海珍酒楼是否在业</td><td>行前电话（存疑信号见<a class="in-doc-link" href="#dining">吃什么 ↓</a>）</td></tr>
         </tbody>
@@ -1841,7 +2312,7 @@
       <div class="info-card"><h4>① 选方案</h4><p>A 两日一夜经典（推荐）／B 两日加金町湾／C 一日对照。核心取舍："玩得从容＋不赶夜路"（A）vs"多收一个片区"（B·冬季有夜路）vs"只有一天"（C·硬伤明牌）。</p></div>
       <div class="info-card"><h4>② 择定周末</h4><p>通用版口径：3–4 月或 5–10 月（下海窗口）最理想；11–2 月执行则按"不下海"配置（礁石＋人文＋观赛）；7–9 月盯台风。</p></div>
       <div class="info-card"><h4>③ 走廊确认</h4><p>自驾（推荐：4 口成本约一半）或高铁（仅一人驾驶时）；确认后按对应时间骨架执行。</p></div>
-      <div class="info-card"><h4>④ 住宿圈定</h4><p>方案 A→遮浪片区（海景湾/南澳）；方案 B→金町湾（希尔顿逸林/海景公寓）；出发前电话确认家庭房（候选见<a class="in-doc-link" href="#hotels">住宿 ↓</a>）。</p></div>
+      <div class="info-card"><h4>④ 住宿圈定</h4><p>方案 A→遮浪片区（海景湾/南澳）；方案 B→金町湾（希尔顿逸林/海景公寓）；出发前电话确认家庭房（候选见<a class="in-doc-link" href="#stay">住宿 ↓</a>）。</p></div>
       <div class="info-card"><h4>⑤ 出发前电话/导航核对</h4><p>票价与开放、停车、餐馆营业、潮汐、酒店房型——清单见<a class="in-doc-link" href="#hours">票务时间 ↓</a>。</p></div>
       <div class="info-card"><h4>⑥ 与其他候选的关系</h4><p>本页是周末候选，不与既有的春节候选方案、邮轮候选比选——取舍属单独决策，本页不推翻既有结论。</p></div>
     </div>
@@ -1861,12 +2332,11 @@
 
   <footer>
     <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 汕尾红海湾（通用版规划页）</div>
-    <div class="footer-version">荔湾西村 ⇄ 汕尾红海湾遮浪 · 周末两日一夜 · v1.0 · 2026-12-11</div>
-    <div class="footer-version" style="margin-top:.3rem;">配图说明：页内图片为政府网站公开图、官方专题与媒体公开报道配图、免费图库与平台公开图（来源见各图说明；平台图版权归原上传者，仅作家庭出行规划参考），非 AI 生成、非本站实拍；行程未执行，出行后按项目流程以实拍替换。</div>
+    <p>汕尾·红海湾 · 周末两天一夜</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-12-11（v5 版式 · SPEC-055）</p>
+    <div class="footer-version" style="margin-top:.5rem;">配图说明：页内图片为政府网站公开图、官方专题与媒体公开报道配图、免费图库与平台公开图（来源见各图说明；平台图版权归原上传者，仅作家庭出行规划参考），非 AI 生成、非本站实拍；行程未执行，出行后按项目流程以实拍替换。</div>
   </footer>
-
-  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
@@ -1875,8 +2345,6 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
     <div class="lb-cap" id="lbCap"></div>
   </div>
-
-
 
   <script>
     (function () {
@@ -2101,7 +2569,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -2212,8 +2686,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
