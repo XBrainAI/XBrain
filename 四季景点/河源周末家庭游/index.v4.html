@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 · 河源周末家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  ----------------------------------------------------------------------------
+  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B1 批件：版面骨架（CSS/JS/头注）换为
+     src/site-template.html 第 4 代（规划页配置）；攻略层（人文背景 4 卡＋串讲故事/
+     营业时间与行程复核/天气影响评估/实用贴士 6 卡）自改造前 v1.0 页逐字提取收纳；
+     景点总览 9 卡＋方案 A/B/C 全量＋费用对比表＋酒店推荐 5 卡整节逐字平移；
+     宣传层（hero/速览条/怎么玩时刻条〔方案 A 骨架〕/孩子钩子/带什么/三案对比卡）
+     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
+     皮肤 :root 整块照抄旧站（琥珀 #e8a850）；旧站自有 CSS 小件逐字随迁为本页补充；
+     旧站无灯箱，本次按模板 §14.13 标准补接线；本站旧版无待圈定节，不虚构补建。
+  改造前整站备份：.migration-backup/河源周末家庭游-261211/（删除仅经 km 显式确认）。
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>河源周末家庭游 · XBrain</title>
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #0a0a1a;
+      --xb-mid: #16121f;
+      --xb-light: #2a2030;
+      --accent: #e8a850;            /* 主强调色（琥珀） */
+      --accent2: #f0c480;
+      --accent-glow: rgba(232, 168, 80, 0.16);
+      --accent-border: rgba(232, 168, 80, 0.24);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(232, 168, 80, 0.20) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(232, 168, 80, 0.12) 0%, transparent 40%);
+      --text: #f1ecdf;
+      --text-dim: rgba(232, 224, 205, 0.62);
+      --text-hint: rgba(232, 224, 205, 0.35);
+      --danger: #ff6b6b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #d99a3e); color: #22160a; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(240,179,90,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(240,179,90,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #22160a; background: linear-gradient(160deg, #e8b04e, #c98a2e); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(240,179,90,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(240,179,90,.10), rgba(127,196,178,.06) 55%, transparent); border-top: 1px solid rgba(240,179,90,.35); border-bottom: 1px solid rgba(240,179,90,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,196,178,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #06231d; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,196,178,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+    .subsection-title { font-family: 'Noto Serif SC', serif; font-size: 1.1rem; font-weight: 700; margin: 1.8rem 0 .8rem; color: var(--accent); }
+    .culture-card .culture-tag { margin-left: auto; font-size: .68rem; padding: .1rem .5rem; border-radius: 4px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .culture-card h5 { font-size: .82rem; color: var(--accent2); margin: .6rem 0 .3rem; font-weight: 700; }
+    .highlight-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
+    .highlight-box h5 { font-family: 'Noto Serif SC', serif; color: var(--accent); font-size: 1rem; margin-bottom: .5rem; }
+    .highlight-box p { font-size: .88rem; color: var(--text); line-height: 1.7; }
+    .plan-summary-table tbody tr.total td { color: var(--accent); font-weight: 700; border-top: 1px solid var(--accent-border); }
+    </style>
+</head>
+  <body>
+  <a class="xbrain-brand" href="../index.html" title="XBrain · 景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+  <!-- ===== TOP NAV ===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+      <a href="#hotels">住哪里</a>
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
+      <a href="#tips">贴士</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">景点与餐厅总览</a>
+      <a href="#day">怎么玩</a>
+      <a href="#hotels">酒店推荐</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案 A/B/C</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间与复核</a>
+      <a href="#weather">天气影响评估</a>
+      <a href="#tips">实用贴士</a>
+    </div>
+  </nav>
+
+  <!-- ===== 宣传 HERO ===== -->
+  <section class="fhero" id="top">
+    <img class="fhero-bg" src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆主图" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">恐龙</span>
+      <span class="fh-vline">岭南首邑 · 客家古邑 · 两江交汇</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">2天1夜 · 广州自驾2.5h · 亲子友好</span>
+      <h1 class="fh-title">河源·中华<span>恐龙</span>之乡</h1>
+      <p class="fh-slogan">岭南首邑 · 客家古邑 · <em>世界恐龙蛋化石之都</em>——馆藏近 2 万枚恐龙蛋的文博园、2225 年的秦代古城与苏东坡后裔的画里乡村，两天一夜串成一条线。</p>
+      <div class="fh-chips">
+        <span class="fh-chip">🚗 广州自驾 <b>2.5h</b> · 全程高速</span>
+        <span class="fh-chip">🦖 恐龙蛋化石 <b>近 2 万枚</b> · 吉尼斯世界纪录</span>
+        <span class="fh-chip">🏛 三馆一塔 <b>周一闭馆</b> · 务必周六出发</span>
+        <span class="fh-chip">👨‍👩‍👦 2大1小全包估算 约 <b>¥1,180–1,350</b> · 住 1 晚</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 速览条 ===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>在哪</small><b>河源市区（粤东北）</b><span>距广州约 190 公里 · 自驾 2–2.5 小时</span></div>
+      <div class="fs-item"><small>玩什么</small><b>恐龙文博园＋客家古村</b><span>三馆一塔 · 佗城 · 苏家围 · 太平古街</span></div>
+      <div class="fs-item"><small>花多久</small><b>2 天 1 夜</b><span>Day1 沿线人文 · Day2 恐龙馆后返穗</span></div>
+      <div class="fs-item"><small>花多少</small><b>约 ¥1,180–1,350</b><span>2大1小全包估算（含住宿一晚）</span></div>
+      <div class="fs-item"><small>适合谁</small><b>恐龙迷＋人文爱好者的家</b><span>周一闭馆多 · 务必周六出发</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 景点与餐厅总览（整节逐字平移） ===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      景点 & 餐厅总览
+    </h2>
+    <p class="section-desc">河源恐龙文博园为国家 AAAA 级景区，园内包含恐龙博物馆（收费）、龟峰塔（国保·5 元）、河源市博物馆（免费）三馆一塔，均步行可达。以下逐一介绍，另附河源周边人文历史与自然地理景点。</p>
+    <div class="spots-grid">
+      <!-- 河源恐龙博物馆 -->
+      <div class="spot-card" id="spot-dino-museum">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆主图" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 2.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 3.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 4.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 5.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 6.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 7.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 8.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 10.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 11.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 12.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 13.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 14.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+            <img src="河源恐龙博物馆/image copy 15.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>河源恐龙博物馆</h4></div>
+        <div class="spot-card-body">
+          <p>又名「中国古动物馆恐龙蛋馆」，2010 年建成开放，2013 年与中科院古脊椎动物与古人类研究所合作共建。建筑面积 8300m²，展览面积 2800m²。馆藏恐龙蛋化石 <strong>近 2 万枚</strong>（全球之冠）、恐龙骨骼化石 <strong>20 多具</strong>、恐龙足迹模型 8 组 168 个。</p>
+          <p>一楼分《恐龙产房》《恐龙足迹》《恐龙故乡》三个基本陈列；二楼《旋出美丽——菊石主题展》；三楼《小昆虫 大世界——昆虫标本科普展》。馆内还有「史前部落」恐龙科普主题乐园。</p>
+          <p style="margin-top:0.5rem;"><strong>镇馆之宝——黄氏河源龙：</strong>1999 年发现于市郊黄沙村，属窃蛋龙类，身长 2–3 米，体重约 100 公斤，是恐龙向鸟类演化的中间生物。以发现者、河源恐龙博物馆原馆长黄东姓氏命名。国家一级重点保护古生物化石，广东省唯一获此等级的化石。</p>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-tag recommended">世界纪录</span>
+          <span class="spot-tag kid">亲子必去</span>
+          <span class="spot-tag">AAAA景区</span>
+        </div>
+        <div class="spot-hours"><b>开放：</b>9:00–17:30（17:00 停售/停入），周一闭馆（法定节假日除外）。<br><b>门票：</b>成人 30 元/人，儿童 15 元/人。龟峰塔另收 5 元/人。</div>
+      </div>
+
+      <!-- 龟峰塔 -->
+      <div class="spot-card" id="spot-guifeng">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="龟峰塔/index.png" alt="龟峰塔主图" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="龟峰塔/index.png" alt="龟峰塔" loading="lazy" decoding="async">
+            <img src="龟峰塔/image copy.png" alt="龟峰塔" loading="lazy" decoding="async">
+            <img src="龟峰塔/龟峰塔_塔檐斗拱风铃_Tripcom图库.jpg" alt="图库示意：龟峰塔塔檐斗拱与风铃（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>龟峰塔</h4></div>
+        <div class="spot-card-body">
+          <p>南宋绍兴二年（1132 年）建，六角七层楼阁式砖塔，高约 35 米，全国重点文物保护单位。登塔可俯瞰东江与新丰江「两江交汇」的壮丽景色。与恐龙博物馆同在文博园内，步行可达。</p>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-tag">国保单位</span>
+          <span class="spot-tag">南宋古建</span>
+        </div>
+        <div class="spot-hours"><b>开放：</b>9:00–17:30（17:00 停售），周一闭馆。<br><b>门票：</b>5 元/人。</div>
+      </div>
+
+      <!-- 河源市博物馆 -->
+      <div class="spot-card" id="spot-history-museum">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="河源市博物馆/index.png" alt="河源市博物馆主图" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="河源市博物馆/index.png" alt="河源市博物馆" loading="lazy" decoding="async">
+            <img src="河源市博物馆/河源市博物馆_外景正门_百度百科.jpg" alt="图库示意：河源市博物馆外景与馆名（百度百科图库；非本站实拍）" loading="lazy" decoding="async">
+            <img src="河源市博物馆/河源市博物馆_民俗展柜_馆方官网.jpg" alt="图库示意：河源市博物馆客家民俗展柜（文博园馆方网站图库；非本站实拍）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>河源市博物馆</h4></div>
+        <div class="spot-card-body">
+          <p>2016 年建成开放，与恐龙博物馆同属文博园。展览分《河源历史文化》《河源客家民俗》两大基本陈列，展现河源从新石器时代到近现代的 5000 多年文明。馆藏文物 56000 多件。</p>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-tag free">免费参观</span>
+          <span class="spot-tag">客家文化</span>
+        </div>
+        <div class="spot-hours"><b>开放：</b>周二至周日 9:00–17:30（17:00 停止领票），周一闭馆。<br><b>门票：</b>免费，凭有效证件领票进入。每日限 3000 张。</div>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">周边人文历史景点</h3>
+    <div class="spots-grid">
+      <!-- 龙川佗城 -->
+      <div class="spot-card" id="spot-tuocheng">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="龙川佗城/index.png" alt="龙川佗城主图" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="龙川佗城/index.png" alt="龙川佗城" loading="lazy" decoding="async">
+            <img src="龙川佗城/image.png" alt="龙川佗城" loading="lazy" decoding="async">
+            <img src="龙川佗城/image copy.png" alt="龙川佗城" loading="lazy" decoding="async">
+            <img src="龙川佗城/image copy 3.png" alt="龙川佗城" loading="lazy" decoding="async">
+            <img src="龙川佗城/image copy 3.png" alt="龙川佗城" loading="lazy" decoding="async">
+            <img src="龙川佗城/image copy 4.png" alt="龙川佗城" loading="lazy" decoding="async">
+            <img src="龙川佗城/image copy 5.png" alt="龙川佗城" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>龙川佗城 · 岭南第一古镇</h4><span class="spot-card-dist">距河源市区 1h</span></div>
+        <div class="spot-card-body">
+          <p>公元前 214 年秦置龙川县治所，<strong>2225 年历史</strong>，秦朝岭南四大古邑中唯一保存最完整的古城。为纪念首任县令——后来的南越王赵佗而得名。全国罕见的「学宫与考棚共存」之地，有「中华姓氏古祠堂博物馆」之誉（4 万人口 179 个姓）。</p>
+          <p style="margin-top:0.4rem;">保存秦代越王井/赵佗故居遗址、唐代正相塔、宋代古城墙/越王庙、明代城隍庙、清代学宫/考棚等 <strong>100 多处古迹</strong>。1991 年评为广东省首批历史文化名城，2010 年获联合国地名专家组「千年古县」认证。</p>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-tag recommended">4A景区</span>
+          <span class="spot-tag free">8月1日起免费</span>
+          <span class="spot-tag">秦朝古城</span>
+        </div>
+        <div class="spot-hours"><b>开放：</b>8:30–17:30，节假日正常开放。<br><b>门票：</b>免费（学宫/南越王庙/越王井/考棚/商会五大景点）。<br><b>地址：</b>河源市龙川县佗城镇学宫旁，免费停车。</div>
+      </div>
+
+      <!-- 苏家围 -->
+      <div class="spot-card" id="spot-sujiawei">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="苏家围/index.png" alt="苏家围主图" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="苏家围/index.png" alt="苏家围" loading="lazy" decoding="async">
+            <img src="苏家围/image.png" alt="苏家围" loading="lazy" decoding="async">
+            <img src="苏家围/image copy.png" alt="苏家围" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>苏家围 · 南中国画里乡村</h4><span class="spot-card-dist">距河源市区 30min</span></div>
+        <div class="spot-card-body">
+          <p><strong>北宋大文豪苏东坡后裔</strong>的聚居地，已有 700 多年历史。全村 18 座围屋，其中 <strong>5 座为明代建筑</strong>。东江与久社河在南面交汇，山水环绕，获评「广东省最美乡村」「广东省古村落文化遗产」保护单位。</p>
+          <p style="margin-top:0.4rem;">可看明清客家围龙屋、千年古榕、东江古道、客家农耕展、竹筏游东江。是了解 <strong>客家建筑文化与宗族社会</strong> 的活态博物馆。</p>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-tag">客家古村</span>
+          <span class="spot-tag">苏东坡后人</span>
+          <span class="spot-tag kid">亲子友好</span>
+        </div>
+        <div class="spot-hours"><b>开放：</b>8:30–17:30。<br><b>门票：</b>成人 22 元，儿童/学生 15 元。<br><b>地址：</b>河源市东源县义合镇苏家围，免费停车。</div>
+      </div>
+
+      <!-- 太平古街 + 亚洲第一高喷泉 -->
+      <div class="spot-card" id="spot-night">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="太平古街/index.png" alt="太平古街主图" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="太平古街/index.png" alt="太平古街" loading="lazy" decoding="async">
+            <img src="太平古街/image.png" alt="太平古街" loading="lazy" decoding="async">
+            <img src="太平古街/image copy.png" alt="太平古街" loading="lazy" decoding="async">
+            <img src="亚洲第一高喷泉/index.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
+            <img src="亚洲第一高喷泉/image.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
+            <img src="亚洲第一高喷泉/image copy 2.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>太平古街 + 亚洲第一高喷泉</h4><span class="spot-card-dist">河源市区 · 步行可达</span></div>
+        <div class="spot-card-body">
+          <p><strong>太平古街：</strong>百年骑楼建筑群，全天开放、免费。客家特色小吃密集（老鼠粉、萝卜粄、腌面、猪脚粉），夜间灯笼亮起拍照氛围感极佳。</p>
+          <p style="margin-top:0.4rem;"><strong>亚洲第一高喷泉：</strong>位于新丰江中心，喷高达 <strong>169 米</strong>，配合激光与音乐变幻造型。每晚 <strong>20:00–20:30</strong> 一场，免费观赏。站在新丰江大桥观景台，水幕与江中倒影构成立体画卷。距翔丰国际酒店步行 5 分钟。</p>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-tag free">免费</span>
+          <span class="spot-tag">夜景</span>
+          <span class="spot-tag">美食街</span>
+        </div>
+        <div class="spot-hours"><b>太平古街：</b>全天开放，店铺 9:00–23:00。<br><b>喷泉：</b>每晚 20:00–20:30 一场（如遇大雨可能暂停）。</div>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">周边人文古村 · 自然地理补充</h3>
+    <div class="spots-grid">
+      <!-- 南园古村 -->
+      <div class="spot-card" id="spot-nanyuan">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="南园古村/index.png" alt="南园古村主图" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="南园古村/index.png" alt="南园古村" loading="lazy" decoding="async">
+            <img src="南园古村/image copy.png" alt="南园古村" loading="lazy" decoding="async">
+            <img src="南园古村/image copy 2.png" alt="南园古村" loading="lazy" decoding="async">
+            <img src="南园古村/image copy 3.png" alt="南园古村" loading="lazy" decoding="async">
+            <img src="南园古村/image copy 4.png" alt="南园古村" loading="lazy" decoding="async">
+            <img src="南园古村/image copy 5.png" alt="南园古村" loading="lazy" decoding="async">
+            <img src="南园古村/image copy 6.png" alt="南园古村" loading="lazy" decoding="async">
+            <img src="南园古村/image copy 7.png" alt="南园古村" loading="lazy" decoding="async">
+            <img src="南园古村/image copy 8.png" alt="南园古村" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>南园古村 · 400年潘氏客家围屋群</h4><span class="spot-card-dist">距河源市区 20min</span></div>
+        <div class="spot-card-body">
+          <p>始建于 <strong>明朝万历年间</strong>（约 1580 年），已有 440 多年历史，由潘氏后裔始建的纯客家古村落。占地 1.5 平方公里，保存 <strong>21 幢明清时期客家方形围屋</strong>，是「潘氏」同姓聚居的代表性客家古村，<strong>广东省文物保护单位</strong>、<strong>国家 3A 级景区</strong>。</p>
+          <p style="margin-top:0.4rem;">核心看点：<strong>柳溪书院</strong>（1824 年·市级非遗「开笔礼」）→ <strong>古炮楼遗址</strong>（「粽墙」·糯米红糖夯筑·墙厚 80cm）→ <strong>老衙门/新衙门</strong>（罕见乡村级清代行政遗址）→ <strong>大夫第</strong>（潘氏官宦宅第）。村内有网红咖啡馆、手染基地，古今交融。</p>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-tag free">免费</span>
+          <span class="spot-tag">明代古村</span>
+          <span class="spot-tag kid">亲子友好</span>
+        </div>
+        <div class="spot-hours"><b>开放：</b>8:30–17:00，全天开放。<br><b>门票：</b>免费。<br><b>地址：</b>河源市东源县仙塘镇红光村，免费停车。</div>
+      </div>
+
+      <!-- 万绿湖 -->
+      <div class="spot-card" id="spot-wanlvhu">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="河源万绿湖/index.png" alt="万绿湖主图" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="河源万绿湖/index.png" alt="万绿湖" loading="lazy" decoding="async">
+            <img src="河源万绿湖/image.png" alt="万绿湖" loading="lazy" decoding="async">
+            <img src="河源万绿湖/image copy.png" alt="万绿湖" loading="lazy" decoding="async">
+            <img src="河源万绿湖/image copy 3.png" alt="万绿湖" loading="lazy" decoding="async">
+            <img src="河源万绿湖/image copy 3.png" alt="万绿湖" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>万绿湖（新丰江水库）</h4><span class="spot-card-dist">距河源市区 30min</span></div>
+        <div class="spot-card-body">
+          <p><strong>华南第一大人工湖</strong>，水域面积 370km²，储水量 139 亿 m³。水质常年保持国家一类地表水标准，是东深供水工程的核心水源——香港、深圳、东莞的饮用水都来自这里。因四季常青、处处皆绿而得名，与西双版纳、鼎湖山并称北回归线「沙漠腰带上的东三奇」。</p>
+          <p style="margin-top:0.4rem;">乘船游湖约 3–4 小时，经水月湾→龙凤岛→镜花缘→客家风情馆。不想坐船可只逛 <strong>镜花缘景区</strong>——湖边栈道步行，1.5–2 小时足够，票价仅 ¥35/成人。</p>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-tag">5A景区</span>
+          <span class="spot-tag">港深水源地</span>
+          <span class="spot-tag">自然地理</span>
+        </div>
+        <div class="spot-hours"><b>开放：</b>9:00–16:00（游船整点发班）。<br><b>门票·船线：</b>成人 175 元 儿童 125 元（2 大 1 小≈475 元）。<br><b>门票·镜花缘：</b>成人 35 元 儿童 20 元（2 大 1 小≈90 元，不坐船）。<br><b>地址：</b>河源市东源县新港镇港中路 17 号。免费停车。</div>
+      </div>
+
+      <!-- 枫树坝水库（无实拍图，渐变占位） -->
+      <div class="spot-card" id="spot-fengshuba">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a3a2a 0%,#2a5a3a 50%,#1a3a2a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+              <span style="font-size:3rem;filter:drop-shadow(0 0 16px rgba(100,220,160,0.4));">🏞️</span>
+              <span style="font-size:15px;font-weight:700;color:rgba(200,230,210,0.95);font-family:'Noto Serif SC',serif;letter-spacing:1px;text-shadow:0 1px 8px rgba(0,0,0,0.5);">枫树坝水库</span>
+              <span style="font-size:11px;color:rgba(180,220,200,0.7);letter-spacing:1px;">青龙湖·广东第二大水库·自然保护区</span>
+            </div>
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>枫树坝水库（青龙湖）</h4><span class="spot-card-dist">距河源市区2h+ · 龙川县</span></div>
+        <div class="spot-card-body">
+          <p><strong>广东省第二大水库</strong>，又名青龙湖。位于龙川县北部、东江上游，1970 年动工、1974 年投产。大坝高 91.5 米、坝顶长 418 米，属空腹重力坝。周边 15671 公顷为省级自然保护区，有植物 500 多种、野生动物 70 多种（含白颈长尾雉、豹、蟒蛇等 15 种珍稀物种）。</p>
+          <p style="margin-top:0.4rem;">可看大坝雄姿、坐当地渔船游湖（需自行联系）、春夏秋三季风景各异。但 <strong>距河源市区 140km、车程 2 小时以上</strong>，旅游配套极少，携程仅 19 条点评。</p>
+        </div>
+        <div class="spot-card-footer">
+          <span class="spot-tag">自然保护区</span>
+          <span class="spot-tag">免费</span>
+          <span class="spot-tag">偏远</span>
+        </div>
+        <div class="spot-hours"><b>开放：</b>全天开放（无售票窗口，非正式景区）。<br><b>门票：</b>免费。<br><b>⚠️ 不推荐 2 天行程</b>——往返 4 小时车程，会严重挤占其他景点时间。适合 3 天以上深度自驾。</div>
+      </div>
+    </div>
+
+    <div class="tips-box" style="margin-top:1.2rem;">
+      <div class="tips-box-title">两大水库可行性评估</div>
+      <ul>
+        <li><b>万绿湖：✅ 可行，推荐作为可选加项。</b>距市区仅 30 分钟，半日游即可（镜花缘 1.5–2h / 船线 3–4h）。地理教育价值高——让孩子看到「港深水塔」的真面目、理解水库如何供水。最大障碍是 <strong>票价偏高</strong>（船线 ¥475/家）。建议选镜花缘轻量方案（¥90/家），或替换方案 B 的苏家围上午段。</li>
+        <li><b>枫树坝水库：❌ 不推荐 2 天行程。</b>距河源市区 140km、单程 2 小时以上，往返即消耗半天。景区无正式旅游配套，更适合 3 天以上的深度自驾游或户外探险。如果你计划延长行程到 3 天，可将枫树坝作为龙川佗城的延伸（两者同在龙川县，相距约 60km、车程 1 小时）。此处仅作知识性收录。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 怎么玩（方案 A 骨架时刻条） ===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      两天怎么玩（推荐方案 · 方案 A 历史纵深线骨架）
+    </h2>
+    <p class="section-desc">七个节点看完两天节奏。完整逐日表、方案 B（客家寻根线）与方案 C（文博双馆线）在下方「行程方案」区。</p>
+    <div class="day-label">DAY 1 · 周六</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">07:00</div><h4>广州出发</h4><p>广河＋长深高速直达佗城（280km，3h），避开出城高峰。</p></div>
+      <div class="fday-item"><div class="fday-t">10:00</div><h4>龙川佗城</h4><p>2225 年秦朝古城：越王井→学宫→考棚→城墙→南越王庙（免费）。</p></div>
+      <div class="fday-item"><div class="fday-t">13:30</div><h4>赴河源市区</h4><p>佗城午餐后 1h 车程到酒店，入住＋休整（小孩小睡）。</p></div>
+      <div class="fday-item"><div class="fday-t">18:00</div><h4>太平古街晚餐</h4><p>百年骑楼客家小吃；20:00 看亚洲第一高喷泉（169 米·免费）。</p></div>
+    </div>
+    <div class="day-label">DAY 2 · 周日</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">09:30</div><h4>恐龙博物馆</h4><p>开园即入深度 3h——有前一天的历史铺垫，理解更深。</p></div>
+      <div class="fday-item"><div class="fday-t">12:30</div><h4>登龟峰塔＋午餐</h4><p>900 年南宋古塔俯瞰两江交汇。</p></div>
+      <div class="fday-item"><div class="fday-t">13:30</div><h4>返程广州</h4><p>190km 广河高速 2.5h，16:00 前到家避开返城高峰。</p></div>
+    </div>
+    <p class="fday-note">⏱ 为什么 Day1 跑最远？佗城 280km 单程最长，放 Day1 换 Day2 只开 2.5h——三案对照与费用表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 住哪里（酒店推荐整节逐字平移） ===== -->
+  <section class="section" id="hotels">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+      酒店推荐
+    </h2>
+    <p class="section-desc">以恐龙文博园为中心，按推荐优先度排列。前两家紧邻喷泉/江景，末家为亲子度假首选。</p>
+
+    <div class="spots-grid">
+      <div class="spot-card" id="hotel-xiangfeng">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/翔丰国际_夜景外观_Klook.jpg" alt="图库示意：翔丰国际酒店夜景外观（Klook 酒店页图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/翔丰国际_夜景外观_Klook.jpg" alt="图库示意：翔丰国际酒店夜景外观" loading="lazy" decoding="async">
+            <img src="住宿候选/翔丰国际_露天泳池_Klook.jpg" alt="图库示意：酒店露天泳池与遮阳伞（Klook 酒店页图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/翔丰国际_大堂穹顶_Klook.jpg" alt="图库示意：酒店大堂棕榈树与穹顶壁画（Klook 酒店页图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>翔丰国际酒店 · 首选</h4><span class="spot-card-dist">沿江东路1号 · 5星</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.8分 · 4500+评论</strong>。独揽东江与新丰江两江交汇美景，步行 5 分钟到亚洲第一高喷泉，车程 8 分钟到恐龙文博园。<strong>室外无边泳池</strong>、一线江景房、亲子主题房。约 <b>¥343起</b>。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">首选推荐</span><span class="spot-tag kid">亲子</span><span class="spot-tag">江景泳池</span></div>
+      </div>
+
+      <div class="spot-card" id="hotel-times">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/时代云端_大堂水晶吊灯_酒店官网.jpg" alt="图库示意：时代云端国际酒店大堂水晶吊灯（酒店官网图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/时代云端_大堂水晶吊灯_酒店官网.jpg" alt="图库示意：酒店大堂水晶吊灯与环形沙发（酒店官网图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/时代云端_大堂镜面穹顶_酒店官网.jpg" alt="图库示意：酒店大堂镜面穹顶与拼花地面（酒店官网图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/时代云端_会议厅_酒店官网.jpg" alt="图库示意：酒店会议厅（酒店官网图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>时代云端国际酒店</h4><span class="spot-card-dist">永康大道东407号 · 5星</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.7分 · 1500+评论</strong>。现代欧式装修，<strong>3.6 米层高</strong> 空间感极佳。充电桩、早餐丰盛。距恐龙文博园约 6km（10 分钟车程）。约 <b>¥308起</b>，性价比最高的五星级选项。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">高性价比</span><span class="spot-tag">充电桩</span><span class="spot-tag">5星</span></div>
+      </div>
+
+      <div class="spot-card" id="hotel-hilton">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/汇景希尔顿逸林_夜景外观_KKday.jpg" alt="图库示意：汇景希尔顿逸林酒店夜景外观（KKday 酒店页图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/汇景希尔顿逸林_夜景外观_KKday.jpg" alt="图库示意：希尔顿逸林酒店夜景外观" loading="lazy" decoding="async">
+            <img src="住宿候选/汇景希尔顿逸林_双床客房_Expedia.jpg" alt="图库示意：酒店双床客房（Expedia 酒店页图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/汇景希尔顿逸林_景观泳池_Tripadvisor.jpg" alt="图库示意：酒店景观泳池（Tripadvisor 酒店页图库；与该酒店对应关系待补检复核）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>汇景希尔顿逸林酒店</h4><span class="spot-card-dist">坚基购物中心旁 · 国际品牌</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.6分 · 3100+评论</strong>。<strong>房间最小 46㎡</strong>，空间宽敞。室外景观泳池、亲子主题房、可携带宠物。毗邻坚基购物中心，购物餐饮便利。约 <b>¥400–600</b>。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">国际品牌</span><span class="spot-tag">大房间</span><span class="spot-tag">购物便利</span></div>
+      </div>
+
+      <div class="spot-card" id="hotel-hampton">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/希尔顿欢朋_正门外观_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋酒店正门与招牌（希尔顿中国官网图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/希尔顿欢朋_正门外观_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋酒店正门与招牌（希尔顿中国官网图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/希尔顿欢朋_航拍外观_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋酒店航拍外观（希尔顿中国官网图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/希尔顿欢朋_双床客房_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋双床客房与壁画床头（希尔顿中国官网图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>希尔顿欢朋酒店</h4><span class="spot-card-dist">客家文化公园旁 · 国际品牌</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.8分 · 2300+评论</strong>。早餐口碑极佳（种类丰富、干净美味），充电桩、免费停车、机器人服务。近坚基购物中心。约 <b>¥350–500</b>。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">早餐好评</span><span class="spot-tag">国际品牌</span><span class="spot-tag">高评分</span></div>
+      </div>
+
+      <div class="spot-card" id="hotel-spring">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/巴伐利亚福朋喜来登_航拍外观_Bilibili.jpg" alt="图库示意：巴伐利亚庄园福朋喜来登湖畔航拍（Bilibili 公开视频图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/巴伐利亚福朋喜来登_航拍外观_Bilibili.jpg" alt="图库示意：福朋喜来登湖畔航拍" loading="lazy" decoding="async">
+            <img src="住宿候选/巴伐利亚福朋喜来登_双床客房_Klook.jpg" alt="图库示意：酒店双床客房（Klook 酒店页图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/巴伐利亚福朋喜来登_客房客厅_Klook.jpg" alt="图库示意：酒店客房与沙发休憩区（Klook 酒店页图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>巴伐利亚庄园福朋喜来登</h4><span class="spot-card-dist">距市区19km · 度假型</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.5分 · 2600+评论</strong>。欧式城堡，<strong>温泉+水上乐园+恒温泳池+儿童俱乐部</strong> 一站式亲子度假。适合以酒店本身为目的地的家庭。缺点：距恐龙馆约 25 分钟车程。约 <b>¥600–1000</b>。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">亲子首选</span><span class="spot-tag">温泉</span><span class="spot-tag">水上乐园</span></div>
+      </div>
+    </div>
+
+    <div class="tips-box" style="margin-top:1.5rem;">
+      <div class="tips-box-title">酒店选择建议</div>
+      <ul>
+        <li><b>翔丰国际</b>位置最优——距喷泉步行 5 分钟、恐龙馆 8 分钟车程，江景无边泳池，亲子友好，综合首选。</li>
+        <li><b>时代云端</b>性价比最高——五星级 ¥308 起，3.6 米层高，适合预算敏感的家庭。</li>
+        <li><b>希尔顿逸林/欢朋</b>品牌稳定——国际连锁品质有保障，房间大/早餐好，近购物中心。</li>
+        <li><b>巴伐利亚喜来登</b>适合「泡酒店」——如果孩子小、想在酒店玩一整天，选它没错。</li>
+        <li>所有酒店均有停车场，入住 14:00 后，退房 12:00 前。建议提前在携程/同程预订。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+      讲给孩子听（出发前 4 个小故事）
+    </h2>
+    <p class="section-desc">读懂脚下这片土地，才能理解亿万年的生命档案和两千年的文明密码。每个故事都有现场小任务。</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">🦖</div><h4>河源为什么是「中华恐龙之乡」？</h4><p>恐龙蛋＋骨骼＋脚印「三位一体」世界独一无二。<br>现场任务：在博物馆找「黄氏河源龙」、找最大和最小的恐龙蛋。</p><a href="#culture-dino">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">👑</div><h4>赵佗——从县令到南越王</h4><p>河北小伙子南下当龙川县令，后来活到 103 岁当了国王。<br>现场任务：问问爸爸妈妈，今天的「县令」叫什么官？</p><a href="#culture-zhaotuo">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏠</div><h4>客家人——一千多年的迁徙史诗</h4><p>客家话是古代中原话的「活化石」，很多唐诗用它读才押韵。<br>现场任务：尝客家酿豆腐，问老板五指毛桃是什么。</p><a href="#culture-hakka">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏯</div><h4>龟峰塔——900 岁的古塔</h4><p>南宋古塔经历台风地震战火依然矗立。<br>现场任务：登顶数数能看到几条江（两条）。</p><a href="#culture-guifeng">完整故事 ↓</a></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 带什么（轻量条） ===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      出发带什么（一分钟点完）
+    </h2>
+    <div class="fbring">
+      <span>🪪 <b>身份证</b>——市博物馆免费但需凭证件领票</span>
+      <span>📖 <b>恐龙绘本或纪录片</b>——出发前预习，带着问题去看收获更大</span>
+      <span>👟 <b>防滑鞋</b>——龟峰塔楼梯窄陡、雨天防滑</span>
+      <span>☂️ <b>折叠伞</b>——佗城/苏家围为户外段，万绿湖乘船看天</span>
+      <span>🎁 <b>文创预算</b>——博物馆商店的恐龙蛋模型或化石拓片</span>
+    </div>
+    <p class="fday-note">完整贴士（交通/美食/带娃/避坑/延伸玩法）在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气影响评估」↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、时间闭合、费用、酒店选型、天气预案、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（旧「行程速览」逐字平移） ===== -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc">河源地处粤东北，自广州自驾约 2.5 小时。本攻略串联「恐龙文博园—佗城—苏家围—太平古街喷泉」四大主线，给出三套可切换方案，兼顾历史纵深、客家寻根与轻松全览。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>路线总览</h4><p>广州市区 → 广河高速（S2）→ 河源市区，全程约 190 公里、2–2.5 小时。三套方案 Day1 分别深入佗城（280km）/ 苏家围（210km）/ 市区（190km），Day2 均集中恐龙文博园后返穗（190km）。</p></div>
+      <div class="info-card"><h4>核心看点</h4><p>① 河源恐龙博物馆（馆藏近 2 万枚恐龙蛋，吉尼斯世界纪录）；② 龟峰塔（南宋国保·5 元）；③ 龙川佗城（2225 年秦代古城，8 月起免费）；④ 苏家围（苏东坡后裔客家古村）；⑤ 太平古街 + 亚洲第一高喷泉（169 米，免费）。</p></div>
+      <div class="info-card"><h4>天气提醒</h4><p>佗城、苏家围为户外，万绿湖涉及乘船，需重点关注。出行前请联网核实（详见 <a class="in-doc-link" href="#weather">天气影响评估</a>）。恐龙馆 / 市博 / 龟峰塔 <strong>周一闭馆</strong>，务必周六出发。</p></div>
+    </div>
+    <div class="day-label">三个方案怎么选（点开看完整逐日表 ↓）</div>
+    <div class="cmp-grid">
+      <div class="cmp-card recommended">
+        <span class="cmp-flag">推荐</span>
+        <h4>方案 A · 历史纵深线</h4>
+        <div class="cmp-line">主线：<b>佗城→恐龙</b> · 秦朝→南宋→白垩纪</div>
+        <div class="cmp-line">Day1 驾驶 <b>4h</b>（最长）· Day2 仅 2.5h，体力分配合理</div>
+        <div class="cmp-line">合计：约 <b>¥1,200–1,350</b>（佗城免费 · 性价比极高）</div>
+        <a href="#plans">看完整逐日表 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 B · 客家寻根线</h4>
+        <div class="cmp-line">主线：<b>苏家围→恐龙</b> · 苏东坡后裔客家古村</div>
+        <div class="cmp-line">两天各驾驶 <b>2.5h</b> · 节奏最舒适 · 傍晚登塔光线最佳</div>
+        <div class="cmp-line">合计：约 <b>¥1,200–1,350</b></div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 C · 文博双馆线</h4>
+        <div class="cmp-line">主线：<b>双博物馆→苏家围</b> · 出发最晚（8:00）</div>
+        <div class="cmp-line"><b>全程室内为主</b>几乎不受天气影响 · 驾驶压力最小</div>
+        <div class="cmp-line">合计：约 <b>¥1,180–1,330</b></div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 行程方案（整节逐字平移） ===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（2天1夜）
+    </h2>
+    <p class="section-desc">三个方案覆盖不同兴趣方向。Day1 主打沿线人文历史，Day2 集中恐龙文博园。点击切换可分享（地址栏出现 #方案id）。</p>
+
+    <div class="plan-selector">
+      <button class="plan-btn active" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · 历史纵深线</span>
+        <span class="plan-desc">佗城→恐龙·从秦朝到白垩纪</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planB')">
+        <span class="plan-name">方案 B · 客家寻根线</span>
+        <span class="plan-desc">苏家围→恐龙·客家文化之旅</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planC')">
+        <span class="plan-name">方案 C · 文博双馆线</span>
+        <span class="plan-desc">双博物馆→苏家围·轻松全览</span>
+      </button>
+    </div>
+
+    <!-- 方案 A -->
+    <div class="plan-content active" id="planA">
+      <div class="media-block">
+        <div class="media-cover"><img src="龙川佗城/index.png" alt="方案A主图·龙川佗城" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="龙川佗城/index.png" alt="龙川佗城" loading="lazy" decoding="async">
+          <img src="龙川佗城/image.png" alt="龙川佗城" loading="lazy" decoding="async">
+          <img src="龙川佗城/image copy 3.png" alt="龙川佗城" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="plan-summary">
+        <div class="day-label">DAY 1 · 周六</div>
+        <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead><tbody>
+          <tr><td>07:00</td><td>10:00</td><td>广州出发→龙川佗城（280km，广河+长深高速）</td><td>3h</td></tr>
+          <tr><td>10:00</td><td>12:30</td><td>龙川佗城（越王井→学宫→考棚→古城墙→南越王庙）</td><td>2.5h</td></tr>
+          <tr><td>12:30</td><td>13:30</td><td>佗城午餐 · 客家美食</td><td>1h</td></tr>
+          <tr><td>13:30</td><td>14:30</td><td>佗城→河源市区酒店（70km，长深高速）</td><td>1h</td></tr>
+          <tr><td>14:30</td><td>17:00</td><td>酒店入住+休整（小孩小睡/游泳/江边散步）</td><td>2.5h</td></tr>
+          <tr><td>18:00</td><td>19:30</td><td>太平古街晚餐 · 逛百年骑楼·客家小吃</td><td>1.5h</td></tr>
+          <tr><td>20:00</td><td>20:30</td><td>亚洲第一高喷泉（169米音乐喷泉）</td><td>0.5h</td></tr>
+        </tbody></table></div>
+        <div class="day-label">DAY 2 · 周日</div>
+        <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead><tbody>
+          <tr><td>09:00</td><td>09:30</td><td>酒店早餐+退房</td><td>0.5h</td></tr>
+          <tr><td>09:30</td><td>12:30</td><td>河源恐龙博物馆（深度游3h，开园即入）</td><td>3h</td></tr>
+          <tr><td>12:30</td><td>13:30</td><td>登龟峰塔+午餐</td><td>1h</td></tr>
+          <tr><td>13:30</td><td>16:00</td><td>返程广州（190km，广河高速）</td><td>2.5h</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六</div><div class="line"></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">07:00 — 10:00</div><div class="timeline-content"><h4>出发 · 广州→龙川佗城</h4><p>广河高速→长深高速，全程约 280 公里，3 小时。建议 07:00 早出发，避开周六出城高峰。虽 Day1 驾驶最长（4h 含途中），但 Day2 仅需 2.5h 返程，体力分配合理。</p><div class="timeline-tags"><span class="timeline-tag drive">自驾3h</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">10:00 — 12:30</div><div class="timeline-content"><h4>核心景点 · 龙川佗城（免费）</h4><p>2225 年历史的 <strong>秦朝古城</strong>，南越王赵佗的兴王之地。推荐路线：越王井（秦代古井）→龙川学宫（清代，全国四处学宫考棚共存之一）→龙川考棚（清代科举考场）→宋代古城墙→南越王庙。给孩子讲赵佗故事（详见 <a class="in-doc-link" href="#culture-zhaotuo">人文背景·赵佗</a>）。佗城 4 万人口 179 个姓，让孩子找找自己姓氏的祠堂。</p><div class="timeline-tags"><span class="timeline-tag">4A景区</span><span class="timeline-tag free">免费</span><span class="timeline-tag kid">2.5h</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">12:30 — 14:30</div><div class="timeline-content"><h4>午餐 + 前往河源市区</h4><p>佗城镇内客家餐馆午餐。13:30 启程，1 小时车程到河源市区酒店。</p><div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag drive">1h车程</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">14:30 — 17:00</div><div class="timeline-content"><h4>酒店入住+休整</h4><p>办理入住，让孩子洗澡、小睡 30–60 分钟恢复体力。推荐翔丰国际酒店——无边泳池游泳、江景房观两江交汇。大人可在江边步道散步。</p><div class="timeline-tags"><span class="timeline-tag hotel">休整</span><span class="timeline-tag kid">小睡</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">18:00 — 20:30</div><div class="timeline-content"><h4>太平古街晚餐 + 亚洲第一高喷泉</h4><p>逛百年骑楼老街，尝客家美食。20:00 在新丰江大桥看 169 米免费音乐喷泉。</p><div class="timeline-tags"><span class="timeline-tag food">美食</span><span class="timeline-tag view">夜景</span></div></div></div>
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 2 · 周日</div><div class="line"></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">09:00 — 12:30</div><div class="timeline-content"><h4>核心景点 · 河源恐龙博物馆（深度3h）</h4><p>开园即入，上午孩子精力最旺盛。有前一天的佗城历史铺垫，孩子理解「为什么河源有这么多恐龙蛋」更加深刻。</p><div class="timeline-tags"><span class="timeline-tag museum">恐龙馆</span><span class="timeline-tag kid">3h深度</span></div><div class="media-cover"><img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"><img src="河源恐龙博物馆/image.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"><img src="河源恐龙博物馆/image copy.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"><img src="河源恐龙博物馆/image copy 2.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">12:30 — 13:30</div><div class="timeline-content"><h4>登龟峰塔 + 午餐</h4><p>登 900 年南宋古塔，俯瞰两江交汇。塔下简单午餐。</p><div class="timeline-tags"><span class="timeline-tag view">登塔</span><span class="timeline-tag food">午餐</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">13:30 — 16:00</div><div class="timeline-content"><h4>返程 · 河源→广州</h4><p>下午 1:30 出发，避开返城高峰前段，16:00 前到家。</p><div class="timeline-tags"><span class="timeline-tag drive">返程2.5h</span></div></div></div>
+      </div>
+      <div class="tips-box" style="margin-top:1.5rem;"><div class="tips-box-title">方案A 核心亮点</div><ul><li><strong>历史纵深最大</strong>——秦朝（前214年）→南宋（1132年）→白垩纪（7000万年前），时间跨度震撼</li><li>佗城 8 月 1 日起 <strong>免费开放</strong>，性价比极高</li><li>Day1 驾驶 4h（3h+1h），Day2 仅 2.5h 返程，<strong>体力分配合理</strong></li><li>配合 <a class="in-doc-link" href="#culture-zhaotuo">赵佗背景解说</a>，孩子看得懂听得进</li></ul></div>
+    </div>
+
+    <!-- 方案 B -->
+    <div class="plan-content" id="planB">
+      <div class="media-block">
+        <div class="media-cover"><img src="苏家围/index.png" alt="方案B主图·苏家围" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="苏家围/index.png" alt="苏家围" loading="lazy" decoding="async">
+          <img src="苏家围/image.png" alt="苏家围" loading="lazy" decoding="async">
+          <img src="苏家围/image copy.png" alt="苏家围" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="plan-summary">
+        <div class="day-label">DAY 1 · 周六</div>
+        <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead><tbody>
+          <tr><td>07:30</td><td>10:00</td><td>广州出发→苏家围（210km，广河高速）</td><td>2.5h</td></tr>
+          <tr><td>10:00</td><td>12:30</td><td>苏家围客家古村（围龙屋·千年古榕·东江古道）</td><td>2.5h</td></tr>
+          <tr><td>12:30</td><td>13:30</td><td>苏家围农家午餐</td><td>1h</td></tr>
+          <tr><td>13:30</td><td>14:00</td><td>苏家围→河源市区酒店（26km）</td><td>0.5h</td></tr>
+          <tr><td>14:00</td><td>16:30</td><td>酒店入住+休整（小睡/游泳）</td><td>2.5h</td></tr>
+          <tr><td>16:30</td><td>17:30</td><td>登龟峰塔 · 傍晚俯瞰两江（光线最佳）</td><td>1h</td></tr>
+          <tr><td>18:00</td><td>19:30</td><td>太平古街晚餐</td><td>1.5h</td></tr>
+          <tr><td>20:00</td><td>20:30</td><td>亚洲第一高喷泉</td><td>0.5h</td></tr>
+        </tbody></table></div>
+        <div class="day-label">DAY 2 · 周日</div>
+        <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead><tbody>
+          <tr><td>09:00</td><td>09:30</td><td>酒店早餐+退房</td><td>0.5h</td></tr>
+          <tr><td>09:30</td><td>12:30</td><td>河源恐龙博物馆（开园深度3h，含「史前部落」互动）</td><td>3h</td></tr>
+          <tr><td>12:30</td><td>13:30</td><td>午餐 · 客家美食</td><td>1h</td></tr>
+          <tr><td>13:30</td><td>16:00</td><td>返程广州</td><td>2.5h</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六</div><div class="line"></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">07:30 — 10:00</div><div class="timeline-content"><h4>出发 · 广州→苏家围</h4><p>比方案 A 晚出发半小时，广河高速 2.5 小时。苏家围距河源市区仅 26 公里，先逛古村再到酒店非常顺路。</p><div class="timeline-tags"><span class="timeline-tag drive">自驾2.5h</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">10:00 — 12:30</div><div class="timeline-content"><h4>核心景点 · 苏家围客家古村</h4><p><strong>苏东坡后裔</strong>700 年聚居地，东江与久社河交汇处的画里乡村。看明清客家围龙屋（5 座明代建筑）、千年古榕、东江古道。竹筏游东江可选体验。给孩子讲：苏东坡是北宋大文豪，他的后人为什么从四川迁到广东？（详见 <a class="in-doc-link" href="#culture-hakka">人文背景·客家人</a>）</p><div class="timeline-tags"><span class="timeline-tag">客家古村</span><span class="timeline-tag kid">2.5h</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">12:30 — 14:00</div><div class="timeline-content"><h4>午餐 + 前往酒店</h4><p>苏家围村口农家乐吃客家娘酒鸡、酿豆腐、东江鲜鱼。半小时车程到市区酒店。</p><div class="timeline-tags"><span class="timeline-tag food">农家菜</span><span class="timeline-tag drive">0.5h</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">14:00 — 16:30</div><div class="timeline-content"><h4>酒店休整</h4><p>入住、洗澡、小孩小睡。大人江边散步或无边泳池游泳。</p><div class="timeline-tags"><span class="timeline-tag hotel">休整</span><span class="timeline-tag kid">小睡</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">16:30 — 17:30</div><div class="timeline-content"><h4>登龟峰塔 · 900年南宋古塔</h4><p>傍晚光线最佳，东江与新丰江两江交汇一览无余（详见 <a class="in-doc-link" href="#culture-guifeng">人文背景·龟峰塔</a>）。</p><div class="timeline-tags"><span class="timeline-tag view">登塔</span><span class="timeline-tag">国保单位</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">18:00 — 20:30</div><div class="timeline-content"><h4>太平古街晚餐 + 喷泉</h4><p>百年骑楼品尝客家小吃。20:00 看 169 米免费音乐喷泉。</p><div class="timeline-tags"><span class="timeline-tag food">美食</span><span class="timeline-tag view">夜景</span></div></div></div>
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 2 · 周日</div><div class="line"></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">09:00 — 12:30</div><div class="timeline-content"><h4>河源恐龙博物馆 · 深度游</h4><p>开园即入，上午精力最旺盛的 3 小时。有了前一天的客家文化铺垫，孩子对这片土地的理解更立体——从 700 年前苏东坡后人的围屋，到 7000 万年前的恐龙王朝。</p><div class="timeline-tags"><span class="timeline-tag museum">恐龙馆</span><span class="timeline-tag kid">3h</span></div><div class="media-cover"><img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"><img src="河源恐龙博物馆/image.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"><img src="河源恐龙博物馆/image copy.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"><img src="河源恐龙博物馆/image copy 2.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">12:30 — 13:30</div><div class="timeline-content"><h4>午餐</h4><p>博物馆附近客家餐馆。河源三宝：猪脚粉、酿三宝、五指毛桃汤。</p><div class="timeline-tags"><span class="timeline-tag food">客家美食</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">13:30 — 16:00</div><div class="timeline-content"><h4>返程广州</h4><p>广河高速 2.5 小时，16:00 前到家。</p><div class="timeline-tags"><span class="timeline-tag drive">返程</span></div></div></div>
+      </div>
+      <div class="tips-box" style="margin-top:1.5rem;"><div class="tips-box-title">方案B 核心亮点</div><ul><li><strong>节奏最舒适</strong>——Day1 和 Day2 各驾驶 2.5h，体力均匀</li><li>苏家围上午人少，鸟语花香的自然古村氛围最佳</li><li>下午酒店休整后 <strong>傍晚登龟峰塔</strong>，光线拍照效果最好</li><li>客家文化线完整：古村→客家美食→恐龙馆→自然科普，知识链条紧密</li></ul></div>
+    </div>
+
+    <!-- 方案 C -->
+    <div class="plan-content" id="planC">
+      <div class="media-block">
+        <div class="media-cover"><img src="河源恐龙博物馆/index.png" alt="方案C主图·恐龙博物馆" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+          <img src="河源恐龙博物馆/image.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+          <img src="河源恐龙博物馆/image copy.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="plan-summary">
+        <div class="day-label">DAY 1 · 周六</div>
+        <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead><tbody>
+          <tr><td>08:00</td><td>10:30</td><td>广州出发→河源市区（190km，广河高速）</td><td>2.5h</td></tr>
+          <tr><td>10:30</td><td>12:00</td><td>河源市博物馆（历史文化展+客家民俗展，免费）</td><td>1.5h</td></tr>
+          <tr><td>12:00</td><td>13:00</td><td>午餐 · 客家美食</td><td>1h</td></tr>
+          <tr><td>13:00</td><td>14:00</td><td>酒店办理入住</td><td>0.5h</td></tr>
+          <tr><td>14:00</td><td>15:00</td><td>酒店休整 · 小孩小睡</td><td>1h</td></tr>
+          <tr><td>15:00</td><td>17:30</td><td>河源恐龙博物馆（核心展厅+菊石+「史前部落」）</td><td>2.5h</td></tr>
+          <tr><td>18:00</td><td>19:30</td><td>太平古街晚餐</td><td>1.5h</td></tr>
+          <tr><td>20:00</td><td>20:30</td><td>亚洲第一高喷泉</td><td>0.5h</td></tr>
+        </tbody></table></div>
+        <div class="day-label">DAY 2 · 周日</div>
+        <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead><tbody>
+          <tr><td>09:00</td><td>09:30</td><td>酒店早餐+退房</td><td>0.5h</td></tr>
+          <tr><td>09:30</td><td>10:30</td><td>登龟峰塔 · 登高望远</td><td>1h</td></tr>
+          <tr><td>10:30</td><td>12:30</td><td>苏家围客家古村（30min车程）</td><td>2h</td></tr>
+          <tr><td>12:30</td><td>13:30</td><td>午餐</td><td>1h</td></tr>
+          <tr><td>13:30</td><td>16:00</td><td>返程广州</td><td>2.5h</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六</div><div class="line"></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">08:00 — 10:30</div><div class="timeline-content"><h4>出发 · 广州→河源</h4><p>三方案中出发最晚，睡到自然醒。广河高速 2.5 小时直达河源市区。</p><div class="timeline-tags"><span class="timeline-tag drive">自驾2.5h</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">10:30 — 12:00</div><div class="timeline-content"><h4>河源市博物馆 · 免费</h4><p>先建框架再填细节。一层《河源历史文化展》从新石器时代讲到近现代，二层《客家民俗展》展示民居/家训/方言/礼俗/农耕。1.5 小时快速建立对河源的整体认知（详见 <a class="in-doc-link" href="#spot-history-museum">市博物馆介绍</a>）。</p><div class="timeline-tags"><span class="timeline-tag free">免费</span><span class="timeline-tag museum">1.5h</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">12:00 — 14:00</div><div class="timeline-content"><h4>午餐 + 酒店入住</h4><p>午餐后入住酒店，小孩小睡。大人可在江边散步。</p><div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag hotel">入住</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">15:00 — 17:30</div><div class="timeline-content"><h4>河源恐龙博物馆</h4><p>下午场人流较少，体验更安静。有上午市博的人文铺垫，下午看恐龙更有层次感。2.5 小时足够看核心展厅+菊石展+「史前部落」互动。</p><div class="timeline-tags"><span class="timeline-tag museum">恐龙馆</span><span class="timeline-tag kid">2.5h</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">18:00 — 20:30</div><div class="timeline-content"><h4>太平古街晚餐 + 喷泉</h4><p>逛百年骑楼老街，尝客家美食。20:00 看 169 米免费音乐喷泉。</p><div class="timeline-tags"><span class="timeline-tag food">美食</span><span class="timeline-tag view">夜景</span></div></div></div>
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 2 · 周日</div><div class="line"></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">09:00 — 10:30</div><div class="timeline-content"><h4>退房 + 登龟峰塔</h4><p>退房后登 900 年南宋古塔，上午光线好、人少。</p><div class="timeline-tags"><span class="timeline-tag view">登塔</span><span class="timeline-tag">国保</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">10:30 — 12:30</div><div class="timeline-content"><h4>苏家围客家古村</h4><p>从龟峰塔出发 30 分钟车程。上午古村安静，鸟语花香。看完市博的历史+恐龙馆的远古+龟峰塔的古建，苏家围给旅程画上一个人文的句号。</p><div class="timeline-tags"><span class="timeline-tag">客家古村</span><span class="timeline-tag kid">2h</span></div></div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">12:30 — 16:00</div><div class="timeline-content"><h4>午餐 + 返程</h4><p>苏家围或义合镇午餐。13:30 出发返程，16:00 前到家。</p><div class="timeline-tags"><span class="timeline-tag food">午餐</span><span class="timeline-tag drive">返程</span></div></div></div>
+      </div>
+      <div class="tips-box" style="margin-top:1.5rem;"><div class="tips-box-title">方案C 核心亮点</div><ul><li><strong>出发最晚（8:00）</strong>，三方案中节奏最轻松</li><li>Day1 双博物馆（市博免费+恐龙馆），知识体系最完整</li><li>Day2 苏家围收尾，不紧不慢</li><li><strong>全程室内为主</strong>（仅龟峰塔登塔+苏家围步行），几乎不受天气影响</li><li>所有行程集中在市区周边 30km 范围内，驾驶压力最小</li></ul></div>
+    </div>
+
+    <h3 class="subsection-title">三方案费用对比（2大1小）</h3>
+    <div class="table-scroll"><table class="plan-summary-table"><thead><tr><th>项目</th><th>方案A（历史纵深）</th><th>方案B（客家寻根）</th><th>方案C（文博双馆）</th></tr></thead><tbody>
+      <tr><td>高速通行费（往返）</td><td>约160元</td><td>约130元</td><td>约130元</td></tr>
+      <tr><td>油费（约520/450/420km）</td><td>约250元</td><td>约220元</td><td>约200元</td></tr>
+      <tr><td>酒店住宿（1晚）</td><td>约350–500元</td><td>约350–500元</td><td>约350–500元</td></tr>
+      <tr><td>恐龙馆门票（2大1小）</td><td>75元</td><td>75元</td><td>75元</td></tr>
+      <tr><td>龟峰塔（2大1小）</td><td>约15元</td><td>约15元</td><td>约15元</td></tr>
+      <tr><td>佗城</td><td>免费</td><td>—</td><td>—</td></tr>
+      <tr><td>苏家围（2大1小）</td><td>—</td><td>约59元</td><td>约59元</td></tr>
+      <tr><td>市博物馆</td><td>—</td><td>—</td><td>免费</td></tr>
+      <tr><td>餐饮（2天6餐）</td><td>约350元</td><td>约350元</td><td>约350元</td></tr>
+      <tr class="total"><td>合计（2大1小）</td><td>约1,200–1,350元</td><td>约1,200–1,350元</td><td>约1,180–1,330元</td></tr>
+    </tbody></table></div>
+    <p style="font-size:.78rem;color:var(--text-hint);margin-top:.6rem;">以上为估算，实际以当日为准。酒店取翔丰国际（¥343起）或时代云端（¥308起）参考价。餐饮含 Day1 午餐/晚餐+Day2 早餐/午餐。停车费约 10–20 元/天。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 攻略层折叠块 ===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下四块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+    <details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">人文背景 · 讲给孩子听</span>
+      <span class="fd-hint">4 个故事 · 含串起来的一个故事</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">读懂脚下这片土地，才能理解亿万年的生命档案和两千年的文明密码。先看地理与历史脉络，再带孩子把景点看「活」。</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>两江交汇 · 槎城由来</h4>
+        <p>河源市区位于 <strong>东江中上游</strong> 与 <strong>新丰江下游</strong> 的交汇处。两江在市区东面交汇，使整个城市 <strong>三面环水</strong>，形如浮在水上的木筏（槎），因此得名 <strong>「槎城」</strong>。</p>
+      </div>
+      <div class="info-card">
+        <h4>红砂岩层 · 恐龙蛋仓库</h4>
+        <p>河源盆地覆盖着厚度达 <strong>4000 米</strong> 的红砂岩层，形成于 <strong>白垩纪晚期</strong>（约 7000 万年前）。恐龙蛋化石 <strong>分布面积约 70 平方公里</strong>，据估计城区周边埋藏的恐龙蛋化石可能达 <strong>十几万到上百万枚</strong>。</p>
+      </div>
+      <div class="info-card">
+        <h4>港深水塔 · 生态屏障</h4>
+        <p>河源是广东省重要的 <strong>水源涵养地</strong>。全省最大的两个水库——<strong>新丰江水库</strong>（万绿湖）和枫树坝水库均在其境内。东江水经东深供水工程流入香港，河源被誉为 <strong>「港深水塔」</strong>，森林覆盖率 <strong>72%</strong>。</p>
+      </div>
+      <div class="info-card">
+        <h4>岭南首邑 · 秦置龙川</h4>
+        <p><strong>公元前 214 年</strong>，秦始皇平定岭南设南海郡，<strong>龙川县</strong>为最早设立的县之一，是 <strong>岭南最早的建置县邑</strong>。首任县令 <strong>赵佗</strong> 后来统一岭南建立南越国，被汉高祖封为南越王。</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h5>给孩子讲一个串起来的故事</h5>
+      <p>「7000 万年前，恐龙在河源的沼泽地产下一窝窝蛋。2000 多年前，赵佗来到这里当了龙川县令，他把中原先进的农耕技术教给当地人。后来，一批批中原人因为战乱南迁到这里，他们说着客家话，建起围龙屋，把河源建设成客家古邑。1988 年，河源成了地级市。而修建新城区挖地基时，人们竟然挖出了大量恐龙蛋——于是，一座恐龙博物馆在千年古塔旁建立了，把远古和今天连在了一起。」</p>
+    </div>
+
+    <div class="culture-grid" style="margin-top:1.2rem;">
+      <div class="culture-card" id="culture-dino">
+        <div class="media-cover"><img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async"></div>
+        <div class="culture-card-head"><div class="c-icon">🦖</div><h4>河源为什么是「中华恐龙之乡」？</h4><span class="culture-tag">地质科普</span></div>
+        <h5>背景</h5>
+        <p>河源拥有世界上 <strong>独一无二</strong> 的「三位一体」恐龙化石资源——<strong>恐龙蛋+恐龙骨骼+恐龙脚印</strong> 同时出现在同一区域。馆藏恐龙蛋化石近 2 万枚，2005 年获吉尼斯世界纪录。河源恐龙蛋种类至少 <strong>13 种</strong>，大多属于白垩纪晚期。</p>
+        <h5>讲给孩子听</h5>
+        <ul>
+          <li><b>恐龙蛋有多大？</b>最小的像鹌鹑蛋（1.5cm），最大的比鸵鸟蛋还大（23cm）！去博物馆找找看，哪个最大哪个最小？</li>
+          <li><b>什么是「水晶蛋」？</b>有些恐龙蛋里面不是泥沙，而是亮晶晶的方解石或萤石晶体，像水晶一样透明。猜猜它们是怎么形成的？（矿物质从蛋壳的小孔渗进去，千万年后结晶了）</li>
+          <li><b>恐龙蛋是向日葵形状？</b>很多恐龙蛋在红砂岩中两两成双排成一圈，很像向日葵，而且每圈都留一个缺口——这是恐龙妈妈产蛋时给自己留的「出门通道」！</li>
+          <li><b>任务卡：</b>在博物馆找一找有没有「黄氏河源龙」的化石——这是用发现者的姓氏命名的恐龙！</li>
+        </ul>
+      </div>
+
+      <div class="culture-card" id="culture-zhaotuo">
+        <div class="media-cover"><img src="龙川佗城/index.png" alt="龙川佗城" loading="lazy" decoding="async"></div>
+        <div class="culture-card-head"><div class="c-icon">👑</div><h4>赵佗——从县令到南越王</h4><span class="culture-tag">历史故事</span></div>
+        <h5>背景</h5>
+        <p>赵佗（约公元前 240 年—前 137 年），河北正定人，20 岁出头随秦军南征。平定岭南后出任龙川县首任县令，在任期间推广中原文明、促进民族融合。秦末天下大乱，他接任南海郡尉，随后吞并桂林、象郡，建立南越国，称王近 70 年，活到 103 岁。</p>
+        <h5>讲给孩子听</h5>
+        <ul>
+          <li><b>赵佗有多厉害？</b>他 20 多岁就带着军队翻山越岭来到龙川（今天的河源），把中原种稻谷、用铁农具的方法教给当地人。</li>
+          <li><b>他的人生像一部电影：</b>河北小伙子→南下干部→龙川县令→南越国王，一个人把一个「蛮荒之地」变成了繁荣的国家。他是中国历史上最长寿的国王之一，活到 103 岁！</li>
+          <li><b>小任务：</b>问爸爸妈妈，我们现在的「县令」叫什么官？（县长/区委书记）</li>
+        </ul>
+      </div>
+
+      <div class="culture-card" id="culture-hakka">
+        <div class="media-cover"><img src="苏家围/index.png" alt="苏家围" loading="lazy" decoding="async"></div>
+        <div class="culture-card-head"><div class="c-icon">🏠</div><h4>客家人——一千多年的迁徙史诗</h4><span class="culture-tag">民族文化</span></div>
+        <h5>背景</h5>
+        <p>客家人是汉族的一个分支，因战乱从中原（今河南一带）多次南迁至赣、闽、粤。河源是东江流域的纯客家地区，客家文化在这里保存完整——客家围龙屋、客家山歌、客家酿豆腐、客家擂茶……「客家」意为「客居他乡」，但这个「客」已住了上千年。全球客家人约 4500 万。</p>
+        <h5>讲给孩子听</h5>
+        <ul>
+          <li><b>「客家」是什么意思？</b>就是「来做客的人家」。1600 多年前，因为北方打仗，很多中原人搬家到南方。本地人叫他们「客家人」，这个名字一直叫到现在。</li>
+          <li><b>客家话有多厉害？</b>客家话是古代中原话的「活化石」！很多唐诗用普通话读不押韵，但用客家话读就押韵了。</li>
+          <li><b>找找看：</b>在河源吃饭时，试试客家酿豆腐、猪脚粉、五指毛桃汤——问问老板五指毛桃是什么？（一种植物的根，煲汤有椰香味）</li>
+        </ul>
+      </div>
+
+      <div class="culture-card" id="culture-guifeng">
+        <div class="media-cover"><img src="龟峰塔/index.png" alt="龟峰塔" loading="lazy" decoding="async"></div>
+        <div class="culture-card-head"><div class="c-icon">🏯</div><h4>龟峰塔——900岁的古塔</h4><span class="culture-tag">文物古迹</span></div>
+        <h5>背景</h5>
+        <p>龟峰塔建于南宋绍兴二年（1132 年），距今 894 年，是河源最古老的地面建筑。塔为六角七层楼阁式砖塔，高约 35 米，屹立于龟峰山上，俯瞰东江与新丰江交汇。它是全国重点文物保护单位，与恐龙博物馆同在一个园区。</p>
+        <h5>讲给孩子听</h5>
+        <ul>
+          <li><b>900 年前是什么时候？</b>南宋！岳飞的时代。这个塔经历了无数次台风、地震、战火，依然矗立不倒。</li>
+          <li><b>为什么叫「龟峰塔」？</b>因为它建在龟峰山上，山形像一只大乌龟趴在江边。</li>
+          <li><b>想一想：</b>古人没有起重机、没有水泥，怎么把 35 米高的塔建起来？（用竹木脚手架+糯米石灰浆）</li>
+          <li><b>挑战任务：</b>登上龟峰塔顶层，数数能看到几条江？（两条：东江+新丰江）</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="fd-t">营业时间 & 行程复核</span>
+      <span class="fd-hint">总表 9 行 · 复核结论</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">以下时间经携程、同程、官方渠道交叉核实。出行前请以官方公告为准。</p>
+
+    <div class="table-scroll">
+      <table class="plan-summary-table hours-table">
+        <thead><tr><th>景点/场馆</th><th>营业/开放时间</th><th>门票参考</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>河源恐龙博物馆</td><td>9:00–17:30（17:00停售）</td><td>成人30元 儿童15元</td><td>周一闭馆（节假日除外）</td></tr>
+          <tr><td>龟峰塔</td><td>9:00–17:30（17:00停售）</td><td>5元/人</td><td>周一闭馆；塔内楼梯较窄</td></tr>
+          <tr><td>河源市博物馆</td><td>9:00–17:30（17:00停领票）</td><td>免费（凭证件领票）</td><td>周一闭馆；每日限3000张</td></tr>
+          <tr><td>龙川佗城</td><td>8:30–17:30</td><td>免费（五大景点）</td><td>4A景区；8月1日起免费</td></tr>
+          <tr><td>苏家围</td><td>8:30–17:30</td><td>成人22元 儿童15元</td><td>东源县义合镇；免费停车</td></tr>
+          <tr><td>太平古街</td><td>全天开放（店铺9:00–23:00）</td><td>免费</td><td>百年骑楼·客家美食街</td></tr>
+          <tr><td>亚洲第一高喷泉</td><td>每晚20:00–20:30</td><td>免费</td><td>大雨可能暂停</td></tr>
+          <tr><td>万绿湖（新丰江水库）</td><td>9:00–16:00（游船整点发班）</td><td>成人175元 儿童125元</td><td>镜花缘35元/人不坐船；距市区30min</td></tr>
+          <tr><td>枫树坝水库</td><td>全天开放（非正式景区）</td><td>免费</td><td>距河源市区2h+；不推荐2天行程</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">行程复核结论</div>
+      <ul>
+        <li>三个方案均 <strong>已对齐真实开放时间</strong>。恐龙馆 9:00、佗城 8:30、苏家围 8:30 开门，行程到达时间均不早于开门时间。</li>
+        <li><strong>周一闭馆提醒</strong>：恐龙馆/龟峰塔/市博周一闭馆。佗城和苏家围不受影响。务必 <strong>周六出发</strong>。</li>
+        <li>方案 A Day1 驾驶最长（4h），建议 07:00 出发；Day2 仅 2.5h 返程，体力回报明显。</li>
+        <li>方案 B/C Day1 和 Day2 各驾驶 2.5h，体力均匀，节奏最舒适。</li>
+        <li>所有方案 Day2 均在 16:00 前到家，避开周日 17:00–20:00 返城高峰。</li>
+        <li>佗城 8 月 1 日起 <strong>免费开放</strong>，方案 A 性价比最高。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      <span class="fd-t">天气影响评估</span>
+      <span class="fd-hint">总体评估 · 分级应对 · 必查清单</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">出行前务必联网核实天气。佗城、苏家围为户外，万绿湖涉及乘船，需重点关注。</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>总体评估：🟡 注意（含户外段）</h4>
+        <p>恐龙馆/市博为室内安全区。佗城、苏家围为户外景点，暴雨或极端高温时体验下降。<strong>万绿湖涉及乘船</strong>——大风/暴雨/雷电天气游船可能停航，出行前务必确认。龟峰塔雨天防滑。自驾高速雨天降速。</p>
+      </div>
+
+      <div class="info-card">
+        <h4>天气应对策略</h4>
+        <p><strong>晴天/多云</strong>：所有方案照常，万绿湖船线体验最佳（湖面注意防晒）。<br>
+        <strong>小雨</strong>：取消万绿湖船线（镜花缘步行仍可）；户外带伞、龟峰塔防滑。<br>
+        <strong>中雨/大风</strong>：万绿湖游船大概率停航，改室内方案；佗城/苏家围缩短。<br>
+        <strong>暴雨/台风预警</strong>：高速优先安全，黄/橙/红预警建议改期；万绿湖湖区风力大。<br>
+        <strong>高温预警</strong>：户外景点安排上午；万绿湖船上务必防晒（湖面反射紫外线强）。</p>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <div class="tips-box-title">出行当日天气必查</div>
+      <ul>
+        <li>出发前 1 天查 <strong>中央气象台</strong>（nmc.cn）或 <strong>中国天气网</strong>（weather.com.cn）河源天气预报</li>
+        <li>关注 <strong>「广东天气」微博/公众号</strong> 是否有暴雨、台风预警</li>
+        <li>7–9 月台风季：出发前确认 <strong>无台风登陆或外围影响</strong> 广河高速沿线</li>
+        <li>暴雨天高速注意 <strong>降速、控距、亮尾</strong></li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <span class="fd-t">实用贴士</span>
+      <span class="fd-hint">交通 · 美食 · 带娃 · 避坑 · 延伸 6 卡</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">行前 / 行中提醒，覆盖交通、美食、带娃、避坑与延伸玩法。</p>
+
+    <div class="culture-grid">
+      <div class="culture-card" id="tip-drive">
+        <div class="culture-card-head"><div class="c-icon">🚗</div><h4>交通</h4></div>
+        <ul>
+          <li><b>路线：</b>广州→广河高速（S2）→河源市区，全程约 190 公里，2–2.5 小时。高速路况良好。</li>
+          <li><b>导航：</b>直接搜「河源恐龙文博园」或「河源恐龙博物馆」。</li>
+          <li><b>停车：</b>文博园前广场有免费停车位，按标志指引有序停放。</li>
+          <li><b>高铁方案：</b>广州东站→河源东站约 40 分钟（赣深高铁），出站打车 20 分钟到文博园。适合不想开车的家庭。</li>
+        </ul>
+      </div>
+
+      <div class="culture-card" id="tip-food">
+        <div class="culture-card-head"><div class="c-icon">🍜</div><h4>美食</h4></div>
+        <ul>
+          <li><b>河源三宝：</b>猪脚粉、酿三宝（酿豆腐/苦瓜/茄子）、五指毛桃汤。</li>
+          <li><b>客家酿豆腐：</b>必点！嫩豆腐酿肉馅，口感滑嫩，孩子最爱。</li>
+          <li><b>五指毛桃汤：</b>用五指毛桃根煲的汤，有椰香味，清热祛湿。</li>
+          <li><b>推荐餐厅：</b>源城区沿江路一带客家菜馆，或博物馆周边就近解决。</li>
+        </ul>
+      </div>
+
+      <div class="culture-card" id="tip-prep">
+        <div class="culture-card-head"><div class="c-icon">🎒</div><h4>行前准备</h4></div>
+        <ul>
+          <li><b>证件：</b>市博物馆免费但需凭有效证件领票（身份证即可）。</li>
+          <li><b>提前预习：</b>出发前给孩子看几页恐龙绘本或纪录片，带着问题去看，收获更大。</li>
+          <li><b>博物馆礼仪：</b>告诉孩子展厅内禁止闪光灯拍照、禁止触摸展品、不要大声喧哗。</li>
+          <li><b>「史前部落」：</b>恐龙馆内另收费的儿童互动区，如需体验请提前购票。</li>
+        </ul>
+      </div>
+
+      <div class="culture-card" id="tip-kids">
+        <div class="culture-card-head"><div class="c-icon">👶</div><h4>带娃贴士</h4></div>
+        <ul>
+          <li><b>最佳时段：</b>09:30–12:30 是孩子精力最旺盛的时间，安排博物馆核心展厅。</li>
+          <li><b>午后缓冲：</b>13:00–14:00 午餐后不需赶场，在馆内休息区歇会儿。</li>
+          <li><b>小任务：</b>给孩子布置「博物馆寻宝任务」——找到水晶蛋、最大的恐龙蛋、黄氏河源龙，完成有奖励。</li>
+          <li><b>文创纪念品：</b>博物馆商店有恐龙主题文创，给孩子买个恐龙蛋模型或化石拓片。</li>
+        </ul>
+      </div>
+
+      <div class="culture-card" id="tip-avoid">
+        <div class="culture-card-head"><div class="c-icon">⚠️</div><h4>避坑提醒</h4></div>
+        <ul>
+          <li><b>周一别去！</b>博物馆、龟峰塔、市博全部周一闭馆（法定节假日除外）。</li>
+          <li><b>别信「水晶蛋可买卖」：</b>恐龙蛋化石属国家保护文物，买卖违法。</li>
+          <li><b>龟峰塔不适合推婴儿车：</b>塔内楼梯窄且陡，小宝宝需大人抱着上下。</li>
+          <li><b>留意高速限速：</b>广河高速部分路段限速 100km/h，安全驾驶。</li>
+        </ul>
+      </div>
+
+      <div class="culture-card" id="tip-extend">
+        <div class="culture-card-head"><div class="c-icon">🔮</div><h4>延伸玩法（如果不过瘾）</h4></div>
+        <ul>
+          <li><b>万绿湖船线深度游：</b>半天时间乘船游水月湾→龙凤岛→镜花缘，详见 <a class="in-doc-link" href="#spot-wanlvhu">万绿湖景点</a>。推荐替换方案 B 的 Day2 上午恐龙馆时段（上午湖面光线最佳）。</li>
+          <li><b>龙川枫树坝水库：</b>广东省第二大水库、省级自然保护区，大坝壮观。但距河源市区 2h+，适合 3 天以上自驾。详见 <a class="in-doc-link" href="#spot-fengshuba">枫树坝水库</a>。</li>
+          <li><b>巴伐利亚庄园/客天下温泉：</b>欧式城堡+温泉+水上乐园，亲子一站式度假。如果以酒店为目的，可替换现有酒店选择。</li>
+        </ul>
+      </div>
+    </div>
+      <div class="tips-box" style="margin-top:1rem;">
+        <div class="tips-box-title">🍽️ 逐餐候选一览（2026-12-12 调研核验）</div>
+        <ul>
+          <li><b>D1 午餐｜佗城客家菜：</b>龙川县客满天公馆餐饮店／龙川县长诚酒家（河源市政府「乐游河源」龙川篇官方推荐打卡点·佗城三宝豆腐丸/卷春/香信风味）——<b>注记：两家为龙川县级官方推荐，未核实位于佗城古镇景区内，按「龙川县城美食打卡点＋佗城三宝风味」口径执行。</b></li>
+          <li><b>D1/D2 晚餐｜太平古街夜市：</b>街内具名档口调研未获可证来源——按「太平老街夜市＋老城客家菜」聚集区口径；城区已核实替代：老公园粥档（下角东北直街 62 号·40 余年粥档〔2022 攻略级来源〕）／宇通客家食府（城北·客家菜专门店）；官方源城篇具名五家（铁炉农家菜馆/德意酒楼德源店/滨江金利大酒店/铭厨世家酒楼/客天下食府·均带街道地址）。</li>
+          <li><b>D2 午餐｜博物馆/龟峰塔片区：</b>老城客家菜馆（沿江路一带客家菜馆聚集区〔页内既有指引〕）；苏家围/义合镇农家乐具名店未获可证来源——官方替代：东源县「十佳名店」公示名单（新港镇渔家河鲜馆/新回龙镇宴湖居餐厅等·东源县政府 2025-07 公示）。</li>
+        </ul>
+        <p style="font-size:.78rem;color:var(--text-hint);line-height:1.6;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；营业状态以到店/电话为准。</p>
+      </div>
+    </div>
+  </details>
+  </div>
+
+  <footer>
+    <div class="footer-line"></div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 河源周末家庭游</div>
+    <div class="footer-version">template/official · v1.0 · 2026-08-11</div>
+  </footer>
+
+  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  
+
+  <script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+    </script>

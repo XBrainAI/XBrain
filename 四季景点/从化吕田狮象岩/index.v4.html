@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 子站（攻略型 · 派生自 src/site-template.html）
+  ----------------------------------------------------------------------------
+  站点：从化吕田狮象岩（广州最早的人类家园 · 喀斯特秘境探幽）
+  派生：复制 src/site-template.html 攻略模板，换肤为自然绿（--accent 绿系），
+        章节按本景点攻略科普内容重组；媒体沿用模板 .media-block 组件，
+        首图由 JS 自动解析（画廊首张即主图；命名为 index.* 优先）。
+  说明：本页为「攻略/科普」型子站（非亲身游记），素材来自公开小红书探洞记录，
+        仅作出行参考；洞体未开发，探洞务必结伴并备照明。
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>狮象岩 · 广州最早的人类家园 · XBrain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤：自然绿系，适配喀斯特秘境）===== */
+    :root {
+      --xb-deep: #0a0a1a;
+      --xb-mid: #141a14;
+      --xb-light: #1e2a1e;
+      --accent: #6db33f;            /* ← 森林绿主强调色 */
+      --accent2: #a4d65e;
+      --accent-glow: rgba(109, 179, 63, 0.16);
+      --accent-border: rgba(109, 179, 63, 0.22);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(109, 179, 63, 0.18) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(164, 214, 94, 0.12) 0%, transparent 40%);
+      --text: #e8ecf4;
+      --text-dim: rgba(200, 210, 230, 0.62);
+      --text-hint: rgba(200, 210, 230, 0.35);
+      --danger: #ff6b6b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(10,10,26,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(10,10,26,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(109,179,63,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(109,179,63,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; z-index: 1; min-height: 58vh; min-height: 58dvh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 5.5rem 1.5rem 3rem; background: var(--hero-grad); overflow: hidden;
+    }
+    .hero-clip { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+    .hero-bg { position: absolute; inset: 0; background: url('PTitle.jpg') center center / cover no-repeat; filter: brightness(0.5) saturate(1.05); transition: transform 8s ease; }
+    .hero:hover .hero-clip .hero-bg { transform: scale(1.08); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 55%, rgba(10,10,26,0.9) 100%); }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
+    .hero-tag { display: inline-block; padding: .3rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .7rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1rem; }
+    .hero-title { font-family: 'Noto Serif SC', serif; font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 900; letter-spacing: 3px; margin-bottom: .8rem; line-height: 1.3; }
+    .hero-title span { color: var(--accent); text-shadow: 0 0 30px var(--accent-glow); }
+    .hero-subtitle { font-size: clamp(.85rem, 1.5vw, 1.1rem); font-weight: 300; color: var(--text-dim); letter-spacing: 2px; margin-bottom: .8rem; }
+    .hero-line { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 0 auto 1.2rem; }
+    .hero-quick { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: .5rem; }
+    .hero-quick span { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 20px; padding: .4rem 1rem; font-size: .82rem; color: var(--text-dim); }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+    .info-card strong { color: var(--text); }
+
+    /* ===== SPOT CARDS ===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .spot-card-header { padding: 1.2rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== 媒体组件：主图 + 缩略图切换 ===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: rgba(109,179,63,.05); border-bottom: 1px solid var(--accent-border); }
+    .media-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { display: none; }
+    .media-caption { padding: 10px 1.1rem 12px; font-size: .76rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+    .culture-card strong { color: var(--text); }
+
+    /* ===== DATA TABLE ===== */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 460px; margin: .4rem 0; }
+    .data-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .data-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); vertical-align: top; }
+    .data-table td:first-child { font-weight: 600; color: var(--accent2); white-space: nowrap; width: 90px; }
+    .data-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE（考古大事记）===== */
+    .timeline { position: relative; padding-left: 28px; margin: 1rem 0; border-left: 2px solid var(--accent-border); }
+    .timeline-item { position: relative; padding-left: 4px; margin-bottom: 1.1rem; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot { position: absolute; left: -35px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .82rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 700; }
+    .timeline-content h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+
+    /* ===== HIGHLIGHT BOX ===== */
+    .highlight { background: var(--xb-light); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: .9rem 1.1rem; margin: 1rem 0; font-size: .88rem; color: var(--text-dim); line-height: 1.7; }
+    .highlight strong { color: var(--accent); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+      .hero { min-height: 46vh; padding: 70px 1rem 2rem; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+  <a class="xbrain-brand" href="../index.html" title="XBrain · 景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+  <!-- ===== TOP NAV ===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#overview">概览</a>
+      <a href="#geo">地理·地质</a>
+      <a href="#history">考古·历史</a>
+      <a href="#cave">探洞·秘境</a>
+      <a href="#seasons">四季风光</a>
+      <a href="#guide">游览指南</a>
+      <a href="#village">今日狮象村</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#overview">概览</a>
+      <a href="#geo">地理·地质</a>
+      <a href="#history">考古·历史</a>
+      <a href="#cave">探洞·秘境</a>
+      <a href="#seasons">四季风光</a>
+      <a href="#guide">游览指南</a>
+      <a href="#village">今日狮象村</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="hero-clip">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-tag">广州 · 从化 · 吕田</span>
+      <h1 class="hero-title">吕田·狮象岩<span>广州最早的人类家园</span></h1>
+      <p class="hero-subtitle">七千年文明薪火 · 喀斯特秘境探幽</p>
+      <div class="hero-line"></div>
+      <div class="hero-quick">
+        <span>7000 年人类史</span>
+        <span>免费开放</span>
+        <span>自驾可达</span>
+        <span>未开发野洞 · 探洞需谨慎</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 1. 概览 ===== -->
+  <section class="section" id="overview">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      概览
+    </h2>
+    <p class="section-desc">Lion-Elephant Rock · Guangzhou's oldest human settlement</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>历史地位</h4>
+        <p>位于广州市从化区吕田镇狮象村，是<strong>广州地区目前发现最早的远古人类遗址</strong>，距今约 <strong>7000 年</strong>。2008 年 12 月公布为<strong>广州市第七批文物保护单位</strong>。</p>
+      </div>
+      <div class="info-card">
+        <h4>核心看点</h4>
+        <p>一座天然石灰岩山体，因形似狮、象得名；既是新石器时代人类的家园，更是<strong>国内罕见的多时代文化并存</strong>的史前遗迹——战国、汉、唐文物与新石器遗存在此层叠交织。</p>
+      </div>
+      <div class="info-card">
+        <h4>游览信息</h4>
+        <p><strong>门票：</strong>免费（未开发，无售票）。<strong>开放：</strong>全天（建议白天）。<strong>交通：</strong>自驾导航「从化区吕田镇狮象村」。洞体未开发，探洞务必结伴并备照明。</p>
+      </div>
+    </div>
+
+    <div class="media-block">
+      <div class="media-cover"><img src="从化狮象岩，拜访哈迪斯领地_17_Almond_来自小红书网页版.jpg" alt="攀爬狮象岩洞穴岩壁" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="从化狮象岩，拜访哈迪斯领地_17_Almond_来自小红书网页版.jpg" alt="攀爬洞穴岩壁" loading="lazy" decoding="async">
+        <img src="从化狮象岩，拜访哈迪斯领地_4_Almond_来自小红书网页版.jpg" alt="洞穴内剪影与洞口天光" loading="lazy" decoding="async">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_3_银林生态社区_来自小红书网页版.jpg" alt="沿石阶探入狮象岩" loading="lazy" decoding="async">
+      </div>
+      <div class="media-caption">狮象岩山体与洞口 · 小红书 @Almond / @银林生态社区</div>
+    </div>
+
+    <div class="info-card">
+      <h4>一句话读懂狮象岩</h4>
+      <p>七千年文明星火在此层叠交织——从上层的战国、汉代、唐代文物到下层的新石器时代遗存，这里从未真正被人类离开过。如今它正以「古人类遗址文旅产业园」的蓝图焕发新生。</p>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 2. 地理·地质 ===== -->
+  <section class="section" id="geo">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      地理 · 地质
+    </h2>
+    <p class="section-desc">Geology &amp; Geography · 喀斯特溶蚀地貌与流溪河源头</p>
+
+    <div class="info-card">
+      <h4>地理位置</h4>
+      <p>狮象岩坐落在吕田盆地西南部、吕田河南岸。狮象村距从化中心城区 65 公里，距吕田镇中心 5 公里；遗址位于狮象村以西约 500 米，北约 1000 米即是拥有天然石灰岩溶洞的狮象岩山丘。</p>
+    </div>
+
+    <div class="info-card">
+      <h4>岩体特征</h4>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>属性</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>岩性</td><td>天然石灰岩（喀斯特地貌）</td></tr>
+            <tr><td>高度</td><td>约 80 余米</td></tr>
+            <tr><td>长度</td><td>300 多米</td></tr>
+            <tr><td>占地</td><td>约 90 亩</td></tr>
+            <tr><td>成因</td><td>第四纪冰期—间冰期交替形成的石灰岩溶蚀地貌</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:.6rem;">岩体内多处天然溶洞，洞内钟乳石、石幔、石柱千姿百态。洞穴堆积物是地球进入第四纪以来经历冰期、间冰期、冰后温暖期等不同气候条件下形成的历史见证，对研究古气候变迁具有重要意义。</p>
+    </div>
+
+    <div class="info-card">
+      <h4>流溪河源头</h4>
+      <p>狮象岩所在地是<strong>流溪河源头最主要的河谷</strong>——狮象草埔河谷。往南数里，流溪河水奔腾而过，岸边卵石密布。吕田镇山清水秀，拥有丰富的生态资源和千亩有机蔬菜场地，被誉为「天然氧吧」与「广州后花园」。</p>
+    </div>
+
+    <div class="media-block">
+      <div class="media-cover"><img src="走访吕田狮象村_%20探访古文明历史和一路寻源_3_银林生态社区_来自小红书网页版.jpg" alt="沿石阶探入狮象岩洞穴" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_3_银林生态社区_来自小红书网页版.jpg" alt="沿石阶探入狮象岩" loading="lazy" decoding="async">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_5_银林生态社区_来自小红书网页版.jpg" alt="洞穴内岩壁光影" loading="lazy" decoding="async">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_2_银林生态社区_来自小红书网页版.jpg" alt="实地探访洞穴内部" loading="lazy" decoding="async">
+      </div>
+      <div class="media-caption">沿石阶探入狮象岩 · 洞内岩壁光影 · 小红书 @银林生态社区</div>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 3. 考古·历史 ===== -->
+  <section class="section" id="history">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      考古 · 历史
+    </h2>
+    <p class="section-desc">Archaeology &amp; History · 七千年文明长卷与多时代文化并存</p>
+
+    <div class="culture-card">
+      <div class="culture-card-head"><div class="c-icon">🏛️</div><h4>七千年文明画卷</h4></div>
+      <p>狮象岩遗址的考古发现如同一幅徐徐展开的七千年历史长卷——从新石器时代晚期到战国、汉、唐，人类在这片土地上从未真正离开过。</p>
+      <div class="highlight">
+        <strong>核心判断：</strong>狮象岩遗址是<strong>国内罕见的多时代文化并存的史前人类遗迹</strong>，为广州地区的考古编年和历史重构提供了重要的实物依据。其新石器时代晚期遗存同时具有<strong>珠江三角洲</strong>和<strong>粤北石峡文化</strong>的特点，是两大区域史前文化交流的关键节点。
+      </div>
+    </div>
+
+    <div class="culture-card">
+      <div class="culture-card-head"><div class="c-icon">📜</div><h4>考古大事记</h4></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">1984 年</div>
+          <div class="timeline-content">
+            <h4>石质刮削器现世</h4>
+            <p>在狮象村东村社迳坑发现一件石质刮削器（直径约 5 厘米，四周坚利呈鳞状），判定为新石器晚期遗物。周围地表散布瓷片、砺石等。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">2002 年底 – 2003 年初</div>
+          <div class="timeline-content">
+            <h4>正式发掘</h4>
+            <p>广州市文物考古研究所正式发掘，在 250 平方米范围内清理出 25 个灰坑、1 座墓葬、数十个柱洞。出土 39 件磨制石器（石锛、石镞、石环、石戈、双肩石斧等）及 50 多件可复原陶器（水波纹陶缶、方格纹陶罐、青釉四耳罐等）。密集灰坑表明先人活动频繁、群居规模较大。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">2006 年末</div>
+          <div class="timeline-content">
+            <h4>古气候研究价值确认</h4>
+            <p>广州市地质调查院科考队确认洞穴内堆积物为第四纪冰期—间冰期交替形成的历史见证，具有重要古气候研究价值。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">2007 年初</div>
+          <div class="timeline-content">
+            <h4>新洞穴发现</h4>
+            <p>科考队在距新石器时代洞穴东面 80 米处发现新的「狮象岩洞穴」，保留有珍稀哺乳动物化石。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">2008 年 12 月</div>
+          <div class="timeline-content">
+            <h4>列入文保单位</h4>
+            <p>被公布为广州市第七批文物保护单位。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-block">
+      <div class="media-cover"><img src="走访吕田狮象村_%20探访古文明历史和一路寻源_2_银林生态社区_来自小红书网页版.jpg" alt="实地探访狮象岩洞穴内部" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_2_银林生态社区_来自小红书网页版.jpg" alt="实地探访洞穴内部" loading="lazy" decoding="async">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_5_银林生态社区_来自小红书网页版.jpg" alt="洞穴内岩壁光影" loading="lazy" decoding="async">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_3_银林生态社区_来自小红书网页版.jpg" alt="沿石阶探入狮象岩" loading="lazy" decoding="async">
+      </div>
+      <div class="media-caption">实地探访狮象岩洞穴遗址内部 · 小红书 @银林生态社区</div>
+    </div>
+
+    <div class="culture-card">
+      <div class="culture-card-head"><div class="c-icon">🪓</div><h4>白庙沟遗址</h4></div>
+      <p>1982 年，在流溪河岸边、自流泉旁的白庙与银佛岭山坡一带（面积约 1 公顷）发现圆孔石斧，米黄色、长方形，长约 16.7 厘米，宽 7.8 厘米，厚 2 厘米，一端平直开一圆孔，另一端为半圆形，打磨光滑。此发现进一步印证了该区域古人类活动的密集程度。</p>
+    </div>
+
+    <div class="culture-card">
+      <div class="culture-card-head"><div class="c-icon">🕰️</div><h4>近现代记忆</h4></div>
+      <p>狮象岩最大的溶洞在文革前后曾作为军备物资仓库（林彪「七〇一工程」洞之一）。洞内至今保留有探矿坑遗迹，诉说着那段特殊岁月的记忆。</p>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 4. 探洞·秘境 ===== -->
+  <section class="section" id="cave">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      探洞 · 秘境
+    </h2>
+    <p class="section-desc">Cave Exploration · 未经开发的原始野洞，探险者与摄影师的天堂</p>
+
+    <div class="info-card">
+      <h4>洞内奇观</h4>
+      <p>狮象岩拥有多处天然溶洞，洞中套洞、奇洞生怪洞。至今未经商业开发，保留着原始的野性与神秘。洞内景致丰富，钟乳石千姿百态，如金钟垂悬、冰凝瀑布、关公守关、观音端坐；狭窄过后「别有洞天」，空旷石厅令人震撼。洞顶天窗泻入天光，可见远处流雾，「恍如隔世」。洞中有石燕、蝙蝠飞翔，地面鸟粪层深达数米。</p>
+    </div>
+
+    <div class="media-block">
+      <div class="media-cover"><img src="从化狮象岩，拜访哈迪斯领地_4_Almond_来自小红书网页版.jpg" alt="洞穴内剪影，洞口天光" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="从化狮象岩，拜访哈迪斯领地_4_Almond_来自小红书网页版.jpg" alt="洞穴内剪影与洞口天光" loading="lazy" decoding="async">
+        <img src="从化狮象岩，拜访哈迪斯领地_3_Almond_来自小红书网页版.jpg" alt="洞穴内望向外面的蓝天" loading="lazy" decoding="async">
+        <img src="从化狮象岩，拜访哈迪斯领地_6_Almond_来自小红书网页版.jpg" alt="头灯照亮洞穴岩壁" loading="lazy" decoding="async">
+        <img src="从化狮象岩，拜访哈迪斯领地_17_Almond_来自小红书网页版.jpg" alt="攀爬洞穴岩壁" loading="lazy" decoding="async">
+        <img src="狮象岩探洞_7_YYyong（摩旅版）_来自小红书网页版.jpg" alt="走向洞穴深处的光亮" loading="lazy" decoding="async">
+        <img src="狮象岩探洞_10_YYyong（摩旅版）_来自小红书网页版.jpg" alt="洞穴地面的水石奇观" loading="lazy" decoding="async">
+      </div>
+      <div class="media-caption">探洞实拍 · 小红书 @Almond / @YYyong（摩旅版）</div>
+    </div>
+
+    <div class="tips-box">
+      <div class="tips-box-title">⚠️ 探洞安全第一</div>
+      <ul>
+        <li>狮象岩溶洞<strong>尚未开发</strong>，无任何人工设施，洞内有探矿坑。</li>
+        <li>必须<strong>结伴而行</strong>，强烈建议有当地向导带路。</li>
+        <li>备好<strong>强光手电或头灯</strong>、登山鞋、长袖衣裤、饮用水。</li>
+        <li>洞内湿滑、岔洞多，无信号，切勿单独深入；践行无痕户外，带走垃圾。</li>
+      </ul>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 5. 四季风光 ===== -->
+  <section class="section" id="seasons">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+      四季风光
+    </h2>
+    <p class="section-desc">Four Seasons · 田园、李花与喀斯特交织的乡村画卷</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>🌸 春</h4>
+        <p>青草遍野，天蓝云白；李花盛开如白雪覆盖山野，是绝佳的摄影时机。</p>
+      </div>
+      <div class="info-card">
+        <h4>☀️ 夏</h4>
+        <p>避暑玩水佳处，逐水戏流享半日闲；也是探洞最舒适的清凉季节。</p>
+      </div>
+      <div class="info-card">
+        <h4>🍁 秋</h4>
+        <p>满山红遍，落日残红；稻田与喀斯特山体层叠，色彩浓烈。</p>
+      </div>
+      <div class="info-card">
+        <h4>❄️ 冬</h4>
+        <p>李花白茫茫，田间霜冻如雪；冬季李花盛放时漫山遍野一片白，堪称「广州版雪景」。</p>
+      </div>
+    </div>
+
+    <div class="media-block">
+      <div class="media-cover"><img src="走访吕田狮象村_%20探访古文明历史和一路寻源_5_银林生态社区_来自小红书网页版.jpg" alt="洞穴内岩壁光斑" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_5_银林生态社区_来自小红书网页版.jpg" alt="岩壁光影" loading="lazy" decoding="async">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_3_银林生态社区_来自小红书网页版.jpg" alt="石阶与田园" loading="lazy" decoding="async">
+        <img src="走访吕田狮象村_%20探访古文明历史和一路寻源_2_银林生态社区_来自小红书网页版.jpg" alt="洞穴与村落" loading="lazy" decoding="async">
+      </div>
+      <div class="media-caption">狮象村田园与岩壁 · 小红书 @银林生态社区</div>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 6. 游览指南 ===== -->
+  <section class="section" id="guide">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      游览指南
+    </h2>
+    <p class="section-desc">Travel Guide · 免费、自驾可达的野趣目的地</p>
+
+    <div class="info-card">
+      <h4>基本资讯</h4>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>项目</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>门票</td><td><strong>免费</strong>（未开发景区，无售票）</td></tr>
+            <tr><td>开放</td><td>全天（建议白天前往）</td></tr>
+            <tr><td>最佳</td><td>四季皆宜；春赏李花，夏可玩水，秋冬探洞</td></tr>
+            <tr><td>游玩</td><td>2–5 小时（含周边田园探索）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h4>交通方式</h4>
+      <p><strong>自驾（推荐）：</strong>GPS 导航至「从化区吕田镇狮象村」或「狮象岩遗址」，郊野山边可任意停车。</p>
+      <p style="margin-top:.5rem;"><strong>跟团：</strong>广州部分户外俱乐部开设「吕田狮象岩 + 桂峰山」一日游线路（约 79 元/人），珠江新城地铁口集合，含往返大巴、领队及保险。</p>
+      <p style="margin-top:.5rem;"><strong>公共交通：</strong>从广州各客运站乘车至从化客运站，转乘往吕田镇的班车，再打车至狮象村。</p>
+    </div>
+
+    <div class="info-card">
+      <h4>推荐路线</h4>
+      <p><strong>半日探秘线：</strong>狮象村 → 狮象岩主洞口 → 溶洞探秘（约 1–2 小时）→ 周边田园漫步 → 流溪河畔戏水。</p>
+      <p><strong>一日深度线：</strong>上午探洞 → 中午吕田镇农家菜（吕田头酒、本地黄豆等）→ 下午桂峰山赏李花/徒步 → 傍晚返程。</p>
+      <p><strong>农家菜候选（2026-12-12 调研核验·从化区官方发布口径）：</strong>蜜膳山房·香蜜山果庄（吕田镇安山村大塘社 23 号·非遗吕田大肉「从化五道菜之首」）／吕田好滋味酒家（吕田街广新路 5 号·咸香腊猪脚芥菜煲）／莫家私房菜（吕新村莫村队 51 号·「吕田一桌菜」体验店·吕田大桥桥头·牛蹄煲）；民宿/其他：吕田得的民宿（联丰村·头酒灵芝茯苓鸡药膳）、颐泉农业（水埔村·流溪娟鱼鱼生）；桂峰村农家菜馆（招牌吕田焖大肉〔攻略口径〕）。营业状态以到店/电话为准。</p>
+      <div class="highlight">
+        <strong>温馨提示：</strong>吕田镇特色农产品有吕田头酒、本地黄豆、桂峰山三花李。冬季李花盛放时，漫山遍野白茫茫一片，堪称「广州版雪景」，是绝佳的摄影时机。
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <div class="tips-box-title">🎒 装备清单</div>
+      <ul>
+        <li>强光手电 / 头灯（探洞必备）</li>
+        <li>登山鞋 / 防滑鞋、长袖衣裤（防刮防虫）</li>
+        <li>饮用水 2L 以上、干粮 / 零食</li>
+        <li>充电宝、垃圾袋（无痕户外）、防晒 / 雨具</li>
+      </ul>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 7. 今日狮象村 ===== -->
+  <section class="section" id="village">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      今日狮象村
+    </h2>
+    <p class="section-desc">Village Today · 从史前遗址到新农村示范点</p>
+
+    <div class="info-card">
+      <h4>乡村新貌</h4>
+      <p>因狮象岩遗址而得名的狮象村，现辖 15 个经济社，人口 2047 人。2010 年被确定为<strong>广州市社会主义新农村建设示范点</strong>，星河湾集团捐资 <strong>1.19 亿元</strong>，将原本分散的 15 个聚居点集中建设为 3 个聚居点，新建村屋 555 套。</p>
+      <div class="table-scroll" style="margin-top:.8rem;">
+        <table class="data-table">
+          <thead><tr><th>指标</th><th>数据</th></tr></thead>
+          <tbody>
+            <tr><td>村域</td><td>39 平方公里</td></tr>
+            <tr><td>耕地</td><td>2497 亩</td></tr>
+            <tr><td>林地</td><td>4.4 万亩</td></tr>
+            <tr><td>新村</td><td>555 套（联排别墅 + 公寓）</td></tr>
+            <tr><td>设施</td><td>太阳能路灯、污水处理池、硬底化社道、文化室、卫生站</td></tr>
+            <tr><td>民俗</td><td>舞狮；现存 8 处宗祠、1 处黄迳党支部旧址</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:.8rem;">吕田镇正以全域土地综合整治为契机，结合狮象村古人类遗址第二考古契机，打造<strong>狮象田园风光及一河两岸改造升级</strong>，将狮象岩古人类遗址发展为<strong>农文旅和劳动研学融合发展区</strong>。</p>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-line"></div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 狮象岩 · 广州最早的人类家园</div>
+    <div style="margin-top:.4rem;font-size:.78rem;color:var(--text-hint);">攻略科普 · 素材源自公开小红书探洞记录，仅供参考；洞体未开发，出行请量力而行</div>
+    <div class="footer-version">四季景点/攻略模板 · v20260811-155300</div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    (function () {
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画 =====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+
+</html>

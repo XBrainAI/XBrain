@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 · 余荫山房七星岗紫泥堂一日游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  ----------------------------------------------------------------------------
+  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
+     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（人文背景 · 讲给孩子听／营业时间 & 行程复核／天气影响评估／实用贴士）
+     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
+     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
+     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
+     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
+     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
+  改造前整站备份：.migration-backup/余荫山房七星岗紫泥堂一日游-261211/（删除仅经 km 显式确认）。
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>余荫山房 · 七星岗 · 紫泥堂 一日游（原定 2026-11-28 · 实际 2026-12-05 出行）· XBrain</title>
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #0a0a1a;
+      --xb-mid: #140e2e;
+      --xb-light: #241a44;
+      --accent: #7ecfa8;            /* ← 主强调色（青瓷绿：青砖园林） */
+      --accent2: #aee8cc;
+      --accent-glow: rgba(126, 207, 168, 0.16);
+      --accent-border: rgba(126, 207, 168, 0.22);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(126, 207, 168, 0.20) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(224, 138, 94, 0.10) 0%, transparent 40%);
+      --text: #e8ecf4;
+      --text-dim: rgba(200, 210, 230, 0.62);
+      --text-hint: rgba(200, 210, 230, 0.35);
+      --danger: #ff6b6b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #d99a3e); color: #22160a; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(240,179,90,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(240,179,90,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #22160a; background: linear-gradient(160deg, #e8b04e, #c98a2e); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(240,179,90,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(240,179,90,.10), rgba(127,196,178,.06) 55%, transparent); border-top: 1px solid rgba(240,179,90,.35); border-bottom: 1px solid rgba(240,179,90,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,196,178,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #06231d; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,196,178,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+    .btn-tolog { display: inline-flex; align-items: center; gap: .4rem; margin: .2rem 0 1.4rem; padding: .7rem 1.2rem; background: var(--accent-glow); border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; font-weight: 700; font-size: .92rem; cursor: pointer; font-family: inherit; transition: all .25s ease; }
+    .btn-tolog:hover { background: rgba(100,180,255,.2); transform: translateY(-1px); }
+    .log-time.approx { border-style: dashed; color: var(--accent2); }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap, .log-entry .log-note, .log-entry .log-feature, .log-dev, .log-src { max-width: 660px; }
+    .log-video.portrait { width: auto; max-width: 100%; height: min(62vh, 620px); }
+    .log-note { background: rgba(126,207,168,.06); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: .75rem 1rem; margin: .7rem 0 .2rem; font-size: .85rem; color: var(--text-dim); line-height: 1.75; }
+    .log-note b { color: var(--accent); }
+    .log-feature { margin: .8rem 0 .2rem; padding: .9rem 1rem .4rem; border: 1px solid var(--accent-border); border-radius: 12px; background: rgba(126,207,168,.04); font-size: .85rem; color: var(--text-dim); line-height: 1.75; }
+    .log-feature-title { font-family: 'Noto Serif SC', serif; font-size: .98rem; font-weight: 700; color: var(--accent); margin: 0 0 .55rem; }
+    .log-feature p { margin: 0 0 .7rem; }
+    .log-feature p.log-feature-plot { border-left: 3px solid var(--accent2); padding-left: .8rem; }
+    .log-feature figure { margin: 0 0 .8rem; }
+    .log-feature img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--accent-border); cursor: zoom-in; }
+    .log-feature figcaption { font-size: .74rem; color: var(--text-hint); line-height: 1.6; margin: .3rem 0 0; }
+    .log-dev, .log-src { margin: 1.2rem 0 .4rem; }
+    .log-dev-foot { font-size: .78rem; color: var(--text-hint); margin-top: .5rem; }
+    .log-src a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+    .log-src a:hover { color: var(--accent2); }
+    .date-note { color: var(--accent); font-weight: 700; }
+    .exec-note { background: var(--accent-glow); border: 1px solid var(--accent-border); border-radius: 10px; padding: .85rem 1rem; margin-bottom: 1rem; font-size: .85rem; color: var(--text-dim); line-height: 1.65; }
+    .exec-note b { color: var(--accent); }
+    .exec-note .btn-tolog { margin: .6rem 0 0; padding: .5rem 1rem; font-size: .85rem; }
+    .plan-btn .plan-stamp .stamp-sub { font-size: 8px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 2px; }
+        /* ===== 触控适配（模板 §6.9 44px 标准；内容不动）===== */
+    .btn-tolog { min-height: 44px; display: inline-flex; align-items: center; }
+    </style>
+</head>
+  <body>
+  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+  <!-- ===== TOP NAV ===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+' + NAV_HOTELS + '
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#weather">天气影响评估</a>
+      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+' + NAV_HOTELS + '
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#weather">天气影响评估</a>
+      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+    </div>
+  </nav>
+
+  <!-- ===== 宣传 HERO ===== -->
+  <section class="fhero" id="top">
+    <img class="fhero-bg" src="七星岗古海岸遗址/index.jpg" alt="七星岗古海岸遗址" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">余荫</span>
+      <span class="fh-vline">四季窗 · 海蚀遗址 · 苏式文化街</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">一日往返 · 三点一线 · 已实地执行</span>
+      <h1 class="fh-title">余荫山房<span>·</span>七星岗 · 紫泥堂</h1>
+      <p class="fh-slogan">余荫山房的「四季窗」与孔雀亭旁的簕杜鹃；七星岗<em>同在一处</em>的海蚀崖、海蚀平台、海蚀洞；紫泥堂的苏式文化街与临江的万吨仓。</p>
+      <div class="fh-chips">
+        <span class="fh-chip">🏛️ 余荫山房「四季窗」· 公众号预约周六上午场</span>
+        <span class="fh-chip">🌊 七星岗<b>海蚀崖·海蚀平台·海蚀洞</b>同在一处</span>
+        <span class="fh-chip">🏭 紫泥堂苏式文化街＋临江<b>万吨仓</b></span>
+        <span class="fh-chip">✅ 原定 2026-11-28 · 实际 <b>2026-12-05</b> 出行</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 速览条 ===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>在哪</small><b>广州番禺（荔湾出发）</b><span>荔湾 → 里仁洞早餐 → 园·岗·堂 → 约 15:00 到家</span></div>
+      <div class="fs-item"><small>玩什么</small><b>名园＋海蚀遗址＋糖厂文创</b><span>四季窗 · 孔雀亭簕杜鹃 · 三方手迹碑</span></div>
+      <div class="fs-item"><small>花多久</small><b>一日往返</b><span>约 15:00 到家</span></div>
+      <div class="fs-item"><small>花多少</small><b>余荫山房预约入园</b><span>午餐紫泥堂（为食蒸·报 12:40 到）</span></div>
+      <div class="fs-item"><small>适合谁</small><b>园林＋地质＋老厂区的家</b><span>已实地执行——游记实录在页尾</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      景点 & 餐厅总览
+    </h2>
+    <p class="section-desc">按行程顺序排列。只有七星岗配了实景图（花城〔广州日报全媒体〕2020-06-02 报道中的照片，仅作出行参考，以实地为准）；其余三处 2026-12-05 出行的实拍收在文末<a class="in-doc-link" href="#log">游记</a>，七星岗当日未去、暂无实拍。</p>
+    <div class="spots-grid">
+      <div class="spot-card" id="spot-breakfast">
+        <div class="spot-card-header"><h4>① 里仁洞本地肠粉</h4><span class="spot-card-dist">番禺 · 金山大道西与新光快速出口交叉口北 140 米</span></div>
+        <div class="spot-card-body"><p>清早第一站。店在新光快速金山大道西出口边上，下高速即到。地图上没有登记营业时间和电话，到店才知道开没开；没开就走 500 米外的丰江源拉肠（兴业大道西 993 号，07:00–20:30，电话 185-0209-96063）。最近的停车场是里仁洞新村-地上停车场（约 130 米）。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">早餐</span><span class="spot-tag">肠粉</span></div>
+        <div class="spot-hours"><b>开放：</b>营业时间未登记，到店确认。<b>花费：</b>四人约 ¥60–70（估算）。</div>
+      </div>
+
+      <div class="spot-card" id="spot-yuyin">
+        <div class="spot-card-header"><h4>② 余荫山房</h4><span class="spot-card-dist">番禺 · 南村镇北大街</span></div>
+        <div class="spot-card-body"><p>岭南四大名园之一，也是其中唯一基本保存原貌的一座。园地只有三亩，却把亭、堂、楼、榭和山、石、池、桥全装了进去。眼下孔雀亭旁的簕杜鹃开成一片，文昌苑瑞景楼一楼有「丹青寄岁」画展（至 2027-01-10）。咨询 020-34822187。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">主目标</span><span class="spot-tag">名园</span><span class="spot-tag warn">需预约</span></div>
+        <div class="spot-hours"><b>开放：</b>8:00–18:00（17:00 停止售票、入园）。<b>门票：</b>18 元；半票 9 元（6–18 周岁未成年人、1.3–1.5 米儿童、全日制本科及以下学生）；6 周岁及以下或 1.3 米及以下儿童免票。需在「余荫山房」公众号预约。<b>停车：</b>园区配停车场（第三方平台口径 5 元/小时、12 小时内封顶 10 元，以现场公示为准）。</div>
+      </div>
+
+      <div class="spot-card" id="spot-qixingang">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+        <div class="media-cover"><img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖与海蚀平台" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+            <img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖、海蚀平台与海蚀洞同框" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/海蚀地貌近景.jpg" alt="海蚀地貌近景" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/纪念亭内部.jpg" alt="纪念亭内部的三方碑" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/登山径与纪念亭.jpg" alt="登山径与纪念亭" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/入口广场与红色凉亭.jpg" alt="入口广场与红色凉亭" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/航拍全景.jpg" alt="园区航拍全景" loading="lazy" decoding="async">
+        </div>
+        </div>
+        <div class="spot-card-header"><h4>③ 七星岗古海岸遗址科学公园</h4><span class="spot-card-dist">海珠 · 石榴岗路 67 号</span></div>
+        <div class="spot-card-body"><p>约六千年前的海岸线就在这里：海蚀崖、海蚀平台、海蚀洞同在一处：崖高约 2 米，平台宽约 6 米、高出今海平面约 1.93 米。这里是世界公认最深入内陆的古海岸遗址。园区只有 1.12 公顷，四周是城市街区，观感像个小公园，价值在「看得懂」。停车在约 40 米外的智通创意工业园-地上停车场（24 小时，收费以现场公示为准）。咨询 020-89440241。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">必看</span><span class="spot-tag free">免费</span><span class="spot-tag">户外</span></div>
+        <div class="spot-hours"><b>开放：</b>9:00–17:00，周二闭园（周六正常开放）。<b>门票：</b>免费，无需预约。</div>
+      </div>
+
+      <div class="spot-card" id="spot-zinitang">
+        <div class="spot-card-header"><h4>④ 紫泥堂 & 午餐</h4><span class="spot-card-dist">番禺 · 沙湾街紫坭村西安路 7 号</span></div>
+        <div class="spot-card-body"><p>1953 年建成的国营紫坭糖厂改造的文创园，保留着 88 栋旧工业建筑、4 根老烟囱和临江的万吨仓。午餐在园内解决：为食蒸顺德料理（86 栋），人均约 70 元，订位电话 136-3145-3360（地图公示）；饭后沿苏式文化街走到万吨仓看江景。园内有多个停车场，按指示牌停到想去的片区旁。咨询 020-23889900。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag">文创园</span><span class="spot-tag">午餐</span></div>
+        <div class="spot-hours"><b>开放：</b>园区全天开放、免费，无需预约。<b>午餐：</b>为食蒸 11:30–14:00、17:30–21:00（14:00 停业）。</div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      一天怎么玩（方案 A 七星岗居中骨架 · 已执行）
+    </h2>
+    <p class="section-desc">逐段首列看节奏。方案 B（七星岗收尾）在下方「行程方案」区切换；执行实录见页尾「游记实录」。</p>
+    <div class="day-label">DAY 1 · 周六 11-28（原定）</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">07:30</div><h4>荔湾出发 → 里仁洞</h4><p>荔湾出发 → 里仁洞（自驾约 30 公里）</p></div>
+      <div class="fday-item"><div class="fday-t">08:10</div><h4>里仁洞本地肠粉 · 早餐</h4><p>里仁洞本地肠粉 · 早餐</p></div>
+      <div class="fday-item"><div class="fday-t">09:00</div><h4>→ 余荫山房</h4><p>→ 余荫山房（约 7 公里）</p></div>
+    </div>
+    <p class="fday-note">⏱ 两个走法只差七星岗的位置——居中（推荐·已执行）或收尾——完整表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+
+
+  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+      讲给孩子听（出发前 3 个小故事）
+    </h2>
+    <p class="section-desc">读懂脚下这片土地，才能理解名园、海蚀遗址与老糖厂。每个故事都有现场小任务。</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">🪟</div><h4>余荫山房——三亩地里的一座名园</h4><p>「四季窗」与孔雀亭旁的簕杜鹃。</p><a href="#culture-yuyin">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🌊</div><h4>七星岗——脚底下原来是海</h4><p>同在一处的海蚀崖、海蚀平台、海蚀洞——纪念亭里还有三方手迹碑。</p><a href="#culture-qixingang">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏭</div><h4>紫泥堂——一座糖厂的前世今生</h4><p>苏式文化街与临江的万吨仓。</p><a href="#culture-zinitang">完整故事 ↓</a></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 带什么（轻量条） ===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      出发带什么（一分钟点完）
+    </h2>
+    <div class="fbring">
+      <span>🎫 <b>余荫山房预约</b>——公众号全员预约（周六上午场）</span>
+      <span>🥣 <b>里仁洞肠粉</b>——备胎丰江源拉肠 07:00 开门</span>
+      <span>📞 <b>为食蒸订位</b>——报「约 12:40 到」</span>
+      <span>🧥 <b>薄外套、水、防晒帽</b>——加满油装车</span>
+      <span>📱 <b>导航收藏</b>——肠粉店／余荫山房／七星岗公园（停车：智通创意工业园）</span>
+    </div>
+    <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、交通核证、错峰策略、费用量级、天气预案、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（旧「行程速览」逐字平移） ===== -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc"><b class="date-note">原定 2026-11-28（周六），实际于 2026-12-05（周六）出行</b>——余荫山房、紫泥堂两站走完，七星岗按止损线舍去，实拍见文末<a class="in-doc-link" href="#log">游记</a>；以下攻略按原定计划编写。一条线串起三种完全不同的风景：岭南园林、古海岸遗址、旧糖厂文创园；清早先到里仁洞吃一盘拉肠再出发。全程约 118 公里，三个游览点两个免费、一个门票 18 元。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>路线总览</h4><p>荔湾出发 → 里仁洞早餐 → <a class="in-doc-link" href="#spot-yuyin">余荫山房</a> → <a class="in-doc-link" href="#spot-qixingang">七星岗</a> → <a class="in-doc-link" href="#spot-zinitang">紫泥堂</a>（午餐＋散步）→ 东新高速回家，约 15:00 到家。另有一个把七星岗放在最后的走法，见<a class="in-doc-link" href="#plans">行程方案</a>。</p></div>
+      <div class="info-card"><h4>核心看点</h4><p>余荫山房的「四季窗」与孔雀亭旁的簕杜鹃；七星岗同在一处的海蚀崖、海蚀平台、海蚀洞，和纪念亭里的三方手迹碑；紫泥堂的苏式文化街与临江的万吨仓。</p></div>
+      <div class="info-card"><h4>天气提醒</h4><p>行前预报（针对原定日）：11-28 多云、12–25℃、无雨；早晚温差 13℃，每人带一件薄外套。逐段影响与降雨预案见<a class="in-doc-link" href="#weather">天气影响评估</a>。</p></div>
+    </div>
+
+    <div class="day-label">两个走法怎么选（点开看完整逐段表 ↓）</div>
+    <div class="cmp-grid">
+      <div class="cmp-card recommended">
+        <span class="cmp-flag">推荐</span>
+        <h4>方案 A · 七星岗居中（推荐 · 已执行）</h4>
+        <div class="cmp-line">主线：荔湾 → 里仁洞早餐 → <b>余荫山房</b> → <b>七星岗</b> → <b>紫泥堂</b>（午餐＋散步）</div>
+        <div class="cmp-line">已实地执行（2026-12-05）· 实录见页尾游记</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 B · 七星岗收尾</h4>
+        <div class="cmp-line">同组三点 · <b>七星岗收尾</b>——只差海蚀遗址的位置</div>
+        <div class="cmp-line">早餐 → 余荫山房（同起点）</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 行程方案（整节逐字平移） ===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（一日）
+    </h2>
+    <p class="section-desc">两个方案走的是同样的三个点，区别只在「七星岗放在哪」。方案 A 把七星岗排在余荫山房之后、紫泥堂之前，最后一程全程上东新高速，到家更早（推荐）；方案 B 以七星岗收尾，午餐更准点。点选切换，地址栏可分享。</p>
+
+    <div class="plan-selector">
+      <button class="plan-btn has-stamp active" data-executed="true" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · 七星岗居中（推荐）</span>
+        <span class="plan-desc">早餐 → 余荫山房 → 七星岗 → 紫泥堂午餐 → 回家，约 15:00 到家</span>
+        <span class="plan-stamp"><span class="stamp-main">已完成</span><span class="stamp-date">2026.12.05</span><span class="stamp-sub">七星岗未去</span></span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planB')">
+        <span class="plan-name">方案 B · 七星岗收尾</span>
+        <span class="plan-desc">早餐 → 余荫山房 → 紫泥堂午餐 → 七星岗 → 回家，晚约 30–45 分钟到家</span>
+      </button>
+    </div>
+
+    <div class="plan-content active" id="planA">
+      <div class="exec-note">
+        <b>已于 2026-12-05（周六）出行。</b>实际走法是方案 A 触发止损线后的形态：余荫山房 12:07 才出园，七星岗未去，直接去紫泥堂午餐并多留了一下午，晚饭加了方案外的一顿。下方行程表保留原计划，实拍时间线见文末游记。
+        <br><button class="btn-tolog" type="button" onclick="goToLog()">📖 看完整游记 ↓</button>
+      </div>
+      <div class="plan-summary">
+        <div class="day-label">DAY 1 · 周六 11-28（原定）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:30</td><td>08:10</td><td>荔湾出发 → 里仁洞（自驾约 30 公里）</td><td>0.7h</td></tr>
+              <tr><td>08:10</td><td>09:00</td><td>里仁洞本地肠粉 · 早餐</td><td>0.8h</td></tr>
+              <tr><td>09:00</td><td>09:15</td><td>→ 余荫山房（约 7 公里）</td><td>0.3h</td></tr>
+              <tr><td>09:15</td><td>10:45</td><td>游余荫山房</td><td>1.5h</td></tr>
+              <tr><td>10:50</td><td>11:15</td><td>→ 七星岗（约 15–16 公里）</td><td>0.4h</td></tr>
+              <tr><td>11:15</td><td>12:00</td><td>游七星岗古海岸遗址科学公园</td><td>0.8h</td></tr>
+              <tr><td>12:00</td><td>12:40</td><td>→ 紫泥堂（约 31 公里）</td><td>0.7h</td></tr>
+              <tr><td>12:40</td><td>13:40</td><td>午餐 · 为食蒸顺德料理</td><td>1h</td></tr>
+              <tr><td>13:40</td><td>14:10</td><td>紫泥堂散步（苏式文化街—万吨仓）</td><td>0.5h</td></tr>
+              <tr><td>14:10</td><td>15:00</td><td>返程（东新高速约 35 公里）</td><td>0.8h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 多云 12–25℃</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">07:30 — 08:10</div>
+          <div class="timeline-content">
+            <h4>荔湾出发 → 里仁洞</h4>
+            <p>约 30 公里，周六早 40–50 分钟；导航「里仁洞本地肠粉」。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">自驾</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">08:10 — 09:00</div>
+          <div class="timeline-content">
+            <h4>早餐 · 里仁洞本地肠粉</h4>
+            <p>下高速即到，建议 08:15 前到。营业时间地图上没有登记，到店若没开，走 500 米外的丰江源拉肠。见<a class="in-doc-link" href="#spot-breakfast">① 里仁洞本地肠粉</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">美食</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">09:15 — 10:45</div>
+          <div class="timeline-content">
+            <h4>余荫山房 · 岭南四大名园</h4>
+            <p>08:00 已开园，到即入。动线：门厅与前庭 → 善言邬公祠 → 浣红跨绿廊桥 → 深柳堂与临池别馆 → 卧瓢庐（找「四季窗」）→ 玲珑水榭 → 文昌苑看画展与簕杜鹃。厅堂门槛高、池边护栏低，留神脚下。见<a class="in-doc-link" href="#spot-yuyin">② 余荫山房</a>与<a class="in-doc-link" href="#culture-yuyin">人文背景</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">看点</span><span class="timeline-tag warn">注意</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">11:15 — 12:00</div>
+          <div class="timeline-content">
+            <h4>七星岗古海岸遗址科学公园</h4>
+            <p>45 分钟走核心：入口科普碑刻 → 海蚀崖、海蚀平台、海蚀洞 → 登山径 → 纪念亭（进亭看三方碑）。停车在 40 米外的智通创意工业园停车场。见<a class="in-doc-link" href="#spot-qixingang">③ 七星岗</a>与<a class="in-doc-link" href="#culture-qixingang">人文背景</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">看点</span><span class="timeline-tag free">免费</span></div>
+        <div class="media-cover"><img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖与海蚀平台" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+            <img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖、海蚀平台与海蚀洞同框" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/海蚀地貌近景.jpg" alt="海蚀地貌近景" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/纪念亭内部.jpg" alt="纪念亭内部的三方碑" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/登山径与纪念亭.jpg" alt="登山径与纪念亭" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/入口广场与红色凉亭.jpg" alt="入口广场与红色凉亭" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/航拍全景.jpg" alt="园区航拍全景" loading="lazy" decoding="async">
+        </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">12:40 — 13:40</div>
+          <div class="timeline-content">
+            <h4>午餐 · 紫泥堂为食蒸顺德料理</h4>
+            <p>11:30 开市、14:00 停业，12:40 前到；建议出发前一晚电话问是否需要订位。见<a class="in-doc-link" href="#spot-zinitang">④ 紫泥堂</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">美食</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">13:40 — 14:10</div>
+          <div class="timeline-content">
+            <h4>紫泥堂散步</h4>
+            <p>苏式文化街（1953 年的办公楼群，黄墙拱券走廊）→ 万吨仓（在外面看江景；二楼平台要爬楼梯，可以不上）。累了进茶馆坐。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">看点</span><span class="timeline-tag free">免费</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">14:10 — 15:00</div>
+          <div class="timeline-content">
+            <h4>返程</h4>
+            <p>东新高速直达，约 35 公里。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">自驾</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-content" id="planB">
+      <div class="plan-summary">
+        <div class="day-label">DAY 1 · 周六 11-28（原定）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:30</td><td>08:10</td><td>荔湾出发 → 里仁洞（自驾约 30 公里）</td><td>0.7h</td></tr>
+              <tr><td>08:10</td><td>09:00</td><td>里仁洞本地肠粉 · 早餐</td><td>0.8h</td></tr>
+              <tr><td>09:00</td><td>09:15</td><td>→ 余荫山房（约 7 公里）</td><td>0.3h</td></tr>
+              <tr><td>09:15</td><td>10:45</td><td>游余荫山房</td><td>1.5h</td></tr>
+              <tr><td>10:50</td><td>11:45</td><td>→ 紫泥堂（约 28–30 公里）</td><td>0.9h</td></tr>
+              <tr><td>11:50</td><td>13:35</td><td>午餐＋散步 · 紫泥堂</td><td>1.6h</td></tr>
+              <tr><td>13:40</td><td>14:20</td><td>→ 七星岗（约 31 公里）</td><td>0.7h</td></tr>
+              <tr><td>14:20</td><td>15:05</td><td>游七星岗古海岸遗址科学公园</td><td>0.8h</td></tr>
+              <tr><td>15:10</td><td>15:50</td><td>返程（约 19 公里）</td><td>0.7h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 多云 12–25℃</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">07:30 — 09:15</div>
+          <div class="timeline-content">
+            <h4>荔湾出发 → 早餐 → 余荫山房</h4>
+            <p>与方案 A 完全相同，点这里切回<a class="in-doc-link" href="#planA" onclick="switchPlan('planA')">方案 A</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">自驾</span><span class="timeline-tag food">美食</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">09:15 — 10:45</div>
+          <div class="timeline-content">
+            <h4>余荫山房 · 岭南四大名园</h4>
+            <p>与方案 A 完全相同。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">看点</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">11:50 — 13:35</div>
+          <div class="timeline-content">
+            <h4>紫泥堂 · 午餐与散步</h4>
+            <p>午餐准点。饭后沿苏式文化街走到万吨仓。见<a class="in-doc-link" href="#spot-zinitang">④ 紫泥堂</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">美食</span><span class="timeline-tag view">看点</span></div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">14:20 — 15:05</div>
+          <div class="timeline-content">
+            <h4>七星岗古海岸遗址科学公园</h4>
+            <p>16:00 前入园即可；以一段户外散步收尾。见<a class="in-doc-link" href="#spot-qixingang">③ 七星岗</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">看点</span><span class="timeline-tag free">免费</span></div>
+        <div class="media-cover"><img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖与海蚀平台" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+            <img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖、海蚀平台与海蚀洞同框" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/海蚀地貌近景.jpg" alt="海蚀地貌近景" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/纪念亭内部.jpg" alt="纪念亭内部的三方碑" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/登山径与纪念亭.jpg" alt="登山径与纪念亭" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/入口广场与红色凉亭.jpg" alt="入口广场与红色凉亭" loading="lazy" decoding="async">
+            <img src="七星岗古海岸遗址/航拍全景.jpg" alt="园区航拍全景" loading="lazy" decoding="async">
+        </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">15:10 — 15:50</div>
+          <div class="timeline-content">
+            <h4>返程</h4>
+            <p>约 19 公里，穿市区回家，比方案 A 晚约 30–45 分钟。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">自驾</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <div class="tips-box-title">止损线</div>
+      <ul>
+        <li>11:00 前出不了余荫山房，就舍掉七星岗，直接去紫泥堂（约 28–30 公里，11:50 前后到），午餐相应提前。</li>
+        <li>里程与车程是按开放路网路径规划的静态结果，不含实时路况，以当日导航为准。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 攻略层折叠块 ===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下四块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+  <details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">人文背景 · 讲给孩子听</span>
+      <span class="fd-hint">3 个故事 · 讲给孩子听</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">三处地方各有一句值得讲的话：一座三亩地名园的「缩龙成寸」，一段六千年前的海岸线，一座糖厂的前世今生。</p>
+    <div class="culture-grid">
+      <div class="culture-card" id="culture-yuyin">
+        <div class="culture-card-head"><div class="c-icon">🏛️</div><h4>余荫山房——三亩地里的一座名园</h4></div>
+        <p><b>背景：</b>园主邬彬 43 岁中举后，用族人奖励建祠堂剩下的地建了这座园子（1867–1871）。它与佛山梁园、东莞可园、顺德清晖园合称「广东四大名园」，是其中唯一基本保存原貌的。</p>
+        <p><b>讲给孩子听：</b></p>
+        <ul>
+          <li>园地只有三亩，却把亭、堂、楼、榭和山、石、池、桥全装了进去——这叫「缩龙成寸」。</li>
+          <li>二门那副对联「余地三弓红雨足，荫天一角绿云深」是邬彬自己写的：「三弓」是说园子只有三百步大，「红雨」「绿云」说的是花和树。</li>
+          <li>去卧瓢庐找「四季窗」，分别透过蓝玻璃和白玻璃看同一个园子，说说有什么不同；再数数玲珑水榭一共有几面窗。</li>
+          <li>邬彬一家「一门三举人，父子同折桂」——长子、次子后来也中了举人。</li>
+        </ul>
+      </div>
+
+      <div class="culture-card" id="culture-qixingang">
+        <div class="culture-card-head"><div class="c-icon">🌊</div><h4>七星岗——脚底下原来是海</h4></div>
+        <p><b>背景：</b>1937 年 5 月 14 日，中山大学教授吴尚时在这里发现了古海岸遗迹。这里的海蚀崖、海蚀平台、海蚀洞约形成于六千年前，是世界公认最深入内陆的古海岸遗址。</p>
+        <p><b>讲给孩子听：</b></p>
+        <ul>
+          <li>站到海蚀崖前：约六千年前，海岸线就在这里；如今它已向南退了约 100 公里，脚下这块地，当年是海边。</li>
+          <li>找一找三种地貌：陡的是崖，平的是台，凹进去的是洞——它们是同一片海浪刻出来的。</li>
+          <li>进纪念亭看三方碑：一位金石大师、一位地质学泰斗、一位书法篆刻大师，为同一处遗址留下的手迹。</li>
+        </ul>
+        <p>个别旧资料把年代写成「几万年前」，以园区碑刻和说明牌为准；金羊网、人民网的报道写的都是「约六千年前」。</p>
+      </div>
+
+      <div class="culture-card" id="culture-zinitang">
+        <div class="culture-card-head"><div class="c-icon">🏭</div><h4>紫泥堂——一座糖厂的前世今生</h4></div>
+        <p><b>背景：</b>1953 年，这里建成广东省国营紫坭糖厂，是「一五」期间我国自行设计建设的第一家大型甘蔗糖厂，曾为广东最大糖厂。2013 年起改造为文化创意园，保留了 88 栋旧工业建筑。</p>
+        <p><b>讲给孩子听：</b></p>
+        <ul>
+          <li>找一找大烟囱和旧机器，猜猜哪一栋是当年榨甘蔗的车间。</li>
+          <li>在万吨仓外看看江面，想想甘蔗原料从前是怎样从水路运进来的。</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="fd-t">营业时间 & 行程复核</span>
+      <span class="fd-hint">总表 · 待核清单</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">开放时间与票价核实于 2026-11-25（景区官网、海珠区政府网、地图商户信息），以出行当日官方公告为准；核实不到的项如实标注。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>景点 / 场馆</th><th>开放时间</th><th>门票参考</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>里仁洞本地肠粉</td><td>未登记（到店确认）</td><td>四人约 ¥60–70（估算）</td><td>备胎丰江源拉肠 07:00–20:30，电话 185-0209-96063</td></tr>
+          <tr><td>余荫山房</td><td>8:00–18:00（17:00 停止售票、入园）</td><td>18 元；半票 9 元；6 周岁及以下或 1.3 米及以下儿童免票（半票适用对象见表下）</td><td>需公众号预约；020-34822187</td></tr>
+          <tr><td>七星岗古海岸遗址科学公园</td><td>9:00–17:00，周二闭园</td><td>免费</td><td>无需预约；020-89440241</td></tr>
+          <tr><td>紫泥堂（园区）</td><td>全天开放</td><td>免费</td><td>无需预约；020-23889900</td></tr>
+          <tr><td>为食蒸·顺德料理</td><td>11:30–14:00、17:30–21:00</td><td>人均约 70 元</td><td>紫泥堂 86 栋；14:00 停业；订位电话 136-3145-3360（地图公示）</td></tr>
+          <tr><td>工业历史博物馆</td><td>未查到；周一闭馆</td><td>免费</td><td>紫泥堂 A 区 A20 栋；到园先问游客中心</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">行程复核结论</div>
+      <ul>
+        <li>行程表已对齐真实开放时间：余荫山房 8:00 开园（09:15 到即入）；七星岗 9:00 开园（11:15 到）；为食蒸 11:30 开市（12:40 到，14:00 停业前时间充裕）。</li>
+        <li>闭园日核对（原定日）：11-28 是周六，七星岗（周二闭园）、工业历史博物馆（周一闭馆）都不撞。</li>
+        <li>余荫山房半票适用对象：6–18 周岁未成年人（凭身份证）、1.3–1.5 米儿童、全日制本科及以下学生。</li>
+        <li>待现场确认：早餐店营业时间；七星岗园区是否有自有停车场（地图上只查到 40 米外的智通创意工业园停车场）；紫泥堂停车免费时长（有「前 2 小时」「前 3 小时」两种说法）。</li>
+        <li>里程与车程不含实时路况，以当日导航为准。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      <span class="fd-t">天气影响评估</span>
+      <span class="fd-hint">行前预报 · 降雨预案</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">以下评估针对原定日 2026-11-28，是出行前所作（实际出行日为 2026-12-05）。预报核实于 2026-11-25，中国天气网与中央气象台两源一致；距出行 3 天，出发前一晚须再查一次临近预报与预警。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>11-28（周六）天气</h4><p>多云，12–25℃，微风，无雨——可出行。早晚温差 13℃，每人带一件薄外套，中午可短袖。备用日 11-29（周日）多云 14–23℃。</p></div>
+      <div class="info-card"><h4>逐段影响</h4><p>清早出发：气温低，且前两天有雨、路面可能未干，留神驾驶。余荫山房：无影响。七星岗：全户外、无遮挡，排在午餐前正合适。紫泥堂：散步段可随时缩进茶馆。</p></div>
+      <div class="info-card"><h4>降雨预案</h4><p>下雨：七星岗全户外、紫泥堂基本露天——改走只去余荫山房（园内有廊可避）或顺延到 11-29；雨大就取消。出发前发布雷雨大风、暴雨预警：全程取消户外点，余荫山房、紫泥堂看现场情况。</p></div>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <span class="fd-t">实用贴士</span>
+      <span class="fd-hint">预约 · 订位 · 装备</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">出发前一晚要办的事、路上遇到情况怎么办、要带什么、大概花多少。</p>
+
+    <div class="tips-box">
+      <div class="tips-box-title">出行前一晚待办（原定 11-27 周五）</div>
+      <ul>
+        <li>「余荫山房」公众号为全员预约（周六上午场）。</li>
+        <li>确认里仁洞本地肠粉营业；备胎丰江源拉肠 07:00 开门，电话 185-0209-96063。</li>
+        <li>为食蒸问是否需要订位：136-3145-3360（报「约 12:40 到」）。</li>
+        <li>再查一次出行日（原定 11-28）的天气与预警。</li>
+        <li>导航收藏：里仁洞本地肠粉、余荫山房、七星岗古海岸遗址科学公园（停车：智通创意工业园-地上停车场）、紫泥堂（餐厅：为食蒸·顺德料理）、回家路线。</li>
+        <li>加满油；薄外套、水、防晒帽装车。</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">如果……就……</div>
+      <ul>
+        <li>早餐店没开 → 走 500 米外的丰江源拉肠（07:00 开门）；再不行去石磨肠粉（长隆店，06:00 开门，约 3.3 公里）。</li>
+        <li>余荫山房没约上 → 打 020-34822187 问现场能否入园；不行就舍掉，直接去七星岗（约 15 公里），全天变成两个免费点。</li>
+        <li>11:00 前出不了余荫山房 → 舍七星岗，直接去紫泥堂，午餐提前。</li>
+        <li>到紫泥堂已过 13:30 → 午餐改茶食坊（101 栋，营业到 21:00，人均约 25 元）。</li>
+        <li>为食蒸等位超过 20 分钟 → 换园内备选：茶食坊（101 栋）最省事；紫泥十二门、一招酒楼营业时间未核，先电话问。</li>
+        <li>时间富余、想多走 → 紫泥堂加看工业历史博物馆（先问开放）；不建议当天再加第四个游览点。</li>
+        <li>下雨 → 只去余荫山房或顺延到 11-29；雨大就取消。</li>
+        <li>想以七星岗收尾 → 点这里切换到<a class="in-doc-link" href="#planB" onclick="switchPlan('planB')">方案 B</a>。</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">要带什么</div>
+      <ul>
+        <li>薄外套（早晚 12℃）、平底运动鞋（余荫山房门槛高、紫泥堂是厂区道路）。</li>
+        <li>防晒帽、水（七星岗一段无遮挡）。</li>
+        <li>身份证（余荫山房预约与票务核验用）。</li>
+        <li>驾车滴酒不沾；充电宝、纸巾湿巾、垃圾袋。</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">费用（四人，静态估算）</div>
+      <ul>
+        <li>门票 ¥45–54（余荫山房；七星岗、紫泥堂免费）。</li>
+        <li>早餐 ¥60–70；午餐 ¥250–280。</li>
+        <li>油费约 ¥80（约 118 公里）；过路费约 ¥10–20；停车约 ¥10–30。</li>
+        <li>合计约 ¥460–530。</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">信息来源</div>
+      <ul>
+        <li>行程内容依据《余荫山房七星岗紫泥堂一日游完整行程（2026-11-28）》文稿，事实核实于 2026-11-25。</li>
+        <li>七星岗实景图 6 张来自花城（广州日报全媒体）2020-06-02 的报道专题页，仅作出行参考，以实地为准。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  </div>
+
+  <!-- ===== 游记实录（整节逐字平移 · 完成页压轴不折叠） ===== -->
+  <section class="section" id="log">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      游记 · 2026-12-05 实拍
+    </h2>
+    <p class="section-desc">原定 2026-11-28，实际于 2026-12-05（周六）出行：余荫山房、紫泥堂两站走完，七星岗按止损线舍去。121 件素材（105 张图＋16 段视频，其中 5 张是家人找来的网络参考图）按拍摄时刻排成一条时间线；时刻徽标带「约」的是按微信序号推定的近似时刻，不带的是照片自己记录的拍摄时刻。点任意图或视频可全屏查看，左右箭头或横滑切换。</p>
+    <div class="tips-box log-dev">
+      <div class="tips-box-title">与方案的偏差（如实记录）</div>
+      <ul>
+        <li>出发 07:27（计划 07:30）；里仁洞早餐 08:10–09:01，与计划一致。</li>
+        <li>余荫山房 09:28–12:07，停留 2 小时 39 分钟（计划 90 分钟）。</li>
+        <li>七星岗未去：12:07 才出园，触发行程文稿的止损线——「11:00 前出不了余荫山房，就舍掉七星岗，直接去紫泥堂」。</li>
+        <li>午餐 12:59 到店（计划 12:40）；返程 16:27（计划 14:10），在紫泥堂多留了一下午。</li>
+        <li>晚餐为方案外新增：悦汇城·遇见小面。</li>
+      </ul>
+      <p class="log-dev-foot">实际走法＝方案 A 触发止损线后的形态；方案内容保留原计划，上方方案 A 按钮已盖「已完成」邮戳。</p>
+    </div>
+    <div class="log-day-label">12-05（周六）· 一日时间线</div>
+    <div class="log-timeline">
+      <div class="log-entry">
+        <h4><span class="log-time">07:27</span>出发 · 713 与当天的行车记录</h4>
+        <p class="log-summary">07:27，713 从荔湾出发。妈在车里拍下一张前挡视角，天还没亮透；爸留了一张当日行车记录的截图——五段行程从早到晚一段不落，这一天的时间骨架全在上面（办公楼名已打码）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/01-出发-713/出发-713-约IMG_20261205_0745.jpg" alt="车内前挡视角，天色未亮透（约 07:45）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/01-出发-713/出发-713-约IMG_20261205_0745.jpg" alt="车内前挡视角，天色未亮透（约 07:45）" loading="lazy" decoding="async">
+            <img src="游记/01-出发-713/713行车记录-20261205.jpg" alt="713 当日行车记录截图（办公楼名已打码）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">08:10</span>里仁洞 · 一碟本地肠粉</h4>
+        <p class="log-summary">08:10 到里仁洞，行程文稿里的「本地肠粉」是一家街坊店。哥先在街边档口的冰柜旁站定，手里一瓶维他豆奶——广州人在街边大排档常喝的那种；接着是弟，给一碗白粥认真加料，34 秒还没收手。09:01 上车，10.3 公里去余荫山房。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约IMG_20261205_0845.jpg" alt="早餐桌上，爸、弟、哥与满桌肠粉（约 08:45）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约IMG_20261205_0845.jpg" alt="早餐桌上，爸、弟、哥与满桌肠粉（约 08:45）" loading="lazy" decoding="async">
+            <img src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-兄弟-约IMG_20261205_0820.jpg" alt="早餐桌上，哥与弟，蒸笼与调味瓶（约 08:20）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 番禺里仁洞肠粉（约 08:30·4 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约VID_20261205_0830.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 番禺里仁洞肠粉（约 08:45·34 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约VID_20261205_0845.mp4" type="video/mp4"></video>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">09:28</span>余荫山房 · 门楼与灯笼</h4>
+        <p class="log-summary">09:28 到余荫山房，地图把这片地标叫「余荫叠翠」。09:37 爸仰拍门楼屋脊；09:39 牌坊进了镜头——门楼中间高、两边低，檐角翘起，青砖墙上嵌着「余荫山房」四个字，妈撑着伞走上台阶；同一分钟，妈也给哥和弟在牌坊前留了影。砖雕小楼、百叶窗与阳台还是旧样子；09:44 的两张「灯笼氛围」里，骑楼下一串彩色灯笼；09:46 一棵大树与身后的楼阁（「楼阁与树状」）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/03-余荫山房-门楼与灯笼/余荫山房-正门与撑伞的妈-IMG_20261205_093906.jpg" alt="妈撑伞走向正门（09:39:06）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-正门与撑伞的妈-IMG_20261205_093906.jpg" alt="妈撑伞走向正门（09:39:06）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-门楼屋脊-IMG_20261205_093717.jpg" alt="门楼屋脊（09:37:17）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-兄弟-约IMG_20261205_0939.jpg" alt="哥与弟在正门前，身后有游客走过（约 09:39）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-砖雕小楼与百叶窗-IMG_20261205_093939.jpg" alt="砖雕小楼、百叶窗与阳台（09:39:39）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-灯笼氛围-IMG_20261205_094411.jpg" alt="红灯笼与灰砖墙（09:44:11）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-灯笼氛围-IMG_20261205_094435.jpg" alt="红灯笼与灰砖墙（09:44:35）" loading="lazy" decoding="async">
+            <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-楼阁与树状-IMG_20261205_094601.jpg" alt="水榭楼阁与一棵造型树（09:46:01）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>三亩地，五年，三万两白银。余荫山房始建于清同治六年（1867 年），建成于同治十年（1871 年）。园主邬彬，字燕天：19 岁县试第一，30 岁进京做官，31 岁被咸丰帝诰授通奉大夫，却「不乐宦海」，以母亲年迈为由辞官回乡。43 岁中举那年，族人把建祠堂剩下的土地奖给他建园，「以作晚年自娱之所」；他借鉴广州「海山仙馆」的造园技法，花了五年、白银三万两才建成。两个儿子后来也中了举——「一门三举人，父子同折桂」。官网把造园手法总结成「四巧」：嘉树浓荫，藏而不露；缩龙成寸，小中见大——园地只有三亩，却园中有园、景中有景；以水居中，环水建园；书香文雅，满园诗联。它与佛山梁园、东莞可园、顺德清晖园合称「广东四大名园」，是其中唯一基本保存原貌的一座，2001 年成为全国重点文物保护单位。</div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>园名藏在对联里。二门名联由园主自己撰句：「余地三弓红雨足，荫天一角绿云深」，两句头一个字连起来就是「余荫」；「弓」是丈量单位，三弓约莫三百步——园子只有 1598 平方米，却把桥、廊、亭、榭全装了进去。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 09:42</span>文昌苑与瑜园 · 彩绘廊下的长凳</h4>
+        <p class="log-summary">妈的镜头从牌坊往里走：弟站在砖雕门楼前，「文昌苑」门楼下探身在门洞里，水那头是八角形的文昌阁。约 09:52 走到一条彩绘廊，弟一屁股坐上长凳，妈连拍两张；10:08 爸又拍到同一张长凳上的哥和弟（「兄弟与凉亭」）——同一条长凳，隔了十几分钟，坐上去的人从一个变成两个。再往前是石桌、许愿树上的红绸带、白墙上的圆窗花格；爸在「玉凳」上落座，兄弟俩和爸在露台栏杆前、百叶窗前、巷道门洞里各留了影。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-文昌阁-约IMG_20261205_0950.jpg" alt="池对岸的文昌阁（约 09:50）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-文昌阁-约IMG_20261205_0950.jpg" alt="池对岸的文昌阁（约 09:50）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-弟-约IMG_20261205_0942.jpg" alt="弟站在砖雕门楼前（约 09:42）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-文昌苑门楼-约IMG_20261205_0944.jpg" alt="「文昌苑」门楼，弟在门洞里（约 09:44）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-桥廊亭-约IMG_20261205_0946.jpg" alt="水上的桥廊亭（约 09:46）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-彩绘廊-弟-约IMG_20261205_0952.jpg" alt="彩绘廊下，弟坐在长凳上（约 09:52）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-彩绘廊-弟-约IMG_20261205_0954.jpg" alt="彩绘廊下，弟坐在长凳上（另一张）（约 09:54）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-兄弟爸-约IMG_20261205_0956.jpg" alt="哥与爸坐在石桌旁（约 09:56）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-许愿树-约IMG_20261205_0959.jpg" alt="挂满红绸带的许愿树（约 09:59）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-圆窗花格-约IMG_20261205_1001.jpg" alt="白墙上的圆形花格窗（约 10:01）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-楼梯与红对联板-约IMG_20261205_1005.jpg" alt="弟在楼梯口，柱上挂红对联板（约 10:05）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-玉凳-约IMG_20261205_1007.jpg" alt="石高背椅（玉凳）上的爸（约 10:07）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-兄弟与凉亭-IMG_20261205_100858.jpg" alt="哥与弟坐在彩绘廊的长凳上（10:08:58）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-露台远眺-约IMG_20261205_1009.jpg" alt="露台上望出去的屋面与水榭（约 10:09）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-百叶窗前的弟-约IMG_20261205_1011.jpg" alt="弟站在百叶窗前（约 10:11）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-兄弟爸-约IMG_20261205_1013.jpg" alt="露台栏杆前的哥、弟与爸（约 10:13）" loading="lazy" decoding="async">
+            <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-兄弟爸-约IMG_20261205_1019.jpg" alt="巷道门洞里的哥、弟与爸（约 10:19）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>文昌苑是园子里最年轻的一部分：围着潜居邬公祠扩建，2006 年 10 月 1 日才落成开放，园子的面积因此扩展到一万多平方米。苑里的文昌阁高 15.4 米，外观呈八角形，看着像四层，其实只有三层。瑜园则是 1922 年园主第四代孙邬仲瑜添建的，以船厅为中心，二楼设书房、居室，可以俯瞰全园。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 10:27</span>古宅咖啡与善言邬公祠</h4>
+        <p class="log-summary">约 10:27，「古宅咖啡」的木牌进了镜头，接着是窗边的一杯咖啡——一百五十年的老宅子里，如今也摆得下一杯咖啡。哥和弟并肩走在巷道里，石缸旁摆着铜凳。约 10:42 这一张是爸提出要拍的：廊下地上摆着两只金元宝造型的坐墩，爸没有坐上元宝，特意站在一旁——妈按下快门，给这张起名「身外物」：钱财身外物。厅堂里有人靠着长凳歇脚（「厅堂小憩」），睡莲池被石栏围了一圈。10:55 爸拍下祠堂正堂：梁下悬着金字的「均安堂」匾，文件名里家人只写了两个字：「气场」。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-气场-IMG_20261205_105545.jpg" alt="厅堂内景，匾额「均安堂」（10:55:45）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-气场-IMG_20261205_105545.jpg" alt="厅堂内景，匾额「均安堂」（10:55:45）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-咖啡-约IMG_20261205_1027.jpg" alt="「古宅咖啡」木牌（约 10:27）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-咖啡-约IMG_20261205_1029.jpg" alt="窗边手里的一杯咖啡（约 10:29）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-兄弟-约IMG_20261205_1036.jpg" alt="巷道里的哥与弟（约 10:36）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-兄弟-约IMG_20261205_1040.jpg" alt="石缸与铜凳旁的哥与弟（约 10:40）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-身外物-约IMG_20261205_1042.jpg" alt="爸站在两只金元宝坐墩旁（「身外物」）（约 10:42）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-厅堂小憩-约IMG_20261205_1048.jpg" alt="厅堂长凳上坐着歇脚的人（约 10:48）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-天井石墩与灯笼-约IMG_20261205_1054.jpg" alt="天井里的石墩、石槽与红灯笼（约 10:54）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-睡莲池-约IMG_20261205_1056.jpg" alt="石栏围着的睡莲池（约 10:56）" loading="lazy" decoding="async">
+            <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-盆景-约IMG_20261205_1058.jpg" alt="窗前的盆景（约 10:58）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>不坐金元宝的爸，和不做官的园主。园主邬彬三十一岁就被诰授通奉大夫，却「不乐宦海」，辞官回乡，起了一座三亩地的小园子——广州市林业和园林局的文章把余荫山房称作「一个集宗祠、书院、园林文化于一体的文化实体」。善言邬公祠是园子三大部分之一（另两部分是余荫园和瑜园）；祠堂中的匾额与楹联，如「均安堂」，「追本溯源，彰显着邬氏家族的荣耀与传承」。享堂里陈列着清咸丰皇帝诰封邬彬及其父、祖为通奉大夫（从二品）的三道圣旨木刻匾。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 11:00</span>深柳堂前 · 「武侠」一家与「印月」圆窗</h4>
+        <p class="log-summary">约 11:00，深柳堂的花窗墙前，一家人轮番摆开架势：先是大哥（「武侠哥」），再是「武侠弟」，最后连爸也上了（「武侠爸」）。11:13 爸拍下一扇圆窗，匾上是「印月」二字，哥和弟从窗后探出头——家人记作「阅映·月印·近似谐音」。约 11:19，弟站在一台老缝纫机旁（「衣车弟」）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-武侠弟-约IMG_20261205_1104.jpg" alt="花窗墙前摆武侠架势的弟（约 11:04）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-武侠弟-约IMG_20261205_1104.jpg" alt="花窗墙前摆武侠架势的弟（约 11:04）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-武侠哥-约IMG_20261205_1100.jpg" alt="花窗墙前摆武侠架势的哥（约 11:00）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-武侠爸-约IMG_20261205_1106.jpg" alt="花窗墙前摆武侠架势的爸（约 11:06）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-弟-约IMG_20261205_1109.jpg" alt="假山旁的弟（约 11:09）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-爸-约IMG_20261205_1111.jpg" alt="假山旁的爸（约 11:11）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-阅映-月印-近似谐音-IMG_20261205_111315.jpg" alt="「印月」圆窗，哥与弟在窗后探头（11:13:15）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-衣车弟-约IMG_20261205_1119.jpg" alt="老缝纫机（衣车）旁的弟（约 11:19）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>深柳堂的名字取自唐诗「闲门向山路，深柳读书堂」。花窗墙前的柱联是：「鸿爪为谁忙，忍抛故里园林，春花几度，秋花几度；蜗居容我寄，愿集名流笠屐，旧雨同来，今雨同来。」</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 11:18</span>听雨轩 · 书法与钢琴</h4>
+        <p class="log-summary">约 11:18，兄弟俩先在书法桌前蘸墨运笔；约 11:20，哥坐上钢琴，弟挤在旁边看。</p>
+        <p class="log-video-cap">▶ 余荫山房-书法兄弟（约 11:18·14 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-书法兄弟-约VID_20261205_1118.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-钢琴兄弟（约 11:20·18 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-钢琴兄弟-约VID_20261205_1120.mp4" type="video/mp4"></video>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">11:22</span>浣红跨绿 · 拱桥与露台</h4>
+        <p class="log-summary">11:22 爸抽身去拍了浣红跨绿的拱桥与壁画（「小桥流水」），11:24 是露台花槽里的花与一丛竹。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-小桥流水-IMG_20261205_112253.jpg" alt="浣红跨绿桥廊的拱桥与壁画（11:22:53）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-小桥流水-IMG_20261205_112253.jpg" alt="浣红跨绿桥廊的拱桥与壁画（11:22:53）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-露台花槽与修竹-IMG_20261205_112414.jpg" alt="露台花槽里的花与一丛竹（11:24:14）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>浣红跨绿桥廊全长只有 20 米，把桥、廊、亭、栏组合在一起，一座桥把园子分成东西两半。玲珑水榭的对联里也有「印月」二字：「静对明漪印月，亦足莹神」。深柳堂和玲珑水榭是园中的精华所在：玲珑水榭「原为文人墨客赋诗对酒的所在」；深柳堂庭前的炮仗花，「花开时节，红雨漫洒」——和二门名联里的「红雨」是同一个词。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 11:25</span>听雨轩 · 古筝</h4>
+        <p class="log-summary">约 11:25 回到厅堂：哥手把手带弟认古筝的弦；11:26:24 爸按下录像，哥独奏了 23 秒；约 11:27 换弟弹钢琴，爸站在他身后。之后哥又连弹了四段古筝（约 11:28–11:31），妈拍下「古筝·兄弟爸」。这间厅堂的匾额，照片里能读出三个字：「聽雨軒」。番禺区文化广电旅游体育局的介绍里说，邬彬晚年常与省内名士在园中雅集；一百五十多年后的这个上午，轮到哥和弟——书法、古筝、钢琴、围棋，琴、棋、书都齐了，只差一幅画。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-兄弟-约IMG_20261205_1125.jpg" alt="哥带着弟在古筝前（约 11:25）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-兄弟-约IMG_20261205_1125.jpg" alt="哥带着弟在古筝前（约 11:25）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-兄弟爸-约IMG_20261205_1129.jpg" alt="哥弹古筝，爸与弟在旁（约 11:29）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:25·29 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1125.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝-VID_20261205_112624.mp4（11:26:24·23 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-VID_20261205_112624.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-钢琴（约 11:27·31 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-钢琴-约VID_20261205_1127.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:28·30 秒）</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1128.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:29·33 秒）</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1129.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:30·32 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1130.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 余荫山房-古筝（约 11:31·22 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-古筝-约VID_20261205_1131.mp4" type="video/mp4"></video>
+        <div class="log-note">📖 <b>讲给孩子听：</b>匾上写的是「聽雨軒」——听雨轩。余荫山房官网 2021 年的一篇活动稿写过：「乐者分散于园区各处，或于八角亭中抚琴，或于后花园吹笛，或于听雨轩内弹古筝」。咱们这一天，弹古筝的是哥。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">11:30</span>深柳堂窗边 · 围棋</h4>
+        <p class="log-summary">11:30 爸拍下满洲窗与对联板「深情留雅客，柳色入华堂」——两句头一个字连起来正是「深柳」。11:32:49，兄弟俩已在圆桌前摆开围棋；到约 11:35，弟把外套脱了还在下。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-围棋-IMG_20261205_113249.jpg" alt="哥与弟在圆桌上下围棋（11:32:49）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-围棋-IMG_20261205_113249.jpg" alt="哥与弟在圆桌上下围棋（11:32:49）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-深柳堂满洲窗与对联板-IMG_20261205_113051.jpg" alt="深柳堂的满洲窗与对联板（11:30:51）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-围棋兄弟-约IMG_20261205_1132.jpg" alt="兄弟俩下围棋（约 11:32）" loading="lazy" decoding="async">
+            <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-围棋兄弟-约IMG_20261205_1135.jpg" alt="弟脱了外套，和哥继续下围棋（约 11:35）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 11:40</span>象棋残局、园外水渠与门前的酸嘢</h4>
+        <p class="log-summary">11:32 刚下完围棋，约 11:40 到后花园，地上又刻着一副「象棋残局」大棋盘，楚河汉界铺在脚底下。约 11:52 出园路过园外水渠；12:01 爸在门外拍下这一站的最后一个画面——玻璃罐里泡着黄澄澄的「广西酸嘢」。余荫山房从到达到离开，2 小时 39 分钟。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-门前广西酸嘢-IMG_20261205_120114.jpg" alt="门外的广西酸嘢摊（摊主面部已打码）（12:01:14）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-门前广西酸嘢-IMG_20261205_120114.jpg" alt="门外的广西酸嘢摊（摊主面部已打码）（12:01:14）" loading="lazy" decoding="async">
+            <img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-象棋-约IMG_20261205_1140.jpg" alt="后花园地面的「象棋残局」大棋盘（约 11:40）" loading="lazy" decoding="async">
+            <img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-园外水渠-约IMG_20261205_1152.jpg" alt="园外水渠边的彩色装饰（约 11:52）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">12:59</span>紫泥堂 · 为食蒸的午饭</h4>
+        <p class="log-summary">12:07 上车，34.1 公里，12:59 到紫泥堂。先吃饭：为食蒸·顺德料理，行程文稿里选的店就在园区 86 栋。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/08-紫泥堂-为食蒸顺德料理午餐/紫泥堂糖厂-午饭-约IMG_20261205_1310.jpg" alt="为食蒸的圆桌旁，哥与爸（约 13:10）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/08-紫泥堂-为食蒸顺德料理午餐/紫泥堂糖厂-午饭-约IMG_20261205_1310.jpg" alt="为食蒸的圆桌旁，哥与爸（约 13:10）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">14:34</span>防空洞 · 老糖厂脚下的隧道</h4>
+        <p class="log-summary">14:34 爸先拍下一道砖石砌的拱门：门里是防空洞，铁栅门上挂着锁，墙上钉着一块「有限空间作业安全风险点告知牌」——一家人到的时候，门是锁着的。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-防空洞-IMG_20261205_143420.jpg" alt="石拱门里的防空洞与铁栅（14:34:20）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-防空洞-IMG_20261205_143420.jpg" alt="石拱门里的防空洞与铁栅（14:34:20）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>老糖厂脚下，还有一条隧道。据家人整理的资料：这座防空洞的底子是老糖厂年代留下来的，属于当年「深挖洞」时期的地下工程，不是后来凭空新挖的景点；园区改造后保留隧道主体，加装铁门和安全警示牌，修整出入口，取名「紫泥隧道」，成了打卡点。洞里是一条长长的地下通道，比外面凉快，像天然空调；没有固定的大型展品，主打怀旧氛围；以前周末、节假日限时开放，平时为了安全上锁。说明：这一段来自家人提供的资料，公开资料里没有查到，没能独立核实；照片里能确认的只有门口的样子。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">14:42</span>厂史展厅 · 手写展板与汽水</h4>
+        <p class="log-summary">14:42 一间挂着党徽的展厅，哥和弟站得笔直（「党的兄弟」）。14:43 是一面手写的厂史展板，通篇工整的宋体（「手绘宋体·美感」）：一九七九年到一九八五年，一页一页全是榨季的日子。14:45 的「1990—1992」展板上，糖厂不只榨糖——豆奶、橙汁、沙示、白柠、香蕉汽水、菊花茶（「汽水·番禺人的回忆」）。展板上有个名字让爸妈的说法对不上：「白柠」是爸儿时汽水的名字，现场提起，广州城区长大的妈却说没听过。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-党的兄弟-IMG_20261205_144216.jpg" alt="党徽展厅里的哥与弟（14:42:16）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-党的兄弟-IMG_20261205_144216.jpg" alt="党徽展厅里的哥与弟（14:42:16）" loading="lazy" decoding="async">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-手绘宋体-美感-IMG_20261205_144323.jpg" alt="手写展板：厂史大事记 1979–1985（14:43:23）" loading="lazy" decoding="async">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-汽水-番禺人的回忆-IMG_20261205_144552.jpg" alt="展板「1990—1992」：紫坭糖厂的汽水（14:45:52）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>紫泥堂的前身是一座糖厂。这里原是广东省国营紫坭糖厂：1953 年 11 月 26 日试榨成功，28 日产出第一包白砂糖，12 月 2 日第一个榨季开榨——那个榨季榨了 133244 吨甘蔗，产出 14731.4 吨糖，算下来十吨甘蔗出一吨多糖。它是新中国「一五」计划时期自行设计建设的第一座大型甘蔗糖厂，曾是广东省规模最大的蔗糖厂：鼎盛时员工多达 4000 人，「广东省每四根甘蔗就有一根在这里榨汁制糖」，「贡献了全省蔗糖产业税收的三分之一」。日榨能力从建厂时的 1000 吨，一路扩到 4000 吨以上——展板上 1981、1982 年的那两次扩建，接的正是这条线。糖厂也不只榨糖：1959 年率先用蔗渣造纸，后来又有了自己的发电机组和水泥厂。1998 年停榨，45 年制糖史结束；2003 年关闭，2009 年移交番禺区，2013 年「紫泥堂」创意园开园。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">14:49</span>地上的小铁轨</h4>
+        <p class="log-summary">14:49 水泥地里嵌着两条窄轨，轨面被磨得发亮，周围的路面凹凸不平。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-地面窄轨-IMG_20261205_144909.jpg" alt="水泥地里的两条窄轨（厂区里运蔗渣的轻便小铁轨）（14:49:09）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/09-紫泥堂-防空洞与厂史展厅/紫泥堂糖厂-地面窄轨-IMG_20261205_144909.jpg" alt="水泥地里的两条窄轨（厂区里运蔗渣的轻便小铁轨）（14:49:09）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>地上这两条铁轨，当年是运蔗渣的。据家人整理的资料：这是老糖厂当年的轻便小铁轨，用电瓶小车跑，主要运送蔗渣——甘蔗榨完汁剩下蔗渣，拿去当燃料烧锅炉，给制糖供热量；偶尔也转运白糖、辅料、设备零件。它不是大火车的轨道，是厂区内部专用的轻便轨道，地上、车间里面、地下通道都铺了不少；糖厂停产后不再跑车，轨道保留下来成了工业遗迹。一句话：甘蔗榨汁 → 剩下蔗渣 → 电瓶小车沿铁轨送去当燃料。这与广州日报报道里的「完善供煤及蔗渣运输系统」「率先利用蔗渣进行造纸生产」对得上；小铁轨本身的公开记载没有查到。番禺区人民政府网站的导赏活动报道里写到市民「站在临江码头与运输轨道旁」，厂区「水陆并行」——厂区里有运输轨道，是有公开记载的；轨道运的是什么，报道没有写。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">14:54</span>老厂房与塔楼车间</h4>
+        <p class="log-summary">14:54，一家人站到了烟囱底下：妈仰拍塔楼与烟囱，爸拍了红砖烟囱和老厂房，哥和弟并肩站在烟囱前。14:56 钻进废弃车间——屋架与天窗、罐体与钢格走道都留在原地；约 14:58 的视频里，镜头从涂鸦楼一路走进废弃楼。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-兄弟与红砖烟囱-约IMG_20261205_1455.jpg" alt="哥与弟站在红砖烟囱前（约 14:55）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-兄弟与红砖烟囱-约IMG_20261205_1455.jpg" alt="哥与弟站在红砖烟囱前（约 14:55）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-红砖烟囱与老厂房-IMG_20261205_145416.jpg" alt="红砖烟囱与老厂房（14:54:16）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-塔楼与烟囱仰拍-约IMG_20261205_1454.jpg" alt="仰拍塔楼与烟囱（约 14:54）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-红砖烟囱与塔楼-约IMG_20261205_1455.jpg" alt="红砖烟囱、塔楼与蓝天（约 14:55）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-塔楼与钢走道-IMG_20261205_145426.jpg" alt="仰拍塔楼与钢走道（14:54:26）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-废弃车间仰拍-约IMG_20261205_1456.jpg" alt="废弃车间里仰拍屋架与天窗（约 14:56）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-废弃车间-罐体与钢格走道-IMG_20261205_145642.jpg" alt="废弃车间里的罐体与钢格走道（14:56:42）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-废弃车间仰拍-屋架与天窗-IMG_20261205_145645.jpg" alt="废弃车间仰拍：屋架与天窗（14:56:45）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-废弃车间-罐体与混凝土梁-约IMG_20261205_1457.jpg" alt="车间里的罐体与混凝土梁（约 14:57）" loading="lazy" decoding="async">
+            <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-涂鸦楼与街景-约IMG_20261205_1459.jpg" alt="涂鸦楼与街景（约 14:59）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-涂鸦楼与废弃车间（约 14:58·14 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-涂鸦楼与废弃车间-约VID_20261205_1458.mp4" type="video/mp4"></video>
+        <div class="log-note">📖 <b>讲给孩子听：</b>园区里完整保留了 88 幢旧工业建筑，占地约 24 万平方米；那栋苏式办公楼是「苏联专家设计、我国建造」。厂区里有 4 根始建于 20 世纪 50 年代的钢筋混凝土烟囱，是园区最具标志性的符号——下午一家人围着转的，就是它们。这片厂区入选了第一批广州市工业遗产名单和第二批广东省工业遗产名单。</div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>2022 年 1 月，紫泥堂被认定为广州市首批影视拍摄取景地。到 2025 年，园区已建成 10 座专业室内摄影棚（总面积 1.6 万平方米），承接过影视作品 385 部。成龙、张子枫、梁家辉主演的《捕风追影》里，梁家辉和「养子团」的大本营就在紫泥堂——报道说是在 116 栋摄影棚，「如今，戏里的很多陈设和布景都已经撤了，不过墙壁上依旧保留着电影拍摄时绘制的涂鸦图案」。同一篇报道还列了：《热辣滚烫》中的拳击赛场、《来自汪星的你》的奇幻场景、《骗骗喜欢你》的现代戏份、电视剧《刑侦12》「天人交战的心理戏」，都在这里取景；此外还有《一闪一闪亮星星》《热搜》《绝望主夫》《零号追杀》。紫泥堂如今是一座影视基地：一部分直接用糖厂留下的老建筑做外景，一部分是后来改扩建的摄影棚。《捕风追影》是弟的「菜」——家里的说法：「X 菜」就是 X 喜欢的东西。一家人在 14:58 前后拍到的涂鸦楼，是不是报道里说的那面涂鸦墙，没法确认。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 15:03</span>弟与猫，和「屯屯转」</h4>
+        <p class="log-summary">约 15:03，弟坐上一辆黄色的四轮脚踏车，爸在旁边扶着——「屯屯转」（「屯屯转爸弟圆」）。15:05 爸连拍三张「弟与猫」：弟弯着腰，看一方水泥块上的虎斑猫。约 15:06 天色暗下来、落了雨，哥和弟躲到有顶的廊下避雨，一只虎斑猫凑了过来（「避雨·兄弟与猫」）；约 15:09 哥和弟一起踩上那辆黄色的四轮车（「屯屯转兄弟圆」）。脚下是一大片平整的水泥广场：约 15:03 的视频开头，广场边上立着一座带螺旋滑梯的黄色游乐塔；约 15:09 的视频里，广场那一头还看得到一片紫色。按家人的说法，这一片是老糖厂蔗渣输送廊底下的游乐区（见 15:07 条目的「讲给孩子听」）。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-弟与猫-IMG_20261205_150552.jpg" alt="弟蹲着看猫（15:05:52）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-弟与猫-IMG_20261205_150552.jpg" alt="弟蹲着看猫（15:05:52）" loading="lazy" decoding="async">
+            <img src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-弟与猫-IMG_20261205_150537.jpg" alt="弟弯腰看石墩上的橘猫（15:05:37）" loading="lazy" decoding="async">
+            <img src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-弟与猫-IMG_20261205_150558.jpg" alt="石凳上卧着的猫（15:05:58）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-屯屯转爸弟圆（约 15:03·22 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-屯屯转爸弟圆-约VID_20261205_1503.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-避雨-兄弟与猫（约 15:06·17 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-避雨-兄弟与猫-约VID_20261205_1506.mp4" type="video/mp4"></video>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-屯屯转兄弟圆（约 15:09·8 秒）</p>
+        <video class="log-video" controls preload="metadata" playsinline><source src="游记/11-紫泥堂-弟与猫与屯屯转/紫泥堂糖厂-屯屯转兄弟圆-约VID_20261205_1509.mp4" type="video/mp4"></video>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">15:07</span>布景墙、叮当式水管与厂门</h4>
+        <p class="log-summary">15:07 爸先拐去一面布景墙：砖墙上手绘着一整排外文招牌，一派异国街头的样子——哪部戏的布景，没查到。约 15:10 妈拍到一排刷了颜色的水泥管，蓝的、灰白的、黄的，圆口朝外，妈叫它「叮当式水管」；爸和哥、弟干脆凑了上去：哥蹲进一根管子里，弟站在管口前，爸蹲进旁边那一根——水管身后，一道长长的架空廊道横过画面。约 15:16 兄弟俩站到一架涂着鲨鱼嘴的飞机道具前（「战斗机兄弟」），飞机旁立着电影《营救飞虎》的海报和一块介绍战机的展板（据现场展板）。15:33 乌云压在一道长长的架空廊道上：粗大的混凝土支架顶着一条带桁架的长廊，下半截爬满爬山虎；廊道左端立着一座钢架塔，底下是紫色的滑板区和一座黄色的螺旋滑梯。15:57 从车里回望，厂门门柱上竖着「紫泥堂」三个字，门后也横着这种高架的混凝土廊道。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-拉美风布景墙-音乐学校招牌-IMG_20261205_150755.jpg" alt="布景墙上的音乐学校与咖啡馆招牌（15:07:55）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-拉美风布景墙-音乐学校招牌-IMG_20261205_150755.jpg" alt="布景墙上的音乐学校与咖啡馆招牌（15:07:55）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-拉美风布景墙-IMG_20261205_150723.jpg" alt="拉美风布景墙（西半段）（15:07:23）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-拉美风布景墙-招牌近景-IMG_20261205_150731.jpg" alt="布景墙上的手绘招牌近景（15:07:31）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-叮当式水管-约IMG_20261205_1510.jpg" alt="一排涂了颜色的水泥管，身后是高架的输送廊（约 15:10）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-叮当式水管-参考图-哆啦A梦动画截图.jpg" alt="参考图：《哆啦A梦》动画截图——大雄蹲在一堆水泥管前（非本园画面）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-叮当式水管-参考图-日本土管照片.jpg" alt="参考图：日本网友在 X 上发的「土管」照片截图（非本园画面）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-弟-约IMG_20261205_1513.jpg" alt="弟站在两栋厂房之间的巷子里（约 15:13）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-战斗机兄弟-约IMG_20261205_1516.jpg" alt="鲨鱼嘴涂装的螺旋桨飞机道具前的兄弟俩（约 15:16）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-乌云下的输送廊桥-IMG_20261205_153314.jpg" alt="乌云下的蔗渣输送廊：混凝土支架、爬山虎与钢架塔，廊下是紫色滑板区与黄色螺旋滑梯（15:33:14）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-厂门-IMG_20261205_155707.jpg" alt="车里拍的紫泥堂厂门（15:57:07）" loading="lazy" decoding="async">
+            <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-厂门-约IMG_20261205_1557.jpg" alt="「紫泥堂」门柱与旗杆（约 15:57）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <p class="log-video-cap">▶ 紫泥堂糖厂-柱廊前的弟（约 15:12·4 秒）</p>
+        <video class="log-video portrait" controls preload="metadata" playsinline><source src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-柱廊前的弟-约VID_20261205_1512.mp4" type="video/mp4"></video>
+        <div class="log-note">📖 <b>讲给孩子听：</b>本条里带「参考图」的两张，是爸特意找来给「叮当式水管」作注脚的。一张是《哆啦A梦》的动画截图：大雄提着水桶蹲在一堆水泥管前，胖虎和小夫站在后头；另一张是日本网友在 X 上发的照片，路边堆着几根「土管」，挂着「立入禁止」的牌子。日本动画里，空地上堆着的大水泥管是常见的布景——妈拍的这一排，正是那个样子。两张都不是一家人拍的，也不是紫泥堂的画面，版权归原权利人，只作对照。</div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>头顶上那条长廊，从前是运蔗渣的「空中传送带」。据家人整理的资料：这是老糖厂的蔗渣输送长廊，也叫皮带廊——甘蔗榨完汁剩下蔗渣，靠廊里的长皮带，从榨糖车间运去锅炉房当燃料烧，烧出来的蒸汽给制糖供热，也用来发电；长长的架空设计，跨越大片厂区，不用在地面绕路。糖厂停产之后，皮带拆掉了，粗大的混凝土支架保留下来，墙面长满爬山虎；廊下改造做了游乐区域——就是照片里紫色的滑板区和那座螺旋滑梯。旁边那座钢架塔，也是当年厂区的配套工业装置，和这条输送廊是一套的。这样的输送廊紫泥堂还有好多条，有的运甘蔗、有的运蔗渣，遍布厂区，都是这种长长的混凝土高架。说明：这一段来自家人提供的资料（2026-12-06），公开资料里能对上的有两处——广州日报的报道写，1964 年第二次扩建时「先后完善了供煤及蔗渣运输系统」，1985 年 12 月建成了第一台发电机组；这条廊道和旁边钢架塔的公开记载没有查到。一家人这一下午其实一直在它旁边玩：弟踩「屯屯转」的广场边上立着带螺旋滑梯的黄色游乐塔（15:03 视频开头）；全家钻进「叮当式水管」时，长廊就在水管身后；后来 16:23 爸仰拍一条输送廊的檐口时，上面立着的就是那排猫形铁片剪影（「同一猫檐下」）。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">16:02</span>弟的「圆梦」· 一辆和剧里差不多的边三轮</h4>
+        <p class="log-summary">15:48 挪车。临走时下起了雨，一家人匆忙上了 713；折返途中，经过早先路过却没发现的一角——道具车中间，停着一辆带挎斗的军绿色边三轮摩托车。这辆车不是电视剧《黑狐之风影》用过的道具，是爸经过时发现的一辆款式差不多的军车。当时下着小雨，一家人也都累了，爸还是建议弟下车去拍，说：人生不要留遗憾。16:02:15 和 16:02:18，弟跨上边三轮，两只手都搭在车把上——这就是文件名里「弟圆梦」三个字的由来。《捕风追影》和《黑狐之风影》都是弟的「菜」；家里的说法：「X 菜」就是 X 喜欢的东西。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-电视剧黑狐之风影-军车-IMG_20261205_160215.jpg" alt="弟跨在军绿色边三轮上，低头看车把（16:02:15）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-电视剧黑狐之风影-军车-IMG_20261205_160215.jpg" alt="弟跨在军绿色边三轮上，低头看车把（16:02:15）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-电视剧黑狐之风影-军车-IMG_20261205_160218.jpg" alt="弟跨在军绿色边三轮上，看着镜头（16:02:18）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-参考图-黑狐之风影剧照-举旗擦靴单帧.jpg" alt="参考图：《黑狐之风影》剧照——方天翼扮日军少佐，骑挎斗摩托拦下押运百姓的卡车，救人后扯日军旗擦净靴上血迹，轻蔑离去（家人提供的网络图片）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-参考图-黑狐之风影剧照-拦车救人八格拼图.jpg" alt="参考图：《黑狐之风影》剧照八格拼图——挎斗摩托拦下日军卡车、方天翼扮日军少佐、假装检查车辆、车上被押运的百姓、百姓获救、击毙押车日军、拿日军旗擦靴上血、轻蔑神色（带时间标注；家人提供的网络图片）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-参考图-黑狐之风影剧照-军旗擦靴六格拼图.jpg" alt="参考图：《黑狐之风影》剧照六格拼图——举起带血军旗、轻蔑抬头、旗面擦过靴底、白手套擦拭特写（带时间标注；家人提供的网络图片）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-feature">
+          <div class="log-feature-title">小专题 · 方天翼的那辆边三轮</div>
+          <p>下面三张是家人找来的《黑狐之风影》剧照，不是一家人拍的，也不是紫泥堂的画面；版权归原权利人，这里只作对照。点开可全屏查看。</p>
+          <figure>
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-参考图-黑狐之风影剧照-举旗擦靴单帧.jpg" alt="参考图：《黑狐之风影》剧照——方天翼扮日军少佐，骑挎斗摩托拦下押运百姓的卡车，救人后扯日军旗擦净靴上血迹，轻蔑离去（家人提供的网络图片）" width="720" height="560" loading="lazy" decoding="async">
+            <figcaption>方天翼扮日军少佐，骑挎斗摩托拦下押运百姓的卡车，救人后扯日军旗擦净靴上血迹，轻蔑离去。</figcaption>
+          </figure>
+          <p class="log-feature-plot">据家人整理的剧情介绍（2026-12-07）：公路上，方天翼（张若昀 饰）换上日军少佐军服，驾着带边斗的军用挎斗摩托，拦下一辆押运中国百姓的日军卡车。他以「例行检查」为名喝令停车，从容验看证件、盘问押车日军，把对方注意力全引到自己身上；待车上老人妇孺被稳住，骤然发难解决护卫，放百姓逃散。日军的血溅上皮靴，他连眼皮都没抬，顺手扯过那面白底红日的太阳旗，坐在摩托上抬起靴底，慢条斯理地把血迹擦净，神情里全是不屑。旗子随手一甩，他重新跨上车，按约定与同伴分头扑向下一处日军目标。</p>
+          <figure>
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-参考图-黑狐之风影剧照-拦车救人八格拼图.jpg" alt="参考图：《黑狐之风影》剧照八格拼图——挎斗摩托拦下日军卡车、方天翼扮日军少佐、假装检查车辆、车上被押运的百姓、百姓获救、击毙押车日军、拿日军旗擦靴上血、轻蔑神色（带时间标注；家人提供的网络图片）" width="2048" height="861" loading="lazy" decoding="async">
+            <figcaption>八格拼图，画面自带时间标注：挎斗摩托拦下日军卡车 → 方天翼扮日军少佐 → 假装检查车辆 → 卡车上被押运的百姓 → 百姓获救 → 击毙押车日军 → 拿日军旗擦靴上血 → 轻蔑神色。</figcaption>
+          </figure>
+          <figure>
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-弟圆梦-参考图-黑狐之风影剧照-军旗擦靴六格拼图.jpg" alt="参考图：《黑狐之风影》剧照六格拼图——举起带血军旗、轻蔑抬头、旗面擦过靴底、白手套擦拭特写（带时间标注；家人提供的网络图片）" width="1620" height="908" loading="lazy" decoding="async">
+            <figcaption>六格拼图，画面自带时间标注：举起带血军旗 → 轻蔑抬头 → 旗面擦过靴底 → 剧情中再次擦靴 → 靴底朝向镜头 → 白手套擦拭特写。</figcaption>
+          </figure>
+          <p>弟当时在想什么，照片没有记下来。照着照片和家人事后的说法，可以这样看这三秒钟：屏幕里的方天翼戴着白手套、穿着皮靴，骑在挎斗摩托上，在公路上拦车、抬着靴底擦旗子；停车场里的这辆边三轮，军绿色的漆面已经开了细纹，车尾横着一条备用轮胎，停在水泥地上。一个把《黑狐之风影》反复看了很多遍的孩子走了过去，跨上去，两只手搭上车把——脚上是一双运动鞋。16:02:15 那一张，他低着头看车把，像是在研究这辆车该怎么开；16:02:18 那一张，他抬起头来看着镜头。两张照片，相隔三秒。爸说的那句「人生不要留遗憾」，留下来的就是这两张。</p>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>为什么叫「圆梦」。边三轮，是车身旁边多挂一个「斗」的三轮摩托车，斗里可以再坐一个人、放东西。《黑狐之风影》是一部抗战剧，2016 年播出：王德庆执导，吴承轩主演王文渊，张若昀友情出演方天翼——他此前在《黑狐》里就演过这个角色，这次是再度以「方天翼」的身份友情加盟（据搜狐娱乐 2016-09-28、2016-11-29 的两篇报道）。据家人整理的剧情介绍，剧里的方天翼骑着一辆带挎斗的军用摩托，扮成日军军官拦下押运百姓的卡车，救下车上的人，之后坐在车上用敌旗擦净靴子。弟很喜欢这部剧，反复看了很多遍；爸经过停车场时，发现这辆边三轮和剧里的款式差不多。剧里看过的车，自己坐上了一回——文件名里的「圆梦」，就是这个意思。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">16:11</span>影视道具车 · 从砂糖，到影像</h4>
+        <p class="log-summary">16:11 一辆老式五十铃警用中巴，车身贴着电影《除暴》的海报；16:13 爸连拍三张：挂着电影《重生》展板的特警装甲车、蓝白红三色公交车、红色消防车。约 16:15 弟站到中巴与装甲车前留影。16:29 回到 713 旁边，自家车身后正停着这一排道具车（车牌已打码）。弟和边三轮的那两张，在上一条目。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-除暴警用中巴道具车-IMG_20261205_161138.jpg" alt="老式五十铃警用中巴道具车车头（车身贴电影《除暴》海报）（16:11:38）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-除暴警用中巴道具车-IMG_20261205_161138.jpg" alt="老式五十铃警用中巴道具车车头（车身贴电影《除暴》海报）（16:11:38）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-重生特警装甲车道具车-IMG_20261205_161304.jpg" alt="特警装甲车道具车（车身挂着电影《重生》的展板）（16:13:04）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-三色公交车道具车-IMG_20261205_161311.jpg" alt="蓝白红三色公交车道具车（16:13:11）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-红色消防车道具车-IMG_20261205_161314.jpg" alt="红色消防车道具车（16:13:14）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-道具车前的弟-约IMG_20261205_1615.jpg" alt="中巴与特警装甲车道具前的弟（约 16:15）" loading="lazy" decoding="async">
+            <img src="游记/13-紫泥堂-影视道具车与军车/紫泥堂糖厂-停车场713与道具车-IMG_20261205_162916.jpg" alt="停车场里的 713 与一排道具车（16:29:16）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="log-note">📖 <b>讲给孩子听：</b>从砂糖，到影像。2022 年 1 月，紫泥堂被认定为广州市首批影视拍摄取景地。到 2025 年，园区已建成 10 座专业室内摄影棚（总面积 1.6 万平方米），承接过影视作品 385 部。电影《除暴》「大量取景于江门，部分镜头取自广州番禺」，报道说紫泥堂的旧厂房「工业风硬朗，适配警匪打斗追捕戏份」；南方都市报则提到，紫泥堂集中展示着《除暴》《重生》等影片的经典道具——停车场里那几辆，就是它们。</div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time">16:19</span>烟囱涂鸦与一家合影</h4>
+        <p class="log-summary">16:19 环岛上是一棵大榕树；16:23 爸仰拍一条输送廊的檐口——也是老糖厂那种长长的混凝土高架（见 15:07 条目的「讲给孩子听」）——一杆细线上立着一排猫形的铁片剪影，卧着、坐着、弓着背的都有（「同一猫檐下」，取自日剧《同一屋檐下》）；16:24 白烟囱与检修梯，爸仰拍自己和兄弟俩；16:25 烟囱底部的涂鸦写着「日进斗金」——上午爸在金元宝旁边站而不坐，下午一家四口就在这四个字下面挤进同一张仰拍的全家福。16:27 上车回程。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-烟囱涂鸦日进斗金-IMG_20261205_162510.jpg" alt="烟囱底部的涂鸦「日进斗金」（16:25:10）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-烟囱涂鸦日进斗金-IMG_20261205_162510.jpg" alt="烟囱底部的涂鸦「日进斗金」（16:25:10）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-环岛大榕树与老厂房-IMG_20261205_161904.jpg" alt="环岛大榕树与老厂房（16:19:04）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-同一猫檐下-IMG_20261205_162307.jpg" alt="输送廊檐口的一排猫形铁片剪影（16:23:07）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-白烟囱与检修梯-IMG_20261205_162414.jpg" alt="白烟囱与检修梯（16:24:14）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-兄弟爸-IMG_20261205_162448.jpg" alt="烟囱下的仰拍自拍：爸与兄弟俩（16:24:48）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-白烟囱-约IMG_20261205_1624.jpg" alt="白烟囱与烟囱下走动的人（约 16:24）" loading="lazy" decoding="async">
+            <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-一家合影-IMG_20261205_162535.jpg" alt="烟囱涂鸦下的一家合影（16:25:35）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="log-entry">
+        <h4><span class="log-time approx">约 18:00</span>晚餐 · 悦汇城「遇见小面」</h4>
+        <p class="log-summary">约 18:00，晚饭是方案外的一顿：哥埋头吃面，手里捏着一串小食；弟举着一杯饮料。</p>
+        <div class="media-block">
+          <div class="media-cover"><img src="游记/15-晚餐-悦汇城遇见小面/晚餐-悦汇城-遇见小面-约IMG_20261205_1810.jpg" alt="弟举着饮料，哥在吃小面（约 18:10）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="游记/15-晚餐-悦汇城遇见小面/晚餐-悦汇城-遇见小面-约IMG_20261205_1810.jpg" alt="弟举着饮料，哥在吃小面（约 18:10）" loading="lazy" decoding="async">
+            <img src="游记/15-晚餐-悦汇城遇见小面/晚餐-悦汇城-遇见小面-约IMG_20261205_1800.jpg" alt="哥在吃面（约 18:00）" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tips-box log-src">
+      <div class="tips-box-title">史料与来源（2026-12-06、2026-12-07 访问核对；展板文字以照片原文为准）</div>
+      <ul>
+        <li><a href="https://www.yuyinshanfang.com/list/8.html" target="_blank" rel="noopener noreferrer">余荫山房官网·邬彬小传（邬彬生平、辞官回乡、族人奖地建园、「一门三举人」）</a></li>
+        <li><a href="https://www.yuyinshanfang.com/list/24.html" target="_blank" rel="noopener noreferrer">余荫山房官网·余荫山房历史（五年与白银三万两、文昌苑 2006 年开放、保护级别）</a></li>
+        <li><a href="https://www.yuyinshanfang.com/list/9.html" target="_blank" rel="noopener noreferrer">余荫山房官网·景区概述（广东四大名园、造园「四巧」）</a></li>
+        <li><a href="https://www.yuyinshanfang.com/list/10.html" target="_blank" rel="noopener noreferrer">余荫山房官网·景点介绍（二门名联、浣红跨绿桥廊、深柳堂柱联、善言邬公祠、瑜园、文昌苑）</a></li>
+        <li><a href="https://www.panyu.gov.cn/ztzx/pyww/xdbh/content/post_10324448.html" target="_blank" rel="noopener noreferrer">番禺区文化广电旅游体育局 2025-06-24《余荫山房》（邬彬晚年与名士雅集、东西两区）</a></li>
+        <li><a href="https://lyylj.gz.gov.cn/kpyd/zhzy/content/post_10158272.html" target="_blank" rel="noopener noreferrer">广州市林业和园林局 2025-02-26《广州余荫山房》（集宗祠、书院、园林文化于一体；玲珑水榭；深柳堂炮仗花）</a></li>
+        <li><a href="https://www.gzlib.org.cn/ActivityReport/228977.jhtml" target="_blank" rel="noopener noreferrer">广州图书馆·广州通史第 67 讲（园面积 1598 平方米、「均安堂」匾、三道圣旨木刻匾）</a></li>
+        <li><a href="https://www.gzzx.gov.cn/xxyd/gywhyc/202310/t20231019_163987.htm" target="_blank" rel="noopener noreferrer">广州日报 2023-10-19《沙湾紫坭糖厂：我国首家自主设计建造的蔗糖厂曾经有多「甜」？》（广州政协网转载；糖厂史）</a></li>
+        <li><a href="https://www.gz.gov.cn/zlgz/whgz/content/post_9269510.html" target="_blank" rel="noopener noreferrer">广州市人民政府门户网站转载广州日报 2023-10-19《沙湾紫坭糖厂：旧厂区蝶变电影拍摄基地》（停榨关闭移交、影视取景地、工业遗产名单）</a></li>
+        <li><a href="https://m.gmw.cn/2025-10/03/content_1304172616.htm" target="_blank" rel="noopener noreferrer">广州日报 2025-10-03《犀利！成龙、梁家辉、辛芷蕾、张颂文，在广州这些地方拍过戏》（光明网转载；116 栋摄影棚、涂鸦图案、取景影片）</a></li>
+        <li><a href="https://news.qq.com/rain/a/20250927A03NT800" target="_blank" rel="noopener noreferrer">「广州番禺发布」2025-09-27《拍电影来番禺｜一键打卡大片同款取景地》（腾讯新闻）</a></li>
+        <li><a href="https://news.dayoo.com/gzrbrmt/202601/15/170615_54917147.htm" target="_blank" rel="noopener noreferrer">大洋网 2026-01-15《番禺有座大湾区「造梦工厂」：从砂糖，到影像｜观察》（影棚、承接 385 部）</a></li>
+        <li><a href="https://huacheng.gz-cmc.com/pages/2024/03/28/1a2a8ac7a36340bfa0d8969646d1b038.html" target="_blank" rel="noopener noreferrer">新花城（信息时报）2024-03-28（在园区取景的影片）</a></li>
+        <li><a href="https://static.nfnews.com/content/202505/25/c11329097.html" target="_blank" rel="noopener noreferrer">南方+（番禺融媒）2025-05-25（《刑侦12》大多取景于此）</a></li>
+        <li><a href="https://ycpai.ycwb.com/content/ikimvkothk/content_54095488.html" target="_blank" rel="noopener noreferrer">羊城派 2026-04-30（《除暴》部分镜头取自广州番禺）</a></li>
+        <li><a href="https://www.163.com/dy/article/KRP16T7M05129QAF.html" target="_blank" rel="noopener noreferrer">南方都市报 2026-04-30（紫泥堂集中展示《除暴》《重生》等影片的经典道具）</a></li>
+        <li><a href="https://www.panyu.gov.cn/zwgk/zfxxgkml/xxgkml/zwdt/bmdt/sghhzrzyjfzqfj/content/post_11121195.html" target="_blank" rel="noopener noreferrer">番禺区人民政府门户网站（区规划和自然资源分局）2026-11-25《番禺区开展「跟着规划师走进紫坭糖厂，看历史风貌区的活化新生」市民导赏活动》（「临江码头与运输轨道」「水陆并行」）</a></li>
+        <li><a href="https://yule.sohu.com/20160928/n469368236.shtml" target="_blank" rel="noopener noreferrer">搜狐娱乐 2016-09-28（《黑狐之风影》导演王德庆，吴承轩主演王文渊；张若昀再度以「方天翼」的身份友情加盟）</a></li>
+        <li><a href="https://yule.sohu.com/20161129/n474430388.shtml" target="_blank" rel="noopener noreferrer">搜狐娱乐 2016-11-29《吴承轩〈黑狐之风影〉挑大梁 演绎英雄成长史》（称为抗战剧；王文渊「被张若昀饰演的方天翼调任到南方局执行任务」）</a></li>
+        <li>家人整理的资料（2026-12-06，未经公开资料核实）：防空洞与「紫泥隧道」、厂区里的轻便小铁轨、蔗渣输送廊（皮带廊）与旁边的钢架塔、维他豆奶与「白柠」的现场说法、金元宝那张的用意、猫形铁片的取名、《捕风追影》《黑狐之风影》是弟的「菜」、雨中折返补拍边三轮。标「据家人整理的资料」的段落均出于此。2026-12-07 补充：停车场那辆边三轮不是《黑狐之风影》用过的道具，是爸经过时发现的款式差不多的军车；弟很喜欢这部剧，反复看了很多遍；剧情按家人整理的介绍写入。</li>
+        <li>参考图：《哆啦A梦》动画截图与日本网友的「土管」照片截图，是爸找来的网络图片；《黑狐之风影》剧照三张，是家人提供的。五张都不是一家人拍的，也不是紫泥堂的画面，版权归原权利人，只作对照示意。</li>
+        <li>未能查证：拉美风布景墙属于哪部戏；防空洞的年代与「紫泥隧道」之名、厂区小铁轨的用途、蔗渣输送廊与旁边钢架塔的具体用途（只有家人整理的资料）；《黑狐之风影》里方天翼骑挎斗摩托拦车、擦靴这场戏的情节与集数（剧情按家人整理的介绍写入，公开报道能确认的只有剧集、主创与方天翼的扮演者）；特警装甲车与电影《重生》、鲨鱼嘴飞机与电影《营救飞虎》的关联，都只有现场记录。</li>
+        <li>逐件的时刻依据、定名对照与隐私复核留痕见同目录「游记/素材时间线映射表.md」；完整图文见「游记/README.md」。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+  <footer>
+    <div class="footer-line"></div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 余荫山房七星岗紫泥堂一日游</div>
+    <div class="footer-version">v20261207-095746</div>
+  </footer>
+
+  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  
+
+  <script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+    </script>

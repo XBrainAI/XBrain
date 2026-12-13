@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 · 佛山西樵山石燕岩周末家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  ----------------------------------------------------------------------------
+  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
+     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（西樵镇午餐 · 老字号推荐／人文背景 · 讲给孩子听／营业时间 & 行程复核／天气影响评估／实用贴士）
+     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
+     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
+     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
+     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
+     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
+  改造前整站备份：.migration-backup/佛山西樵山石燕岩周末家庭游-261211/（删除仅经 km 显式确认）。
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>西樵山·石燕岩乘船 · XBrain</title>
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #0a1410;
+      --xb-mid: #11211b;
+      --xb-light: #1c3a2e;
+      --accent: #5fb98a;            /* ← 主强调色（玉绿） */
+      --accent2: #8fd9b6;
+      --accent-glow: rgba(95, 185, 138, 0.16);
+      --accent-border: rgba(95, 185, 138, 0.24);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(95, 185, 138, 0.18) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(143, 217, 182, 0.12) 0%, transparent 40%);
+      --text: #eef2f8;
+      --text-dim: #cdd6e2;
+      --text-hint: #aeb9c8;
+      --danger: #ff7b7b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #d99a3e); color: #22160a; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(240,179,90,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(240,179,90,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #22160a; background: linear-gradient(160deg, #e8b04e, #c98a2e); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(240,179,90,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(240,179,90,.10), rgba(127,196,178,.06) 55%, transparent); border-top: 1px solid rgba(240,179,90,.35); border-bottom: 1px solid rgba(240,179,90,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,196,178,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #06231d; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,196,178,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+    .log-chapter { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; padding: 1.4rem; margin-bottom: 1.4rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .log-chapter.visible { opacity: 1; transform: translateY(0); }
+    .chapter-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; flex-wrap: wrap; }
+    .chapter-time { font-size: .72rem; font-weight: 700; color: #10261c; background: var(--accent); padding: .22rem .65rem; border-radius: 10px; white-space: nowrap; }
+    .chapter-title { font-family: 'Noto Serif SC', serif; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .log-chapter p { font-size: .92rem; color: var(--text-dim); line-height: 1.78; margin-bottom: .7rem; }
+    .log-chapter p:last-of-type { margin-bottom: 0; }
+    .chapter-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .chapter-tag { display: inline-block; padding: .12rem .55rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .chapter-tag.eat { border-color: #f0a500; color: #ffc24d; }
+    .chapter-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .chapter-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .chapter-tag.free { border-color: var(--success); color: var(--success); }
+    .chapter-tag.park { border-color: #4fd6c8; color: #7fe6da; }
+    .sci-note { background: var(--accent-glow); border: 1px dashed var(--accent-border); border-radius: 10px; padding: .75rem 1rem; margin: .2rem 0 .9rem; }
+    .sci-note p { font-size: .84rem; color: var(--text); line-height: 1.72; margin: 0; }
+    .sci-note .sci-t { color: var(--accent2); font-weight: 700; }
+    .sci-embed { background: #faf7f1; border: 1px solid rgba(255,255,255,.10); border-radius: 12px; padding: 1.1rem 1rem .7rem; margin: .2rem 0 1rem; box-shadow: 0 4px 18px rgba(0,0,0,.28); }
+    .sci-embed .sci-fig-head { font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: .95rem; color: #2f6f6a; text-align: center; margin-bottom: .5rem; }
+    .sci-embed svg { display: block; width: 100%; max-width: 680px; height: auto; margin: 0 auto; }
+    .sci-embed .sci-fig-cap { border-top: 1px dashed #e0d8c8; margin-top: .55rem; padding-top: .5rem; font-size: .78rem; color: #6f6a5e; text-align: center; line-height: 1.55; }
+    .sci-embed .sci-fig-cap b { color: #2f6f6a; }
+    </style>
+</head>
+  <body>
+  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#5fb98a" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a8a6a" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a3a2e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8fd9b6" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#8fd9b6" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a6a52" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a8a6a" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#5fb98a" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d2018" />
+        <circle cx="50" cy="50" r="46" fill="#16281f" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#5fb98a" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#5fb98a" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#5fb98a" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#8fd9b6" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#5fb98a" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+  <!-- ===== TOP NAV ===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+' + NAV_HOTELS + '
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
+      <a href="#lunch">西樵镇午餐</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#weather">天气影响评估</a>
+      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+' + NAV_HOTELS + '
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案</a>
+      <a href="#lunch">西樵镇午餐</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#weather">天气影响评估</a>
+      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+    </div>
+  </nav>
+
+  <!-- ===== 宣传 HERO ===== -->
+  <section class="fhero" id="top">
+    <img class="fhero-bg" src="石燕岩/index.png" alt="石燕岩" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">西樵</span>
+      <span class="fh-vline">古采石场 · 南海观音 · 醒狮</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">一日往返 · 约 55 km · 已执行 2026-09-19</span>
+      <h1 class="fh-title">必乘船·<span>不爬山</span>版</h1>
+      <p class="fh-slogan">① 石燕岩乘船探洞看「水底牌坊」「水上汽车」（必玩）；② 61.9 m 南海观音远观大佛；③ 天湖公园平路游湖；④ 黄飞鸿狮艺馆坐看醒狮。</p>
+      <div class="fh-chips">
+        <span class="fh-chip">🚤 石燕岩乘船探洞——<b>「水底牌坊」「水上汽车」</b></span>
+        <span class="fh-chip">🙏 <b>61.9 m</b> 南海观音远观＋天湖平路游湖</span>
+        <span class="fh-chip">🦁 黄飞鸿狮艺馆<b>坐看醒狮</b></span>
+        <span class="fh-chip">✅ 已完成 <b>2026.09.19</b> · 南门进山全程车代步</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 速览条 ===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>在哪</small><b>佛山南海·西樵山（珠三角）</b><span>广州西村出发 · 约 55 km / 1 h</span></div>
+      <div class="fs-item"><small>玩什么</small><b>石燕岩乘船＋观音＋天湖＋狮艺馆</b><span>观光车全天通票随上随下</span></div>
+      <div class="fs-item"><small>花多久</small><b>一日往返</b><span>南门进山全程车代步</span></div>
+      <div class="fs-item"><small>花多少</small><b>观光车通票 ¥40</b><span>石燕岩乘船现场购票</span></div>
+      <div class="fs-item"><small>适合谁</small><b>想乘船探洞不爬山的家</b><span>已实地执行——游记实录在页尾</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      景点 & 餐厅总览
+    </h2>
+    <p class="section-desc">按行程顺序排列；标「★ 主目标」为必玩，标「可加」为时间充裕时的山下免费补充。各卡含开放时间与门票（详见 <a class="in-doc-link" href="#hours">营业时间</a>）。</p>
+    <div class="spots-grid">
+      <div class="spot-card" id="spot-shiyan">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="石燕岩/index.png" alt="石燕岩·水底牌坊奇观" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="石燕岩/index.png" alt="石燕岩·水底牌坊（首图）" loading="lazy" decoding="async">
+            <img src="石燕岩/image.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+            <img src="石燕岩/image1.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+            <img src="石燕岩/image copy 2.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+            <img src="石燕岩/image copy 3.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+            <img src="石燕岩/image copy 4.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>石燕岩（★ 主目标）</h4><span class="spot-card-dist">西樵山狮脑峰东南 · 明代古采石场遗址</span></div>
+        <div class="spot-card-body"><p>数百年开采+常年渍水成湖，形成"水底牌坊""水上汽车"奇观，须乘船入洞近观。洞内恒温约 18℃，夏日最清凉。旅游车 B/D 线直达「石燕岩站」，下车步行约 600 m 平路到洞口（无台阶，老人可走）。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">主目标</span><span class="spot-tag kid">亲子</span><span class="spot-tag museum">文保</span></div>
+        <div class="spot-hours"><b>开放：</b>游船 9:00–17:00（每半小时一班）。<b>门票：</b>船票 ¥35/人（试运营优惠，门市 ¥68）；包船 ¥200/艘（9 人）。无身高限制、大小同价。</div>
+      </div>
+      <div class="spot-card" id="spot-guanyin">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="南海观音寺/index.png" alt="南海观音文化苑" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="南海观音寺/index.png" alt="南海观音文化苑（首图）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>宝峰寺 / 南海观音文化苑</h4><span class="spot-card-dist">西樵山中部 · 旅游车直达</span></div>
+        <div class="spot-card-body"><p>寺内平坦，南海观音高 61.9 m，广场仰观已极壮观；登台阶非必需，适合全家祈福、拍照，遮荫好。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">车上即达</span><span class="spot-tag free">免票入园</span></div>
+        <div class="spot-hours"><b>开放：</b>随西樵山免大门票入园（约 8:00–17:30）。<b>门票：</b>免费（含在景区预约票内）。</div>
+      </div>
+      <div class="spot-card" id="spot-tianhu">
+        <div class="spot-card-header"><h4>天湖公园</h4><span class="spot-card-dist">古火山口湖 · 旅游车 A 线直达</span></div>
+        <div class="spot-card-body"><p>三面环峰的火山口湖，九曲桥、待月亭均平路可达；可租船游湖（另购，约 ¥30–50/人）。娃最爱，全程平路。节假日有"黄飞鸿杯"狮王争霸。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">亲子</span><span class="spot-tag">平路</span></div>
+        <div class="spot-hours"><b>开放：</b>约 8:00–17:30。<b>门票：</b>免费入园；游船另购 ¥30–50/人（可选）。</div>
+      </div>
+      <div class="spot-card" id="spot-huangfeihong">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="黄飞鸿狮艺馆/index.png" alt="黄飞鸿狮艺武术馆" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="黄飞鸿狮艺馆/index.png" alt="黄飞鸿狮艺武术馆（首图）" loading="lazy" decoding="async">
+            <img src="黄飞鸿狮艺馆/image.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
+            <img src="黄飞鸿狮艺馆/image copy.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>黄飞鸿狮艺武术馆</h4><span class="spot-card-dist">山麓禄舟村（山下）· 黄飞鸿故居原址</span></div>
+        <div class="spot-card-body"><p>坐定观看醒狮表演约 45 分钟，零爬升，娃极兴奋。表演 9:30 / 10:30 / 14:30 / 15:30，本方案看 <b>14:30 场</b>。多含在免费预约景区票内，若另购约 ¥10/人。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">亲子</span><span class="spot-tag museum">非遗</span></div>
+        <div class="spot-hours"><b>开放：</b>表演日 9:30 / 10:30 / 14:30 / 15:30。<b>门票：</b>多含免费票内，另购约 ¥10/人。</div>
+      </div>
+      <div class="spot-card" id="spot-bowu">
+        <div class="spot-card-header"><h4>南海博物馆（可加 · 山下）</h4><span class="spot-card-dist">南门入口东侧 · 步行可达</span></div>
+        <div class="spot-card-body"><p>佛山市南海区博物馆，7 个常设展厅（南海记忆 / 群英 / 广府风情等），康有为真迹 + 多媒体互动，老人小孩都友好，空调室内避暑。正午最晒时顺路进馆最合适。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费预约</span><span class="spot-tag">室内</span></div>
+        <div class="spot-hours"><b>开放：</b>周二–周日 9:00–17:00（16:30 停入），<b>周一闭馆</b>。<b>门票：</b>免费（公众号预约，实名）。</div>
+      </div>
+      <div class="spot-card" id="spot-tingyin">
+
+        <div class="spot-card-header"><h4>听音湖（可加 · 山下免费）</h4><span class="spot-card-dist">西樵山脚 · 返程顺路</span></div>
+        <div class="spot-card-body"><p>人工湖广场，音乐喷泉、夜景灯光，平路漫步零爬升。若 14:30 看完醒狮还早，可散步 30–40 min 再回程。在景区外、不另购门票。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag">平路</span></div>
+        <div class="spot-hours"><b>开放：</b>全天开放（广场公共区域）。<b>门票：</b>免费。</div>
+      </div>
+
+      <div class="spot-card" id="spot-guangguanche">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="观光车/index.png" alt="西樵山观光旅游车" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="观光车/index.png" alt="观光车（首图）" loading="lazy" decoding="async">
+            <img src="观光车/image.png" alt="观光车实拍" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>西樵山观光旅游车</h4><span class="spot-card-dist">南门 / 北门 · 全天通票随上随下</span></div>
+        <div class="spot-card-body"><p>山上唯一代步工具：A/B/C/D 四条线覆盖主要景点，凭 ¥40 通票随上随下。本方案南门进山坐 C 线到「亦有亭」→ 换 B/D 线到「石燕岩站」。老人小孩全程不爬山全靠它。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">行程参考</span><span class="spot-tag free">¥40 通票</span></div>
+        <div class="spot-hours"><b>运营：</b>8:00–17:30。<b>票价：</b>通票 ¥40（1.2 m 以下免，1.2–1.5 m 及 65 岁+ 半价 ¥20）。</div>
+      </div>
+
+      <div class="spot-card" id="spot-parking">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="西樵山南门停车楼/index.png" alt="西樵山南门停车楼" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="西樵山南门停车楼/index.png" alt="南门停车楼（首图）" loading="lazy" decoding="async">
+            <img src="西樵山南门停车楼/image.png" alt="南门停车楼实拍" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>西樵山南门停车楼</h4><span class="spot-card-dist">自驾入园第一站 · 导航终点</span></div>
+        <div class="spot-card-body"><p>自驾家庭的入园落点：导航「西樵山风景区南门停车楼」，停好车即刷证入园、购观光车通票进山。车位充足，早到（8 点前）最稳。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">行程参考</span><span class="spot-tag drive">自驾</span></div>
+        <div class="spot-hours"><b>提示：</b>南门为机动车入口（北门禁机动车）；停车免费，门票 / 观光车另计。</div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      一天怎么玩（方案 A 必乘船·不爬山版骨架 · 已完成）
+    </h2>
+    <p class="section-desc">逐段首列看节奏。单方案站——完整逐段表在下方「行程方案」区；执行实录见页尾「游记实录」。</p>
+    <div class="day-label">DAY 1 · 周六（以 2026-08-22 为例）</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">07:15</div><h4>广州西村 → 西樵山南门停车楼</h4><p>广州西村 → 西樵山南门停车楼（入园）</p></div>
+      <div class="fday-item"><div class="fday-t">08:30</div><h4>南门购观光车通票</h4><p>南门购观光车通票，坐南门线 → 亦有亭站</p></div>
+      <div class="fday-item"><div class="fday-t">08:45</div><h4>换 B/D 线 → 石燕岩站 → 步行 60</h4><p>换 B/D 线 → 石燕岩站 → 步行 600 m 平路到洞口</p></div>
+    </div>
+    <p class="fday-note">⏱ 石燕岩游船遇雷雨大风会停运——出行日务必看天；完整表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <section class="section" id="hotels">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+      酒店 / 延展建议
+    </h2>
+    <p class="section-desc">本行程为<b>一日往返、不住宿</b>。若想延展（避开 8 月正午高温、或遇雨改期），西樵镇 / 听音湖周边有充足住宿选择。</p>
+    <div class="tips-box">
+      <div class="tips-box-title">为什么本方案不住宿</div>
+      <ul>
+        <li>16:00 即回西村，小孩还能吃晚饭、不误第二天；符合"早出早回、不赶夜路"的亲子节奏。</li>
+        <li>若想慢游：可在听音湖畔酒店住一晚，次日补<b>南海博物馆</b>（周一闭馆须避开）或山上未走到的平路景点。</li>
+        <li>延展住宿建议优先选<b>听音湖 / 西樵镇</b>片区（山下、自驾几分钟到南门），避免住山上导致次日重购观光车票绕路。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+      讲给孩子听（出发前 4 个小故事）
+    </h2>
+    <p class="section-desc">读懂脚下这片土地，才能理解古采石场、观音与醒狮。每个故事都有现场小任务。</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">🚤</div><h4>石燕岩 · 古采石场</h4><p>乘船探洞看「水底牌坊」「水上汽车」。</p><a href="#culture-shiyan">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🙏</div><h4>西樵山与南海观音</h4><p>61.9 m 南海观音远观大佛。</p><a href="#culture-guanyin">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🦁</div><h4>黄飞鸿与醒狮</h4><p>黄飞鸿狮艺馆坐看醒狮。</p><a href="#culture-huangfeihong">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏛️</div><h4>南海博物馆 · 康有为与广府</h4><p>南海博物馆——康有为与广府的故事。</p><a href="#culture-bowu">完整故事 ↓</a></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 带什么（轻量条） ===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      出发带什么（一分钟点完）
+    </h2>
+    <div class="fbring">
+      <span>🎫 <b>观光车全天通票</b>——¥40 随上随下（南门购）</span>
+      <span>🚤 <b>石燕岩乘船</b>——遇雷雨大风停运，出行日看天</span>
+      <span>🌂 <b>雨具</b>——南海区 21–22 日中到大雨、局部暴雨过程口径</span>
+      <span>👟 <b>防滑鞋</b>——山上步道</span>
+    </div>
+    <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <section class="section" id="food">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      美食 & 随手发现
+    </h2>
+    <p class="section-desc">当日吃喝与小发现实录，与 <a class="in-doc-link" href="#lunch">行前餐厅攻略</a> 对照。</p>
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>🥐 家楼下 KFC · 晨间携行早餐</h4>
+        <p>出发前在家楼下打包，南门停车场外一家四口分食。山下绿荫环抱、比城里凉快，「早餐在路上」是带娃早出发的好习惯。</p>
+        <div class="price">一家四口约 ¥60 · 推荐指数 ★★★★</div>
+      </div>
+      <div class="food-card">
+        <h4>🍽️ 尖沙咀大酒楼（西樵店）· 622 桌</h4>
+        <p>下山后的家庭围餐：粤菜家常、上菜快，离南门几分钟车程，饭足饭饱的兄弟在 14:05 被定格。想吃得从容的家庭可以放心选。</p>
+        <div class="price">家庭围餐 · 推荐指数 ★★★★☆</div>
+      </div>
+      <div class="food-card">
+        <h4>🎤 唱K房 · 《孤勇者》加时赛</h4>
+        <p>回城后的傍晚加场：大屏、麦克风、茶点一并上桌，弟独自握麦唱《孤勇者》是当日高光；20 点散场，地铁口月牙正挂。</p>
+        <div class="price">傍晚时段 · 推荐指数 ★★★★★</div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+  <!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、交通核证、错峰策略、费用量级、天气预案、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（旧「行程速览」逐字平移） ===== -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc">范围仅 <b>西樵山 + 石燕岩</b>（不含清远佛冈）。上午先玩石燕岩乘船（洞内 18℃ 凉快、9:00 开船人少），再走"车上即达"的宝峰寺+天湖环线，最后山下看黄飞鸿醒狮，不绕路不回头。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>路线总览</h4><p>广州西村 →（约 55 km / 1 h）西樵山南门（购观光车通票）→ 山上：石燕岩★乘船 → 宝峰寺/南海观音 → 天湖公园 → 山下：黄飞鸿狮艺馆 → 返程回西村（约 16:00）。总驾程约 110 km、纯驾驶约 2 h。</p></div>
+      <div class="info-card"><h4>核心看点</h4><p>① 石燕岩乘船探洞看"水底牌坊""水上汽车"（必玩）；② 61.9 m 南海观音远观大佛；③ 天湖公园平路游湖；④ 黄飞鸿狮艺馆坐看醒狮。</p></div>
+      <div class="info-card"><h4>天气提醒</h4><p>⚠️ 本次"周六"为 <b>2026-08-22</b>，正处南海区预报的 <b>21–22 日中到大雨、局部暴雨</b> 过程。石燕岩游船遇雷雨大风会停运，露天段（天湖/宝峰寺）受影响。<a class="in-doc-link" href="#weather">查看天气评估与保底方案 →</a></p></div>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 行程方案（整节逐字平移） ===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（周六 · 1 天）
+    </h2>
+    <p class="section-desc">单一确定路线：上午先玩石燕岩（9:00 开船、人少凉快），再走"车上即达"的宝峰寺+天湖环线，最后山下看醒狮。所有山上景点凭一张 <b>观光车全天通票（¥40）</b> 随上随下，核心景点车抵即到，老人小孩不累。</p>
+
+    <div class="plan-selector">
+      <button class="plan-btn has-stamp active" data-executed="true" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · 必乘船·不爬山版</span>
+        <span class="plan-desc">石燕岩乘船 + 观音/天湖 + 黄飞鸿醒狮，南门进山全程车代步</span>
+        <span class="plan-stamp"><span class="stamp-main">已完成</span><span class="stamp-date">2026.09.19</span></span>
+      </button>
+    </div>
+
+    <div class="plan-content active" id="planA">
+      <div class="plan-summary">
+        <div class="day-label">DAY 1 · 周六（以 2026-08-22 为例）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:15</td><td>08:15</td><td>广州西村 → 西樵山南门停车楼（入园）</td><td>1h</td></tr>
+              <tr><td>08:30</td><td>08:45</td><td>南门购观光车通票，坐南门线 → 亦有亭站</td><td>0.3h</td></tr>
+              <tr><td>08:45</td><td>09:15</td><td>换 B/D 线 → 石燕岩站 → 步行 600 m 平路到洞口</td><td>0.5h</td></tr>
+              <tr><td>09:30</td><td>10:00</td><td>★ 石燕岩乘船探洞（看水底牌坊）</td><td>0.5h</td></tr>
+              <tr><td>10:00</td><td>10:30</td><td>洞口外 石屏峰/天窗格/考古影像</td><td>0.5h</td></tr>
+              <tr><td>10:30</td><td>11:15</td><td>坐车回亦有亭 → 宝峰寺/南海观音（远观不登阶）</td><td>0.75h</td></tr>
+              <tr><td>11:15</td><td>12:00</td><td>天湖公园 平路游湖</td><td>0.75h</td></tr>
+              <tr><td>12:00</td><td>12:15</td><td>返回南门取车 → 西樵镇午餐</td><td>0.25h</td></tr>
+              <tr><td>13:30</td><td>15:00</td><td>黄飞鸿狮艺馆 看 14:30 场醒狮</td><td>1.5h</td></tr>
+              <tr><td>15:00</td><td>16:00</td><td>返程广州 → 回到西村</td><td>1h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六（早出避堵）</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">07:15 — 08:15</div>
+          <div class="timeline-content">
+            <h4>广州西村出发 → 西樵山南门</h4>
+            <p>周六早走避广佛高速缓行；导航「西樵山风景区南门停车楼」，满油。环城高速 → 广明/沈海高速，约 55 km / 1 h。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">自驾</span><span class="timeline-tag kid">亲子</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">08:30 — 08:45</div>
+          <div class="timeline-content">
+            <div class="media-block" style="border:0;border-radius:0;margin:0 0 .8rem;">
+              <div class="media-cover"><img src="西樵山南门停车楼/index.png" alt="西樵山南门停车楼" loading="lazy" decoding="async"></div>
+              <div class="media-gallery">
+                <img src="西樵山南门停车楼/index.png" alt="南门停车楼（首图）" loading="lazy" decoding="async">
+                <img src="西樵山南门停车楼/image.png" alt="南门停车楼实拍" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <h4>南门入园 · 购观光车通票</h4>
+            <p>公众号预约的免费门票刷证入园（免大门票仍需预约+实名）；南门<b>必须另购观光车全天通票 ¥40</b> 才能进山。坐南门线（C 线）车上即达「亦有亭」站，不用走。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">自驾</span><span class="timeline-tag free">免大门票</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">08:45 — 09:30</div>
+          <div class="timeline-content">
+            <div class="media-block" style="border:0;border-radius:0;margin:0 0 .8rem;">
+              <div class="media-cover"><img src="观光车/index.png" alt="西樵山观光旅游车" loading="lazy" decoding="async"></div>
+              <div class="media-gallery">
+                <img src="观光车/index.png" alt="观光车（首图）" loading="lazy" decoding="async">
+                <img src="观光车/image.png" alt="观光车实拍" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <h4>接驳至石燕岩站</h4>
+            <p>在「亦有亭」换 <b>B 线 / D 线</b> 支线到「碧云站 → 石燕岩站」（官方站点，同通票免另购）；下车步行约 600 m 平路到洞口。洞外那段无台阶，老人可走；带件薄外套（洞内 18℃）。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">接驳</span><span class="timeline-tag kid">平路</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">09:30 — 10:00</div>
+          <div class="timeline-content">
+            <div class="media-block" style="border:0;border-radius:0;margin:0 0 .8rem;">
+              <div class="media-cover"><img src="石燕岩/index.png" alt="石燕岩·水底牌坊奇观" loading="lazy" decoding="async"></div>
+              <div class="media-gallery">
+                <img src="石燕岩/index.png" alt="石燕岩·水底牌坊（首图）" loading="lazy" decoding="async">
+                <img src="石燕岩/image.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+                <img src="石燕岩/image1.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+                <img src="石燕岩/image copy 2.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+                <img src="石燕岩/image copy 3.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+                <img src="石燕岩/image copy 4.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <h4>★ 石燕岩乘船探洞</h4>
+            <p>穿救生衣+安全帽上船，约 15 min 绕洞内水道一圈，看"水底牌坊""水上汽车"。全年龄可上（无身高限制、大小同价）；船速慢、水位稳，孩子也安心。遇雷雨大风停航，<a class="in-doc-link" href="#weather">出行前请确认</a>。</p>
+            <div class="timeline-tags"><span class="timeline-tag museum">必看</span><span class="timeline-tag kid">亲子</span><span class="timeline-tag view">洞内 18℃</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">10:30 — 11:15</div>
+          <div class="timeline-content">
+            <div class="media-block" style="border:0;border-radius:0;margin:0 0 .8rem;">
+              <div class="media-cover"><img src="南海观音寺/index.png" alt="南海观音文化苑" loading="lazy" decoding="async"></div>
+              <div class="media-gallery">
+                <img src="南海观音寺/index.png" alt="南海观音文化苑（首图）" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <h4>宝峰寺 / 南海观音</h4>
+            <p>坐车回亦有亭换线到「宝峰寺观景平台站」，寺内平坦；61.9 m 南海观音广场仰观已极壮观，<b>远观不登台阶</b>。遮荫好，适合全家祈福拍照。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">车上即达</span><span class="timeline-tag free">免票</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">11:15 — 12:00</div>
+          <div class="timeline-content">
+            <h4>天湖公园</h4>
+            <p>古火山口湖，九曲桥、待月亭均平路可达；可租船游湖（另购约 ¥30–50/人，可选）。娃最爱，全程平路不累。</p>
+            <div class="timeline-tags"><span class="timeline-tag kid">亲子</span><span class="timeline-tag view">平路</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">12:15 — 13:30</div>
+          <div class="timeline-content">
+            <h4>西樵镇午餐</h4>
+            <p>返回南门取车，进镇就餐：清远鸡、西樵大饼、山水豆腐，或更地道的老字号粤菜馆。<a class="in-doc-link" href="#lunch">查看西樵镇老字号餐厅推荐 →</a> 就近，老人可午休。约 ¥200–250/家。</p>
+            <div class="timeline-tags"><span class="timeline-tag food">美食</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">13:30 — 15:00</div>
+          <div class="timeline-content">
+            <div class="media-block" style="border:0;border-radius:0;margin:0 0 .8rem;">
+              <div class="media-cover"><img src="黄飞鸿狮艺馆/index.png" alt="黄飞鸿狮艺武术馆" loading="lazy" decoding="async"></div>
+              <div class="media-gallery">
+                <img src="黄飞鸿狮艺馆/index.png" alt="黄飞鸿狮艺武术馆（首图）" loading="lazy" decoding="async">
+                <img src="黄飞鸿狮艺馆/image.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
+                <img src="黄飞鸿狮艺馆/image copy.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <h4>黄飞鸿狮艺馆（看 14:30 场醒狮）</h4>
+            <p>山麓禄舟村（山下，自驾几分钟从南门过去，不在山上通票线）。坐定看醒狮约 45 min，零体力，娃兴奋。多含免费票内，另购约 ¥10/人。</p>
+            <div class="timeline-tags"><span class="timeline-tag kid">亲子</span><span class="timeline-tag museum">非遗</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">15:00 — 16:00</div>
+          <div class="timeline-content">
+            <h4>返程广州</h4>
+            <p>广明/沈海 → 环城，15 点后错峰，不赶夜路。回到广州西村约 16:00。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">自驾</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 攻略层折叠块 ===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下五块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+  <details class="fold" id="lunch">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">西樵镇午餐 · 老字号推荐</span>
+      <span class="fd-hint">午餐口径</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">下山后约 12:15 进镇就餐。以下优先本地人吃了二三十年的<b>老字号</b>与百年粤菜馆，兼顾老人小孩口味与预算；小吃街另列于末尾尝鲜。多数馆子周末午市旺，建议 12:15 前到店或提前订位。</p>
+    <div class="spots-grid">
+      <div class="spot-card" id="lunch-hongba">
+        <div class="spot-card-header"><h4>宏八酒楼（西樵山景区店）</h4><span class="spot-card-dist">下山首选 · 本地粤菜</span></div>
+        <div class="spot-card-body"><p>老店二十多年、山下园林式酒楼，一出南门即到，最顺路。主打本地特色粤菜小炒：巨无霸冬瓜船、现做盆菜、活鱼刺身、四季火锅。分量扎实，老人小孩都吃得惯。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">老字号</span><span class="spot-tag drive">下山首选</span><span class="spot-tag">人均¥60–90</span></div>
+        <div class="spot-hours"><b>位置：</b>西樵山脚下（导航"宏八酒楼 西樵山景区店"）。<b>招牌：</b>巨无霸冬瓜船、脆皮烧鹅。</div>
+      </div>
+      <div class="spot-card" id="lunch-shuangxi">
+        <div class="spot-card-header"><h4>双溪公馆（西樵店）</h4><span class="spot-card-dist">百年品牌 · 听音湖畔</span></div>
+        <div class="spot-card-body"><p>源自 1893 年（清光绪）的佛山百年餐饮品牌，听音湖畔分号。古雅院落里吃传统粤菜，环境安静适合家庭围餐；下山顺路（听音湖就在南门侧）。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">百年老字号</span><span class="spot-tag">环境佳</span><span class="spot-tag">人均¥100+</span></div>
+        <div class="spot-hours"><b>位置：</b>西樵听音湖畔。<b>适合：</b>想坐下来慢慢吃、讲究环境的家庭。</div>
+      </div>
+      <div class="spot-card" id="lunch-wangge">
+        <div class="spot-card-header"><h4>旺阁渔村（西樵总店）</h4><span class="spot-card-dist">1993 创 · 粤菜海鲜</span></div>
+        <div class="spot-card-body"><p>西樵人摆酒聚餐的粤菜海鲜老字号，从大排档做到大湾区名店。清蒸西江鱼、招牌烧鹅、桑拿鸡分量足、口味稳，是家庭正餐的稳妥之选。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">老字号</span><span class="spot-tag">家庭正餐</span><span class="spot-tag">人均¥90–120</span></div>
+        <div class="spot-hours"><b>位置：</b>西樵镇樵高路一带（导航"旺阁渔村"）。<b>提示：</b>名气大、午市旺，建议提前订位。</div>
+      </div>
+      <div class="spot-card" id="lunch-junlin">
+        <div class="spot-card-header"><h4>君临点心专家（新城广场店）</h4><span class="spot-card-dist">佛山老字号 · 全天茶市</span></div>
+        <div class="spot-card-body"><p>35 年历史的佛山老字号，主打全天茶市点心 + 经典粤菜，点心纯手工现做、应节气选料。带老人饮茶最对路，虾饺烧卖凤爪一桌齐。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">老字号</span><span class="spot-tag">饮茶</span><span class="spot-tag">人均¥50–80</span></div>
+        <div class="spot-hours"><b>位置：</b>西樵新城广场。<b>适合：</b>想"饮茶"而非正餐的家庭。</div>
+      </div>
+      <div class="spot-card" id="lunch-guanshan">
+        <div class="spot-card-header"><h4>观山美厨（西樵店）</h4><span class="spot-card-dist">河鲜 · 央视打卡</span></div>
+        <div class="spot-card-body"><p>精致粤菜馆，以河鲜见长，曾上央视。清蒸无骨山泉鲩鱼鲜甜嫩滑，配肠粉、无骨鲫鱼，鲜而不腥，老人小孩都合适。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">河鲜</span><span class="spot-tag">精致粤菜</span><span class="spot-tag">人均¥80–120</span></div>
+        <div class="spot-hours"><b>位置：</b>西樵镇内（导航"观山美厨 西樵店"）。<b>招牌：</b>无骨山泉鲩鱼。</div>
+      </div>
+      <div class="spot-card" id="lunch-longhui">
+        <div class="spot-card-header"><h4>龙辉小食店</h4><span class="spot-card-dist">1994 创 · 煲仔饭</span></div>
+        <div class="spot-card-body"><p>文明路 2 号开了三十年的煲仔饭传奇，只有老街坊和懂吃的人才找得到。40 多款煲仔饭，腊味/排骨/田鸡任选，田鸡煲仔饭 ¥28 分量超足，锅巴香脆。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">老字号</span><span class="spot-tag">市井小吃</span><span class="spot-tag">人均¥25–35</span></div>
+        <div class="spot-hours"><b>位置：</b>西樵文明路 2 号。<b>适合：</b>想花小钱吃地道、带娃体验市井烟火。</div>
+      </div>
+    </div>
+    <div class="info-card" style="margin-top:1.2rem;">
+      <h4>🍜 市井老字号补充（江浦西路 / 官山墟）</h4>
+      <p>西樵山下老字号最集中的是<b>江浦西路</b>与官山墟老街：<b>聚福堂</b>（江浦西路 88 号，20 多年，茄汁蛋包饭 ¥15，西樵人童年回忆）、<b>便群小食店</b>（江浦西路 73 号，30 年，布拉肠/生滚粥，猪肉肠粉 ¥5，清晨 5 点开档）、<b>阿凤小吃</b>（海北东路 138 号，20 多年，炸鸡柳 ¥5）。人均十几元吃到扶墙走，适合带娃扫街尝鲜。</p>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">人文背景 · 讲给孩子听</span>
+      <span class="fd-hint">4 个故事 · 讲给孩子听</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">带孩子看懂背景，旅行不只是看热闹。每段含【背景】与【讲给孩子听】。</p>
+    <div class="culture-grid">
+      <div class="culture-card" id="culture-shiyan">
+        <div class="culture-card-head"><div class="c-icon">🪨</div><h4>石燕岩 · 古采石场</h4></div>
+        <p><b>背景：</b>西樵山狮脑峰东南的明代古采石场遗址，2002 年升省保、2019 年升<b>全国重点文保</b>。数百年来开采岩石，采空处常年渍水成湖，形成"水底牌坊""水上汽车"的水下奇观。洞中曾盛产古生物化石"石燕"（一种腕足类），故名石燕岩，含天窗格、石屏风、石祠堂等。<br><b>讲给孩子听：</b>① "这里像不像巨人挖空的地下宫殿？工人把石头运走，雨水灌进来，就变成了湖。"② 让孩子找洞顶的"天窗格"——天然采石留下的方孔，阳光从头顶漏下来。③ 问："如果没有船，我们能看到水下的牌坊吗？"（引出水上探洞的必要性）</p>
+      </div>
+      <div class="culture-card" id="culture-guanyin">
+        <div class="culture-card-head"><div class="c-icon">🛕</div><h4>西樵山与南海观音</h4></div>
+        <p><b>背景：</b>西樵山是广东四大名山之一，佛教禅宗南来重镇；南海观音文化苑的观音立像高 <b>61.9 m</b>，为世界最高的铜制观音立像之一，取"南海"地名之祥。宝峰寺为南粤名刹。<br><b>讲给孩子听：</b>① "为什么叫南海观音？因为我们就站在南海区呀。"② 让孩子仰头数数大佛有多高（约 20 层楼），对比自己身高，体会"宏伟"。③ 不必登台阶——远观即是敬畏，告诉孩子"看风景不一定要爬到顶"。</p>
+      </div>
+      <div class="culture-card" id="culture-huangfeihong">
+        <div class="culture-card-head"><div class="c-icon">🦁</div><h4>黄飞鸿与醒狮</h4></div>
+        <p><b>背景：</b>黄飞鸿是清末民初岭南武术宗师，儒洪拳、工字伏虎拳代表人物，生于西樵山麓禄舟村；其"宝芝林"与醒狮（南狮）文化经影视广为流传，已列入国家级非遗。狮艺馆即在故居原址。<br><b>讲给孩子听：</b>① "醒狮的狮子会眨眼睛、会采青，是广东人过年最爱的吉祥表演。"② 看表演时让孩子注意：狮子怎么用腿"站"在另一个人肩上？（南狮的高桩技巧）③ 小任务：回家学一个"抱拳礼"，说说黄飞鸿精神="习武先习德"。</p>
+      </div>
+      <div class="culture-card" id="culture-bowu">
+        <div class="culture-card-head"><div class="c-icon">🏛️</div><h4>南海博物馆 · 康有为与广府</h4></div>
+        <p><b>背景：</b>佛山市南海区博物馆，7 个常设展厅。南海是维新领袖<b>康有为</b>的故乡，馆内藏其书法、信札手稿真迹；"广府风情"厅多媒体互动多。建筑本身灵感取自西樵山石燕岩、滴水岩等古采石遗址，与当日乘船的石燕岩遥相呼应。<br><b>讲给孩子听：</b>① "康有为是南海人，小时候也在这片山水里长大，后来成了改变中国的人。"② 让孩子在广府风情厅找"舞狮""龙舟""粤剧"的互动装置，连线家乡文化。③ 指给孩子看：博物馆的石头墙面，是不是和石燕岩的采石坑长得像？</p>
+      </div>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="fd-t">营业时间 & 行程复核</span>
+      <span class="fd-hint">总表 · 待核清单</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">以下时间来自 2026-08 多源核实（携程/同程/腾讯地图/景区官方），以出行当日官方公告为准。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>景点 / 场馆</th><th>开放时间</th><th>门票参考</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>西樵山大门票</td><td>约 8:00–17:30</td><td>免费（公众号预约）</td><td>2024-10 起免票，仍需预约+实名</td></tr>
+          <tr><td>观光旅游车通票</td><td>8:00–17:30</td><td>¥40/人（1.2m 下免，1.2–1.5m 及 65 岁+ 半价 ¥20）</td><td>南门/北门均需购；随上随下</td></tr>
+          <tr><td>★ 石燕岩游船</td><td>9:00–17:00（每半小时一班）</td><td>¥35/人（试运营优惠，门市 ¥68）；包船 ¥200/艘</td><td>遇雷雨大风停运；无身高限制</td></tr>
+          <tr><td>宝峰寺 / 南海观音</td><td>随山开放</td><td>免费（含入园票）</td><td>远观大佛，不登阶</td></tr>
+          <tr><td>天湖公园</td><td>约 8:00–17:30</td><td>免费；游船另购 ¥30–50/人</td><td>平路可达</td></tr>
+          <tr><td>黄飞鸿狮艺馆</td><td>表演 9:30/10:30/14:30/15:30</td><td>多含免费票内，另购约 ¥10/人</td><td>本方案看 14:30 场</td></tr>
+          <tr><td>南海博物馆</td><td>周二–周日 9:00–17:00（16:30 停入）</td><td>免费（预约）</td><td><b>周一闭馆</b>；南门东侧</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">✅ 行程复核结论</div>
+      <ul>
+        <li><b>免大门票已落实</b>：西樵山 2024-10 起免票，但必须公众号预约+实名，南门仍需另购观光车通票 ¥40 才能进山。</li>
+        <li><b>石燕岩接驳已落实</b>：旅游车 B 线 / D 线直达「石燕岩站」（此前疑虑已排除），下车步行约 600 m 平路到洞口，无台阶。</li>
+        <li><b>乘船已确认运营</b>：2026 年暑期试运营开放中，9:00 开船、人少、洞内 18℃ 凉快；游船票不在通票内，洞口现场另购。</li>
+        <li><b>周一闭馆提醒</b>：南海博物馆周一闭馆；本方案为周六出行不受影响，但备选改期须避开周一。</li>
+        <li><b>里程/时长已对齐</b>：西村↔南门约 55 km/1 h，纯驾程约 110 km/2 h，与 §13.1 真实开园时间一致（无"08:00 误写开园"）。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      <span class="fd-t">天气影响评估</span>
+      <span class="fd-hint">中到大雨过程 · 停运风险</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">出行前强制核实（§13.8）。本次"周六"= <b>2026-08-22</b>，需特别警惕。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>8/22 天气（南海区预报）</h4><p>南海区 2026 年 8 月趋势：月内 5 次降水过程，其中 <b>21–22 日 中到大雨、局部暴雨</b>；月平均气温 30–31℃、最高 36–37℃。即本次出行日正处明显降雨过程，且可能有热带气旋（台风）外围影响。🔴 <b>高风险日</b>。</p></div>
+      <div class="info-card"><h4>对行程的影响</h4><p>① 石燕岩游船遇雷雨/大风会<b>停运</b>——核心项目可能泡汤；② 天湖、宝峰寺为露天段，雨中体验差、老人小孩易着凉；③ 广佛高速雨天体感更堵。但西樵山免票+车代步，室内段（南海博物馆、黄飞鸿馆室内坐看）仍可保底。</p></div>
+      <div class="info-card"><h4>保底建议</h4><p>🟢 若 22 日仅为阵雨：上午仍冲石燕岩（雨后洞内更凉），露天段带雨具速走，正午进南海博物馆躲雨；🟡 若发布暴雨/雷雨大风橙色以上：取消户外段，改"南海博物馆 + 黄飞鸿馆"室内一日，或<b>直接改期</b>到下一个晴好周六；出发前一日与当日再查实时预警（客服 400-111-9288 确认游船）。</p></div>
+    </div>
+    <div class="table-scroll" style="margin-top:1.2rem;">
+      <table class="plan-summary-table">
+        <thead><tr><th>时段</th><th>活动</th><th>地点</th><th>风险</th><th>说明 / 调整</th></tr></thead>
+        <tbody>
+          <tr><td>07:15–08:15</td><td>自驾赴西樵山</td><td>广佛高速</td><td>🟡 注意</td><td>雨天体感更堵，8 点前出发仍最稳；带雨具</td></tr>
+          <tr><td>09:30–10:00</td><td>★ 石燕岩乘船</td><td>山上洞内</td><td>🔴 高</td><td>雷雨大风必停运；若停航，核心项目取消，改室内段</td></tr>
+          <tr><td>10:30–12:00</td><td>宝峰寺/观音 + 天湖</td><td>露天</td><td>🟡 注意</td><td>雨中露天体验差；速走或跳过，正午进博物馆</td></tr>
+          <tr><td>12:15–13:30</td><td>西樵镇午餐</td><td>山下</td><td>🟢 低</td><td>室内就餐不受影响</td></tr>
+          <tr><td>13:30–15:00</td><td>黄飞鸿醒狮</td><td>馆内坐看</td><td>🟢 低</td><td>室内表演，暴雨日保底项目</td></tr>
+          <tr><td>15:00–16:00</td><td>返程</td><td>广佛高速</td><td>🟡 注意</td><td>雨后高速谨慎驾驶，不赶夜路</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">⚠️ 出发前必查</div>
+      <ul>
+        <li>查询渠道：中央气象台(nmc.cn)、中国天气网、广东/佛山天气官微、腾讯地图天气；关注<b>暴雨 / 雷雨大风 / 台风</b>预警信号。</li>
+        <li>若 8/22 升级为暴雨或雷雨大风橙色以上：户外段一律取消，改室内一日或改期。</li>
+        <li>石燕岩游船当日是否受天气影响，出发前打景区客服 <b>400-111-9288</b> 确认。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <span class="fd-t">实用贴士</span>
+      <span class="fd-hint">贴士</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">行前 / 行中提醒（自驾 + 老人小孩专用）。</p>
+    <div class="tips-box">
+      <div class="tips-box-title">出行清单</div>
+      <ul>
+        <li><b>导航点</b>：去程搜「西樵山风景区南门停车楼」；回程「广州西村」。</li>
+        <li><b>预约</b>：出行前「西樵山」微信公众号预约进园时段（免票但仍需预约+实名）。</li>
+        <li><b>上山方式</b>：自驾家庭走<b>南门</b>（须购观光车票进入，正好用通票代步）；北门禁机动车，本方案不用。</li>
+        <li><b>观光车线路</b>：A 线（北门—宝峰寺—天湖—亦有亭）、B 线（亦有亭—碧云—石燕岩—桃花园—四方竹）、C 线（南门—四方竹—桃花园—亦有亭—宝峰寺）、D 线（碧云—石燕岩支线）。运营 8:00–17:30，通票随上随下。</li>
+        <li><b>避堵</b>：周六 9–10 点广佛高速易缓行，8 点前出发最稳；返程 15 点后错峰。</li>
+        <li><b>装备</b>：平底鞋、防晒、防蚊、饮水；石燕岩洞内 18℃ 带薄外套；天湖近水给娃备换洗衣物。</li>
+        <li><b>跳过清单</b>：白云洞、碧玉洞、翠岩（台阶峡谷，老人小孩劝退）；森吧飞越树上探险（高空项目，不适老幼）。</li>
+        <li><b>咨询</b>：景区客服 400-111-9288（石燕岩游船当日是否受天气影响，出发前可电话确认）。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  </div>
+
+  <!-- ===== 游记实录（整节逐字平移 · 完成页压轴不折叠） ===== -->
+  <section class="section" id="log">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      游记 · 上山 · 入洞 · 下水的一天
+    </h2>
+    
+    <p class="section-desc">2026-09-19（周六）方案执行实录。每到一处，把孩子们当场问出的问题就地解开——叙事与科普同频，《解惑 · 探秘 · 科普》手册的图解已随章节全文植入本页，无需跳转。</p>
+
+    <div class="tips-box" style="margin-bottom:1.4rem;">
+      <div class="tips-box-title">🧭 行程档案 & 孩子们的三个问题</div>
+      <ul>
+        <li><b>2026-09-19（周六）</b>：一家四口 · 粤A·713KW · 西村 07:20 出发，去程 50.8 km / 回程 51.8 km；观光车代步、全程不爬山，方案兑现。</li>
+        <li><b>游玩归来，兄弟俩带回三个问题</b>：① 观光车开了那么久，这山到底多大？② 洞里的水从哪来、为什么这么清？③ 古人为什么拼命往地底下采石头？</li>
+        <li><b>答案就长在下面的游记里</b>：每处现场插一张「🔬 科普彩蛋」讲给孩子们听，配「📐 科普图解」纸卡——名山对比、采石演化、地层剖面、暗湖成因、洞穴大剖面共 7 幅，源自我们整理的《解惑 · 探秘 · 科普》手册（完整版存于 游记/ 目录），已全文植入、即读即懂。</li>
+      </ul>
+    </div>
+
+    <!-- 章 1 -->
+    <div class="log-chapter">
+      <div class="chapter-head"><span class="chapter-time">07:20 — 08:46</span><span class="chapter-title">出发 · 50.8 公里晨程 · 南门全家福</span></div>
+      <p>清晨 7 点 20 分，粤A·713KW 从西村上路。20 分钟后车窗里留下爸掌方向盘、兄弟俩同车的画面；8 点 17 分驶抵西樵山南门立体停车场——50.8 公里的晨程就此交卷。</p>
+      <p>停车场外，一家四口分吃从家楼下带来的 KFC 早餐：山下绿荫环抱，比城里凉快得多。8 点 45、46 分，兄弟和兄弟妈先后在广场边合影；牌坊门楼、全家便利店和「碰杯在西樵」的广告牌一字排开——行程正式开始。</p>
+      <div class="chapter-tags"><span class="chapter-tag kid">亲子</span><span class="chapter-tag free">自驾</span></div>
+      <div class="media-block">
+        <div class="media-cover"><img src="游记/西樵山南门-兄弟合影-_20260919_084540.jpg" alt="南门广场兄弟合影" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/西樵山南门-兄弟合影-_20260919_084540.jpg" alt="南门兄弟合影" loading="lazy" decoding="async">
+          <img src="游记/西樵山南门-兄弟妈合影-_20260919_084658.jpg" alt="南门兄弟妈合影" loading="lazy" decoding="async">
+          <img src="游记/713行车记录-20260919-072000.jpg" alt="晨间行车记录" loading="lazy" decoding="async">
+          <img src="游记/713-兄弟爸-20260919-074000.jpg" alt="车内兄弟与爸" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <!-- 章 2 -->
+    <div class="log-chapter">
+      <div class="chapter-head"><span class="chapter-time">08:46 — 09:20</span><span class="chapter-title">观光车穿山 ·「这山究竟有多大？」</span></div>
+      <p>没有徒步登山，一家四口登上景区观光车：车斗敞亮，爸举着手机自拍，哥闭眼小憩，弟东张西望。车沿途靠站又启程，坐了许久还没到头——「这山究竟有多大呀？」成了今天的第一个问题。</p>
+      <div class="sci-note">
+        <p><b class="sci-t">🔬 科普彩蛋 · 答案有点意外：</b>西樵山山体其实只有 13.03 平方公里、主峰大科峰 344 米，是广东四大名山里最矮的一座（比广州白云山还矮 38 米）。觉得大，是因为它是从珠三角平原上「平地拔起」的孤山——四面都是农田鱼塘，没有别的山做参照，一眼望去整座山就是全部世界；再加上 72 座山峰簇拥、山体直径约 4 公里，观光车绕行自然「坐了许久还没到头」。两张对比图一看就懂——</p>
+      </div>
+      <div class="sci-embed">
+        <div class="sci-fig-head">📐 图一 · 广东名山面积对比——西樵山其实是「小个子」</div>
+        <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="广东名山面积对比条形图">
+          <text x="340" y="22" text-anchor="middle" font-size="14" fill="#2b2a26" font-weight="bold">广东主要名山面积对比（km²）</text>
+          <line x1="128" y1="34" x2="128" y2="312" stroke="#d8d0c0" stroke-width="1"/>
+          <text x="120" y="60" text-anchor="end" font-size="13" fill="#2b2a26">丹霞山</text>
+          <rect x="128" y="46" width="430" height="24" rx="4" fill="#8fae9f"/>
+          <text x="564" y="63" font-size="13" fill="#4d493f">292</text>
+          <text x="120" y="94" text-anchor="end" font-size="13" fill="#2b2a26">罗浮山</text>
+          <rect x="128" y="80" width="316" height="24" rx="4" fill="#8fae9f"/>
+          <text x="450" y="97" font-size="13" fill="#4d493f">214.8</text>
+          <text x="120" y="128" text-anchor="end" font-size="13" fill="#2b2a26">南昆山</text>
+          <rect x="128" y="114" width="190" height="24" rx="4" fill="#8fae9f"/>
+          <text x="324" y="131" font-size="13" fill="#4d493f">129</text>
+          <text x="120" y="162" text-anchor="end" font-size="13" fill="#2b2a26">圭峰山</text>
+          <rect x="128" y="148" width="81" height="24" rx="4" fill="#8fae9f"/>
+          <text x="215" y="165" font-size="13" fill="#4d493f">55.1</text>
+          <text x="120" y="196" text-anchor="end" font-size="13" fill="#2b2a26">白云山</text>
+          <rect x="128" y="182" width="31" height="24" rx="4" fill="#8fae9f"/>
+          <text x="165" y="199" font-size="13" fill="#4d493f">20.98</text>
+          <text x="120" y="230" text-anchor="end" font-size="13" font-weight="bold" fill="#a8402f">西樵山</text>
+          <rect x="128" y="216" width="19.2" height="24" rx="4" fill="#a8402f"/>
+          <text x="153" y="233" font-size="13" font-weight="bold" fill="#a8402f">13.03</text>
+          <text x="200" y="233" font-size="12" fill="#a8402f">← 我们来的这座</text>
+          <text x="120" y="264" text-anchor="end" font-size="13" fill="#2b2a26">鼎湖山</text>
+          <rect x="128" y="250" width="16.7" height="24" rx="4" fill="#8fae9f"/>
+          <text x="151" y="267" font-size="13" fill="#4d493f">11.33</text>
+          <text x="128" y="300" font-size="12" fill="#6f6a5e">※ 若按景区口径 14 km²、旅游区口径 20 km²，西樵山与白云山大致相当，但都远小于丹霞、罗浮。</text>
+        </svg>
+        <div class="sci-fig-cap"><b>图一</b> | 广东主要名山面积对比。四大名山（丹霞、罗浮、鼎湖、西樵）中，西樵山面积倒数第二，仅比鼎湖山略大。</div>
+      </div>
+      <div class="sci-embed">
+        <div class="sci-fig-head">📐 图二 · 海拔对比——西樵山是四大名山里的「最矮个」</div>
+        <svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="广东名山海拔对比山峰图">
+          <text x="340" y="22" text-anchor="middle" font-size="14" fill="#2b2a26" font-weight="bold">广东主要名山主峰海拔对比（米）</text>
+          <line x1="20" y1="282" x2="660" y2="282" stroke="#8a8271" stroke-width="1.5"/>
+          <line x1="20" y1="194" x2="660" y2="194" stroke="#d8d0c0" stroke-dasharray="4 4"/>
+          <text x="24" y="190" font-size="11" fill="#9a9384">500 m</text>
+          <line x1="20" y1="105" x2="660" y2="105" stroke="#d8d0c0" stroke-dasharray="4 4"/>
+          <text x="24" y="101" font-size="11" fill="#9a9384">1000 m</text>
+          <path d="M28,282 L70,52 L112,282 Z" fill="#8fae9f" opacity=".85"/>
+          <text x="70" y="44" text-anchor="middle" font-size="12" fill="#4d493f" font-weight="bold">罗浮山 1296</text>
+          <path d="M113,282 L155,67 L197,282 Z" fill="#8fae9f" opacity=".85"/>
+          <text x="155" y="59" text-anchor="middle" font-size="12" fill="#4d493f" font-weight="bold">南昆山 1210</text>
+          <path d="M198,282 L240,104 L282,282 Z" fill="#8fae9f" opacity=".85"/>
+          <text x="240" y="96" text-anchor="middle" font-size="12" fill="#4d493f" font-weight="bold">鼎湖山 1000.3</text>
+          <path d="M283,282 L325,172 L367,282 Z" fill="#8fae9f" opacity=".85"/>
+          <text x="325" y="164" text-anchor="middle" font-size="12" fill="#4d493f" font-weight="bold">丹霞山 618</text>
+          <path d="M368,282 L410,185 L452,282 Z" fill="#8fae9f" opacity=".85"/>
+          <text x="410" y="177" text-anchor="middle" font-size="12" fill="#4d493f" font-weight="bold">圭峰山 545</text>
+          <path d="M453,282 L495,214 L537,282 Z" fill="#8fae9f" opacity=".85"/>
+          <text x="495" y="206" text-anchor="middle" font-size="12" fill="#4d493f" font-weight="bold">白云山 382</text>
+          <path d="M538,282 L580,221 L622,282 Z" fill="#a8402f" opacity=".92"/>
+          <circle cx="580" cy="243" r="3" fill="#fff" opacity=".9"/>
+          <text x="580" y="213" text-anchor="middle" font-size="12" font-weight="bold" fill="#a8402f">西樵山 344</text>
+          <text x="580" y="300" text-anchor="middle" font-size="11.5" fill="#a8402f">我们登的大科峰——比广州白云山还矮 38 米</text>
+          <text x="340" y="314" text-anchor="middle" font-size="12" fill="#6f6a5e">山不在高——西樵山靠的不是海拔，是「从平原上拔起的火山」与六千年文明。</text>
+        </svg>
+        <div class="sci-fig-cap"><b>图二</b> | 主峰海拔对比。西樵山大科峰 344 米，是广东四大名山中最矮的一座——山不在高。</div>
+      </div>
+      <div class="chapter-tags"><span class="chapter-tag view">接驳</span><span class="chapter-tag kid">亲子</span></div>
+      <div class="media-block">
+        <div class="media-cover"><img src="游记/座旅游观光车上西樵山石燕岩-哥特写-20260919_085915.jpg" alt="观光车上哥的特写" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/座旅游观光车上西樵山石燕岩-哥特写-20260919_085915.jpg" alt="观光车哥特写" loading="lazy" decoding="async">
+          <img src="游记/座旅游观光车上西樵山石燕岩-20260919_090015.jpg" alt="观光车沿途" loading="lazy" decoding="async">
+          <img src="游记/座旅游观光车上西樵山石燕岩-20260919_090115.jpg" alt="观光车沿途" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <video class="log-video" controls preload="metadata" src="游记/座旅游观光车上西樵山石燕岩-旅游爸-20260919_085346.mp4"></video>
+      <div class="log-video-cap">🎬 观光车上的爸 · 自拍视角（08:53）</div>
+    </div>
+
+    <!-- 章 3 -->
+    <div class="log-chapter">
+      <div class="chapter-head"><span class="chapter-time">09:20 — 09:34</span><span class="chapter-title">石燕岩站下行 · 绝壁 · 山涧 · 石屏风</span></div>
+      <p>9 点 20 分，观光车抵达石燕岩站，探秘从步道下行开始。采石场绝壁的铭牌写着「明代人工采石遗迹」；半山回望，山脚一泓泓采石积水塘映着天光，与远处村镇相接。中途凉亭歇脚时，弟举起提前备好的望远镜四处瞭望；再往前，树根攀着石壁，山涧从脚下淌过，妈带着兄弟俩组成「探秘三人组」一路向下。</p>
+      <p>深邃的石壁洞穴相继出现，然后是那面如「刀刃切出」的岩壁——石屏风。9 点 34 分，一行人站到刻着红色「石燕岩」三个字的正门崖壁前合影，准备入洞。</p>
+      <div class="sci-note">
+        <p><b class="sci-t">🔬 科普彩蛋 · 石屏风不是谁雕出来的：</b>它高约 20 米、宽仅 1 米——当年两个采石矿区隔着一道石埂各自往深处挖，坡越挖越低，中间没挖的那一条便「浮」出了地面。步道旁一层层的水平切口，是工匠顺着岩石纹路「顺纹劈石」留下的凿痕：粗面岩有天然节理，锤子凿眼打进钢楔，石头会自己「掰」开。那古人为什么越挖越深、越挖越往山肚子里钻？先看三阶段演化，再看地层剖面里的答案——</p>
+      </div>
+      <div class="sci-embed">
+        <div class="sci-fig-head">📐 图六 · 从露天到水下：采石方式三阶段</div>
+        <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="采石三阶段演化">
+          <text x="340" y="20" text-anchor="middle" font-size="14" fill="#2b2a26" font-weight="bold">从露天到水下：采石方式三阶段</text>
+          <g>
+            <rect x="18" y="32" width="200" height="150" rx="10" fill="#fdf3ef" stroke="#eed3c9"/>
+            <path d="M18,110 Q118,70 218,110 L218,182 L18,182 Z" fill="#d99a80"/>
+            <path d="M78,110 L98,96 L118,110 L138,98 L158,112 L158,130 L78,130 Z" fill="#f0e2d6"/>
+            <text x="118" y="122" text-anchor="middle" font-size="10.5" fill="#7a3120">浅坑台阶</text>
+            <circle cx="196" cy="52" r="8" fill="#e8c46a"/>
+            <text x="118" y="200" text-anchor="middle" font-size="11.5" fill="#7a3120" font-weight="bold">① 宋—明初 · 露天开采</text>
+            <text x="118" y="216" text-anchor="middle" font-size="10.5" fill="#6f6a5e">山坡剥层取石，挖到哪算哪</text>
+          </g>
+          <path d="M222,105 L240,105" stroke="#b07d2b" stroke-width="2.5" marker-end="url(#arw4)"/>
+          <g>
+            <rect x="244" y="32" width="200" height="150" rx="10" fill="#fdf3ef" stroke="#eed3c9"/>
+            <path d="M244,110 Q344,70 444,110 L444,182 L244,182 Z" fill="#d99a80"/>
+            <path d="M288,112 L352,132 L352,166 L288,140 Z" fill="#fffdf9"/>
+            <rect x="398" y="80" width="10" height="46" fill="#fffdf9"/>
+            <text x="416" y="76" font-size="10" fill="#7a3120">天窗格</text>
+            <rect x="330" y="140" width="8" height="30" fill="#c98a6a"/><rect x="356" y="144" width="8" height="30" fill="#c98a6a"/>
+            <text x="322" y="158" font-size="10" fill="#7a3120" transform="rotate(-8 322 158)">斜井掘进</text>
+            <text x="344" y="200" text-anchor="middle" font-size="11.5" fill="#7a3120" font-weight="bold">② 明代起 · 斜井入洞</text>
+            <text x="344" y="216" text-anchor="middle" font-size="10.5" fill="#6f6a5e">顺坡打斜井+竖井，往深处要料</text>
+          </g>
+          <path d="M448,105 L466,105" stroke="#b07d2b" stroke-width="2.5" marker-end="url(#arw4)"/>
+          <g>
+            <rect x="470" y="32" width="200" height="150" rx="10" fill="#e8f1f6" stroke="#cfe1ec"/>
+            <path d="M470,110 Q570,70 670,110 L670,182 L470,182 Z" fill="#d99a80"/>
+            <path d="M496,116 L636,150 L636,182 L496,168 Z" fill="#3d7ea6" opacity=".85"/>
+            <path d="M500,150 h14 M520,158 h14 M540,166 h14" stroke="#eaf4fa" stroke-width="2"/>
+            <text x="586" y="176" font-size="10" fill="#eaf4fa">触及泉眼</text>
+            <text x="570" y="200" text-anchor="middle" font-size="11.5" fill="#2b5a7a" font-weight="bold">③ 明末—清 · 触水而止</text>
+            <text x="570" y="216" text-anchor="middle" font-size="10.5" fill="#6f6a5e">深部被淹停采，遗迹原样封存</text>
+          </g>
+          <defs>
+            <marker id="arw4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L7,3 L0,6 Z" fill="#b07d2b"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="sci-fig-cap"><b>图六</b> | 采石三阶段：露天 → 斜井入洞 → 水淹停采。每一步都是当时条件下的最优解。</div>
+      </div>
+      <div class="sci-embed">
+        <div class="sci-fig-head">📐 图五 · 为什么要往下采？——好石料藏在深处</div>
+        <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="地层剖面：越深石料越好">
+          <text x="340" y="20" text-anchor="middle" font-size="14" fill="#2b2a26" font-weight="bold">为什么要往下采？——好石料藏在深处</text>
+          <path d="M20,80 L660,80" stroke="#5e7d5e" stroke-width="4"/>
+          <g fill="#7a9a72">
+            <circle cx="60" cy="76" r="3"/><circle cx="120" cy="74" r="3"/><circle cx="560" cy="76" r="3"/><circle cx="620" cy="74" r="3"/>
+          </g>
+          <text x="46" y="66" font-size="11" fill="#5e7d5e">地表植被</text>
+          <rect x="20" y="82" width="640" height="70" fill="#e3c9a8"/>
+          <g stroke="#b98d63" stroke-width="1.3">
+            <line x1="60" y1="88" x2="90" y2="146"/><line x1="130" y1="84" x2="118" y2="148"/>
+            <line x1="200" y1="90" x2="230" y2="144"/><line x1="300" y1="84" x2="288" y2="148"/>
+            <line x1="380" y1="90" x2="402" y2="146"/><line x1="470" y1="84" x2="458" y2="148"/>
+            <line x1="550" y1="90" x2="572" y2="144"/><line x1="630" y1="86" x2="618" y2="146"/>
+            <line x1="40" y1="110" x2="640" y2="112" stroke-dasharray="6 5"/>
+          </g>
+          <text x="340" y="108" text-anchor="middle" font-size="12.5" fill="#7a5124" font-weight="bold">风化带：4500 万年风吹雨打，岩石破碎、裂隙密布</text>
+          <text x="340" y="128" text-anchor="middle" font-size="12" fill="#7a5124">——「皮壳料」，一敲就碎，盖不了房、开不了板</text>
+          <line x1="20" y1="152" x2="660" y2="152" stroke="#a8402f" stroke-width="2" stroke-dasharray="8 4"/>
+          <text x="656" y="166" text-anchor="end" font-size="11" fill="#a8402f">古代工匠的「优质矿层」分界</text>
+          <rect x="20" y="154" width="640" height="86" fill="#d99a80"/>
+          <g stroke="#b4532a" stroke-width="1.2" opacity=".7">
+            <line x1="120" y1="170" x2="120" y2="236"/><line x1="360" y1="200" x2="430" y2="200"/><line x1="540" y1="168" x2="540" y2="238"/>
+          </g>
+          <text x="340" y="192" text-anchor="middle" font-size="12.5" fill="#7a2d1d" font-weight="bold">新鲜粗面岩：致密完整、节理稀疏、色泽均匀</text>
+          <text x="340" y="212" text-anchor="middle" font-size="12" fill="#7a2d1d">——石板厚薄随心、成材率高，光孝寺石狮用就是这个</text>
+          <line x1="40" y1="90" x2="40" y2="232" stroke="#a8402f" stroke-width="2.5" marker-end="url(#arw3)"/>
+          <text x="52" y="232" font-size="11.5" fill="#a8402f">越往下，石料越好</text>
+          <defs>
+            <marker id="arw3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L7,3 L0,6 Z" fill="#a8402f"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="sci-fig-cap"><b>图五</b> | 地层剖面示意：地表是风化的「皮壳」，深部才是完整的「好料」——向下采，是奔着品质去的。</div>
+      </div>
+      <div class="chapter-tags"><span class="chapter-tag view">步道</span><span class="chapter-tag kid">探秘三人组</span></div>
+      <div class="media-block">
+        <div class="media-cover"><img src="游记/采石场绝壁-观光车到石燕岩后步行下行沿途_20260919_092047.jpg" alt="采石场绝壁铭牌" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/采石场绝壁-观光车到石燕岩后步行下行沿途_20260919_092047.jpg" alt="采石场绝壁" loading="lazy" decoding="async">
+          <img src="游记/石燕岩介绍牌-弟-观光车到石燕岩后步行下行沿途_20260919_092049.jpg" alt="弟读石燕岩介绍牌" loading="lazy" decoding="async">
+          <img src="游记/山涧溪流-探秘弟-观光车到石燕岩后步行下行沿途_20260919_092530.jpg" alt="山涧溪流探秘弟" loading="lazy" decoding="async">
+          <img src="游记/探秘三人组-兄弟和妈-观光车到石燕岩后步行下行沿途-20260919_092539.jpg" alt="探秘三人组" loading="lazy" decoding="async">
+          <img src="游记/深邃石壁洞穴-有水与树根-观光车到石燕岩后步行下行沿途-20260919_093301.jpg" alt="深邃石壁洞穴" loading="lazy" decoding="async">
+          <img src="游记/石屏风-尖锐刀刃切面-观光车到石燕岩后步行下行沿途-20260919_093226.jpg" alt="石屏风刀刃切面" loading="lazy" decoding="async">
+          <img src="游记/石燕岩正门-20260919_093432.jpg" alt="石燕岩正门" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <video class="log-video" controls preload="metadata" src="游记/提前自备望远镜探秘弟-中途凉亭-观光车到石燕岩后步行下行沿途_20260919_092150.mp4"></video>
+      <div class="log-video-cap">🎬 中途凉亭 · 望远镜探秘弟（09:21）</div>
+    </div>
+
+    <!-- 章 4 -->
+    <div class="log-chapter">
+      <div class="chapter-head"><span class="chapter-time">09:34 — 09:50</span><span class="chapter-title">洞内大平台 ·「渺小爸」与洞天</span></div>
+      <p>洞内大平台豁然开朗，天光从洞顶的「洞天」漏下来。兄弟并肩、弟独自外望，人影在巨洞里小成一个点——爸的「渺小爸」由此得名。洞壁生凉，水珠从头顶嗒嗒滴落，盛夏走进这里像拉开一扇巨大的冰柜门，谁都想多站一会儿。</p>
+      <div class="sci-note">
+        <p><b class="sci-t">🔬 科普彩蛋 · 头顶那扇「洞天」：</b>是洞顶岩层被几百年采掘磨薄后塌出来的天然天窗，正好给黑黢黢的山腹开了一盏自然灯。古人还在山顶打过一口竖井「天窗格」当采光通风井——往井里丢块石头，约 7 秒才听到水面回响。洞里终年温凉稳定（约 18℃），所以古人一年四季都能在山肚子里开工。这些机关在下一章的「结构大剖面」里都能找到。</p>
+      </div>
+      <div class="chapter-tags"><span class="chapter-tag view">巨洞</span><span class="chapter-tag kid">渺小爸</span></div>
+      <div class="media-block">
+        <div class="media-cover"><img src="游记/石燕岩-洞内大平台-渺小爸-20260919_093715.jpg" alt="洞内大平台渺小爸" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/石燕岩-洞内大平台-渺小爸-20260919_093715.jpg" alt="渺小爸" loading="lazy" decoding="async">
+          <img src="游记/石燕岩-洞内大平台-洞天-20260919_094044.jpg" alt="洞天天光" loading="lazy" decoding="async">
+          <img src="游记/石燕岩-洞内大平台-兄弟-20260919_093611.jpg" alt="大平台兄弟并肩" loading="lazy" decoding="async">
+          <img src="游记/石燕岩-洞内大平台-弟-20260919_093638.jpg" alt="大平台弟" loading="lazy" decoding="async">
+          <img src="游记/石燕岩-洞内大平台-外望-20260919_093646.jpg" alt="大平台外望" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <video class="log-video" controls preload="metadata" src="游记/石燕岩-洞内大平台-洞天-20260919_093812.mp4"></video>
+      <div class="log-video-cap">🎬 洞天漏光 · 巨洞环视（09:38）</div>
+    </div>
+
+    <!-- 章 5 -->
+    <div class="log-chapter">
+      <div class="chapter-head"><span class="chapter-time">09:50 — 10:08</span><span class="chapter-title">登船 · 水深 48 米 · 水下采石场</span></div>
+      <p>9 点 50 分前后，码头工作人员帮兄弟俩戴上橙色头盔、穿好救生衣登船。船行地下暗湖，灯影掠过水下的采石台阶，「水深 48 米」的警示牌从船舷边缓缓退去；远望洞口、穿过仅半身高的三角通道，10 点 08 分上岸——古洞探秘收官。</p>
+      <div class="sci-note">
+        <p><b class="sci-t">🔬 科普彩蛋 · 这潭水是哪来的、为什么这么清？</b>雨水顺着火山岩的裂缝一年年往山里渗；明代工匠把洞越挖越深（考古记载最深约 44 米），挖穿了地下水位，水慢慢把山腹灌成一座封闭的地下湖。它几乎不流动、没有河溪带来泥沙、洞里没有阳光长不了藻——所以清得像巨型水晶：没有鱼、没有水草，连水底数百年前的凿痕、码放整齐的石板半成品、灶台与铜灯台都看得清清楚楚。</p>
+      </div>
+      <div class="sci-embed">
+        <div class="sci-fig-head">📐 图四 · 暗湖的水从哪里来？——一张剖面看懂</div>
+        <svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="洞内水的来源示意剖面">
+          <text x="340" y="20" text-anchor="middle" font-size="14" fill="#2b2a26" font-weight="bold">石燕岩暗湖的水从哪里来？——一张剖面看懂</text>
+          <rect x="0" y="30" width="680" height="60" fill="#e8f1f6"/>
+          <g fill="#cfe1ec">
+            <ellipse cx="90" cy="55" rx="26" ry="11"/><ellipse cx="112" cy="60" rx="18" ry="9"/>
+            <ellipse cx="250" cy="48" rx="22" ry="10"/><ellipse cx="270" cy="53" rx="15" ry="8"/>
+            <ellipse cx="470" cy="55" rx="24" ry="10"/><ellipse cx="492" cy="60" rx="16" ry="8"/>
+          </g>
+          <g stroke="#3d7ea6" stroke-width="2">
+            <line x1="90" y1="70" x2="90" y2="86"/><line x1="250" y1="62" x2="250" y2="78"/><line x1="470" y1="68" x2="470" y2="84"/>
+          </g>
+          <text x="90" y="100" text-anchor="middle" font-size="11" fill="#3d7ea6">充沛降雨</text>
+          <path d="M0,290 L0,150 Q170,88 340,92 Q520,96 680,170 L680,290 Z" fill="#f0e2d6"/>
+          <g stroke="#b98d63" stroke-width="1.4" stroke-dasharray="4 3" opacity=".85">
+            <line x1="180" y1="110" x2="205" y2="170"/><line x1="255" y1="100" x2="272" y2="165"/>
+            <line x1="330" y1="96" x2="330" y2="160"/><line x1="405" y1="100" x2="390" y2="168"/>
+            <line x1="480" y1="108" x2="470" y2="170"/><line x1="545" y1="120" x2="555" y2="185"/>
+          </g>
+          <g stroke="#3d7ea6" stroke-width="2" marker-end="url(#arw2)">
+            <path d="M200,120 L215,185" fill="none"/>
+            <path d="M330,110 L330,190" fill="none"/>
+            <path d="M465,125 L445,195" fill="none"/>
+          </g>
+          <text x="340" y="140" text-anchor="middle" font-size="11.5" fill="#3d7ea6">① 雨水沿节理裂隙下渗</text>
+          <path d="M150,252 Q340,200 530,252 L536,272 Q340,242 144,272 Z" fill="#7fb3d0"/>
+          <path d="M150,252 Q340,200 530,252 L530,290 L150,290 Z" fill="#3d7ea6" opacity=".85"/>
+          <line x1="60" y1="243" x2="640" y2="243" stroke="#3d7ea6" stroke-width="1.2" stroke-dasharray="6 4" opacity=".7"/>
+          <text x="636" y="236" text-anchor="end" font-size="11" fill="#3d7ea6">山体地下水位线</text>
+          <text x="340" y="285" text-anchor="middle" font-size="11.5" fill="#eaf4fa">② 洞穴深盆集水：四周封闭，没有外泄通道</text>
+          <line x1="150" y1="252" x2="150" y2="290" stroke="#c0392b" stroke-width="1.6"/>
+          <text x="60" y="308" font-size="11.5" fill="#a8402f">③ 水位终年恒定——年变幅仅几厘米（补给≈蒸发，动态平衡）</text>
+          <text x="340" y="314" text-anchor="middle" font-size="12" fill="#6f6a5e">水下近于静水：不流动、无暗河、无鱼无水草（水下考古确认）</text>
+          <defs>
+            <marker id="arw2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L7,3 L0,6 Z" fill="#3d7ea6"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="sci-fig-cap"><b>图四</b> | 暗湖成因示意：降雨下渗 + 裂隙贮水 + 封闭集水 + 触及泉眼，共同蓄成这潭深湖。</div>
+      </div>
+      <div class="sci-note">
+        <p style="margin-top:.2rem;"><b class="sci-t">🔬 哥哥追问：古人难道是潜水挖石头？</b>恰恰相反——他们当年在干燥的山腹里作业，水是后来才灌进来的。也正因这场「事故」，整座明代石工厂像琥珀一样被原样封存：中国迄今最大、最完整的水下古代生产遗址。下面这张大剖面，把我们坐船走过的路原样画了出来——步道、大平台、支撑柱、暗湖、水下洞室，一一对照着找——</p>
+      </div>
+      <div class="sci-embed">
+        <div class="sci-fig-head">📐 图七 · 石燕岩结构大剖面——对照我们的游船航线</div>
+        <svg viewBox="0 0 680 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="石燕岩洞穴结构大剖面">
+          <text x="340" y="22" text-anchor="middle" font-size="15" fill="#2b2a26" font-weight="bold">石燕岩结构大剖面（示意，依据公开资料绘制）</text>
+          <rect x="0" y="34" width="680" height="60" fill="#e8f1f6"/>
+          <circle cx="654" cy="40" r="10" fill="#e8c46a"/>
+          <path d="M0,740 L0,240 Q120,150 250,110 Q420,70 560,160 Q640,210 680,260 L680,740 Z" fill="#d7ab8e"/>
+          <path d="M0,240 Q120,150 250,110 Q420,70 560,160 Q640,210 680,260" fill="none" stroke="#c9a276" stroke-width="14" opacity=".55"/>
+          <text x="80" y="620" font-size="12" fill="#6e3a22" stroke="#d7ab8e" stroke-width="3" paint-order="stroke">新鲜粗面岩</text>
+          <text x="80" y="638" font-size="10.5" fill="#7a4a30" stroke="#d7ab8e" stroke-width="3" paint-order="stroke">（致密完整 · 好料区）</text>
+          <rect x="452" y="116" width="16" height="312" fill="#fffdf9" stroke="#c9a276"/>
+          <polygon points="452,116 468,116 492,420 428,420" fill="#fff3c4" opacity=".55"/>
+          <line x1="460" y1="112" x2="474" y2="70" stroke="#8a6a4a" stroke-width="1"/>
+          <text x="478" y="60" font-size="11.5" fill="#7a3120" font-weight="bold">天窗格——明代透光竖井</text>
+          <text x="478" y="76" font-size="10.5" fill="#8a6a4a">斜井掘进时代的采光 · 通风 · 定位井</text>
+          <text x="478" y="91" font-size="10.5" fill="#8a6a4a">以石投井，约 7 秒才闻水面回响</text>
+          <text x="390" y="52" font-size="11" fill="#6f6a5e">狮脑峰东南坡</text>
+          <rect x="196" y="196" width="34" height="26" fill="#e8f1f6" stroke="#c9a276"/>
+          <polygon points="196,222 230,222 258,330 168,330" fill="#fff3c4" opacity=".6"/>
+          <line x1="213" y1="194" x2="150" y2="82" stroke="#8a6a4a" stroke-width="1"/>
+          <text x="14" y="66" font-size="11.5" fill="#7a3120" font-weight="bold">洞天（顶窗）</text>
+          <text x="14" y="82" font-size="10.5" fill="#8a6a4a">洞顶塌陷，天光直泻大平台</text>
+          <path d="M70,196 C100,260 112,370 150,440" fill="none" stroke="#fffdf9" stroke-width="26" stroke-linecap="round"/>
+          <path d="M70,196 C100,260 112,370 150,440" fill="none" stroke="#c9a276" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="78" y1="186" x2="60" y2="130" stroke="#8a6a4a" stroke-width="1"/>
+          <text x="14" y="112" font-size="11.5" fill="#7a3120" font-weight="bold">入洞步道</text>
+          <text x="14" y="128" font-size="10.5" fill="#8a6a4a">观光车下车后步行下行这条</text>
+          <ellipse cx="205" cy="470" rx="95" ry="58" fill="#fdf8ef" stroke="#c9a276"/>
+          <text x="205" y="452" text-anchor="middle" font-size="12.5" fill="#7a3120" font-weight="bold">外洞大厅（干区）</text>
+          <text x="205" y="470" text-anchor="middle" font-size="10.5" fill="#8a6a4a">高数丈 · 洞壁凝珠滴水</text>
+          <text x="205" y="486" text-anchor="middle" font-size="10.5" fill="#8a6a4a">炎夏生凉 ·「洞内大平台」</text>
+          <g fill="#a8402f">
+            <circle cx="185" cy="502" r="2.5"/><circle cx="200" cy="505" r="2.5"/><circle cx="216" cy="502" r="2.5"/>
+          </g>
+          <text x="205" y="522" text-anchor="middle" font-size="10" fill="#8a6a4a">（渺小爸与兄弟们）</text>
+          <g fill="#c98a6a" stroke="#a8402f" stroke-width="1">
+            <rect x="312" y="300" width="14" height="300"/><rect x="336" y="330" width="14" height="270"/><rect x="360" y="310" width="14" height="290"/>
+          </g>
+          <rect x="306" y="286" width="74" height="12" fill="#c98a6a" stroke="#a8402f"/>
+          <text x="343" y="262" text-anchor="middle" font-size="11.5" fill="#7a3120" font-weight="bold" stroke="#fdf8ef" stroke-width="3" paint-order="stroke">支撑柱列</text>
+          <text x="343" y="278" text-anchor="middle" font-size="10" fill="#8a6a4a" stroke="#fdf8ef" stroke-width="3" paint-order="stroke">「横如列屏，截分内外两进」</text>
+          <path d="M380,452 L664,452 L664,700 L380,700 Q368,560 380,452 Z" fill="#3d7ea6" opacity=".82"/>
+          <path d="M380,452 L664,452" stroke="#7fb3d0" stroke-width="2"/>
+          <text x="418" y="470" font-size="11" fill="#eaf4fa">内洞暗湖（水位终年恒定）</text>
+          <g transform="translate(430,446)">
+            <path d="M0,6 Q14,14 30,6 L26,0 L4,0 Z" fill="#a8402f"/>
+            <circle cx="10" cy="-3" r="2.5" fill="#a8402f"/><circle cx="20" cy="-3" r="2.5" fill="#a8402f"/>
+          </g>
+          <text x="432" y="438" font-size="10.5" fill="#7a3120">游船（约15分钟航程）</text>
+          <g fill="none" stroke="#eaf4fa" stroke-width="1.4" opacity=".9">
+            <rect x="392" y="500" width="40" height="34"/><rect x="440" y="500" width="40" height="34"/><rect x="488" y="500" width="40" height="34"/>
+            <rect x="392" y="542" width="40" height="34"/><rect x="440" y="542" width="40" height="34"/>
+          </g>
+          <text x="460" y="494" text-anchor="middle" font-size="10.5" fill="#dff0fa">水下采石隔间「一格一格」</text>
+          <g stroke="#eaf4fa" fill="none" stroke-width="1.6">
+            <rect x="548" y="512" width="58" height="8"/>
+            <rect x="554" y="520" width="8" height="60"/><rect x="576" y="520" width="8" height="60"/><rect x="596" y="520" width="8" height="60"/>
+            <rect x="548" y="580" width="58" height="8"/>
+          </g>
+          <text x="577" y="606" text-anchor="middle" font-size="10.5" fill="#dff0fa">石祠堂（成品仓储区）</text>
+          <g stroke="#dff0fa" stroke-width="2">
+            <line x1="386" y1="492" x2="398" y2="492"/><line x1="388" y1="506" x2="400" y2="506"/><line x1="390" y1="520" x2="402" y2="520"/>
+            <line x1="392" y1="534" x2="404" y2="534"/><line x1="394" y1="548" x2="406" y2="548"/><line x1="396" y1="562" x2="408" y2="562"/>
+            <line x1="398" y1="576" x2="410" y2="576"/><line x1="400" y1="590" x2="412" y2="590"/>
+          </g>
+          <text x="368" y="614" text-anchor="start" font-size="10.5" fill="#dff0fa">数百级采石台阶</text>
+          <g fill="#bfe0ee">
+            <rect x="470" y="640" width="52" height="6"/><rect x="474" y="650" width="52" height="6"/><rect x="470" y="660" width="52" height="6"/>
+          </g>
+          <text x="496" y="682" text-anchor="middle" font-size="10.5" fill="#dff0fa">未及运走的石板半成品</text>
+          <text x="664" y="656" text-anchor="end" font-size="10.5" fill="#dff0fa">灯台 · 瓷碗 · 竹梯 · 炉灶</text>
+          <text x="664" y="670" text-anchor="end" font-size="10" fill="#bfe0ee">（生活区遗存，浮泥之下）</text>
+          <path d="M620,460 L660,560 L644,566 L606,468 Z" fill="#fffdf9" opacity=".85" stroke="#c9a276"/>
+          <text x="632" y="450" text-anchor="middle" font-size="10.5" fill="#7a3120" stroke="#d7ab8e" stroke-width="3" paint-order="stroke">斜井巷道</text>
+          <rect x="662" y="446" width="18" height="262" fill="#fffdf9" opacity=".92"/>
+          <line x1="676" y1="452" x2="676" y2="700" stroke="#2b5a7a" stroke-width="1.4"/>
+          <g font-size="9.5" fill="#2b5a7a" stroke="#fffdf9" stroke-width="2.5" paint-order="stroke">
+            <text x="672" y="455" text-anchor="end">0</text>
+            <text x="672" y="497" text-anchor="end">-10m</text>
+            <text x="672" y="539" text-anchor="end">-20m</text>
+            <text x="672" y="581" text-anchor="end">-30m</text>
+            <text x="672" y="623" text-anchor="end">-40m</text>
+            <text x="672" y="656" text-anchor="end">-44m</text>
+          </g>
+          <g stroke="#2b5a7a" stroke-width="1"><line x1="670" y1="452" x2="676" y2="452"/><line x1="670" y1="494" x2="676" y2="494"/><line x1="670" y1="536" x2="676" y2="536"/><line x1="670" y1="578" x2="676" y2="578"/><line x1="670" y1="620" x2="676" y2="620"/><line x1="670" y1="652" x2="676" y2="652"/></g>
+          <text x="14" y="700" font-size="11.5" fill="#2b5a7a" stroke="#d7ab8e" stroke-width="3" paint-order="stroke">水深参考：考古记载最深约 44 米；游船码头警示牌标注 48 米（我们亲眼所见）</text>
+          <text x="14" y="718" font-size="11.5" fill="#4d493f" stroke="#d7ab8e" stroke-width="3" paint-order="stroke">生产区 · 生活区 · 运输通道错落相连，结构复杂恍如迷宫；水无鱼无草，静如琥珀</text>
+        </svg>
+        <div class="sci-fig-cap"><b>图七</b> | 石燕岩洞穴结构大剖面：入洞步道 → 外洞大厅 → 支撑柱分界 → 内洞暗湖 → 水下采石洞室群，天窗格竖井垂直贯通。</div>
+      </div>
+      <div class="chapter-tags"><span class="chapter-tag view">游船</span><span class="chapter-tag kid">橙头盔</span></div>
+      <div class="media-block">
+        <div class="media-cover"><img src="游记/石燕岩-游船-游船衣着-20260919_095127.jpg" alt="游船衣着" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/石燕岩-游船-游船衣着-20260919_095127.jpg" alt="橙头盔救生衣" loading="lazy" decoding="async">
+          <img src="游记/石燕岩-游船-水下采石遗迹-20260919_095403.jpg" alt="水下采石遗迹" loading="lazy" decoding="async">
+          <img src="游记/石燕岩-游船-水下采石遗迹-20260919_095703.jpg" alt="水下采石遗迹" loading="lazy" decoding="async">
+          <img src="游记/石燕岩-游船-水下采石遗迹-20260919_095900.jpg" alt="水下采石遗迹" loading="lazy" decoding="async">
+          <img src="游记/石燕岩-游船-远望洞口-20260919_095956.jpg" alt="船上远望洞口" loading="lazy" decoding="async">
+          <img src="游记/石燕岩-游船-三角通道-20260919_100031.jpg" alt="三角通道" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <video class="log-video" controls preload="metadata" src="游记/石燕岩-游船-登船-20260919_095227.mp4"></video>
+      <div class="log-video-cap">🎬 登船瞬间 · 橙头盔小队（09:52）</div>
+      <video class="log-video" controls preload="metadata" src="游记/石燕岩-游船-水下采石遗迹-20260919_095350.mp4"></video>
+      <div class="log-video-cap">🎬 船行暗湖 · 灯影掠过水下采石遗迹（09:53）</div>
+    </div>
+
+    <!-- 章 6 -->
+    <div class="log-chapter">
+      <div class="chapter-head"><span class="chapter-time">11:10 — 12:00</span><span class="chapter-title">南海观音 · 喷泉与台阶</span></div>
+      <p>上午 11 点 10 分转到南海观音：弟在喷泉池前驻足不肯走，哥沿着宽阔的大台阶一路向上。61.9 米的大佛坐在群峰之间，广场上仰头看，帽子都要掉下来。</p>
+      <div class="sci-note">
+        <p><b class="sci-t">🔬 科普彩蛋 · 山下是海的记忆，山顶是观音的凝望：</b>这尊观音坐像高 61.9 米、约 20 层楼，是世界上最高的铜造观音坐像；而我们脚下这座山，本身是约 4500 万年前从海底喷发出来的古火山。一场喷发、六千年文明、一尊大佛——同一座山的三个高度。这座山是怎么「生」出来的？四格漫画看完——</p>
+      </div>
+      <div class="sci-embed">
+        <div class="sci-fig-head">📐 图三 · 西樵山火山形成四部曲</div>
+        <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="西樵山火山形成四阶段">
+          <text x="340" y="20" text-anchor="middle" font-size="14" fill="#2b2a26" font-weight="bold">西樵山火山形成四部曲（约 4500 万年前至今）</text>
+          <g>
+            <rect x="18" y="34" width="148" height="140" rx="10" fill="#e8f1f6" stroke="#cfe1ec"/>
+            <path d="M18,120 Q92,112 166,120 L166,174 L18,174 Z" fill="#b9d6e6"/>
+            <path d="M66,120 L92,58 L118,120 Z" fill="#a8402f"/>
+            <path d="M86,58 L92,34 L98,58" fill="none" stroke="#a8402f" stroke-width="3"/>
+            <circle cx="92" cy="40" r="5" fill="#c0392b"/><circle cx="80" cy="48" r="3" fill="#c0392b"/><circle cx="104" cy="47" r="3.5" fill="#c0392b"/>
+            <text x="92" y="166" text-anchor="middle" font-size="11.5" fill="#3d5a6b">① 古海湾 · 海底喷发</text>
+            <text x="92" y="194" text-anchor="middle" font-size="11" fill="#6f6a5e">岩浆从海底破口而出</text>
+          </g>
+          <path d="M170,104 L186,104" stroke="#b07d2b" stroke-width="2" marker-end="url(#arw)"/>
+          <g>
+            <rect x="190" y="34" width="148" height="140" rx="10" fill="#fdf3ef" stroke="#eed3c9"/>
+            <path d="M190,110 Q264,104 338,110 L338,174 L190,174 Z" fill="#b9d6e6"/>
+            <path d="M214,120 L264,52 L314,120 Z" fill="#b4532a"/>
+            <path d="M228,120 L264,72 L300,120" fill="none" stroke="#8a3223" stroke-width="1.5" opacity=".6"/>
+            <text x="264" y="166" text-anchor="middle" font-size="11.5" fill="#7a3120">② 岩浆冷凝 · 锥状山体</text>
+            <text x="264" y="194" text-anchor="middle" font-size="11" fill="#6f6a5e">粗面岩堆出海岛</text>
+          </g>
+          <path d="M342,104 L358,104" stroke="#b07d2b" stroke-width="2" marker-end="url(#arw)"/>
+          <g>
+            <rect x="362" y="34" width="148" height="140" rx="10" fill="#fdf3ef" stroke="#eed3c9"/>
+            <path d="M376,140 L404,84 L432,140 Z" fill="#b4532a"/>
+            <path d="M410,144 L440,70 L472,144 Z" fill="#a8402f"/>
+            <path d="M446,142 L478,92 L506,142 Z" fill="#b4532a"/>
+            <text x="436" y="166" text-anchor="middle" font-size="11.5" fill="#7a3120">③ 多次喷发 · 状若莲花</text>
+            <text x="436" y="194" text-anchor="middle" font-size="11" fill="#6f6a5e">大锥叠小锥，72峰簇拥</text>
+          </g>
+          <path d="M514,104 L530,104" stroke="#b07d2b" stroke-width="2" marker-end="url(#arw)"/>
+          <g>
+            <rect x="534" y="34" width="148" height="140" rx="10" fill="#eef2ee" stroke="#d6e0d4"/>
+            <path d="M540,150 L562,96 L580,128 L600,82 L622,120 L644,100 L672,150 Z" fill="#5e7d5e" opacity=".9"/>
+            <path d="M600,86 L600,110" stroke="#3d7ea6" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="566" cy="60" r="8" fill="#e8c46a"/>
+            <text x="608" y="166" text-anchor="middle" font-size="11.5" fill="#3d5a3d">④ 风化剥蚀 · 奇峰异洞</text>
+            <text x="608" y="194" text-anchor="middle" font-size="11" fill="#6f6a5e">断块抬升，泉瀑洞谷齐备</text>
+          </g>
+          <text x="340" y="222" text-anchor="middle" font-size="12" fill="#6f6a5e">火山岩节理裂隙发育，流水沿裂隙下切、岩块沿断裂崩塌——造就 72 峰、36 洞、28 瀑、232 泉。</text>
+          <defs>
+            <marker id="arw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L7,3 L0,6 Z" fill="#b07d2b"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="sci-fig-cap"><b>图三</b> | 西樵山火山演化示意：海底喷发 → 锥体成形 → 多锥叠莲 → 断块风化成今貌。</div>
+      </div>
+      <div class="chapter-tags"><span class="chapter-tag view">大佛</span><span class="chapter-tag kid">喷泉弟 · 台阶哥</span></div>
+      <div class="media-block">
+        <div class="media-cover"><img src="游记/西樵山-南海观音-喷泉弟-20260919-111001.jpg" alt="喷泉池前的弟" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/西樵山-南海观音-喷泉弟-20260919-111001.jpg" alt="喷泉弟" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <video class="log-video" controls preload="metadata" src="游记/西樵山-南海观音-喷泉弟-20260919-111000.mp4"></video>
+      <div class="log-video-cap">🎬 喷泉池边的弟（11:10）</div>
+      <video class="log-video" controls preload="metadata" src="游记/西樵山-南海观音-哥-20260919-111500.mp4"></video>
+      <div class="log-video-cap">🎬 哥的大台阶（11:15）</div>
+    </div>
+
+    <!-- 章 7 -->
+    <div class="log-chapter">
+      <div class="chapter-head"><span class="chapter-time">12:00 — 15:46</span><span class="chapter-title">出山 · 门票留影 · 51.8 公里归程</span></div>
+      <p>12 点整出山：高处俯望国艺影视城的民国建筑群；过天桥回到南门立体停车场，顺路在醒狮铺前给弟留影；12 点 20 分上车，四张西樵山门票还举在手里。午后在尖沙咀大酒楼西樵店开席，2 点 10 分踏上归程，3 点 46 分到家——51.8 公里的回程收好这一天的大半。</p>
+      <p>这一天：上山（观光车）· 入洞（步行下行）· 下水（游船），一步没多绕、全程无台阶——方案里写的「老人小孩不累」，兑现。</p>
+      <div class="chapter-tags"><span class="chapter-tag free">返程</span><span class="chapter-tag kid">门票纪念</span></div>
+      <div class="media-block">
+        <div class="media-cover"><img src="游记/结束西樵山之旅-713启程午饭-手中西樵山门票留影-20260919_122008.jpg" alt="手中门票留影" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/结束西樵山之旅-713启程午饭-手中西樵山门票留影-20260919_122008.jpg" alt="门票留影" loading="lazy" decoding="async">
+          <img src="游记/结束西樵山之旅-经过旁边国艺影视城-民国建筑群-20260919_120008.jpg" alt="国艺影视城民国建筑群" loading="lazy" decoding="async">
+          <img src="游记/结束西樵山之旅-天桥回南门立体停车场-20260919_121508.jpg" alt="天桥回南门" loading="lazy" decoding="async">
+          <img src="游记/结束西樵山之旅-醒狮铺-弟-20260919_121708.jpg" alt="醒狮铺前的弟" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <!-- 章 8 -->
+    <div class="log-chapter">
+      <div class="chapter-head"><span class="chapter-time">16:00 — 20:00</span><span class="chapter-title">唱 K《孤勇者》· 月牙收尾</span></div>
+      <p>傍晚兄弟俩钻进唱K房，大屏正放到《孤勇者》，麦克风和茶点一并上桌；蓝色灯影里弟独自握麦的一幕被定格下来。晚上 8 点唱K散场，西村站地铁口的夜空中月牙已挂，两个并肩的背影朝站口走去——这趟西樵山之行就此收尾。</p>
+      <div class="chapter-tags"><span class="chapter-tag kid">孤勇者</span></div>
+      <div class="media-block">
+        <div class="media-cover"><img src="游记/唱K-20260919-161210.jpg" alt="蓝色灯影里弟独自握麦" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/唱K-20260919-161210.jpg" alt="弟独自握麦" loading="lazy" decoding="async">
+          <img src="游记/唱K-20260919-160110.jpg" alt="唱K大屏孤勇者" loading="lazy" decoding="async">
+          <img src="游记/唱K回程-家楼下-20260919-200110.jpg" alt="夜归月牙背影" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  
+  </section>
+  <footer>
+    <div class="footer-line"></div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 西樵山·石燕岩乘船</div>
+    <div class="footer-version">v20260920-172300</div>
+  </footer>
+
+  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  
+
+  <script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+    </script>

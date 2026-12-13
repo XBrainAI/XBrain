@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 · 家庭邮轮游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  ----------------------------------------------------------------------------
+  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B1 批件：版面骨架（CSS/JS/头注）换为
+     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（航次盘点/舱型费用/
+     证件与健康条款/适老亲子/人文/预订策略/贴士/待圈定＋决策结论 8 卡＋方案 A/B/C）
+     自改造前 v1.0 页逐字提取收纳；宣传层（hero/速览条/怎么玩时刻条〔方案 A 骨架 D1-D6〕/
+     孩子钩子/带什么/三案对比卡）自旧站既有文字提炼（零虚构）；三母港与船上生活两节
+     整节逐字平移为宣传层档案节；媒体资产原位零改动、引用保持站内相对路径
+     （hero 复用站内既有图）；皮肤 :root 整块照抄旧站（「深海航线」信标蓝）。
+  规划页配置（模板 D8 配置表）：游记实录章无（TD-023）、无住哪里槽（舱型费用＝攻略层折叠）、
+     待圈定折叠块保留；「行程未执行」声明沿用旧站页脚同义表述。
+  改造前整站备份：.migration-backup/家庭邮轮游-261211/（删除仅经 km 显式确认）。
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>家庭邮轮游 · 候选航线 · XBrain</title>
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #06121f;
+      --xb-mid: #0b2135;
+      --xb-light: #142e47;
+      --accent: #4fa8ff;            /* 信标蓝（家庭邮轮游 ·「深海航线」深夜海军蓝底＋信标蓝＋信号黄） */
+      --accent2: #ffd166;
+      --accent-glow: rgba(79, 168, 255, 0.15);
+      --accent-border: rgba(79, 168, 255, 0.22);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(30, 90, 160, 0.30) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(255, 209, 102, 0.08) 0%, transparent 40%);
+      --text: #e8ecf4;
+      --text-dim: rgba(200, 210, 230, 0.62);
+      --text-hint: rgba(200, 210, 230, 0.35);
+      --danger: #ff6b6b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #d99a3e); color: #22160a; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(240,179,90,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(240,179,90,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #22160a; background: linear-gradient(160deg, #e8b04e, #c98a2e); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(240,179,90,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(240,179,90,.10), rgba(127,196,178,.06) 55%, transparent); border-top: 1px solid rgba(240,179,90,.35); border-bottom: 1px solid rgba(240,179,90,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,196,178,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #06231d; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,196,178,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    </style>
+</head>
+  <body>
+  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+  <!-- ===== TOP NAV ===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#ports">三母港</a>
+      <a href="#day">怎么玩</a>
+      <a href="#onboard">船上生活</a>
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">航线方案</a>
+      <a href="#tips">贴士</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#ports">三母港格局与南沙核证</a>
+      <a href="#day">怎么玩</a>
+      <a href="#onboard">船上生活</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">航线方案 A/B/C</a>
+      <a href="#sailing">航次盘点</a>
+      <a href="#cabins">舱型与费用</a>
+      <a href="#docs">证件与健康条款</a>
+      <a href="#family">适老亲子专节</a>
+      <a href="#culture">人文背景</a>
+      <a href="#booking">预订策略与退改</a>
+      <a href="#tips">实用贴士与装备</a>
+      <a href="#pending">待圈定事项</a>
+    </div>
+  </nav>
+
+  <!-- ===== 宣传 HERO ===== -->
+  <section class="fhero" id="top">
+    <img class="fhero-bg" src="邮轮与母港/爱达花城号海上航行.jpg" alt="公开报道存档示意：爱达·花城号海上航行（Seatrade Cruise News；南沙母港现役新船实拍）" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">启航</span>
+      <span class="fh-vline">一价全包 · 免打包换酒店 · 南沙优先</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">家庭邮轮 · 2026冬–2027航季 · 7口之家 · 南沙优先→香港→上海</span>
+      <h1 class="fh-title">全家<span>上船去</span>·候选航线</h1>
+      <p class="fh-slogan">南沙母港在售核证成立（爱达·花城号常态化运营）＋ 海洋光谱号香港·上海双母港盘点——一价全包、免打包换酒店，三位老人与两个孩子最省力的出海方式。</p>
+      <div class="fh-chips">
+        <span class="fh-chip">🛳 南沙母港 · 爱达·花城号 2027 年 50+ 航次 [B·官方口径]</span>
+        <span class="fh-chip">💰 花城号船票 <b>¥1,404 起</b> / 光谱号 3天2晚内舱约 ¥1,700/人起（早订起步价）</span>
+        <span class="fh-chip">🚇 地铁 4 号线客运港站地下通道直达母港</span>
+        <span class="fh-chip">👴👦 3 位老人 · 健康条款逐家核验 · 待圈定 6 项</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#ports">先看三母港 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 速览条 ===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>在哪</small><b>广州南沙母港优先</b><span>地铁 4 号线直达；香港启德／上海吴淞口次序盘点</span></div>
+      <div class="fs-item"><small>玩什么</small><b>海上度假村</b><span>一价全包：住宿＋正餐＋演出＋泳池健身</span></div>
+      <div class="fs-item"><small>花多久</small><b>3天2晚–6天5晚</b><span>周末试水到寒假长航次</span></div>
+      <div class="fs-item"><small>花多少</small><b>船票 ¥1,404 起/人</b><span>7 人全趟约 ¥1.5万–3.0万（A 线量级）</span></div>
+      <div class="fs-item"><small>适合谁</small><b>3 老人 2 孩子的家</b><span>免打包换酒店·体力敞口最小的一档</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 三母港（整节逐字平移） ===== -->
+  <section class="section" id="ports">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      三母港格局与南沙核证（km 既定次序）
+    </h2>
+    <p class="section-desc">核实日期 <b>2026-12-09</b>。次序＝南沙（家门口）→ 香港启德 → 上海吴淞口；每个母港给"在售航次结论＋到发交通"两件事。来源分级与原文摘录见交付稿来源清单；OTA 逐班实时库存为静态调研盲区，<b>下单前以邮轮公司官网/小程序与 OTA 实时查询为准</b>。</p>
+    <div class="media-block">
+      <div class="media-cover"><img src="邮轮与母港/爱达花城号海上航行.jpg" alt="公开报道存档示意：爱达·花城号海上航行（Seatrade Cruise News；南沙母港现役新船实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="邮轮与母港/爱达花城号海上航行.jpg" alt="公开报道存档示意：爱达·花城号海上航行（Seatrade Cruise News）" loading="lazy" decoding="async">
+        <img src="邮轮与母港/爱达花城号靠泊母港航拍.jpg" alt="公开报道存档示意：爱达·花城号靠泊母港航拍（21财经报道存档）" loading="lazy" decoding="async">
+        <img src="邮轮与母港/香港启德邮轮码头黄昏航拍.jpg" alt="公开报道存档示意：香港启德邮轮码头黄昏航拍（Expedia 图库）" loading="lazy" decoding="async">
+        <img src="邮轮与母港/启德邮轮码头屋顶花园.jpg" alt="图库示意：启德邮轮码头大楼与屋顶公园（Cruise Critic 图库）" loading="lazy" decoding="async">
+        <img src="邮轮与母港/爱达花城号靠泊南沙.jpg" alt="公开报道存档示意：爱达·花城号靠泊南沙母港（21财经报道存档）" loading="lazy" decoding="async">
+        <img src="邮轮与母港/爱达花城号船头彩绘.jpg" alt="公开报道存档示意：爱达·花城号船头彩绘与船名（大武夷新闻网报道存档）" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><h4>📍 南沙（广州）· 本轮核证结论：✅ 有在售航次</h4><p><b>爱达·花城号</b>（141,900 总吨、2,130 间房、满载 5,232 人）2026-11-22 从南沙国际邮轮母港商业首航[B·北青网转中国之声]，官方口径 <b>2027 年以广州南沙为母港运营五十多个国际航次</b>[B·同源]；船票 2026-05-20 起开售、¥1,404 起[C·开售报道]，促销覆盖"至 2027-06-30 出发的所有航次"[C·营销稿口径]。航线谱系＝5 天 4 晚／6 天 5 晚（香港＋越南顺化·岘港·下龙湾）＋ 9 天 8 晚南洋三国（芽庄·亚庇·文莱）＋ 无目的地海上游；17 天 16 晚海丝长线为长线档。<b>运营史口径</b>：母港 2019-11 开港、2024-06 疫情后复航、爱达·地中海号 2024-12 起两季运营（同类 5 天 4 晚实测人均约 ¥3,000 全包[C·实测帖]）——南沙自 2024-12 起持续有母港航次，非"断航待复"状态。前科船公司（MSC／名胜世界壹号／招商伊敦）均无南沙母港运营记录[B/C·检索口径]。</p></div>
+      <div class="info-card"><h4>📍 香港启德 · 光谱号主场（窗口有明确截止）</h4><p><b>核证窗口＝2026-12-01 ～ 2027-01-24</b>：光谱号 12 月-1 月从启德运营 2/5/9 晚航次，<b>2027-01-24 起调驻上海、10 月底才回香港</b>[A·启德码头官方船期表＋[C]CruiseMapper 双源吻合]；爱达·花城号 2027 年亦计划在香港运营约 20 个母港航次[B·凤凰网]——"寒假中后段（1 月下旬-2 月）香港无光谱号"是 B 线圈定时的第一约束。启德码头＝维港内专用邮轮码头，<b>城巴 20A 高铁西九龙站直达码头 HK$7.5</b>[A·码头官网]；赴港证件口径见<a class="in-doc-link" href="#docs">证件与健康 ↓</a>（护照＋船票过境 7 天口径，利好）。</p></div>
+      <div class="info-card"><h4>📍 上海吴淞口 · 次选（2027 春节窗口有真实供给）</h4><p>光谱号 <b>2027-01-28 起以上海为母港至 6 月底后</b>：4 晚 RT 多班（含 <b>2/1、2/5、2/9、2/13</b>——正落春节窗口）、5 晚 RT（2/17 福冈＋釜山、2/22 长崎＋鹿儿岛等）、8 晚 RT 若干[C·CruiseMapper；[B]CruiseHive 2026-05-14 独立源日期吻合]。短板不变：广州→上海跨城（高铁约 7 小时/飞机约 2.5 小时、7 人往返 ¥8,000–14,000 量级）＋登船前多一晚上海住宿；另须注意<b>中日关系变量</b>——上海出发日本港可能被韩国港替换或缩短[B·CruiseHive]，目的港下单前逐条核对。仍只盘点、不单列方案。</p></div>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🚕 到发交通口径（广州出发 · 核实日期 2026-12-09）</div>
+      <ul>
+        <li><b>南沙母港</b>（广州南沙国际邮轮母港，南沙区兴沙路 4 号、南沙湾板块）：地铁 4 号线<b>南沙客运港站</b>与航站楼经约 <b>500 米地下通道无缝接驳</b>[B·澎湃]——三位老人拖行李最省力的一程；珠江新城→客运港站地铁全程约 80 分钟[C·口径]；自驾/打车约半小时可达广州南站[B·澎湃口径]、市区约 1 小时车程量级〔精确打车费盲区，出发前地图实测〕。7 人打车两辆车或 2 辆网约车，或地铁＋接驳。</li>
+        <li><b>香港启德</b>：广州南→香港西九龙高铁约 1 小时（G 字头、凭证件购票）→ 港铁/打车至启德码头约 20-30 分钟量级〔具体口径出发前实测〕；或旅检口岸巴士。<b>证件项见证件节——这是香港线对南沙线的最大增量成本。</b></li>
+        <li><b>上海吴淞口</b>：广州南→上海虹桥高铁约 7 小时量级或飞机约 2.5 小时；虹桥→吴淞口跨城约 1 小时量级〔出发前实测〕——<b>7 人长队跨城是本线不单列方案的主因</b>。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 怎么玩（方案 A 骨架时刻条） ===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      六天怎么玩（推荐方案 · 方案 A 骨架）
+    </h2>
+    <p class="section-desc">六个节点看完航次节奏——骨架样本为花城号首航航线同型（5 天 4 晚版少一港，以所订航次为准）。完整逐日表、方案 B（香港光谱号日本线）与方案 C（周末海上游）在下方「航线方案」区。</p>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">D1</div><h4>南沙登船</h4><p>地铁 4 号线客运港站地下通道直达；登船日前 3-4 小时到港，剧院首秀开场。</p></div>
+      <div class="fday-item"><div class="fday-t">D2</div><h4>香港停靠／海上日</h4><p>过夜航次型停香港一夜（维港城市日）；纯海上型全天船上活动。</p></div>
+      <div class="fday-item"><div class="fday-t">D3</div><h4>海上巡游日</h4><p>老人休整日：甲板散步、剧院咖啡廊；孩子放儿童俱乐部。</p></div>
+      <div class="fday-item"><div class="fday-t">D4</div><h4>越南停靠日</h4><p>顺化皇城一日或下龙湾船游；船方团 vs 自由行双轨，老人可整日不下船。</p></div>
+      <div class="fday-item"><div class="fday-t">D5</div><h4>海上返程日</h4><p>FlowRider 观战、下午茶、晚场大秀；行李打包夜。</p></div>
+      <div class="fday-item"><div class="fday-t">D6</div><h4>晨抵下船</h4><p>南沙下船地铁返穗，午前到家——全趟"折腾度"最低的一天。</p></div>
+    </div>
+    <p class="fday-note">⏱ 航线取舍维度：窗口（周末／寒假／春节）、证件成本、老人晕船暴露时长、7 人费用——三案对比见<a class="in-doc-link" href="#decide">决策区 ↓</a>，完整逐日表见<a class="in-doc-link" href="#plans">航线方案 ↓</a>，航次供给见<a class="in-doc-link" href="#sailing">航次盘点折叠块 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 船上生活（整节逐字平移） ===== -->
+  <section class="section" id="onboard">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      船上生活（光谱号设施地图）
+    </h2>
+    <p class="section-desc">船票的本质是把一座"移动度假村"打包——免费区（演出、泳池、运动馆、主餐厅与自助餐厅）与付费区（特色餐厅、酒水、SPA、北极星等）的边界，出发前先划清楚（km 所给资料口径：基础船票含住宿、免费餐饮、剧院演出、泳池健身等主流设施）。本节六卡以光谱号设施为主（A 线花城号的设施谱系以官网/登船实测为准——新船细节待核）。配图为图库示意（含光谱号本船与同级姊妹船存档），非实拍。</p>
+    <div class="spots-grid">
+      <div class="spot-card" id="on-deck">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="船上生活/甲板泳池与水滑梯俯瞰.jpg" alt="图库示意：邮轮甲板泳池与水滑梯俯瞰（Cruise Critic 图库）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="船上生活/甲板泳池与水滑梯俯瞰.jpg" alt="图库示意：甲板泳池与水滑梯俯瞰（其他邮轮示意，非光谱号；Cruise Critic 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/北极星观景舱与黄昏甲板.jpg" alt="图库示意：北极星观景舱与黄昏甲板（royal-caribbean.co.il 图库）" loading="lazy" decoding="async">
+            <img src="海景与航行/黄昏顶层甲板与海湾.jpg" alt="图库示意：黄昏顶层甲板泳池与海湾（公主邮轮甲板，非光谱号；Cruise Critic 图库）" loading="lazy" decoding="async">
+            <img src="海景与航行/无边泳池与海面尾迹.jpg" alt="图库示意：无边泳池望海面与尾迹（Cruise Critic 图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>泳池甲板 ＆ 北极星观景舱</h4><span class="spot-card-dist">顶层甲板 · 全家白天主场</span></div>
+        <div class="spot-card-body"><p>户外泳池与温水按摩池是免费区白天的心脏；北极星（North Star）珠宝形观景舱升到船外高空俯瞰海面——<b>光谱号的招牌付费项</b>〔免费时段/票价以船上价目为准〕。黄昏甲板漫步是老人低强度项目首选。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">泳池免费</span><span class="spot-tag recommended">北极星招牌</span><span class="spot-tag kid">孩子最爱</span></div>
+        <div class="spot-hours"><b>提示：</b>泳池开放时段随航段与天气调整；夜航甲板风大，老人加外套。北极星观景舱票价与免费时段〔以船上当日价目为准——登船日拿日程表核对〕。</div>
+      </div>
+      <div class="spot-card" id="on-seaplex">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="船上生活/SeaPlex海上运动馆碰碰车.jpg" alt="公开报道存档示意：SeaPlex 海上运动馆碰碰车（Harr Travel 图库；Quantum 级船同款设施）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="船上生活/SeaPlex海上运动馆碰碰车.jpg" alt="公开报道存档示意：SeaPlex 碰碰车（Harr Travel 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/甲板冲浪模拟器FlowRider.jpg" alt="公开报道存档示意：甲板冲浪 FlowRider（Parlo Tours 图库；海洋光谱号实拍）" loading="lazy" decoding="async">
+            <img src="船上生活/SeaPlex霓虹碰碰车_红色碰碰车特写_royal-caribbean.jpg" alt="公开报道存档示意：SeaPlex 霓虹灯下红色碰碰车（royal-caribbean 图库；Quantum 级同款设施）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>SeaPlex 海上运动馆 ＆ FlowRider 甲板冲浪</h4><span class="spot-card-dist">室内运动馆 · 雨天也照常</span></div>
+        <div class="spot-card-body"><p>SeaPlex 是海上最大的室内活动馆之一（Quantum 级标志性设施）：碰碰车、球类、吊索飞行按场次轮换——哥弟俩可以整个下午耗在这里；船艉还有<b>RipCord by iFly 海上跳伞模拟器</b>[A·官网点名]与北极星组成"三大件"；FlowRider 甲板冲浪在露天甲板，看别人冲浪本身就是免费表演〔体验项目是否收费以船上价目为准〕。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">哥弟主场</span><span class="spot-tag recommended">雨天备选</span><span class="spot-tag">场次制</span></div>
+        <div class="spot-hours"><b>提示：</b>碰碰车/吊索按场次取号，登船日先拿 App 或纸质时刻表排期；FlowRider 体验是否收费以船上价目为准〔观战免费〕。</div>
+      </div>
+      <div class="spot-card" id="on-theater">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="船上生活/剧院歌舞演出.jpg" alt="图库示意：邮轮剧院歌舞演出（Cruise Critic 图库）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="船上生活/剧院歌舞演出.jpg" alt="图库示意：剧院歌舞演出（Cruise Critic 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/剧院观众厅.jpg" alt="图库示意：剧院观众厅（USA TODAY 10BEST 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/邮轮剧院蓝丝绒座椅_剧院内景金饰_海报新闻.jpg" alt="图库示意：邮轮剧院蓝丝绒座椅与金色装饰内景（海报新闻）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>每晚剧院演出</h4><span class="spot-card-dist">主剧场 · 免费区夜间主场</span></div>
+        <div class="spot-card-body"><p>歌舞秀、魔术、杂技类的整场演出<b>含在船票里</b>（km 所给资料口径），晚场通常两轮、凭船卡入场——全家一排坐下就是"剧院之夜"，比岸上演艺物超所值。演出单场内容随航次排期变化。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">含在船票</span><span class="spot-tag recommended">老人友好</span><span class="spot-tag kid">全家同乐</span></div>
+        <div class="spot-hours"><b>提示：</b>热门场次提前占座（晚场通常两轮）；中文演出/字幕情况随航线与季节调整〔以船上日程为准〕。</div>
+      </div>
+      <div class="spot-card" id="on-dining">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="船上生活/自助餐厅餐台.jpg" alt="图库示意：邮轮自助餐厅餐台（Cruise Critic 图库）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="船上生活/自助餐厅餐台.jpg" alt="图库示意：自助餐厅餐台（Cruise Critic 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/主餐厅用餐氛围.jpg" alt="图库示意：主餐厅用餐氛围（图库）" loading="lazy" decoding="async">
+            <img src="船上生活/海景优雅餐厅.jpg" alt="图库示意：海景优雅餐厅（Parade 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/海景餐厅与吊灯.jpg" alt="图库示意：海景餐厅与吊灯（Victory Cruise Lines 小型邮轮餐厅，非光谱号主餐厅）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>免费餐饮：主餐厅 ＆ 自助餐厅</h4><span class="spot-card-dist">一日五餐的底线保障</span></div>
+        <div class="spot-card-body"><p>主餐厅（晚餐点单制、菜单每晚轮换）与自助餐厅（早午晚餐＋下午茶）<b>免费</b>，口味覆盖中西——老人的"吃得惯"问题在这里基本解决（粥粉面例汤常在）；<b>特色餐厅、酒水饮料包、SPA、岸上观光团是付费区</b>，预算表里单列。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">免费主餐</span><span class="spot-tag recommended">适老关键</span><span class="spot-tag warn">饮料另计</span></div>
+        <div class="spot-hours"><b>提示：</b>主餐厅晚餐通常分两轮、登船日核定座位；特殊饮食（清淡/软食）提前向餐厅提；饮料包是否值得买按"全家饮用量 × 天数"现场算〔单价以船上价目为准〕。</div>
+      </div>
+      <div class="spot-card" id="on-atrium">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="船上生活/多层购物长廊夜景.jpg" alt="图库示意：邮轮多层购物长廊与 LED 天幕中庭（Cruise Critic 图库）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="船上生活/多层购物长廊夜景.jpg" alt="图库示意：多层购物长廊与 LED 天幕中庭（Cruise Critic 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/皇家大道中庭挑空.jpg" alt="图库示意：光谱号“皇家大道”中庭挑空（含“咖语茶道”“川谷荟”店面；Andrei Nourescu 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/中庭酒吧螺旋楼梯.jpg" alt="图库示意：邮轮中庭休息区与螺旋楼梯（Paramount Cruises 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/海景窗咖啡廊.jpg" alt="图库示意：海景窗咖啡廊（Katie Mohr 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/酒吧吧台与背光墙.jpg" alt="图库示意：酒吧吧台与背光墙（Kathryn Ratley 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/玻璃顶日光浴廊.jpg" alt="图库示意：玻璃顶日光浴廊（Pexels 图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>中庭长廊 · 咖啡廊 · 酒吧</h4><span class="spot-card-dist">室内公共区 · 老人下午茶主场</span></div>
+        <div class="spot-card-body"><p>中央长廊与多层中庭相当于"船上大堂"——商店区、咖啡廊与酒吧沿廊排开：老人下午茶、饭后室内散步、孩子买纪念品都落在这里（咖啡廊在<a class="in-doc-link" href="#plans">方案 A 海上日</a>已点名）。图文为图库示意（非本船）；免费/付费边界与开放时段以船上价目为准〔登船日报核对〕。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">老人友好</span><span class="spot-tag">雨天备选</span><span class="spot-tag">部分付费</span></div>
+        <div class="spot-hours"><b>提示：</b>酒水与特色饮品属付费区〔口径同"船票含什么"节〕；登船日拿一份楼层指南，带老人走一遍电梯与长廊动线，熟门后再自由活动。</div>
+      </div>
+      <div class="spot-card" id="on-kidsgym">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="船上生活/儿童俱乐部主题游戏室.jpg" alt="图库示意：邮轮儿童俱乐部主题游戏室（携程图库）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="船上生活/儿童俱乐部主题游戏室.jpg" alt="图库示意：儿童俱乐部主题游戏室（Cruise Critic 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/儿童游戏房海景窗.jpg" alt="图库示意：儿童游戏房与海景窗（Cruise Critic 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/舷窗健身房.jpg" alt="图库示意：舷窗健身房（WDW News Today 图库）" loading="lazy" decoding="async">
+            <img src="船上生活/海景健身房.jpg" alt="图库示意：海景健身房（Technogym 图库；非光谱号实拍）" loading="lazy" decoding="async">
+            <img src="船上生活/甲板按摩池与凉亭床.jpg" alt="图库示意：甲板按摩池与凉亭床（Cruise Critic 图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>儿童俱乐部 · 健身中心 · 按摩池</h4><span class="spot-card-dist">分龄托管 ＆ 低强度活动</span></div>
+        <div class="spot-card-body"><p>儿童俱乐部按年龄段分组、按场次登记托管〔年龄分段与预约方式以登船日为准〕——哥弟俩的"放养"点（<a class="in-doc-link" href="#plans">方案 A 海上日</a>与方案 B 设施日均安排）；健身房面海开窗、器械与操课随船上安排（"泳池健身"含在船票口径见<a class="in-doc-link" href="#cabins">舱型与费用</a>节）；露天按摩池在泳池甲板区。图文为图库示意（非本船）。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">哥弟主场</span><span class="spot-tag free">健身含在船票</span><span class="spot-tag">按场次登记</span></div>
+        <div class="spot-hours"><b>提示：</b>俱乐部托管时段与登记方式登船日确认〔按航次安排为准〕；老人用器械先请教练带一遍；按摩池与泳池同区，开放时段随航段与天气调整。</div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+      讲给孩子听（出发前 4 个小故事）
+    </h2>
+    <p class="section-desc">出发前，把这四个故事讲给哥和弟——坐邮轮就不只是"住在一艘大船上"。每个故事都有现场小任务。</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">⚓</div><h4>十几万吨的钢铁怎么浮在海上？</h4><p>船是一只巨大的"碗"——排开的水比船重。<br>现场任务：问服务台今天船开了多少节（1 节≈1.85 公里/小时）。</p><a href="#culture-ship">完整故事与实验 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🛳</div><h4>两艘船：会移动的垂直小城</h4><p>花城号 14.19 万总吨 vs 光谱号约 16.9 万总吨——谁更大？<br>现场任务：数电梯、看航海图，找"本船名片"验证答案。</p><a href="#culture-spectrum">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏝</div><h4>冲绳：琉球王国的故事</h4><p>"守礼之邦"四个字是明朝万历皇帝所赐。<br>现场任务：在首里城找中日两种风格混在一起的屋顶。</p><a href="#culture-okinawa">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏯</div><h4>顺化与下龙湾：阮朝都城与海上桂林</h4><p>皇城仿故宫格局，下龙湾是泡在海里的喀斯特。<br>现场任务：午门对午门——找出三个相同、三个不同。</p><a href="#culture-vietnam">完整故事 ↓</a></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 带什么（轻量条） ===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      出发带什么（一分钟点完）
+    </h2>
+    <div class="fbring">
+      <span>🎒 <b>证件袋（贴身）</b>——护照 ×7 登船过关全程要用，随身不托运</span>
+      <span>💊 <b>药盒</b>——老人慢性病药原包装（行程 +2 天量）＋晕船药遵医嘱</span>
+      <span>🧥 <b>防风外套＋帽子</b>——冬季甲板风大</span>
+      <span>🩳 <b>泳衣</b>——室内泳池与温水按摩池照常开放</span>
+      <span>🔌 <b>多口充电器＋一位插排</b>——舱位插座少；船上 WiFi 贵，离线下好动画</span>
+    </div>
+    <p class="fday-note">完整的装备清单与 6 条风险提示在<a class="in-doc-link" href="#tips">「实用贴士与装备」折叠块 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——航线对比、航次供给、舱型费用、健康条款、退改纪律、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（旧「行程速览」8 卡逐字平移） ===== -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc">这页回答一个问题：<b>2027 年，我们一家七口要不要上船、上哪条船、什么窗口去。</b>母港按 km 既定次序盘点——<b>南沙（家门口）→ 香港启德 → 上海</b>；南沙核证结论：<b>有在售航次、可用性高</b>（国产新船爱达·花城号 2026-11 起常态化运营），"南沙优先"不是降级项而是主选。核实日期 <b>2026-12-09</b>，价格与班期为动态信息、一律以预订时为准。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🧭 三航线怎么选</h4><p><b>A 南沙·花城号越南线 5-6天</b>（主推：家门口登船、免港澳证、新船大舱位）｜<b>B 香港·光谱号冲绳石垣线 6天5晚</b>（日本海岛目的地面、需港澳证件）｜<b>C 香港·海上狂欢线 3天2晚</b>（周末轻装、不下船零签证、晕船试水）。上海日韩线因跨城成本高于目的地面增量，本页只盘点不单列方案——<a class="in-doc-link" href="#plans">直达方案区 ↓</a>。</p></div>
+      <div class="info-card"><h4>✅ 核心结论：南沙优先成立，邮轮是这个家的"省力型"选项</h4><p>家门口（地铁 4 号线客运港站地下通道直达母港）＋ 一价全包（住宿＋正餐＋演出）＋ <b>免打包换酒店</b>——对 3 位 70 岁上下老人是步行量与折腾度最低的一档；南沙登船还<b>免掉港澳证件项</b>。对两个孩子，新船花城号本身就是最大的游乐场。代价是窗口约束（5-6 天线须落寒假/春节）。</p></div>
+      <div class="info-card"><h4>👴 老人第一关：健康条款——本轮核验过半</h4><p>既有教训（TD-031）：三位老人的健康情况曾命中南海邮轮官网预订限制的健康条款、西沙线整体排除。<b>本轮核验：皇家加勒比无年龄上限、无强制健康申报、不构成阻断[A·官网]；爱达邮轮条款盲区——下单前人工书面确认是硬性动作</b>。逐条结论见<a class="in-doc-link" href="#docs">证件与健康 ↓</a>。</p></div>
+      <div class="info-card"><h4>🚢 两艘船档案一句话</h4><p><b>爱达·花城号</b>（14.19 万总吨、2,130 间房、满载 5,232 人，2026-11 南沙首航的国产新船[B]）：运力比此前地中海号近翻倍，亲子房型充足；<b>海洋光谱号</b>（皇家加勒比 Quantum 级）：北极星观景舱、SeaPlex、甲板冲浪等标志性设施齐。详见<a class="in-doc-link" href="#onboard">船上生活 ↓</a>。</p></div>
+      <div class="info-card"><h4>💰 费用量级</h4><p>7 人口径：A 线花城号船票 <b>¥1,404 起/人</b>[B·开售价口径]、同类 5 天 4 晚实测人均约 <b>¥3,000 全包</b>[C·实测帖]；B 线光谱号内舱 3 房约 ¥2.2万、阳台 3 房约 ¥3.9万（所给资料起步价 × 7）。船票含住宿＋免费餐厅＋剧院演出＋泳池健身；<b>特色餐厅、酒水、SPA、岸上观光另计</b>。明细见<a class="in-doc-link" href="#cabins">舱型与费用 ↓</a>。</p></div>
+      <div class="info-card"><h4>📋 证件：南沙线最省、香港线多一道</h4><p>南沙登船＝内地居民常规身份证件＋护照（停靠越南航次的签证口径——船方团集体上岸惯例〔待船方确认〕）；香港启德登船＝<b>护照＋船票过境 7 天免签注</b>[A·领事服务口径]（港澳通行证＋签注为超 7 天备选）；日本按"船舶观光上陆许可"随船方团上岸[A-]、韩国济州免签 30 天[B]；护照有效期＝行程结束后 6 个月以上[A]。清单见<a class="in-doc-link" href="#docs">证件与健康 ↓</a>。</p></div>
+      <div class="info-card"><h4>📅 窗口与学生课业</h4><p>3天2晚＝周末即可（不占课业）；<b>5-6 天线须落寒假（2027-01 下旬–02 月中）</b>或春节假期——花城号 2026-02-17 春节主题航次（顺化＋下龙湾）为 2026 年实例[B]，2027 同款可期；17 天 16 晚海丝长线与 12 月底跨年航次与课业冲突——只盘点不推荐。春节窗口与既有五份陆路候选方案并列，取舍属 km 决策（<a class="in-doc-link" href="#pending">待圈定 ↓</a>）。</p></div>
+      <div class="info-card"><h4>🚫 否决条件</h4><p>①健康条款核验不过（任一公司）→ 该公司航次出局；②三位老人<b>晕船史</b>——先以 2 晚海上游试水再上 5-6 晚线（决策树见适老亲子节）；③出行名单若不含老人，方案与费用全部重算——本轮按全家 7 口口径。邮轮乘行经历在项目知识中无记录、<b>待 km 确认</b>（若有人坐过，推荐表述需调整）。</p></div>
+    </div>
+    <div class="day-label">三个方案怎么选（点开看完整逐日表 ↓）</div>
+    <div class="cmp-grid">
+      <div class="cmp-card recommended">
+        <span class="cmp-flag">推荐</span>
+        <h4>方案 A · 南沙花城号越南线 5-6天</h4>
+        <div class="cmp-line">登船：<b>地铁 4 号线直达母港</b> · 免港澳证</div>
+        <div class="cmp-line">全趟：约 <b>¥1.5万–3.0万</b>（7 人含岸上）</div>
+        <div class="cmp-line">一句话：家门口登船＋一价全包——老人折腾度最低、寒假/春节主场</div>
+        <a href="#plans">看完整逐日表 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 B · 香港光谱号日本线 5天4晚</h4>
+        <div class="cmp-line">窗口：<b>2026-12 ～ 2027-01-24</b>（之后调驻上海）</div>
+        <div class="cmp-line">全趟：阳台档约 <b>¥4.5万–5.0万</b> · 护照＋船票过境</div>
+        <div class="cmp-line">一句话：日本双岛真目的地面＋北极星/SeaPlex 标志设施；多一道证件</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 C · 香港海上狂欢线 3天2晚</h4>
+        <div class="cmp-line">周末出发 · <b>不下船零签证</b> · 不占课业</div>
+        <div class="cmp-line">全趟：内舱档约 <b>¥1.8万–2.1万</b></div>
+        <div class="cmp-line">一句话：老人晕船试水决策树的入口——先 2 晚再上 5 晚</div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 航线方案（逐字平移） ===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      航线方案（三选一 · 全家 7 口口径）
+    </h2>
+    <p class="section-desc">三个方案的取舍维度：窗口（周末／寒假／春节）、证件成本、老人晕船暴露时长、7 人费用。<b>上海日韩线不单列方案</b>——跨城成本（7 人往返 ¥8,000–14,000 量级）高于目的地面增量，航次档案见<a class="in-doc-link" href="#sailing">航次盘点 ↓</a>，km 如需可另轮补方案。点选切换、地址栏可深链分享（#planA / #planB / #planC）；缺省展示推荐的方案 A。时间为骨架，圈定后细到逐小时。</p>
+
+    <div class="plan-selector">
+      <button class="plan-btn active" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · 南沙花城号越南线 5-6天（推荐）</span>
+        <span class="plan-desc">家门口登船、免港澳证、国产新船——寒假/春节主场，香港过夜＋越南顺化/下龙湾</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planB')">
+        <span class="plan-name">方案 B · 香港光谱号日本线 5天4晚（窗口至 1/24）</span>
+        <span class="plan-desc">日本目的地面——北极星与 SeaPlex 标志设施；窗口仅 2026-12～2027-01-24，护照＋船票过境即可</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planC')">
+        <span class="plan-name">方案 C · 香港海上狂欢线 3天2晚</span>
+        <span class="plan-desc">周末轻装试水——全程海上不下船零签证，老人晕船观察窗口，费用最低</span>
+      </button>
+    </div>
+
+    <!-- 方案 A（推荐） -->
+    <div class="plan-content active" id="planA">
+      <div class="plan-summary">
+        <div class="day-label">方案 A · 南沙 ⇄ 香港＋越南顺化/下龙湾 6 天 5 晚（骨架样本：花城号首航航线同型；5 天 4 晚版少一港，以所订航次为准）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>Day</th><th>安排</th><th>要点</th></tr></thead>
+            <tbody>
+              <tr><td>D1</td><td>广州市区 → 南沙母港登船（午后）→ 剧院首秀</td><td>地铁 4 号线客运港站地下通道直达（珠江新城约 80 分钟[C]）；登船日前 3-4 小时到港；港澳证件<b>不需要</b>——这是 A 线对 B/C 线的最大减负</td></tr>
+              <tr><td>D2</td><td>香港停靠（过夜航次型）或 海上巡游日</td><td>首航航线含香港过夜[B]——维港城市日（如停靠）：星光大道/西九文化区轻量半日；纯海上型则全天船上活动</td></tr>
+              <tr><td>D3</td><td>海上巡游日 → 晚抵越南海域</td><td>船上日＝老人休整日：上午甲板散步、下午剧院/咖啡廊，孩子放儿童俱乐部</td></tr>
+              <tr><td>D4</td><td>越南停靠日：顺化（真美/Chan May 港）或下龙湾</td><td>顺化＝阮朝皇城一日（码头车程约 1.5-2 小时量级〔待实测〕）；下龙湾＝喀斯特海湾船游——<b>船方观光团 vs 码头自由行双轨</b>，越南签证口径见<a class="in-doc-link" href="#docs">证件节 ↓</a>；老人可整日不下船</td></tr>
+              <tr><td>D5</td><td>海上巡游日（返程）</td><td>二号"船上日"：FlowRider 观战、下午茶、晚场大秀；行李打包夜</td></tr>
+              <tr><td>D6</td><td>晨抵南沙下船 → 地铁返穗（午前到家）</td><td>下船动线照登船反向；无长途交通段——<b>全趟"折腾度"最低的一天</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>7 人口径（花城号，动态价）</th><th>量级</th><th>备注</th></tr></thead>
+            <tbody>
+              <tr><td>船票（4 内舱/家庭房组合起步口径）</td><td>约 ¥1.0万–1.5万</td><td>¥1,404 起/人[C·开售价]× 7 ＋ 房型差价；促销"100 抵 520"覆盖至 2027-06-30 出发航次[C]</td></tr>
+              <tr><td>船票（阳台档）</td><td>约 ¥2.0万–2.8万</td><td>同类地中海号 5 天 4 晚阳台提前 2 月订约 ¥2,100/人[C·实测帖]参照</td></tr>
+              <tr><td>岸上观光（船方团，2 港 × 7 人）</td><td>约 ¥1,400–5,600</td><td>低价团 200 元/人起、高价团 600-800 元/人[C·实测帖口径]；自由行则近零</td></tr>
+              <tr><td>服务费/小费</td><td>约 ¥3,500</td><td>地中海号口径约 500 元/人/航次[C·实测帖]；花城号以船方规则为准〔待下单确认〕</td></tr>
+              <tr><td>交通（市内往返）</td><td>约 ¥400–1,200</td><td>地铁 7 人 ×2 趟约 ¥500 量级 / 打车两车往返更高；<b>无机票无高铁票</b></td></tr>
+              <tr><td><b>全趟量级（含岸上）</b></td><td><b>约 ¥1.5万–3.0万</b></td><td>同类实测"人均 3,000 全包"[C] × 7 ≈ ¥2.1万 居中参照</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 A · 家门口登船 ＋ 免港澳证 ＋ 阮朝皇城与海上喀斯特</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D4 停靠日</div>
+          <div class="timeline-content">
+            <h4>顺化皇城与下龙湾：这趟航线的"目的地含金量"</h4>
+            <p>顺化是越南最后一个王朝阮朝的都城——皇城午门、启定陵与香江边的历史Layers，比想象中近：船靠真美港，一天往返皇城〔车程 1.5-2 小时量级，以所订航次停靠港为准〕；下龙湾线则换成喀斯特峰林的船游日——"海上桂林"的世界自然遗产。两个停靠日都是"船方团（省心、签证集体口径）vs 自由行（灵活、须自办签证口径）"的双轨选择，老人留船休整同样成立——船不赶人。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">世界遗产</span><span class="timeline-tag kid">讲给孩子听</span><span class="timeline-tag free">节奏自选</span></div>
+            <div class="media-cover"><img src="越南与南洋/下龙湾喀斯特湾航拍.jpg" alt="图库示意：下龙湾喀斯特海湾俯瞰（观景台视角；Gray Line 图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="越南与南洋/下龙湾喀斯特湾航拍.jpg" alt="图库示意：下龙湾喀斯特海湾俯瞰（观景台视角；Gray Line 图库）" loading="lazy" decoding="async">
+              <img src="越南与南洋/顺化皇城城门.jpg" alt="图库示意：顺化皇城城门（Tripadvisor 图库）" loading="lazy" decoding="async">
+              <img src="越南与南洋/顺化皇城大内.jpg" alt="图库示意：顺化皇城大内与旗台（nashaplaneta 图库）" loading="lazy" decoding="async">
+              <img src="越南与南洋/下龙湾传统帆船.jpg" alt="图库示意：下龙湾传统帆船与喀斯特峰林（Hi Tours 图库）" loading="lazy" decoding="async">
+              <img src="越南与南洋/下龙湾喀斯特群峰.jpg" alt="图库示意：下龙湾喀斯特群峰（Halong Cruise Line 图库）" loading="lazy" decoding="async">
+              <img src="越南与南洋/岘港龙桥.jpg" alt="图库示意：岘港龙桥（Vietnam Tourism 图库；A 线航线谱系停靠港参考）" loading="lazy" decoding="async">
+              <img src="越南与南洋/美溪海滩字母地标.jpg" alt="图库示意：岘港美溪海滩字母地标（Hello Đà Nẵng 图库）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D2 / D6</div>
+          <div class="timeline-content">
+            <h4>过夜香港（如停靠）与"零折腾"到家</h4>
+            <p>过夜航次型在香港停靠一夜——晚饭后回船，明天继续；或纯海上型直接多一整天的船上日。D6 早上南沙下船、地铁 80 分钟到家——<b>整趟行程没有一段超过 1.5 小时的地面交通</b>，这是对三位老人最实在的卖点：跨省旅行的完整体验、周边游级别的体力账。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">维港过夜</span><span class="timeline-tag free">零折腾返程</span></div>
+            <div class="media-cover"><img src="邮轮与母港/爱达花城号靠泊母港航拍.jpg" alt="公开报道存档示意：爱达·花城号靠泊母港航拍（Seatrade Cruise News）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="邮轮与母港/爱达花城号靠泊母港航拍.jpg" alt="公开报道存档示意：花城号靠泊母港航拍（Seatrade Cruise News）" loading="lazy" decoding="async">
+              <img src="邮轮与母港/香港启德邮轮码头黄昏航拍.jpg" alt="图库示意：香港启德邮轮码头黄昏航拍（Expedia 图库；过夜停靠参考）" loading="lazy" decoding="async">
+              <img src="邮轮与母港/维港夜景光轨.jpg" alt="图库示意：香港维多利亚港夜景与光轨（香港旅游发展局；过夜停靠城市日参考）" loading="lazy" decoding="async">
+              <img src="邮轮与母港/维港夜景红帆船.jpg" alt="图库示意：维港夜景与红帆船（香港旅游发展局）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 A 小结</div>
+        <ul><li>为何推荐：登船免证件加项（南沙＝内地居民常规证件＋签证口径件）、交通近零、新船大空间、费用全档最低（全趟约 ¥1.5万–3.0万）；寒假/春节窗口有 5-6 天航次供给（2026 年春节航次实例[B]）。</li><li>为何不选：目的地面是越南/香港——若孩子心心念念的是"日本"，那 A 线让位 B 线；17 天海丝长线与 9 天南洋线为长线档，本轮不推荐（课业窗口）。</li><li>补核项（圈定后）：所订航次逐班核对（OTA 实时为盲区）、越南签证口径落地、花城号服务费与亲子房型图。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 B -->
+    <div class="plan-content" id="planB">
+      <div class="plan-summary">
+        <div class="day-label">方案 B · 香港 ⇄ 那霸＋基隆 5 天 4 晚（光谱号 2026-12-06 实测航型[C·CruiseMapper]；窗口 2026-12～2027-01-24）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>Day</th><th>安排</th><th>要点</th></tr></thead>
+            <tbody>
+              <tr><td>D1</td><td>广州 → 香港启德登船（午后）</td><td>高铁广州南→西九龙约 1 小时＋<b>城巴 20A 直达码头 HK$7.5</b>[A·码头官网]；<b>护照＋船票过境香港 7 天免签注</b>[A·领事服务口径——港澳通行证＋签注为超 7 天/多住备选]；登船后光谱号设施巡礼首晚开始</td></tr>
+              <tr><td>D2</td><td>海上巡游日</td><td>北极星/甲板冲浪/SeaPlex/iFly 全天开放——哥弟俩的设施日；老人剧院＋甲板散步</td></tr>
+              <tr><td>D3</td><td>那霸（冲绳本岛）</td><td>国际通/首里城方向；日本"船舶观光上陆许可"口径见<a class="in-doc-link" href="#docs">证件节 ↓</a>；船方团 vs 码头自由行双轨</td></tr>
+              <tr><td>D4</td><td>基隆（台湾）或第二停靠港</td><td>12/6 实测航型为那霸＋基隆[C·CruiseMapper]——"石垣双停"未在本窗口核到（官网另有 4 晚石垣独立航次 HKD 3,418 起[A]）；停靠港以所订航次为准；或整日留船</td></tr>
+              <tr><td>D5</td><td>晨抵香港下船 → 返穗</td><td>西九龙高铁返广州南，午前到家（4 晚航型比 6 天版短 1 天、总天数 5 天 ≤7 天过境线内更从容）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>7 人口径（光谱号，km 所给资料起步价 × 7 估算）</th><th>量级</th><th>备注</th></tr></thead>
+            <tbody>
+              <tr><td>船票 · 内舱 3 房（2+2+3）</td><td>约 ¥2.2万</td><td>约 ¥3,200/人起 × 7</td></tr>
+              <tr><td>船票 · 阳台 3 房（2+2+3）</td><td>约 ¥3.9万</td><td>约 ¥5,500/人起 × 7；"买 2 免 2"类促销可显著压低〔机制见预订策略〕</td></tr>
+              <tr><td>穗港交通 × 7（往返高铁＋接驳）</td><td>约 ¥6,000–9,000</td><td>高铁广州南—西九龙参照量级＋港内接驳〔精确票价以 12306/港铁为准〕</td></tr>
+              <tr><td>港澳证件（如需新办/续签）</td><td>约 ¥150–1,500</td><td>签注费量级 × 涉证人数；6 项待圈定之一</td></tr>
+              <tr><td>岸上观光/自由行</td><td>¥0–7,000</td><td>日本两港船方团价格未核到——下单时按航次报价补</td></tr>
+              <tr><td><b>全趟量级（阳台档含交通）</b></td><td><b>约 ¥4.5万–5.0万</b></td><td>内舱档约 ¥2.8万–3.3万</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 B · 日本双岛 ＋ 光谱号标志性设施 ＋ 多一道证件</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D3 / D4</div>
+          <div class="timeline-content">
+            <h4>冲绳双岛：真·日本目的地面</h4>
+            <p>那霸靠国际通·首里城一带——琉球王国的故事就在眼前；石垣岛是八重山群岛的热带跳板，川平湾的蓝是这趟的明信片。两个停靠日按"船方观光团 vs 码头自由行"双轨设计（日本船舶观光上陆许可口径见证件节）。老人在船上睡到自然醒再下船也完全成立：反正船不赶人。</p>
+            <div class="timeline-tags"><span class="timeline-tag view">海岛</span><span class="timeline-tag kid">讲给孩子听</span><span class="timeline-tag free">节奏自选</span></div>
+            <div class="media-cover"><img src="冲绳与日韩港口/冲绳古宇利岛心形岩.jpg" alt="图库示意：冲绳古宇利岛心形岩（Agoda 图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="冲绳与日韩港口/冲绳古宇利岛心形岩.jpg" alt="图库示意：冲绳古宇利岛心形岩（Agoda 图库）" loading="lazy" decoding="async">
+              <img src="冲绳与日韩港口/冲绳热带海滩.jpg" alt="图库示意：冲绳热带海滩（Expedia 韩国站图库）" loading="lazy" decoding="async">
+              <img src="冲绳与日韩港口/那霸平和通商店街.jpg" alt="图库示意：那霸平和通商店街（NAVITIME 图库）" loading="lazy" decoding="async">
+              <img src="冲绳与日韩港口/首里城守礼门.jpg" alt="图库示意：那霸首里城守礼门（国営沖縄記念公園官方图库）" loading="lazy" decoding="async">
+              <img src="冲绳与日韩港口/首里城正殿.jpg" alt="图库示意：首里城正殿·琉球王宫（2019 年火灾前影像；重建与开放进度以官方公告为准；冲绳电视台图库）" loading="lazy" decoding="async">
+              <img src="冲绳与日韩港口/川平湾玻璃底船.jpg" alt="图库示意：石垣岛川平湾玻璃底船（川平湾玻璃船官网；石垣线场景参考）" loading="lazy" decoding="async">
+              <img src="冲绳与日韩港口/基隆港蓝色时刻.jpg" alt="图库示意：基隆港蓝色时刻与靠泊邮轮（MyTaiwanTour 图库；D4 基隆航型参考）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D2 全天</div>
+          <div class="timeline-content">
+            <h4>海上日：光谱号设施全开</h4>
+            <p>北极星升上船外高空、FlowRider 甲板冲浪、SeaPlex 碰碰车——皇家加勒比 Quantum 级的标志日在中间这个海上日整段打开；孩子下午放俱乐部、老人剧院咖啡廊，晚上全家主餐厅长桌＋晚场大秀。一艘船装下一家七口的四种节奏。</p>
+            <div class="timeline-tags"><span class="timeline-tag kid">设施日</span><span class="timeline-tag free">全家各得其所</span></div>
+            <div class="media-cover"><img src="邮轮与母港/海洋光谱号海上航行与渔船.jpg" alt="公开报道存档示意：海洋光谱号海上航行（Cruise Hive 图库；本船实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="邮轮与母港/海洋光谱号海上航行与渔船.jpg" alt="公开报道存档示意：海洋光谱号海上航行（Cruise Hive 图库）" loading="lazy" decoding="async">
+              <img src="船上生活/北极星观景舱与黄昏甲板.jpg" alt="图库示意：北极星观景舱与黄昏甲板（royal-caribbean.co.il 图库）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 B 小结</div>
+        <ul><li>为何选：日本双岛的"真出国感"＋光谱号标志性设施（北极星/SeaPlex/FlowRider 是花城号谱系之外的独特卖点）；寒假航次为 km 所给资料主力航型。</li><li>为何不选：比 A 线多三件事——穗港交通与住宿衔接、港澳证件办理周期、费用高一档（阳台档全趟约 ¥4.5万–5.0万 vs A 线 ¥1.5万–3.0万）。</li><li>补核项（圈定后）：光谱号香港航次逐班核对（航次表见航次盘点节）、日本上陆许可细节、香港登船时段的西九龙末班车衔接。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 C -->
+    <div class="plan-content" id="planC">
+      <div class="plan-summary">
+        <div class="day-label">方案 C · 香港 ⇄ 海上狂欢 3 天 2 晚（周末版骨架；光谱号/花城号两港均有无目的地航型供给[B/C·检索口径]）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>Day</th><th>安排</th><th>要点</th></tr></thead>
+            <tbody>
+              <tr><td>D1（周五）</td><td>广州 → 香港启德登船（午后）</td><td>同样需港澳证件（出发前办妥）；登船日午餐后过关赴港，时间宽裕</td></tr>
+              <tr><td>D2（周六）</td><td>全天海上巡游</td><td>不下船＝<b>零日韩/越南签证项</b>；设施日＋演出日；晚场大秀后甲板夜游</td></tr>
+              <tr><td>D3（周日）</td><td>晨抵香港下船 → 午前返穗</td><td>周日中午前到家，周一上学上班零影响——<b>不占课业是本线的核心价值</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>7 人口径（km 所给资料起步价 × 7）</th><th>量级</th><th>备注</th></tr></thead>
+            <tbody>
+              <tr><td>船票 · 内舱 3 房</td><td>约 ¥1.2万</td><td>约 ¥1,700/人起 × 7</td></tr>
+              <tr><td>船票 · 阳台 3 房</td><td>约 ¥2.3万</td><td>约 ¥3,300/人起 × 7</td></tr>
+              <tr><td>穗港交通 × 7</td><td>约 ¥6,000–9,000</td><td>同 B 线口径</td></tr>
+              <tr><td><b>全趟量级（内舱档含交通）</b></td><td><b>约 ¥1.8万–2.1万</b></td><td>阳台档约 ¥2.9万–3.2万</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 C · 不下船＝零签证 ＋ 晕船观察窗 ＋ 不占课业</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D2 全天</div>
+          <div class="timeline-content">
+            <h4>海上一整天：船本身就是目的地</h4>
+            <p>甲板冲浪、SeaPlex 碰碰车、北极星、下午茶与晚场演出排满一天——哥弟俩的乐园日，也是三位老人的"晕不晕船"实测窗口：2 晚短航次如果老人不适，就永远不上 5 晚线；如果稳如泰山，寒假 A/B 线放心订。<b>决策树入口就是这张周末船票。</b></p>
+            <div class="timeline-tags"><span class="timeline-tag kid">乐园日</span><span class="timeline-tag free">试水窗口</span></div>
+            <div class="media-cover"><img src="船上生活/北极星观景舱与黄昏甲板.jpg" alt="图库示意：北极星观景舱与黄昏甲板（royal-caribbean.co.il 图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="船上生活/北极星观景舱与黄昏甲板.jpg" alt="图库示意：北极星观景舱与黄昏甲板（royal-caribbean.co.il 图库）" loading="lazy" decoding="async">
+              <img src="船上生活/甲板泳池与水滑梯俯瞰.jpg" alt="图库示意：甲板泳池与水滑梯俯瞰（其他邮轮示意，非光谱号；Cruise Critic 图库）" loading="lazy" decoding="async">
+              <img src="海景与航行/黄昏甲板与粉紫天空.jpg" alt="图库示意：黄昏甲板与粉紫天空（Pexels 图库）" loading="lazy" decoding="async">
+              <img src="海景与航行/黄昏邮轮上层甲板灯火.jpg" alt="图库示意：黄昏邮轮上层甲板灯火与海平线（Trip.com 图库）" loading="lazy" decoding="async">
+              <img src="海景与航行/夜航灯火与海面.jpg" alt="图库示意：夜航灯火映海面（The Economic Times 图库；晚场大秀后甲板夜游参考）" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 C 小结</div>
+        <ul><li>为何选：费用最低、不占课业、零签证项、为 A/B 线探路——"先试 2 晚再上 5 晚"是老人晕船不确定性的最优解。</li><li>为何不选：没有停靠港的"到过某地"感——对目的地面有期待的家庭会觉得"就玩了条船"；港澳证件项仍在。</li><li>变体：南沙花城号亦有"无目的地海上游"航型供给[B·北青网口径]——若 2027 排出周末班次，C 线可整体搬到南沙（免港澳证），圈定时核对。</li></ul>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 攻略层折叠块 ===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下八块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+    <details class="fold" id="sailing">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span class="fd-t">航次盘点（2026冬–2027航季）</span>
+      <span class="fd-hint">两船航型表 · 窗口适配 · 读法四句话</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">核实日期 <b>2026-12-09</b>。两个口径并存：爱达·花城号＝公开报道核证口径[B]；海洋光谱号＝km 所给资料口径（逐班航次表与实时库存为静态调研盲区——OTA 动态渲染不可抓取，<b>下单前以官网/OTA 实时查询为准</b>）。</p>
+    <div class="media-block">
+      <div class="media-cover"><img src="邮轮与母港/海洋光谱号海上航行与渔船.jpg" alt="公开报道存档示意：海洋光谱号海上航行（Cruise Hive 图库；皇家加勒比海洋光谱号实拍）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="邮轮与母港/海洋光谱号海上航行与渔船.jpg" alt="公开报道存档示意：海洋光谱号海上航行（Cruise Hive 图库）" loading="lazy" decoding="async">
+        <img src="邮轮与母港/海洋光谱号碧海航行.jpg" alt="公开报道存档示意：海洋光谱号碧海航行（Royal Caribbean Blog 图库）" loading="lazy" decoding="async">
+        <img src="邮轮与母港/海洋光谱号夜间航拍.jpg" alt="公开报道存档示意：海洋光谱号夜间航拍（Trip.com 图库）" loading="lazy" decoding="async">
+        <img src="邮轮与母港/海洋光谱号海上航行.jpg" alt="图库示意：海洋光谱号（宣传图，非航行实拍；Gangwaze 图库）" loading="lazy" decoding="async">
+        <img src="海景与航行/船舷俯瞰海面与救生艇.jpg" alt="图库示意：船舷俯瞰深蓝海面与救生艇（Pexels 图库）" loading="lazy" decoding="async">
+        <img src="海景与航行/甲板躺椅与船尾尾迹.jpg" alt="图库示意：甲板躺椅俯瞰船尾尾迹（Cruise Hive 图库）" loading="lazy" decoding="async">
+        <img src="海景与航行/黄昏海上航行与水上乐园.jpg" alt="公开报道存档示意：黄昏海上航行与甲板水上乐园（Royal Caribbean Incentives 图库）" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>船/母港</th><th>航型</th><th>天数</th><th>目的地</th><th>窗口适配</th><th>状态与来源</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4"><b>花城号</b><br>南沙</td><td>越南线</td><td>5-6 天</td><td>香港（过夜）＋顺化/岘港/下龙湾</td><td><b>寒假/春节主供给</b>（2026-02-17 春节航次实例[B]）</td><td>常态化在售[B·北青网/新快网]；逐班表盲区</td></tr>
+          <tr><td>南洋风情线</td><td>9天8晚</td><td>芽庄·亚庇·文莱</td><td>寒假张力线（9 天与作业/休息节奏需权衡）</td><td>近 10 航次计划[B·北青网]</td></tr>
+          <tr><td>海上游（无目的地）</td><td>2-3 天型</td><td>无停靠</td><td>周末试水（C 线南沙变体候选）</td><td>供给在册[B·北青网]；周末班次逐班核对</td></tr>
+          <tr><td>海丝长线</td><td>17天16晚</td><td>东南亚六国</td><td>课业冲突——不推荐</td><td>2026-12-09 启航[B·北青网]</td></tr>
+          <tr><td rowspan="3"><b>光谱号</b><br>香港（2026-12-01～2027-01-24）[A·启德官方船期表]</td><td>周末海上游<br>"Weekend Sampler"</td><td>2 晚（3天2夜）</td><td>无停靠（12/11、12/18 实例[A·官网]）</td><td><b>周末试水主选</b>（不占课业）</td><td>[A]官方从价 HKD 2,188 起[C·CruiseMapper $373–396 同证]</td></tr>
+          <tr><td>5 晚 RT</td><td>5天4晚</td><td>那霸＋基隆（12/6 实测航型[C·CruiseMapper]）；石垣线官网另有 4 晚独立航次 HKD 3,418 起[A]</td><td>12 月-1 月中（<b>寒假中后段无香港光谱号</b>）</td><td>[A]船期表＋[C]逐班吻合；CNY 分舱价盲区</td></tr>
+          <tr><td>九州深度线（圣诞）</td><td>9晚（12/20 出发）</td><td>日本多港（官网确认"日本深度遊"[A]；逐港明细盲区）</td><td>与在校冲突——不推荐</td><td>[A·船期表]＋[C] $1633 起（双人最低）</td></tr>
+          <tr><td rowspan="2"><b>光谱号</b><br>上海（2027-01-28 起）[C·CruiseMapper＋[B]CruiseHive]</td><td>4 晚 RT</td><td>4天3晚</td><td>日韩港轮换（中日关系变量[B·CruiseHive]）</td><td>含 2/1、2/5、2/9、2/13——<b>春节窗口供给</b></td><td>[C] $523–933；CNY 盲区</td></tr>
+          <tr><td>5 晚 RT</td><td>5天4晚</td><td>2/17 福冈＋釜山、2/22 长崎＋鹿儿岛等[B·CruiseHive]</td><td>春节后／3-4 月</td><td>[C] $583–1057</td></tr>
+          <tr><td>调驻航段</td><td>4 晚单程</td><td>2027-01-24 香港→上海（换母港）</td><td>特殊航段——盘点用</td><td>[A]船期表＋[C] $542</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="media-block" style="margin-top:1rem;">
+      <div class="media-cover"><img src="冲绳与日韩港口/釜山甘川文化村.jpg" alt="图库示意：釜山甘川文化村山城色彩（Agoda 图库；上海双城线/九州线目的地参考）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="冲绳与日韩港口/釜山甘川文化村.jpg" alt="图库示意：釜山甘川文化村（Agoda 图库）" loading="lazy" decoding="async">
+        <img src="冲绳与日韩港口/釜山海岸大桥与港湾.jpg" alt="图库示意：俯瞰釜山港湾与釜山港大桥（影岛视角；Tripadvisor 图库）" loading="lazy" decoding="async">
+        <img src="冲绳与日韩港口/福冈博多港塔.jpg" alt="图库示意：福冈博多港塔（Tripadvisor 图库）" loading="lazy" decoding="async">
+        <img src="冲绳与日韩港口/长崎港全景与邮轮.jpg" alt="图库示意：长崎港全景与靠泊邮轮（Expedia 图库；上海 5 晚航型目的地参考）" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="tips-box">
+      <div class="tips-box-title">📖 上表读法（四句话）</div>
+      <ul>
+        <li>周末想"先上船试试"：花城号海上游（南沙、免港澳证）或光谱号 2 晚周末海上游（香港、12/11 与 12/18 实例[A]）——二选一按窗口与证件定。</li>
+        <li>寒假想"真出国"：<b>1 月中旬前</b>＝花城号越南线（A 推荐）或光谱号香港 5 晚线；<b>1 月下旬-2 月</b>＝光谱号香港无货，日本线只能走上海段（跨城成本）或 A 线——这是本轮航次盘点的最大窗口修正。</li>
+        <li>春节窗口（2027-02）：花城号 5-6 天越南线（2026 年春节航次实例[B]）与光谱号上海 4 晚 RT（2/1-2/13 四班[C]）并存——取舍属 km 决策（待圈定）。</li>
+        <li>长线（9 天/17 天/跨年航次）与课业冲突——一律不推荐，km 特批寒假长线则另轮细化。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="cabins">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="fd-t">舱型与费用（7 人口径）</span>
+      <span class="fd-hint">3 房组合草案 · 价目表 · 含与不含</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">价格＝km 所给资料「含税人均早订特惠起步价」口径（光谱号）＋ 公开报道开售价口径（花城号），随房型/航期/预订时间波动大、<b>一律以预订时为准</b>；7 人三房的组合方案是本节的核心产出。核实日期 2026-12-09。</p>
+    <div class="media-block">
+      <div class="media-cover"><img src="船上生活/阳台舱房与海景露台.jpg" alt="图库示意：阳台舱房与海景露台（DestinAsian 图库）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="船上生活/阳台舱房与海景露台.jpg" alt="图库示意：阳台舱房与海景露台（DestinAsian 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/舱房内饰与观景窗.jpg" alt="图库示意：舱房内饰与观景窗（Cruise Critic 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/海景窗舱房大床.jpg" alt="图库示意：海景窗舱房与大床（Why Cruise Planners 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/明亮海景窗舱房.jpg" alt="图库示意：明亮海景窗舱房（渲染效果图，非实拍；Harr Travel 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/现代阳台舱房.jpg" alt="图库示意：现代阳台舱房（精致邮轮舱房，非光谱号；Fraser At Sea 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/阳台舱房暖调内饰.jpg" alt="图库示意：阳台舱房暖调内饰（Cruise with Ben & David 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/阳台座椅与海景.jpg" alt="图库示意：阳台座椅与海景（Princess Cruises 图库）" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="media-block" style="margin-top:1rem;">
+      <div class="media-cover"><img src="船上生活/套房客厅与吧台.jpg" alt="图库示意：套房客厅与吧台（Ray Graff 图库；舱型对照——套房档）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="船上生活/套房客厅与吧台.jpg" alt="图库示意：套房客厅与吧台（Ray Graff 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/双床舱房与阳台.jpg" alt="图库示意：双床舱房与阳台（Cruise Critic 图库；两人间参照）" loading="lazy" decoding="async">
+        <img src="船上生活/舷窗舱房与毛巾动物.jpg" alt="图库示意：海景舷窗舱房与毛巾动物（Professor Melissa Cruises 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/观景窗与书桌.jpg" alt="图库示意：观景窗与书桌（Cruiseline.com 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/舱房梳妆与沙发.jpg" alt="图库示意：邮轮舱房梳妆台与沙发区（现代邮轮舱房，非光谱号实拍；Emma Cruises 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/舱房浴室大理石梳妆.jpg" alt="图库示意：舱房浴室与大理石梳妆（船舶内饰设计效果图，非实拍；Cruise Ship Interiors Expo 图库）" loading="lazy" decoding="async">
+        <img src="船上生活/套房浴室双盆淋浴.jpg" alt="图库示意：套房浴室双盆与淋浴间（Cruise Critic 图库；非光谱号实拍）" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="tips-box">
+      <div class="tips-box-title">🛏 7 人 3 房组合方案（草案）</div>
+      <ul>
+        <li><b>组合一 · 舒适档（推荐口径）</b>：阳台房 ×3（2+2+3，其中 1 房沙发床/加床第 3 人〔加床口径以船方房型表为准〕）——老人房选<b>船中、中低层</b>（电梯枢纽、晃感最小），孩子房同层相邻；全家都有海景窗，晕船观感也更好。</li>
+        <li><b>组合二 · 省钱档</b>：内舱房 ×3（2+2+3）——价差近一半；内舱无窗对老人夜间如厕动线无碍（内部照明），但白天房内亮度低、久待易闷——配合"白天全在公共区"的作息可接受。</li>
+        <li><b>组合三 · 混合档</b>：阳台房 ×2（4 人）＋ 内舱 ×1（3 人）——老人与孩子住阳台、青壮住内舱；预算折中。7 人分房口径均按"老人不与孩子单独同房"原则配置〔家庭习惯，可调〕。</li>
+        <li><b>家庭房线索</b>：花城号 2,130 间房含亲子房型供给[B·媒体口径]；光谱号 Quantum 级有家庭连通/三人间房型〔具体房型表待圈定航次后按船方舱位图核对——下单时项〕。</li>
+      </ul>
+    </div>
+    <div class="table-scroll" style="margin-top:1rem;">
+      <table class="plan-summary-table">
+        <thead><tr><th>航线</th><th>舱型</th><th>人均起步价（来源口径）</th><th>7 人三房量级</th><th>来源与核证</th></tr></thead>
+        <tbody>
+          <tr><td>南沙 5-6天（花城号）</td><td>—</td><td>船票 ¥1,404 起/人（2026-05 开售价[C]）、媒体口径"2000 多元起"[B]</td><td>约 ¥1.0万–1.5万 起（房型档见方案 A 表）</td><td>[B/C]·核证：北青网/快科技，2026-11/05 报道</td></tr>
+          <tr><td>南沙同类 5天4晚（地中海号 2026-03 实测参照）</td><td>阳台房</td><td>约 ¥2,100/人（提前 2 月）＋ 服务费 500</td><td>人均约 ¥3,000 全包[C·实测帖]</td><td>[C]·什么值得买实测帖，2026-03</td></tr>
+          <tr><td rowspan="2">香港 3天2晚 海上游（光谱号）</td><td>内舱房</td><td>约 ¥1,700/人起（km 所给资料）</td><td>约 ¥1.2万</td><td>本轮未独立核证——预订时官网实时价为准</td></tr>
+          <tr><td>阳台房</td><td>约 ¥3,300/人起（km 所给资料）</td><td>约 ¥2.3万</td><td>本轮未独立核证——预订时官网实时价为准</td></tr>
+          <tr><td rowspan="2">香港 6天5晚 冲绳石垣线（光谱号）</td><td>内舱房</td><td>约 ¥3,200/人起（km 所给资料）</td><td>约 ¥2.2万</td><td>本轮未独立核证——预订时官网实时价为准</td></tr>
+          <tr><td>阳台房</td><td>约 ¥5,500/人起（km 所给资料）</td><td>约 ¥3.9万</td><td>本轮未独立核证——预订时官网实时价为准</td></tr>
+          <tr><td rowspan="3">香港 10天9晚 九州线（光谱号·课业冲突不推荐）</td><td>内舱房</td><td>¥5,559/人起（km 所给资料）</td><td>约 ¥3.9万</td><td>本轮未独立核证——预订时官网实时价为准</td></tr>
+          <tr><td>阳台房</td><td>¥7,714/人起（km 所给资料）</td><td>约 ¥5.4万</td><td>本轮未独立核证——预订时官网实时价为准</td></tr>
+          <tr><td>套房</td><td>¥9,000/人起（km 所给资料）</td><td>约 ¥6.3万</td><td>本轮未独立核证——预订时官网实时价为准</td></tr>
+          <tr><td rowspan="2">上海 5天4晚 单目的地（光谱号）</td><td>内舱房</td><td>约 ¥2,200/人起（km 所给资料）</td><td>约 ¥1.5万（另加跨城 ¥0.8万–1.4万）</td><td>本轮未独立核证——预订时官网实时价为准</td></tr>
+          <tr><td>阳台房</td><td>约 ¥4,300/人起（km 所给资料）</td><td>约 ¥3.0万</td><td>本轮未独立核证——预订时官网实时价为准</td></tr>
+          <tr><td>上海 6天5晚 双城（光谱号）</td><td>—</td><td>所给资料未分列——按同船档位参照</td><td>按实际报价</td><td>同船档位参照；逐班未核证——预订时官网实时价为准</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🎫 船票含什么 · 不含什么</div>
+      <ul>
+        <li><b>含</b>（km 所给资料口径，核证见来源清单）：住宿、免费餐厅（主餐厅/自助餐厅）、剧院演出、泳池健身等主流设施；花城号媒体口径亦为"一站式全包体验"[B·北青网]。</li>
+        <li><b>不含</b>：特色餐厅、酒水、SPA、付费项目、岸上观光团——旺季/高楼层/船中位置房型高于起步价。</li>
+        <li><b>服务费/小费</b>：地中海号实测口径约 500 元/人/航次"必付"[C·实测帖]；光谱号按船方服务费规则〔下单时以官方口径确认〕。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="docs">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span class="fd-t">证件与邮轮健康条款（老人第一关）</span>
+      <span class="fd-hint">证件清单 · 上岸口径 · 条款核验</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">核实日期 <b>2026-12-09</b>。三件事：证件清单、日韩/越南停靠签证口径、候选邮轮公司健康条款逐家核验——承接 TD-031 教训（南海邮轮健康条款命中三位老人情况→西沙线整体排除）。<b>本轮核验结论先行：皇家加勒比条款核证完成、不构成阻断[A·官网]；爱达邮轮官方条款未获取（官网不可达）——下单前人工书面确认仍是硬性动作。</b>家人健康细节不入库，只给"条款要点＋是否阻断"结论。</p>
+    <div class="tips-box">
+      <div class="tips-box-title">📋 证件清单（7 人逐人核对）</div>
+      <ul>
+        <li><b>护照（全部航线）</b>：<b>行程结束后仍有效至少 6 个月</b>[A·皇家加勒比旅行证件页]——7 人逐人翻出核对到期日；孩子护照往往更早到期，优先查。</li>
+        <li><b>赴港证件（仅 B/C 线）——两条通道并存</b>：①<b>护照＋船票过境香港可免签注停留 7 天（含返程回内地）</b>——"凭有效护照、前往目的地的入境证明文件和联程机、船、车票，在港停留 7 天，无需办理进入许可"[A·中国外交部领事服务口径 2025-06 更新]——5-6 天航次全程在线内，<b>无需通行证</b>；②港澳通行证＋签注＝想在港多住（超 7 天）时的常规通道[A]。南沙（A 线）与上海登船无赴港证件项。</li>
+        <li><b>越南签证（仅 A 线）</b>：中国普通游客赴越需签证[C·360 检索多源 2026-12-09]；业界惯例＝船方观光团凭船方名单集体上岸、自由行需自办电子签（官网 evisa.xuatnhapcanh.gov.vn）〔惯例未经官方证实——以爱达邮轮岸上观光规则为准，下单时向船方确认〕。</li>
+        <li><b>儿童随行（哥弟）</b>：随父母出行持本人有效护照即可、无委托书要求[A·皇家加勒比——仅"17 岁以下无法定监护人同行"才需公证同意书，本案不适用]；<b>亚洲航线 18 岁以下不可单独入住舱房、须成人同住</b>[A]——3 房组合已覆盖。</li>
+        <li><b>登船年龄下限</b>：婴儿首航日满 6 个月即可登船（连续 3 天以上海上日航次为 12 个月）[A·官网]——本家无婴幼儿，不触发。</li>
+        <li><b>老人随身</b>：慢性病药原包装随身（不托运）——登船查验与船上医务两处都用到。</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🛂 日韩/越南停靠上岸口径（km 资料口径的核证结果）</div>
+      <ul>
+        <li><b>日本"船舶观光上陆许可"——现行有效</b>：以观光为目的、须随原船离港、<b>常规须随船方安排上岸、不得脱团</b>[A-·上海市政府外办专题（源自边检/日本驻华使馆告）＋[A]观光厅邮轮电子口岸系统在运＋[C]行业口径]——km 资料"邮轮免签"方向正确，<b>"自由行下岸"不在常规许可内</b>：B 线停靠日按"船方团为主"设计。</li>
+        <li><b>韩国</b>：<b>济州岛＝中国护照免签上岸 30 天（个人/团体均可）</b>[B·驻韩使馆口径经深圳本地宝 2025-09-29]；釜山等其余港口＝随船方官方岸上游拿"观光登陆许可"（团进团出不许脱团）或办 C-3-9 签[C]；<b>3 人以上团体经指定旅行社免签 15 天——试行延长至 2027-12-31</b>[C·韩驻青岛总领馆通知口径，2026-11-24；待官方复核]——7 人家庭恰在"3 人以上团体"范围内，利好。</li>
+        <li><b>越南</b>：需签证（见证件清单）——A 线岸上按船方团口径设计最稳。</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🏥 邮轮公司健康条款核验（TD-031 教训承接）</div>
+      <ul>
+        <li><b>教训回放</b>：2026-11-29 TD-031——三位老人健康情况命中南海邮轮官网预订限制的健康条款（细节不入库），西沙线在订票动作前整体排除。"先问门槛、只认原文"两次保住决策正确性。</li>
+        <li><b>皇家加勒比（B/C 线）——核证完成，<b>不构成阻断</b>[A·官网 FAQ/无障碍专页]</b>：无年龄上限、无强制健康申报条款（登船前填公共卫生问卷）；残障相关服务不要求医疗证明（"We do not require proof of disability such as medical certificates"），特殊设备提前 30 天申请；<b>唯一硬性健康上限＝孕 23 周以上拒载</b>；依赖氧气者自备并提前满足登船要求、透析者自备用品联系无障碍部门。→ <b>70 岁上下老人带慢性病属"提前告知＋自备药械"手续事项，不构成阻断</b>；船上医疗中心每船配持证医生护士[A]（诊费自费、旅游险必买）；上下船免费轮椅[A]。</li>
+        <li><b>爱达邮轮（A 线）——盲区[D]，人工确认是硬性动作</b>：官网不可达、条款原文未获取；行业通用口径＝孕妇最晚 24-28 周个案审查[C·行业口径 2026-11]，老年无统一上限报道。<b>下单前①逐人向爱达客服书面确认三位老人健康情况是否触发预订限制（对照 TD-031 命中病名清单）；②索取条款原文页链接存档；③构成阻断→A 线降级、B/C 线或陆路候选池接续。</b></li>
+        <li><b>通用预案</b>：旅游险含医疗转运必买（船上无专科医生、3 天以上海上日转运风险自担——agent 调研口径）；老人药量按行程 +2 天随身。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="family">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="fd-t">适老亲子专节（3 位老人 ＋ 2 名小孩）</span>
+      <span class="fd-hint">晕船决策树 · 船上医疗 · 活动量设计</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">邮轮的适老本质：住宿餐饮娱乐在一栋楼里解决、电梯代步、随时可以回房休息——比任何陆路行程的"体力敞口"都小。要管理的风险只有三样：<b>晕船、船上医疗、活动量落差</b>——本节给出处方的每一条都对应"试水决策树"的一部分。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🤢 晕船管理（第一风险）</h4><p>光谱号是 Quantum 级大船〔吨位口径待核〕＋稳定鳍设计，正常海况下体感平稳；冬季南海/东海偶有大浪航段。<b>对策：舱位选船中、中低层（电梯多、晃感最小）</b>；晕船药随身（口服茶苯海明类，遵医嘱）；老人先 B 线 2 晚试水、稳了再上 5 晚线——这是决策树不是豪赌。</p></div>
+      <div class="info-card"><h4>🩺 船上医疗</h4><p>皇家加勒比每船配持证医生护士的船上医疗中心[A·官网]（诊费药费<b>自费</b>、不走陆上医保——<b>旅游险必买</b>，含医疗转运条款优先）；<b>上下船免费轮椅</b>[A·官网]，无障碍舱房在册，特殊设备提前 30 天申请[A]；船上无专科医生、长海上日转运风险自担——老人药量按行程 +2 天带、原包装随身（登船与入境查验两处都用到）。</p></div>
+      <div class="info-card"><h4>🧒 儿童俱乐部（哥 13 岁 → teen 区 · 弟 9 岁 → Voyagers）</h4><p>皇家加勒比 Adventure Ocean 分龄托管<b>官方核证：Aquanauts 3-5 岁 / Explorers 6-8 岁 / Voyagers 9-12 岁；13-17 岁免费青少年空间</b>[A·官网]——弟入 Voyagers、哥入 teen 区，双双匹配；爱达邮轮（A 线）亲子托管设施待官网口径核对。俱乐部免费、家长签出自主权——<b>老人午休时把孩子放俱乐部，全家节奏就顺了</b>。</p></div>
+      <div class="info-card"><h4>🚶 老人活动量设计</h4><p>每天两场"低强度＋高观赏"就够：清晨甲板散步（人少风柔）、午后剧场或咖啡廊；停靠日<b>可以整日不下船</b>——船上的图书馆、音乐吧、观景廊就是缓冲带。步行量按"电梯到房间 3 分钟"标准设计，比陆路行程低一个量级。</p></div>
+      <div class="info-card"><h4>🍜 吃得惯问题</h4><p>免费餐厅中西并行，粥粉面与例汤常在；主餐厅可提清淡/软食请求。广式口味家庭的稳妥策略：<b>主餐吃免费区、特色餐厅当"加菜"体验一次</b>（火锅/日料类付费餐厅按人均 ¥150–300 量级预算〔以船上价目为准〕）。</p></div>
+      <div class="info-card"><h4>👨‍👩‍👧‍👦 名单敏感性</h4><p>本页按全家 7 口口径编制；若最终不含老人（或不含孩子），舱型组合、健康条款压力与费用表全部重算——名单是费用表的第一变量。邮轮乘行经历无记录、待 km 确认（<a class="in-doc-link" href="#pending">待圈定 ↓</a>）。</p></div>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">人文背景 · 讲给孩子听</span>
+      <span class="fd-hint">4 个故事 · 每个含现场小任务</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">出发前，把这四个故事讲给哥和弟——坐邮轮就不只是"住在一艘大船上"。</p>
+    <div class="culture-grid">
+      <div class="culture-card" id="culture-ship">
+        <div class="culture-card-head"><div class="c-icon">⚓</div><h4>十几万吨的钢铁怎么浮在海上？</h4></div>
+        <p><b>背景：</b>船能浮着，靠的是"排开的水比船重"（阿基米德浮力）——船壳里大部分是空气和空舱，平均密度比水小；现代大船还有稳定鳍（水下可伸缩的"翅膀"）抵消摇摆，让十几万吨的大家伙在浪里走得很稳〔船体参数与设备配置以官方口径为准〕。</p>
+        <p><b>讲给孩子听：</b>把一枚硬币放在水里会沉，把硬币按进橡皮泥做的"碗"里就能浮——船就是一只巨大的"碗"。去船上做三件事：找到稳定鳍旁边最平稳的座位区、在风浪大的傍晚感受一次"轻微摇篮"、问服务台今天船开了多少节（节＝海上速度单位，1 节≈1.85 公里/小时）。</p>
+      </div>
+      <div class="culture-card" id="culture-spectrum">
+        <div class="culture-card-head"><div class="c-icon">🛳</div><h4>两艘船：一座会移动的垂直小城</h4></div>
+        <p><b>背景：</b><b>海洋光谱号</b>是皇家加勒比 Quantum-Ultra 级首船，约 16.9 万总吨、最大载客 4,905 人、16 层甲板[B·Wikipedia/CruiseMapper 双口径]——剧院、室内运动馆（SeaPlex）、升到船外的北极星观景舱、上千间舱房；<b>爱达·花城号</b>是中国自主设计建造的大型邮轮，14.19 万总吨、2,130 间房、满载 5,232 人[B·媒体口径]——<b>吨位略小于光谱号、载客反而更多</b>（舱位设计更密），2026 年 11 月从南沙开启首航季。"船"这个字在这里更像"带引擎的社区"。</p>
+        <p><b>讲给孩子听：</b>给哥的任务是看航海图：每天船走了多远、经纬度怎么读；给弟的任务是数电梯：从住舱到泳池甲板要坐几次、哪一部最快。再出一道比较题：花城号和光谱号谁更大？找船上的"本船名片"（通常在甲板平面图旁）验证答案。最后想一想：几千人同时在海上吃饭、睡觉、看演出，垃圾和淡水去哪儿了？——答案在船尾的水处理舱和后甲板，值一场后台参观的想象。</p>
+      </div>
+      <div class="culture-card" id="culture-okinawa">
+        <div class="culture-card-head"><div class="c-icon">🏝</div><h4>冲绳：琉球王国的故事（方案 B 目的地）</h4></div>
+        <p><b>背景：</b>冲绳古称琉球，曾是横跨东海的海洋王国——明清两代接受中国册封、并向日本萨摩藩称臣，首里城王宫融汇中日建筑风格；那霸的"守礼门"匾额"守礼之邦"四个字，正是明代万历皇帝所赐册封口径〔史实细节以现场展陈与权威资料为准〕。石垣岛属八重山群岛，是琉球更南端的珊瑚岛链。</p>
+        <p><b>讲给孩子听：</b>琉球是"靠海吃饭"的中转商人——把中国的丝绸瓷器运去东南亚，把南洋的香料运回东亚。到那霸做三件事：在首里城找中日两种风格混在一起的屋顶、尝一块黑糖（甘蔗做的）、在国际通找"红芋"紫薯冰淇淋。石垣岛看星星——八重山是日本有名的星空保护区候选地〔口径待核〕，晚上抬头找南十字星。</p>
+      </div>
+      <div class="culture-card" id="culture-vietnam">
+        <div class="culture-card-head"><div class="c-icon">🏯</div><h4>顺化与下龙湾：阮朝都城与海上桂林（方案 A 目的地）</h4></div>
+        <p><b>背景：</b>顺化是越南最后一个王朝阮朝的都城——1802 年起阮朝在此立都约 140 年，皇城仿照北京故宫的格局又融入越南自己的屋顶与配色〔史实细节以现场展陈为准〕，午门、太和殿与香江组成一座"小一号的紫禁城"；下龙湾则是北部湾里的喀斯特峰林海湾，上千座石灰岩岛屿从海面拔起，是世界自然遗产——越南传说称群龙下凡护岛，故名"下龙"。〔通行口径〕</p>
+        <p><b>讲给孩子听：</b>给弟的找相同游戏：顺化皇城的午门和故宫的午门像不像？找出三个相同、三个不同（屋顶翘角、门洞数量、装饰龙纹都算）。给哥的地理题：下龙湾这些"石头山"和桂林的山是同一类岩石（喀斯特/石灰岩），为什么桂林在陆地上、下龙湾泡在海里？——答案藏在"海平面上升"四个字里。船上日还可以顺带认一个词：Champa（占婆），越南中部古国，顺化以南曾经的主人。</p>
+      </div>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="booking">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span class="fd-t">预订策略与退改（下手前读一遍）</span>
+      <span class="fd-hint">促销机制 · 退改纪律 · 只买可退改价</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">邮轮价格动态性强：起步价是钩子、舱位是存货、促销是变量——下手前把这一节读完（核实日期 2026-12-09，促销以官网现行为准）。</p>
+    <div class="tips-box">
+      <div class="tips-box-title">💸 促销机制怎么用</div>
+      <ul>
+        <li><b>「买 2 免 2」</b>（皇家加勒比，km 所给资料口径）：4 人舱的第 3、4 人免船票（港务税费等仍付）——7 人家庭对应的省钱组合是<b>"阳台 ×2（各住 3 人，其中一人享免票）＋内舱 ×1"</b>或家庭房配置；促销名额按航次放出、以官网现行条款为准〔核证状态见来源清单〕。</li>
+        <li><b>「套房买 1 免 1」</b>：套房档促销——本家庭预算带内暂不进入视野，列作参照。</li>
+        <li><b>花城号「100 元抵 520 元」</b>：爱达开售促销，明确覆盖"至 2027-06-30 出发的所有航次"[C·营销稿口径 2026-05]——A 线下手前先试这个券。</li>
+        <li><b>促销通用纪律</b>：免票人也要付税费/服务费；促销舱位通常"不可退改"——与退改纪律（下框）冲突时，按"老人出行确定性优先"选可退改价。</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">↩️ 退改与保险纪律</div>
+      <ul>
+        <li><b>退改梯度</b>：邮轮船票越近出发退改越贵（行业惯例按出发前 21–30 天分档收费直至不退）——各家细则以预订时条款页为准〔南海邮轮先例＝出发前 21 天以上取消收 15%，TD-031 留痕口径可作量级参照〕。</li>
+        <li><b>只买可退改价</b>：7 人大家庭的变数（老人身体、孩子学业）远大于价格差——<b>老人出行确定性优先</b>是本家的下单铁律。</li>
+        <li><b>旅游险必买</b>：含医疗运送条款优先（船上医务自费——见适老亲子节）；老人健康告知如实填，与健康条款核验同源。</li>
+        <li><b>下手时序</b>：寒假/春节航次早订（好舱位是存货）；先 C 线周末试水（随时可走的短航次）→ 老人稳 → 再锁 5-6 晚长航次的早鸟价。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span class="fd-t">实用贴士与装备</span>
+      <span class="fd-hint">装备清单 · 风险清单 6 条</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">第一次坐船的家庭最容易踩的坑，提前排掉（通用口径；两船的具体规则以船方为准）。</p>
+    <div class="tips-box">
+      <div class="tips-box-title">🎒 装备与随身清单（要点）</div>
+      <ul>
+        <li><b>证件袋（贴身）</b>：护照 ×7、港澳证与签注（B/C 线）、签证材料（A 线）——登船/过关/停靠下岸全程要用，<b>随身不托运</b>。</li>
+        <li><b>药盒</b>：老人慢性病药（行程 +2 天量、原包装）、晕船药（口服茶苯海明类遵医嘱）、肠胃药退烧药创可贴常规包。</li>
+        <li><b>衣物</b>：冬季南海白天气温约 18–22℃ 量级〔出发前查实况〕——甲板风大，老人防风外套＋帽子；泳衣（室内泳池/温水按摩池照常开放）；正装或" Smart Casual "一套（主餐厅晚宴氛围〔着装要求以船方为准〕）。</li>
+        <li><b>电子</b>：多口充电器＋一位插排（舱位插座少）；船上 WiFi 按 MB/包日计价较贵——家庭"船上断网公约"＋离线下载好孩子的动画。</li>
+        <li><b>杂项</b>：保温杯（甲板接热水）、少量现金（船上基本记账、下船岸上小额现金）、折叠伞。</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;" id="risk-list">
+      <div class="tips-box-title">⚠️ 风险清单（如实列）</div>
+      <ul>
+        <li><b>老人晕船</b>——第一风险：C 线 2 晚试水的决策树管理（见适老亲子节）；航段大浪时以船方通告为准（可能调整停靠或跳港）。</li>
+        <li><b>健康条款阻断</b>——预订前完成两家公司条款核验（见证件与健康节）；隐瞒健康情况可能触发拒载或保险拒赔。</li>
+        <li><b>"起步价幻觉"</b>——看到的全是最低舱型起步价；点开目标日期实际舱位价再比预算，服务费/税费另计。</li>
+        <li><b>动态价格与存货</b>——寒假/春节好舱位是存货，晚了只剩高价舱或无舱；促销舱常绑定"不可退改"。</li>
+        <li><b>证件周期</b>——港澳证新办/续签与越南签证材料的时间线要倒排，别让证件拖慢最早可订航次。</li>
+        <li><b>岸上自由行的时间风险</b>——自由行下岸须严格按开船前 1 小时回船规则执行（误船自负是行业铁则）；老人与孩子优先船方团以保时效。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="pending">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span class="fd-t">待圈定事项（km 决策清单）</span>
+      <span class="fd-hint">6 项待圈定 · 来源声明</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">本页把能调研的都调研完了，剩下的 6 件事需要 km 圈定后才能进入下一轮（完整逐日行程与舱位预订）。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>① 邮轮乘行经历确认</h4><p>全家是否有人坐过邮轮（尤其光谱号）？项目知识 §11.9 无记录——有人坐过则推荐表述与"首航试水"逻辑调整（写"回访"而非"首航"）。</p></div>
+      <div class="info-card"><h4>② 航线与窗口</h4><p>A（香港冲绳 6天5晚·寒假）/ B（香港海上游 3天2晚·周末）/ C（上海日韩·或南沙航次若有）三选一，窗口定寒假、春节或周末。</p></div>
+      <div class="info-card"><h4>③ 出行名单</h4><p>全家 7 口口径贯穿本页；若不含老人或孩子，舱型组合/健康条款压力/费用表全部重算。</p></div>
+      <div class="info-card"><h4>④ 舱型组合与预算上限</h4><p>阳台 3 房（舒适档）vs 内舱 3 房（省钱档）vs 混合档；对应 ¥1.2万–3.9万 船票量级＋证件交通等周边成本。</p></div>
+      <div class="info-card"><h4>⑤ 证件办理启动</h4><p>7 人护照有效期逐人核对（6 个月以上）；香港线的港澳通行证与签注是否需要新办/续签——<b>办理周期直接影响最早可订航次</b>（清单见证件节）。</p></div>
+      <div class="info-card"><h4>⑥ 与既有五方案的关系</h4><p>邮轮若落春节窗口，与厦门/贵州/潮汕/广西/湖南五份陆路候选方案并列比选——取舍属 km 决策，本页不推翻既有结论。</p></div>
+    </div>
+    </div>
+  </details>
+  </div>
+
+  <footer>
+    <div class="footer-line"></div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 家庭邮轮游（候选航线规划页）</div>
+    <div class="footer-version">2026冬–2027航季 · 南沙→香港→上海 · v1.0 · 2026-12-09</div>
+    <div class="footer-version" style="margin-top:.3rem;">配图说明：页内图片为免费图库真实摄影与公开报道存档示意（来源见各图 alt），非 AI 生成、非实拍；出行后按项目流程以实拍替换。</div>
+  </footer>
+
+  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  
+
+  <script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+    </script>

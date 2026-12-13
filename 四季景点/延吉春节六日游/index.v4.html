@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 · 延吉春节六日游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  ----------------------------------------------------------------------------
+  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
+     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（往返交通与当地用车／人文背景 · 讲给孩子听／营业时间 & 行程复核／延吉美食／气候与适老评估／费用估算／实用贴士与装备）
+     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
+     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
+     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
+     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
+     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
+  改造前整站备份：.migration-backup/延吉春节六日游-261211/（删除仅经 km 显式确认）。
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>延吉春节六日游 · 候选方案 · XBrain</title>
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #0a0a1a;
+      --xb-mid: #140e2e;
+      --xb-light: #241a44;
+      --accent: #7fd8ff;            /* 冰雪青蓝（延吉子站） */
+      --accent2: #a5e3ff;
+      --accent-glow: rgba(127, 216, 255, 0.15);
+      --accent-border: rgba(127, 216, 255, 0.22);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(120, 200, 255, 0.20) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(160, 225, 255, 0.12) 0%, transparent 40%);
+      --text: #e8ecf4;
+      --text-dim: rgba(200, 210, 230, 0.62);
+      --text-hint: rgba(200, 210, 230, 0.35);
+      --danger: #ff6b6b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #d99a3e); color: #22160a; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(240,179,90,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(240,179,90,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #22160a; background: linear-gradient(160deg, #e8b04e, #c98a2e); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(240,179,90,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(240,179,90,.10), rgba(127,196,178,.06) 55%, transparent); border-top: 1px solid rgba(240,179,90,.35); border-bottom: 1px solid rgba(240,179,90,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,196,178,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #06231d; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,196,178,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+    .chapter-tag.eat { border-color: #f0a500; color: #ffc24d; }
+    .toc-list { list-style: none; padding-left: 0; }
+    .toc-list li { padding: .3rem 0; border-bottom: 1px dashed var(--accent-border); }
+    .toc-list li:last-child { border-bottom: 0; }
+    .food-card .carry { margin-top: .35rem; }
+    .food-card.carry-ok .carry { color: var(--success); }
+    .food-card.carry-no .carry { color: #ff9b9b; }
+    </style>
+</head>
+  <body>
+  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+  <!-- ===== TOP NAV ===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+' + NAV_HOTELS + '
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
+      <a href="#transport">往返交通与当地用车</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#dining">延吉美食</a>
+      <a href="#weather">气候与适老评估</a>
+      <a href="#budget">费用估算</a>
+      <a href="#tips">实用贴士与装备</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+' + NAV_HOTELS + '
+      <a href="#kids">孩子</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案</a>
+      <a href="#transport">往返交通与当地用车</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#dining">延吉美食</a>
+      <a href="#weather">气候与适老评估</a>
+      <a href="#budget">费用估算</a>
+      <a href="#tips">实用贴士与装备</a>
+    </div>
+  </nav>
+
+  <!-- ===== 宣传 HERO ===== -->
+  <section class="fhero" id="top">
+    <img class="fhero-bg" src="长白山北景区/index.jpg" alt="长白山北景区雪景" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">延吉</span>
+      <span class="fh-vline">朝鲜族民俗 · 长白山 · 边境线</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">6 天 5 晚 · 经停航班 · 包车带司机不自驾</span>
+      <h1 class="fh-title">延吉＋<span>长白山</span></h1>
+      <p class="fh-slogan">最「和广东不一样」的一趟——朝鲜族民俗、<em>冰封天池＋火山温泉</em>；能去，但贵、也冷，方案先掂量。</p>
+      <div class="fh-chips">
+        <span class="fh-chip">✈️ 广州 ⇄ 延吉 经停航班 · 7 人往返约 <b>¥3.9 万</b></span>
+        <span class="fh-chip">🕐 白昼很短——户外排 <b>09:00–16:30</b></span>
+        <span class="fh-chip">🚐 <b>包车带司机，不自驾</b>（冰雪路面）</span>
+        <span class="fh-chip">💰 全程 <b>¥6.8万–10.2万</b>（7 人）</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 速览条 ===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>在哪</small><b>延吉（延边朝鲜族自治州）</b><span>广州 ⇄ 延吉 · 经停航班</span></div>
+      <div class="fs-item"><small>玩什么</small><b>民俗园＋水上市场＋长白山</b><span>冰封天池 · 火山温泉 · 滑雪 · 边境线（走法 C）</span></div>
+      <div class="fs-item"><small>花多久</small><b>6 天 5 晚</b><span>2/2–2/7 · 除夕初一在延吉过</span></div>
+      <div class="fs-item"><small>花多少</small><b>¥6.8万–10.2万</b><span>7 人全包——人均 ¥1 万上下</span></div>
+      <div class="fs-item"><small>适合谁</small><b>想过「和广东不一样」的年的家</b><span>老人基础病与冰雪行走先掂量（否决条件）</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      景点总览
+    </h2>
+    <p class="section-desc">核实日期 2026-11-26；2027 年春节安排尚未公布，"春节"列按 2026 年官方安排参照。本节配图为免费图库真实照片（Unsplash，非 AI 生成），仅作场景示意、非延吉实拍，出行后以实拍替换；票价为参考价，以官方当日公告为准。</p>
+    <div class="spots-grid">
+      <div class="spot-card" id="spot-changbaishan">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="长白山北景区/index.jpg" alt="图库示意：火山口湖冬景（Unsplash）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="长白山北景区/index.jpg" alt="图库示意：火山口湖冬景" loading="lazy" decoding="async">
+            <img src="长白山北景区/雪山云雾.jpg" alt="图库示意：雪山云雾" loading="lazy" decoding="async">
+            <img src="长白山北景区/雪松林.jpg" alt="图库示意：雪松林海" loading="lazy" decoding="async">
+            <img src="长白山北景区/雾凇林海.jpg" alt="图库示意：雾凇林海" loading="lazy" decoding="async">
+            <img src="长白山北景区/温泉蒸汽.jpg" alt="图库示意：雪原温泉蒸汽" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>长白山北景区（二道白河）</h4><span class="spot-card-dist">延吉出发 148 km · 冬季 2–2.5 小时（全程高速）</span></div>
+        <div class="spot-card-body"><p>这趟"和广东不一样"的核心：冰封天池、长白瀑布、聚龙温泉鸡蛋、绿渊潭、林海雪原。天池主峰视天气开放（大风常停运），山下景点冬季照常；淡季 14:30 停止入园，要赶早。老人可不上主峰——山下部分已经值回票价。配套：二道白河镇的雪绒花驯鹿园、恩都里云顶天宫雪雕、麓角村烟花秀（每晚 18:58）。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">方案 B 主目标</span><span class="spot-tag">火山温泉</span><span class="spot-tag">需预约</span></div>
+        <div class="spot-hours"><b>开放：</b>淡季 8:30–15:00（14:30 停入园）；2026 春节除夕检票 8:00–11:30、初一 9:00–13:00。<b>门票：</b>105＋池北班线车 35＋环保车 85＋主峰车 80（车票含往返）；60–64 岁半价、65 岁以上免门票（车票照付）、7–18 岁半价、7 岁或 1.2m 以下免票。<b>预约：</b>"长白山"小程序，提前 7 天、每日 18:00 放票；主峰未开当日 24 点前免费退。</div>
+      </div>
+      <div class="spot-card" id="spot-minsuyuan">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="中国朝鲜族民俗园/index.jpg" alt="图库示意：韩服与民俗建筑（Unsplash）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="中国朝鲜族民俗园/index.jpg" alt="图库示意：韩服与民俗建筑" loading="lazy" decoding="async">
+            <img src="中国朝鲜族民俗园/韩服合影.jpg" alt="图库示意：韩服合影" loading="lazy" decoding="async">
+            <img src="中国朝鲜族民俗园/老宅木门.jpg" alt="图库示意：老宅木门" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>中国朝鲜族民俗园</h4><span class="spot-card-dist">帽儿山下 · 市中心 4 km 约 10 分钟</span></div>
+        <div class="spot-card-body"><p>40 栋朝鲜族传统建筑、9 栋百年老宅；租一套韩服拍"朝鲜族公主"照是这里的招牌体验（园外租赁店多，约 ¥50/小时起、含妆发约 ¥200）。冬季有灯光秀（2026–27 雪季为第五届），夜里青瓦飞檐配灯海。春节有迎宾仪式、伽倻琴、象帽舞等演出。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">三方案共有</span><span class="spot-tag">韩服旅拍</span><span class="spot-tag">灯光秀</span></div>
+        <div class="spot-hours"><b>开放：</b>2026 春节——除夕 9:00–17:00、初一至初七 9:00–21:00（20:30 停售票入园）。<b>门票：</b>口径不一（州政府 2026-11 答复"免费"，平台约 ¥30、优待 ¥15），出发前打园区电话确认。</div>
+      </div>
+      <div class="spot-card" id="spot-huanlegu">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="冰雪欢乐谷/index.jpg" alt="图库示意：雪圈滑行（Unsplash）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="冰雪欢乐谷/index.jpg" alt="图库示意：雪圈滑行" loading="lazy" decoding="async">
+            <img src="冰雪欢乐谷/雪坡滑圈.jpg" alt="图库示意：雪坡滑圈人群" loading="lazy" decoding="async">
+            <img src="冰雪欢乐谷/冰雪欢乐谷_雪圈嬉戏_游侠客.jpg" alt="图库示意：雪圈冲浪与雪地车（游侠客）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>冰雪欢乐谷（布尔哈通河冰面）</h4><span class="spot-card-dist">延吉大桥西侧 · 步行可达</span></div>
+        <div class="spot-card-body"><p>河面冰上的游乐场：近 200 米冰滑梯、大雪人、雪圈冲浪、冰车、雪地摩托、1.5 万㎡滑冰场、冬钓区——孩子的主场。2026–27 雪季列为延吉冰雪旅游盛会四大会场之一（开放日期与项目单价尚未公布，上季元旦开放）。老人在冰面上务必防滑、不宜久留，可在两处游客服务中心取暖。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">孩子最爱</span><span class="spot-tag">免门票</span></div>
+        <div class="spot-hours"><b>开放：</b>上季 9:00–20:30，本季待公布（关注"延吉行"小程序）。<b>门票：</b>免门票入园，项目另付（"延吉行"小程序/抖音/美团购票）。</div>
+      </div>
+      <div class="spot-card" id="spot-mengdumei">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="梦都美滑雪场/index.jpg" alt="图库示意：滑雪场雪道（Unsplash）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="梦都美滑雪场/index.jpg" alt="图库示意：滑雪场雪道" loading="lazy" decoding="async">
+            <img src="梦都美滑雪场/缆车雪道.jpg" alt="图库示意：缆车与雪道" loading="lazy" decoding="async">
+            <img src="梦都美滑雪场/梦都美_航拍雪道酒店_央广网.jpg" alt="公开报道存档示意：航拍雪道与蓝顶酒店群（央广网吉林频道）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>梦都美滑雪场 · 温泉</h4><span class="spot-card-dist">依兰镇春兴村 · 市中心 21 km 约 30 分钟</span></div>
+        <div class="spot-card-body"><p>7 条雪道、最长 1800 米，有适合初学者的初级道和雪圈；配室内外温泉——玩雪后泡汤，对老人最友好的组合。2026–27 雪季 11 月 28 日开板（检索摘要）；温泉春节是否营业未核到，去前电话确认。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">方案 A 主打</span><span class="spot-tag">新手友好</span><span class="spot-tag">温泉</span></div>
+        <div class="spot-hours"><b>开放：</b>雪季约 12 月初–次年 2 月底。<b>票价：</b>滑雪平日 4h 初中级 ¥100、周末全天 ¥200、节假日 ¥260（2024 年价）；温泉成人 ¥98、儿童 ¥49；滑雪服出租 ¥50–80。春节价未核，以现场为准。</div>
+      </div>
+      <div class="spot-card" id="spot-konglong">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="延吉恐龙王国/index.jpg" alt="图库示意：博物馆恐龙骨架（Unsplash）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="延吉恐龙王国/index.jpg" alt="图库示意：博物馆恐龙骨架" loading="lazy" decoding="async">
+            <img src="延吉恐龙王国/恐龙王国_骨架展参观_人民网.jpg" alt="公开报道存档示意：恐龙骨架展厅参观（人民网吉林）" loading="lazy" decoding="async">
+            <img src="延吉恐龙王国/海兰明珠塔_观景台远眺_央广网.jpg" alt="公开报道存档示意：海兰明珠塔观光层观景台远眺（央广网吉林频道）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>延吉恐龙王国 · 海兰明珠塔 · 恐龙博物馆</h4><span class="spot-card-dist">帽儿山（恐龙）文旅区 · 市中心 5.5 km 约 10 分钟</span></div>
+        <div class="spot-card-body"><p>恐龙王国冬季只开室内场馆（室内恐龙馆、水族馆、海豚剧场、延吉市历史文化博物馆），海豚剧场最受小朋友偏爱；海兰明珠塔是改造后的原气象塔，30–32 层观光＋8 层气象博物馆＋云端咖啡，俯瞰雪城。春节有舞狮、非遗杂技等"恐龙七天乐"活动。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">室内·适老亲子</span><span class="spot-tag">初一开门</span></div>
+        <div class="spot-hours"><b>开放：</b>王国 9:30–17:00、博物馆 9:00–16:30（周一不开放）、明珠塔 9:30–17:30——三处 2026 春节仅除夕闭园/闭馆 1 天。<b>票价：</b>王国冬季预售 ¥99–118；博物馆约 ¥30；明珠塔观光 ¥38–48、联票 ¥58–68（预售）。</div>
+      </div>
+      <div class="spot-card" id="spot-shinei">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="中国朝鲜族民俗园/延边博物馆_朝鲜族服饰展_文旅头条.jpg" alt="公开报道存档示意：延边博物馆朝鲜族服饰展品（文旅头条）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="中国朝鲜族民俗园/延边博物馆_朝鲜族服饰展_文旅头条.jpg" alt="公开报道存档示意：延边博物馆朝鲜族服饰展品" loading="lazy" decoding="async">
+            <img src="中国朝鲜族民俗园/水上市场_明太鱼干货摊_人民网.jpg" alt="公开报道存档示意：水上市场明太鱼干货摊（人民网吉林）" loading="lazy" decoding="async">
+            <img src="中国朝鲜族民俗园/西市场_内景摊区_人民网.jpg" alt="公开报道存档示意：西市场内景摊区（人民网吉林）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>延边博物馆 · 水上市场 · 西市场（市区室内三件套）</h4><span class="spot-card-dist">市中心 3–9 km</span></div>
+        <div class="spot-card-body"><p><b>延边博物馆</b>：免费，朝鲜族民俗与延边历史，冬季 9:00–16:00（15:30 停止入馆）、周一闭馆。<b>水上市场</b>：2026 年 7 月迁入全新室内三层市场（参花街西侧、烟集河东畔，850 摊位、750 余车位）——一层朝鲜族小吃现做现卖，热汤热糕，冬天带老人也舒服；早市约 5:00–9:30。<b>西市场</b>：延边最大集贸市场，泡菜、米肠、米酒、黄牛肉、明太鱼干买手信。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">免费</span><span class="spot-tag">室内暖气</span><span class="spot-tag">须排 2–4 日</span></div>
+        <div class="spot-hours"><b>开放：</b>博物馆 2026 春节腊月廿九至初二闭馆、初三起延至 16:30；水上市场初一初二休息（除夕 13 时起关南门）；西市场初一至初三整体休息。<b>门票：</b>免费（博物馆凭身份证登记）。</div>
+      </div>
+      <div class="spot-card" id="spot-danmu">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="霓虹夜景.jpg" alt="图库示意：夜间霓虹招牌街景（Unsplash）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="霓虹夜景.jpg" alt="图库示意：夜间霓虹招牌街景" loading="lazy" decoding="async">
+            <img src="弹幕墙_霓虹街景_新京报.jpg" alt="公开报道存档示意：弹幕墙街区中韩霓虹招牌夜景（新京报）" loading="lazy" decoding="async">
+            <img src="弹幕墙_延吉打卡墙_携程.jpg" alt="图库示意：延吉红色打卡墙「I LOVE 延吉」（携程社区）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>延吉网红弹幕墙（延大网红墙）</h4><span class="spot-card-dist">延边大学正门对面（公园路 1188 号）· 市中心约 3 km</span></div>
+        <div class="spot-card-body"><p>8 层商业楼的外墙上挂满中朝双语霓虹招牌，长约 150 米——延吉最出片的城市夜景地标，2023 年亮化升级后有开场灯光秀。延边大学门口区域是"打卡"的黄金机位；2026 年春节初一至初六每晚 18:00 在这里另有快闪演出。人行道冬季有冰、人多，扶好老人。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">夜景打卡</span><span class="spot-tag">免费</span></div>
+        <div class="spot-hours"><b>开放：</b>户外全天；亮灯约 18:38–22:00（2023 年口径，冬季实际以现场为准）。<b>门票：</b>免费。</div>
+      </div>
+      <div class="spot-card" id="spot-bianjing">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="长白山北景区/图们口岸_国门大门_太平洋网.jpg" alt="公开报道存档示意：图们口岸国门（太平洋网）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="长白山北景区/图们口岸_国门大门_太平洋网.jpg" alt="公开报道存档示意：图们口岸国门" loading="lazy" decoding="async">
+            <img src="长白山北景区/图们江_边境刻石南阳_搜狐.jpg" alt="公开报道存档示意：图们江畔中朝边境刻石（遥望朝鲜南阳）（搜狐）" loading="lazy" decoding="async">
+            <img src="长白山北景区/防川_龙虎阁_去哪儿网.jpg" alt="图库示意：防川龙虎阁（去哪儿网）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>图们国门 · 珲春防川（边境线，方案 C）</h4><span class="spot-card-dist">图们 48 km · 防川 161 km</span></div>
+        <div class="spot-card-body"><p><b>图们国门</b>：登国门观景台隔图们江眺望朝鲜南阳，86/87 号界碑打卡；木栈道约 1 公里，1–1.5 小时，仅限中国公民、须身份证原件（电子身份证不行）。<b>珲春防川</b>：龙虎阁"一眼望三国"（中、俄、朝）＋土字碑；地处边境安检查身份证。单程约 3 小时是三条线里最累的，带 3 位老人不推荐专程去；想吃帝王蟹可宿珲春。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">边境风情</span><span class="spot-tag">带身份证</span></div>
+        <div class="spot-hours"><b>开放：</b>图们国门 8:00–16:30（16:00 停售票入园）；防川全年开放、淡季时间口径不一（8:00–15:30 或 8:00–17:00），按早班排。<b>门票：</b>国门 ¥25；防川淡季 ¥40（11 月–3 月），65 岁以上免票。</div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      六天怎么玩（方案 A 市区慢住线骨架）
+    </h2>
+    <p class="section-desc">逐日首列看节奏（方案 A 市区慢住）。完整逐日表、方案 B（延吉＋长白山·推荐）与方案 C（延吉＋边境线）在下方「行程方案」区。</p>
+    <div class="day-label">DAY 2 · 2/3 周三 · 市区室内日（博物馆＋市场）</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">07:00</div><h4>水上市场早市</h4><p>水上市场早市（7 点前最稳；一楼吃早餐、二楼看特产）</p></div>
+      <div class="fday-item"><div class="fday-t">09:00</div><h4>延边博物馆</h4><p>延边博物馆（冬季 9:00 才开门 · 免费 · 周一闭馆）</p></div>
+      <div class="fday-item"><div class="fday-t">10:30</div><h4>回房歇脚 · 午餐</h4><p>回房歇脚 · 午餐</p></div>
+    </div>
+    <div class="day-label">DAY 3 · 2/4 周四 · 梦都美玩雪泡汤日</div>
+    <div class="fday">
+      <div class="fday-item"><div class="fday-t">09:30</div><h4>出发 → 梦都美滑雪场</h4><p>出发 → 梦都美滑雪场（21 km）</p></div>
+      <div class="fday-item"><div class="fday-t">10:00</div><h4>初级道滑雪＋雪圈</h4><p>初级道滑雪＋雪圈（教练可单约）</p></div>
+      <div class="fday-item"><div class="fday-t">12:00</div><h4>雪场午餐</h4><p>雪场午餐</p></div>
+    </div>
+    <p class="fday-note">⏱ 为什么第 3–4 日必须排博物馆与市场？除夕至初二延边博物馆闭馆、水上市场与西市场休息——三案对照见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <section class="section" id="hotels">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+      住宿（每天 3 间房）
+    </h2>
+    <p class="section-desc">价格为 Trip.com 2027 年 2 月日历价（2026-11-26 实查，港币折算约 ×0.92），以预订时为准。房型搭配建议 2 双床＋1 大床或 3 双床；卡伊洛斯三床房适合陪 1 位老人同住，订前电话确认连通房或同楼层。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>酒店</th><th>档次与特点</th><th>2/2–2/4 每晚</th><th>除夕 2/5</th><th>初一 2/6</th></tr></thead>
+        <tbody>
+          <tr><td>延边白山大厦</td><td>四星 · 2023 年装修 · 有家庭房 · 延吉大桥边</td><td>约 ¥390</td><td>约 ¥740</td><td>约 ¥740</td></tr>
+          <tr><td>延吉华益卡伊洛斯</td><td>五星 · 老城人民公园旁 · 有三床房</td><td>约 ¥590</td><td>约 ¥590</td><td>约 ¥950</td></tr>
+          <tr><td>延吉希尔顿逸林</td><td>五星 · 2025 年开业 · 室内恒温泳池 · 近机场与网红墙</td><td>约 ¥640–740</td><td>约 ¥620</td><td>约 ¥960</td></tr>
+          <tr><td>长白山温泉皇冠假日（二道白河）</td><td>五星 · 北山门旁 · 住客泡温泉</td><td colspan="3">2/3–2/4 约 ¥3,070/晚（HK$3,341）；除夕约 ¥3,300（HK$3,588）</td></tr>
+          <tr><td>二道白河镇区中档温泉酒店（璞悦/蓝景/在之禾等）</td><td>带温泉 · 房价未核到</td><td colspan="3">按 ¥600–1,200/间 估</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="media-block" style="margin-top:1rem;">
+      <div class="media-cover"><img src="长白山北景区/温泉蒸汽.jpg" alt="图库示意：雪原温泉蒸汽（Unsplash）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="长白山北景区/温泉蒸汽.jpg" alt="图库示意：雪原温泉蒸汽" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="tips-box">
+      <div class="tips-box-title">预订提示</div>
+      <ul>
+        <li>2026 年春节前两天延吉高端酒店已近满房、年夜饭包房订满——<b>现在就订可免费取消的房，订房时同时订年夜饭</b>。</li>
+        <li>房价从初一起跳到高位、持续到初十；你们 2/2–2/5 入住的几晚房价并不高。</li>
+        <li>皇冠假日 3 间 2 晚约 ¥1.84 万是最大一笔住宿；选镇区中档温泉酒店可省 1 万以上。</li>
+      </ul>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+      讲给孩子听（出发前 4 个小故事）
+    </h2>
+    <p class="section-desc">读懂脚下这片土地，才能理解白衣民族、火山天池与一眼望三国。每个故事都有现场小任务。</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">👗</div><h4>朝鲜族：能歌善舞的"白衣民族"</h4><p>民俗园灯光秀开到 21:00——除夕初一的延吉夜。</p><a href="#culture-chaoxianzu">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🌋</div><h4>长白山与天池：一座火山的"湖"</h4><p>冰封天池＋火山温泉——这趟的核心看点。</p><a href="#culture-tianchi">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🗺️</div><h4>图们江与边境线：一江之隔两个国</h4><p>「一眼望三国」在防川——走法 C 的加分项。</p><a href="#culture-bianjing">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🦕</div><h4>延吉的恐龙：一亿年前的"住户"</h4><p>延吉恐龙博物馆——年廿九下午的室内点。</p><a href="#culture-konglong">完整故事 ↓</a></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 带什么（轻量条） ===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      出发带什么（一分钟点完）
+    </h2>
+    <div class="fbring">
+      <span>🧥 <b>外层</b>——长款过膝羽绒服（充绒 250g 以上）＋羽绒裤</span>
+      <span>🥾 <b>鞋</b>——防滑雪地靴＋厚羊毛袜＋冰爪鞋套</span>
+      <span>🧤 <b>头手</b>——遮耳加绒帽、防水手套、围脖/加绒口罩、墨镜</span>
+      <span>🔥 <b>小物</b>——暖宝宝（腿上可贴 4 片）＋保温杯＋润唇膏</span>
+      <span>🪪 <b>证件药品</b>——7 人身份证原件＋老人常备药</span>
+    </div>
+    <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、交通核证、错峰策略、费用量级、天气预案、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（旧「行程速览」逐字平移） ===== -->
+  <section class="section" id="conclusion">
+    <span id="overview" aria-hidden="true"></span>
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc">广州 ⇄ 延吉（经停航班）→ 在延吉市区过年（除夕 2/5、初一 2/6 在延吉）→ 中段二选一：长白山北坡（住二道白河）或边境线（图们＋珲春防川）。与湛江游同构：年廿六出发、目的地过年、初二返程。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🧭 三方案怎么选</h4><p><b>A 市区慢住</b>（延吉 5 晚，最省力、适老最好）｜<b>B 延吉＋长白山</b>（推荐：延吉 3 晚＋二道白河 2 晚，最"和广东不一样"）｜<b>C 延吉＋边境线</b>（图们国门＋防川"一眼望三国"，车程最长）。页内方案区可切换比较，<a class="in-doc-link" href="#plans">直达方案区 ↓</a>。</p></div>
+      <div class="info-card"><h4>⚠️ 核心结论</h4><p>能去，但贵、也冷：7 人往返机票约 ¥3.9 万（春运全价），全程 ¥6.8万–10.2万，是湛江游的 2–3 倍；往返只有三个"不过夜"航班班次；机票和年夜饭要<b>早订</b>（2026 年春节前两天延吉高端酒店已近满房、年夜饭包房订满）。</p></div>
+      <div class="info-card"><h4>🚫 否决条件（满足任一条就别选延吉，或只走方案 A）</h4><p>① 老人有心脑血管或呼吸系统基础病且控制不稳；② 不能在冰雪路面连续走 20–30 分钟；③ 不接受人均 ¥1 万上下的花费。适老对比见<a class="in-doc-link" href="#weather">气候与适老评估</a>。</p></div>
+      <div class="info-card"><h4>📅 排期硬约束</h4><p>按 2026 年官方安排：除夕至初二延边博物馆闭馆、水上市场与西市场休息——这三处必须排在 2–4 日；民俗园初一开到 21:00、恐龙王国与海兰明珠塔仅除夕闭园。<a class="in-doc-link" href="#hours">逐点位营业时间表 ↓</a></p></div>
+      <div class="info-card"><h4>🚗 落地用车建议</h4><p><b>包车带司机，不自驾</b>：家里没有冰雪路面驾驶经验（冰雪路面阻力仅为干燥路面的 1/4）。一嗨在延吉机场、延吉西站有 7 座 MPV 站内取还点，自驾只建议"市区＋全程高速"范围。<a class="in-doc-link" href="#transport">里程与用车细节 ↓</a></p></div>
+      <div class="info-card"><h4>🕐 白昼很短</h4><p>日出约 06:31–06:37、日落 16:34–16:41（北京时间）；户外活动排在 09:00–16:30，13:00–15:00 回房歇脚。长白山淡季 14:30 停止入园，行程都要按"赶早"排。</p></div>
+    </div>
+
+    <div class="day-label">三个方案怎么选（点开看完整逐日表 ↓）</div>
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <h4>方案 A · 市区慢住</h4>
+        <div class="cmp-line">延吉住 <b>5 晚</b>不换酒店</div>
+        <div class="cmp-line">最省力 · 适老最好 · 滑雪温泉都在近郊</div>
+        <div class="cmp-line">合计：约 <b>¥6.4万–8.4万</b></div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card recommended">
+        <span class="cmp-flag">推荐</span>
+        <h4>方案 B · 延吉＋长白山</h4>
+        <div class="cmp-line">延吉 <b>3 晚</b>＋二道白河 <b>2 晚</b></div>
+        <div class="cmp-line">冰封天池＋火山温泉——这趟的核心看点</div>
+        <div class="cmp-line">合计：约 <b>¥6.8万–10.2万</b></div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+      <div class="cmp-card">
+        <h4>方案 C · 延吉＋边境线</h4>
+        <div class="cmp-line">图们国门＋珲春防川<b>「一眼望三国」</b></div>
+        <div class="cmp-line">车程最长 · 帝王蟹加分</div>
+        <div class="cmp-line">合计：约 <b>¥6.4万–8.4万</b></div>
+        <a href="#plans">看完整 ↓</a>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 行程方案（整节逐字平移） ===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（6 天 5 晚 · 三选一）
+    </h2>
+    <p class="section-desc">三个方案共享 D1（到达）、D4（除夕）、D5（初一）、D6（返程）骨架，差异在 D2–D3。点选切换、地址栏可深链分享（#planA / #planB / #planC）；缺省展示推荐的方案 B。时间为骨架，圈定后再细到逐小时。</p>
+
+    <div class="info-card" id="common-days">
+      <h4>📅 共同骨架（D1 · D4 · D5 · D6，三方案一致）</h4>
+      <div class="plan-summary">
+        <div class="day-label">DAY 1 · 2/2 周二（年廿六）· 抵达延吉</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>04:00</td><td>06:55</td><td>出门 → 白云 T2 → 九元 AQ1719 起飞</td><td>2.9h</td></tr>
+              <tr><td>06:55</td><td>12:50</td><td>经停南京 1 小时 → 抵延吉朝阳川</td><td>5.9h</td></tr>
+              <tr><td>13:00</td><td>14:15</td><td>午餐 → 入住酒店歇脚</td><td>1.3h</td></tr>
+              <tr><td>16:00</td><td>17:00</td><td>西市场逛买（8:00–17:00）</td><td>1h</td></tr>
+              <tr><td>19:00</td><td>19:40</td><td>延吉网红弹幕墙看夜景</td><td>0.7h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 4 · 2/5 周五（除夕）· 延吉过年</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>自然醒</td><td>11:30</td><td>民俗园白天场 · 韩服旅拍（除夕开到 17:00）</td><td>2.5h</td></tr>
+              <tr><td>12:00</td><td>15:00</td><td>午餐＋午休 · 买年货</td><td>3h</td></tr>
+              <tr><td>18:30</td><td>20:00</td><td>酒店年夜饭（订房时同时订）→ 河畔夜景</td><td>2.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 5 · 2/6 周六（初一）· 延吉过年</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>10:00</td><td>12:00</td><td>恐龙王国新春活动（室内为主，仅除夕闭园）</td><td>2h</td></tr>
+              <tr><td>12:00</td><td>15:15</td><td>午餐＋午休</td><td>3.3h</td></tr>
+              <tr><td>15:15</td><td>16:45</td><td>海兰明珠塔（日落前俯瞰雪城）</td><td>1.5h</td></tr>
+              <tr><td>18:30</td><td>20:00</td><td>冰雪欢乐谷冰上项目</td><td>1.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 6 · 2/7 周日（初二）· 返程</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>09:45</td><td>11:15</td><td>延吉百货大楼买特产（除夕初一 9:00–16:00，初二正常）</td><td>1.5h</td></tr>
+              <tr><td>12:45</td><td>16:45</td><td>赴机场 → 南航 CZ3605 起飞</td><td>4h</td></tr>
+              <tr><td>16:45</td><td>23:50</td><td>经停长春 → 抵广州白云 T2（到家约凌晨 0:40）</td><td>7.1h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-selector">
+      <button class="plan-btn" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · 市区慢住</span>
+        <span class="plan-desc">延吉住 5 晚不换酒店——最省力、适老最好，滑雪温泉都在近郊</span>
+      </button>
+      <button class="plan-btn active" onclick="switchPlan('planB')">
+        <span class="plan-name">方案 B · 延吉＋长白山（推荐）</span>
+        <span class="plan-desc">延吉 3 晚＋二道白河 2 晚——冰封天池＋火山温泉，这趟的核心看点</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planC')">
+        <span class="plan-name">方案 C · 延吉＋边境线</span>
+        <span class="plan-desc">图们国门＋珲春防川"一眼望三国"——车程最长，帝王蟹加分</span>
+      </button>
+    </div>
+
+    <!-- 方案 A -->
+    <div class="plan-content" id="planA">
+      <div class="plan-summary">
+        <div class="day-label">DAY 2 · 2/3 周三 · 市区室内日（博物馆＋市场）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:00</td><td>08:30</td><td>水上市场早市（7 点前最稳；一楼吃早餐、二楼看特产）</td><td>1.5h</td></tr>
+              <tr><td>09:00</td><td>10:15</td><td>延边博物馆（冬季 9:00 才开门 · 免费 · 周一闭馆）</td><td>1.3h</td></tr>
+              <tr><td>10:30</td><td>12:00</td><td>回房歇脚 · 午餐</td><td>1.5h</td></tr>
+              <tr><td>14:30</td><td>15:30</td><td>延吉恐龙博物馆</td><td>1h</td></tr>
+              <tr><td>15:45</td><td>16:45</td><td>海兰明珠塔（日落 16:35 前登顶）</td><td>1h</td></tr>
+              <tr><td>19:00</td><td>20:30</td><td>民俗园灯光秀（开到 21:00）</td><td>1.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 3 · 2/4 周四 · 梦都美玩雪泡汤日</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>09:30</td><td>10:00</td><td>出发 → 梦都美滑雪场（21 km）</td><td>0.5h</td></tr>
+              <tr><td>10:00</td><td>12:00</td><td>初级道滑雪＋雪圈（教练可单约）</td><td>2h</td></tr>
+              <tr><td>12:00</td><td>13:15</td><td>雪场午餐</td><td>1.3h</td></tr>
+              <tr><td>13:15</td><td>15:00</td><td>室内外温泉泡汤</td><td>1.8h</td></tr>
+              <tr><td>15:30</td><td>16:00</td><td>回市区歇脚</td><td>0.5h</td></tr>
+              <tr><td>19:00</td><td>20:30</td><td>冰雪欢乐谷（备选：图们国门半日替换本日）</td><td>1.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 A · 全程最长车程 21 km</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D3 10:00 — 12:00</div>
+          <div class="timeline-content">
+            <h4>梦都美：孩子滑雪，老人泡汤</h4>
+            <p>初级道＋雪圈给孩子放电；老人直接进温泉区等饭点——玩雪与泡汤在同一度假村内，互不等候。滑雪平日 4 小时初中级 ¥100（2024 年价）。</p>
+            <div class="timeline-tags"><span class="timeline-tag kid">亲子</span><span class="timeline-tag free">新手友好</span></div>
+            <div class="media-cover"><img src="梦都美滑雪场/index.jpg" alt="图库示意：滑雪场雪道（Unsplash）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="梦都美滑雪场/index.jpg" alt="图库示意：滑雪场雪道" loading="lazy" decoding="async">
+              <img src="梦都美滑雪场/缆车雪道.jpg" alt="图库示意：缆车与雪道" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 A 小结</div>
+        <ul><li>住宿：延吉同一家酒店 5 晚（免打包换房）；全程估算 ¥6.4万–8.4万。</li><li>适老：每天下午回房歇脚；户外时段均 ≤1.5 小时；不碰长途冰雪路况。</li><li>为何不选：少了长白山——"来东北没看长白山"的遗憾要自己掂量。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 B（推荐） -->
+    <div class="plan-content active" id="planB">
+      <div class="plan-summary">
+        <div class="day-label">DAY 2 · 2/3 周三 · 市区半日 → 二道白河</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:00</td><td>08:30</td><td>水上市场早市（7 点前最稳；一楼吃早餐、二楼买手信可邮寄）</td><td>1.5h</td></tr>
+              <tr><td>09:00</td><td>10:10</td><td>延边博物馆（冬季 9:00 才开门）</td><td>1.2h</td></tr>
+              <tr><td>10:30</td><td>12:30</td><td>退房出发 → 高速 G1221 → 二道白河</td><td>2h</td></tr>
+              <tr><td>12:30</td><td>14:30</td><td>午餐＋入住温泉酒店</td><td>2h</td></tr>
+              <tr><td>15:30</td><td>17:00</td><td>恩都里云顶天宫雪雕（蓝调时刻开灯）或雪绒花驯鹿园</td><td>1.5h</td></tr>
+              <tr><td>17:30</td><td>20:00</td><td>云顶市集晚餐 → 回店泡温泉</td><td>2.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 3 · 2/4 周四 · 长白山北坡全日（淡季 14:30 停入园）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>07:15</td><td>07:45</td><td>出发 → 北景区游客集散中心</td><td>0.5h</td></tr>
+              <tr><td>07:45</td><td>08:30</td><td>检票入园（提前 7 天小程序预约）</td><td>0.8h</td></tr>
+              <tr><td>08:30</td><td>10:00</td><td>天池主峰（视天气；老人可不上）</td><td>1.5h</td></tr>
+              <tr><td>10:10</td><td>12:00</td><td>长白瀑布 → 聚龙温泉（温泉蛋）→ 绿渊潭</td><td>1.8h</td></tr>
+              <tr><td>12:30</td><td>14:00</td><td>出景区 · 午餐</td><td>1.5h</td></tr>
+              <tr><td>14:00</td><td>16:00</td><td>温泉酒店泡汤（雪地温泉）</td><td>2h</td></tr>
+              <tr><td>18:58</td><td>19:30</td><td>麓角村烟花秀（选）</td><td>0.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 4 前半 · 2/5 除夕上午 · 返回延吉</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>09:30</td><td>11:00</td><td>雪绒花雪乐园 / 美人松公园（主峰没开则补登主峰）</td><td>1.5h</td></tr>
+              <tr><td>11:30</td><td>12:30</td><td>午餐 → 退房出发回延吉（148 km）</td><td>2h</td></tr>
+              <tr><td>14:45</td><td>15:30</td><td>抵延吉入住 → 接共同骨架 D4 除夕安排</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 B · 去程不自驾的三个替代</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D2 07:00 — 08:30</div>
+          <div class="timeline-content">
+            <h4>水上市场：七点前到最稳</h4>
+            <p>官方攻略原话是"想吃到第一锅现捶的打糕，7 点前到是最稳的；8 点左右到也来得及，但土豆饺子、小鱼饼这类紧俏货去晚了可能扑空"。一楼是主战场——现捶打糕几块钱一件、米肠蘸盐和蒜酱、土豆饺子（皮是土豆粉、包辣白菜馅，偏辣）一份十来块；二楼是延边特产，<b>泡菜可免费塑封加冰邮寄，米酒也能快递到家</b>，不用一路拎着。地址参花街 2599 号，打车直达、电梯进店。</p>
+            <div class="timeline-tags"><span class="timeline-tag eat">早餐</span><span class="timeline-tag kid">室内暖气</span><a class="in-doc-link" href="#market-shuihang">市集攻略 ↓</a></div>
+          </div>
+        </div>
+          <div class="timeline-time">D2 08:01 — 09:45（高铁）</div>
+          <div class="timeline-content">
+            <h4>① 高铁：延吉西 → 长白山站</h4>
+            <p>每日 3 班（08:01 / 16:06 / 16:33），最快 1 小时 38 分，二等座 ¥85；长白山站到北景区集散中心 9 公里。② 城际公交：延吉客运站—二道白河—北景区集散中心，6:00–17:00，单程 ¥45。③ 冬季直通车：延吉—雪岭—二道白河，7:30–12:00 每半小时一班，大巴 ¥30／商务车 ¥50。坐车去则这两日镇内靠打车＋公交（1 路/3 路，¥2）。</p>
+            <div class="timeline-tags"><span class="timeline-tag drive">不自驾替代</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D3 08:30 — 12:00</div>
+          <div class="timeline-content">
+            <h4>长白山北坡：天池看到是缘分，山下稳赚</h4>
+            <p>主峰零下 20 多度、7–8 级风常致停运——看到天池是缘分，看不到就退主峰票（当日 24 点前免费退）。山下长白瀑布冰挂、聚龙温泉的温泉蛋、绿渊潭冬季照常开放。淡季 14:30 停止入园，全天要赶早。</p>
+            <div class="timeline-tags"><span class="timeline-tag museum">必看</span><span class="timeline-tag kid">温泉蛋</span></div>
+            <div class="media-cover"><img src="长白山北景区/index.jpg" alt="图库示意：火山口湖冬景（Unsplash）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="长白山北景区/index.jpg" alt="图库示意：火山口湖冬景" loading="lazy" decoding="async">
+              <img src="长白山北景区/雪山云雾.jpg" alt="图库示意：雪山云雾" loading="lazy" decoding="async">
+              <img src="长白山北景区/温泉蒸汽.jpg" alt="图库示意：雪原温泉蒸汽" loading="lazy" decoding="async">
+              <img src="长白山北景区/雾凇林海.jpg" alt="图库示意：雾凇林海" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D2 15:30 — 17:00</div>
+          <div class="timeline-content">
+            <h4>二道白河傍晚：雪雕开灯的蓝调时刻</h4>
+            <p>恩都里"云顶天宫"雪雕建议 16 点前后到，赶蓝调开灯；雪绒花驯鹿园买份苔藓喂鹿。晚上云顶市集烤地瓜、铁锅炖，捧着热食看雪人军团。</p>
+            <div class="timeline-tags"><span class="timeline-tag kid">亲子</span><span class="timeline-tag free">镇区免费</span></div>
+            <div class="media-cover"><img src="长白山北景区/雾凇林海.jpg" alt="图库示意：雾凇林海（Unsplash）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="长白山北景区/雾凇林海.jpg" alt="图库示意：雾凇林海" loading="lazy" decoding="async">
+              <img src="长白山北景区/雪松林.jpg" alt="图库示意：雪松林" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 B 小结</div>
+        <ul><li>住宿：延吉 3 晚＋二道白河温泉酒店 2 晚；全程估算 ¥6.8万–10.2万（长白山住皇冠假日取高值、镇区中档取低值）。</li><li>天池备份：D3 主峰没开，D4 上午补一次（2026 年除夕检票到 11:30）；仍不开按原时间回延吉，山下景点照常不白跑。</li><li>适老：D2/D4 各约 2–2.5 小时车程，中途服务区休息一次；主峰量力而行，不去也不遗憾。</li><li>门票提前 7 天（约 1/28）18:00 在"长白山"小程序抢票。</li></ul>
+      </div>
+    </div>
+
+    <!-- 方案 C -->
+    <div class="plan-content" id="planC">
+      <div class="plan-summary">
+        <div class="day-label">DAY 2 · 2/3 周三 · 图们 → 珲春</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+              <tr><td>07:00</td><td>08:30</td><td>水上市场早市（7 点前最稳；一楼吃早餐、二楼看特产）</td><td>1.5h</td></tr>
+              <tr><td>09:00</td><td>10:10</td><td>延边博物馆（冬季 9:00 才开门）</td><td>1.2h</td></tr>
+              <tr><td>10:20</td><td>11:00</td><td>出发 → 图们国门（48 km）</td><td>0.7h</td></tr>
+              <tr><td>11:00</td><td>12:15</td><td>登国门望朝鲜南阳 · 87 号界碑</td><td>1.3h</td></tr>
+              <tr><td>12:30</td><td>15:00</td><td>午餐 → 珲春（入住）</td><td>2.5h</td></tr>
+              <tr><td>18:00</td><td>19:30</td><td>珲春海鲜晚餐（帝王蟹）</td><td>1.5h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">DAY 3 · 2/4 周四 · 防川 → 回延吉</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <tbody>
+              <tr><td>08:30</td><td>10:00</td><td>出发 → 防川龙虎阁（66 km）</td><td>1.5h</td></tr>
+              <tr><td>10:00</td><td>12:00</td><td>一眼望三国 · 土字碑</td><td>2h</td></tr>
+              <tr><td>12:00</td><td>15:30</td><td>回珲春午餐 → 回延吉入住</td><td>3.5h</td></tr>
+              <tr><td>19:00</td><td>19:40</td><td>弹幕墙夜景（若 D1 未看）</td><td>0.7h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="day-divider"><div class="line"></div><div class="day-badge">方案 C · D2+D3 合计约 7 小时车程</div><div class="line"></div></div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D2 11:00 — 12:15</div>
+          <div class="timeline-content">
+            <h4>图们国门：隔江望南阳</h4>
+            <p>登公路国门观景台平视对岸朝鲜南阳的楼房、农田与火车站；沿江栈道走到 87 号界碑。仅限中国公民、必须带身份证原件；淡季 16:00 停止入园，按早班排。</p>
+            <div class="timeline-tags"><span class="timeline-tag museum">边境</span><span class="timeline-tag">身份证原件</span></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">D2 18:00 — 19:30</div>
+          <div class="timeline-content">
+            <h4>珲春：帝王蟹晚餐</h4>
+            <p>珲春帝王蟹是当地年货"顶流"（2026 年春节销量同比 +20%）；防川回来的晚上在珲春海鲜市场挑一只现加工，是方案 C 独有的犒赏。</p>
+            <div class="timeline-tags"><span class="timeline-tag eat">美食</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-box-title">方案 C 小结</div>
+        <ul><li>住宿：延吉 4 晚＋珲春 1 晚；全程估算 ¥6.4万–8.4万。</li><li>适老：D2/D3 合计约 7 小时车程，三条线里最累；江边风大，防川观景台停留 1–2 小时为宜。</li><li>边境安检查身份证；防川淡季开放时间口径不一，出发前电话确认。</li></ul>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 攻略层折叠块 ===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下七块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+  <details class="fold" id="transport">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      <span class="fd-t">往返交通与当地用车</span>
+      <span class="fd-hint">经停航班 · 火车对比 · 包车口径</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">核实日期 2026-11-26（携程实查、12306 实查）；票价为查询价，以出票时为准。广州（及深圳）到延吉没有真直飞，以下"直飞/经停"班次均为经停；火车无直达。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>✈️ 去程（2/2 周二）</h4><p><b>九元 AQ1719</b>：06:55 白云 T2 → 经停南京 1h → 12:50 到（周二/四/六班）——凌晨 4 点出门，第一天下午可用；<b>南航 CZ3606</b>：16:15 → 经停长春 → 22:20 到——第一天全天在路上。折中：2/1 下午飞 CZ3606，延吉多住一晚。</p></div>
+      <div class="info-card"><h4>✈️ 回程</h4><p><b>南航 CZ3605</b>：16:45 → 经停长春 → 23:50 到广州（2/6–2/8 均 ¥2,810）；<b>九元 AQ1720</b> 2/6（初一）13:35 → 20:20 到，¥1,639——7 人省约 ¥8,200，但只过到初一中午。查询价均为成人"起"价。</p></div>
+      <div class="info-card"><h4>🚄 火车对比（不推荐）</h4><p>无直达；最快"广州南夜动卧 D924 → 北京 + G127 高铁 → 延吉西"约 19–20 小时、人均 ¥1,411–1,581，6 天里有 2 天在路上。省约 ¥1.8 万的代价是行程折半，预算为硬约束时再考虑。</p></div>
+    </div>
+    <div class="table-scroll" style="margin-top:1rem;">
+      <table class="plan-summary-table">
+        <thead><tr><th>口径</th><th>飞机（经停班次）</th><th>火车（夜动卧＋高铁）</th></tr></thead>
+        <tbody>
+          <tr><td>单程门到门</td><td>9–12 小时</td><td>约 20 小时</td></tr>
+          <tr><td>7 人往返</td><td>约 ¥3.93 万（另机建燃油约 ¥700–1,400）</td><td>约 ¥2.0–2.2 万（粗估）</td></tr>
+          <tr><td>占用行程</td><td>半天到 1 天</td><td>2 天</td></tr>
+          <tr><td>购票节奏</td><td>现在可买，先订可退改舱位；2/5–7 是票价回落窗口</td><td>15 天预售：2/2 票 1/19 起售、2/7 票 1/24 起售</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🚗 落地用车：包车带司机（推荐）</div>
+      <ul>
+        <li>延吉交警口径：冰雪地面阻力只有干燥沥青路面的 1/4，行车间距要拉大到 4–5 倍——建议交给本地司机；包车本地报价未查到，订前多询两家。</li>
+        <li>自驾参考：一嗨延吉机场/延吉西站站内取还，7 座有 GL8、传祺 M8、威然、格瑞维亚；GL8 约 ¥700/天（2024 年页面价，春节上浮未核）；雪地胎下单前电话确认；证件——身份证、驾驶证原件或电子驾照，首次租车需本人信用卡。</li>
+        <li>冬季行车：缓刹车、慢转弯；出发前除净车窗霜雪；天黑早，16:30 前结束当天车程；下雪天不上高速。</li>
+        <li>市内：出租车起步价 5 元（检索摘要），延吉西站到市中心打表约 15–20 元；有 BRT 快速公交与网约车。</li>
+      </ul>
+    </div>
+    <div class="table-scroll" style="margin-top:1rem;">
+      <table class="plan-summary-table">
+        <thead><tr><th>路段</th><th>里程</th><th>冬季预留</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>延吉机场 → 市中心</td><td>6.9 km</td><td>15 分钟</td><td rowspan="2">市区各点均在 20 分钟内（开放路网核算）</td></tr>
+          <tr><td>市中心 → 民俗园 / 博物馆 / 水上市场</td><td>3–9 km</td><td>10–15 分钟</td></tr>
+          <tr><td>市中心 → 梦都美滑雪场</td><td>21 km</td><td>30 分钟</td><td>方案 A 玩雪点</td></tr>
+          <tr><td>市中心 → 图们国门</td><td>48 km</td><td>1 小时</td><td>方案 C；须身份证原件</td></tr>
+          <tr><td>市中心 → 二道白河（长白山北）</td><td>148 km</td><td><b>2–2.5 小时</b></td><td>全程高速 G1221；不自驾可坐高铁（1h38min）/城际公交 ¥45/直通车</td></tr>
+          <tr><td>市中心 → 防川龙虎阁</td><td>161 km</td><td><b>约 3 小时</b></td><td>方案 C 最长段，须住宿拆分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">人文背景 · 讲给孩子听</span>
+      <span class="fd-hint">4 个故事 · 讲给孩子听</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">去延吉之前，先把这四个故事讲给哥和弟——看景就不只是看热闹。</p>
+    <div class="culture-grid">
+      <div class="culture-card" id="culture-chaoxianzu">
+        <div class="culture-card-head"><div class="c-icon">👗</div><h4>朝鲜族：能歌善舞的"白衣民族"</h4></div>
+        <p><b>背景：</b>朝鲜族是中国 56 个民族之一，主要分布在东北，延边朝鲜族自治州是全国最大的聚居区。传统服饰韩服色彩明艳、裙摆宽大；打糕、冷面、辣白菜是招牌饮食；长鼓舞、象帽舞是国家级非遗。</p>
+        <p><b>讲给孩子听：</b>为什么延吉街上的招牌都写着两种字？因为这里是朝鲜族自治州，朝汉双语并用——你能认出哪一行是朝鲜文吗？租一套韩服拍照时，找找衣服上系带打的结，那叫"御膳结"，老一辈说它藏着讲究。看到打糕现场捶打时数一数：两位叔叔轮流抡木槌，为什么要趁热捶？米越捶越黏，凉了就捶不动了。</p>
+      </div>
+      <div class="culture-card" id="culture-tianchi">
+        <div class="culture-card-head"><div class="c-icon">🌋</div><h4>长白山与天池：一座火山的"湖"</h4></div>
+        <p><b>背景：</b>长白山是一座巨型复式火山，天池是火山口积水成湖，是中国最深的湖泊（最深处 373 米），也是中朝界湖。冬季冰封的天池周围环绕着 16 座山峰。山上天气瞬息万变，主峰大风时车辆停运。</p>
+        <p><b>讲给孩子听：</b>天池其实是一座火山的"大碗"——喷发后山顶塌陷成坑，雨水和雪水积了几百年，就成了湖。为什么水那么清却几乎看不到鱼？水太冷、营养太少，只有少数耐寒鱼种。为什么说"看到天池靠缘分"？海拔 2000 多米的山顶说刮风就刮风、说起雾就起雾——所以去之前别许愿"一定要看到"，把它当抽盲盒。</p>
+      </div>
+      <div class="culture-card" id="culture-bianjing">
+        <div class="culture-card-head"><div class="c-icon">🛂</div><h4>图们江与边境线：一江之隔两个国</h4></div>
+        <p><b>背景：</b>图们江是中朝界河，流入日本海；防川地处中朝俄三国交界，龙虎阁上可"一眼望三国"。土字碑是清代勘定国界的界碑，见证过国土被侵占与收回的历史。</p>
+        <p><b>讲给孩子听：</b>站在图们江边，河对岸就是另一个国家——不用出国门，你能看见对岸的楼房和火车站。界碑上刻着"中国"两个字和国徽，它就像国与国之间的" fence"（ fence 是篱笆）——不过更庄严。为什么叫"一眼望三国"？在防川的观景塔上，左手是俄罗斯、右手是朝鲜、脚下是中国——世界上没几个地方能一站看三国。</p>
+      </div>
+      <div class="culture-card" id="culture-konglong">
+        <div class="culture-card-head"><div class="c-icon">🦕</div><h4>延吉的恐龙：一亿年前的"住户"</h4></div>
+        <p><b>背景：</b>延吉盆地出土了白垩纪早期的恐龙化石群，延吉恐龙博物馆是国内少数以区域恐龙化石群为核心的专题博物馆，配套建成了恐龙王国主题乐园。</p>
+        <p><b>讲给孩子听：</b>一亿年前，延吉这里曾是恐龙的家——现在博物馆里那些巨大骨架，就埋在你脚下的岩层里。找一找化石骨架上颜色不同的部分：颜色不一说明有些骨头是后来补上的"复制件"，真正的化石千万年才形成一次。恐龙博物馆看完再去恐龙王国看海豚——一亿年的邻居和今天的邻居都见一面。</p>
+      </div>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="fd-t">营业时间 & 行程复核</span>
+      <span class="fd-hint">总表 · 待核清单</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">核实日期 2026-11-26。"春节"列为 2026 年官方安排（延吉旅游 2/11 发布、市场商场营业时间 2/16 发布）；<b>2027 年春节安排尚未公布，出发前一周须逐项复核</b>。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>景点 / 场馆</th><th>冬季开放</th><th>春节（2026 参照）</th><th>门票参考</th></tr></thead>
+        <tbody>
+          <tr><td>长白山北景区</td><td>8:30–15:00（14:30 停入园）</td><td>除夕 8:00–11:30 检票；初一 9:00–13:00；余日 8:00–13:30</td><td>105＋车 200；60–64 半价 / 65+ 免票</td></tr>
+          <tr><td>中国朝鲜族民俗园</td><td>灯光秀期 9:00–21:00</td><td>除夕至 17:00；初一至初七至 21:00</td><td>口径不一（免费/约 ¥30）</td></tr>
+          <tr><td>延边博物馆</td><td>9:00–16:00；周一闭馆</td><td><b>腊月廿九至初二闭馆</b>；初三起至 16:30</td><td>免费（身份证登记）</td></tr>
+          <tr><td>水上市场（新址·室内）</td><td>约 5:00–9:30</td><td><b>初一初二休息</b>；除夕 13 时关南门</td><td>免费</td></tr>
+          <tr><td>西市场</td><td>8:00–17:00</td><td><b>初一至初三整体休息</b>；初四一楼、初六恢复</td><td>免费</td></tr>
+          <tr><td>延吉恐龙王国 / 恐龙博物馆 / 明珠塔</td><td>9:30–17:00 / 9:00–16:30（周一不开放）</td><td>仅除夕闭园闭馆 1 天</td><td>¥99–118 / 约 ¥30 / ¥38–48</td></tr>
+          <tr><td>冰雪欢乐谷</td><td>上季 9:00–20:30</td><td>本季为四大会场之一，日期待公布</td><td>免门票、项目另付</td></tr>
+          <tr><td>梦都美滑雪场·温泉</td><td>雪季 12 月初–2 月底</td><td>温泉春节营业未核到，电话确认</td><td>滑雪 ¥100–260；温泉 ¥98</td></tr>
+          <tr><td>图们国门</td><td>8:00–16:30（16:00 停入园）</td><td>全年</td><td>¥25（身份证原件）</td></tr>
+          <tr><td>珲春防川</td><td>口径不一（8:00–15:30 / 17:00）</td><td>全年</td><td>淡季 ¥40；65+ 免票</td></tr>
+          <tr><td>延吉百货大楼 / 百利城 / 万达</td><td>正常营业</td><td>百货/百利城除夕初一 9:00–16:00；万达初一至初七 9:30–21:30</td><td>免费</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">✅ 行程复核结论</div>
+      <ul>
+        <li><b>硬约束</b>：延边博物馆（腊月廿九至初二）、水上市场（初一初二）、西市场（初一至初三）必须排在 2–4 日——三方案骨架已按此排定。</li>
+        <li><b>长白山</b>：淡季 14:30 停止入园 + 提前 7 天 18:00 放票 + 主峰视天气——方案 B 的 D3 已按最早时段排，门票约 1/28 开抢。</li>
+        <li><b>除夕</b>：恐龙王国/明珠塔闭园，民俗园开到 17:00，年夜饭在酒店——D4 安排兼容。</li>
+        <li><b>待核项</b>：民俗园门票口径、梦都美温泉春节营业、冰雪欢乐谷本季日期、防川淡季时刻——出发前一周电话逐一确认。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">延吉美食</span>
+      <span class="fd-hint">冷面 · 水上市场 · 年夜饭</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">按延边文旅 2026-10 稿的四分法——正餐、硬菜、市集小吃、咖啡与饮品——再加年夜饭单列。口味描述来自延边文旅稿与延吉市人民政府官网美食栏目，店名与价格为游客笔记汇总（可能过时）；<b>辣度与"老人小孩能不能吃"是我据菜品描述做的推断，点单时以现场为准。</b>配图为免费图库真实照片（Unsplash），仅作品类示意、非延吉实拍；图库里没有对得上照片的菜品（参鸡汤、石锅拌饭、打糕）不配图。</p>
+
+    <div class="tips-box" id="dining-toc">
+      <div class="tips-box-title">📖 这一节有点长，按需直达</div>
+      <ul class="toc-list">
+        <li><a class="in-doc-link" href="#dining-spice">谁辣、谁凉、谁热</a>　一表看清</li>
+        <li><a class="in-doc-link" href="#dining-main">🍜 正餐</a>　冷面、温面、牛肉汤饭、参鸡汤、石锅拌饭、包饭</li>
+        <li><a class="in-doc-link" href="#dining-hard">🔥 硬菜</a>　烤肉、烤串、锅包肉、火辣鸡爪</li>
+        <li><a class="in-doc-link" href="#market-quick">🧺 市集小吃</a>　<b>水上市场吃早饭、西市场买手信</b>：怎么排、一层层吃什么、手信怎么带上飞机</li>
+        <li><a class="in-doc-link" href="#dining-coffee">☕ 咖啡之城</a>　千余家咖啡店</li>
+        <li><a class="in-doc-link" href="#dining-reunion">🧧 年夜饭</a>　除夕怎么订</li>
+      </ul>
+    </div>
+
+
+    <div class="tips-box" id="dining-spice">
+      <div class="tips-box-title">🥄 先看这张：谁辣、谁凉、谁热</div>
+      <ul>
+        <li><b>不辣、是热的、适合老人</b>：牛肉汤饭、参鸡汤、温面（汤头微辣，可要免辣）、豆浆面、大酱汤、紫菜卷饭、包饭、打糕、米露。</li>
+        <li><b>不辣但是凉的</b>：延吉冷面——汤带冰碴，冬天吃要掂量肠胃。</li>
+        <li><b>辣</b>：辣白菜、拌桔梗、辣炒年糕、火辣鸡爪、辣蒸明太鱼、辣拌肚领、辣炒海灵菇（后四样是延吉市政府官网"韩食"栏所列）。</li>
+        <li><b>酸甜不辣</b>：锅包肉、冷面汤底。</li>
+      </ul>
+    </div>
+
+    <h3 class="food-cat" id="dining-main">🍜 正餐 · 面与汤饭</h3>
+    <div class="media-block">
+      <div class="media-cover"><img src="延吉美食/朝鲜冷面.jpg" alt="图库示意：朝鲜冷面（Unsplash）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="延吉美食/朝鲜冷面.jpg" alt="图库示意：朝鲜冷面" loading="lazy" decoding="async">
+        <img src="延吉美食/热汤.jpg" alt="图库示意：滚烫的汤锅" loading="lazy" decoding="async">
+        <img src="延吉美食/蛋花汤.jpg" alt="图库示意：蛋花汤" loading="lazy" decoding="async">
+        <img src="延吉美食/朝鲜族餐桌.jpg" alt="图库示意：多碗同上桌的餐桌" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>🍜 延吉冷面 · 城市招牌</h4>
+        <p>手工现压的荞麦面筋道弹牙，浸在<b>冰爽酸甜</b>的汤底里，配卤牛肉、溏心蛋、脆黄瓜和辣白菜，酸甜清爽、开胃解腻。冬天吃一碗带冰碴的面是个考验——老人可以改点温面。</p>
+        <div class="media-cover"><img src="延吉美食/延吉冷面_黄铜碗冷面配西瓜牛肉_Hooos.jpg" alt="图库示意：黄铜碗朝鲜冷面配西瓜牛肉（Hooos）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/延吉冷面_黄铜碗冷面配西瓜牛肉_Hooos.jpg" alt="图库示意：黄铜碗朝鲜冷面配西瓜牛肉" loading="lazy" decoding="async">
+            <img src="延吉美食/延吉冷面_大碗冷面配辣白菜_大山谷.jpg" alt="图库示意：大碗冷面配辣白菜辣酱（大山谷）" loading="lazy" decoding="async">
+            <img src="延吉美食/延吉冷面_倒入冰汤荞麦冷面_Hooos.jpg" alt="图库示意：正倒入冰汤的荞麦冷面（Hooos）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">约 ¥20 · 服务大楼冷面（解放路）、顺姬冷面、金达莱冷面</div>
+      </div>
+      <div class="food-card">
+        <h4>🍲 温面 · 冷面的"热版"</h4>
+        <p>同样是手工压制的面条，软糯筋道，热汤暖意十足，铺牛肉丝、洋葱丝；<b>汤头带微微香辣</b>。和冷面一冷一热，对不敢吃冰的老人是现成的替代。</p>
+        <div class="media-cover"><img src="延吉美食/温面_牛肉热汤面_中国江苏网.jpg" alt="图库示意：黑碗牛肉热汤面（中国江苏网）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/温面_牛肉热汤面_中国江苏网.jpg" alt="图库示意：黑碗牛肉热汤面" loading="lazy" decoding="async">
+            <img src="延吉美食/温面_家常热汤面配炒蛋_一亩田.jpg" alt="图库示意：热汤面配炒蛋青菜肉片（一亩田）" loading="lazy" decoding="async">
+            <img src="延吉美食/温面_菌菇蛋皮汤面两碗_澎湃新闻.jpg" alt="图库示意：两碗菌菇蛋皮汤面（澎湃新闻）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">冷面馆多有 · 怕辣先问能否免辣</div>
+      </div>
+      <div class="food-card">
+        <h4>🍚 牛肉汤饭 · 本地人的暖心饭</h4>
+        <p>慢熬汤底醇厚鲜香，牛肉软烂不柴，热汤拌软糯米饭，配朝鲜族手工咸菜，暖胃饱腹。同类还有大酱汤、姊妹汤、土豆脊骨汤。随桌咸菜里有辣白菜，给老人夹菜时分开。</p>
+        <div class="media-cover"><img src="延吉美食/牛肉汤饭_金属碗葱花汤饭_BeautiPin.jpg" alt="图库示意：金属碗牛肉汤饭撒葱花（BeautiPin）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/牛肉汤饭_金属碗葱花汤饭_BeautiPin.jpg" alt="图库示意：金属碗牛肉汤饭撒葱花" loading="lazy" decoding="async">
+            <img src="延吉美食/牛肉汤饭_钢碗牛肉汤配苏子叶_韩巢.jpg" alt="图库示意：钢碗牛肉汤舀起肉丝苏子叶（韩巢）" loading="lazy" decoding="async">
+            <img src="延吉美食/牛肉汤饭_石锅辣牛肉汤_Dealmoon.jpg" alt="图库示意：石锅辣牛肉汤配小菜（Dealmoon）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">人均约 ¥20–30（估）· 汤饭馆与早市都有</div>
+      </div>
+      <div class="food-card">
+        <h4>🍗 参鸡汤</h4>
+        <p>朝鲜族传统的清炖鸡汤，延吉市政府官网美食栏目列有专页。元奶奶包饭的参鸡汤约 ¥38。清淡不辣，适合老人。</p>
+        <div class="media-cover"><img src="延吉美食/参鸡汤_黄铜锅炖鸡汤_BeautiPin.jpg" alt="图库示意：黄铜锅炖参鸡汤（BeautiPin）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/参鸡汤_黄铜锅炖鸡汤_BeautiPin.jpg" alt="图库示意：黄铜锅炖参鸡汤" loading="lazy" decoding="async">
+            <img src="延吉美食/参鸡汤_整鸡清汤锅_BeautiPin.jpg" alt="图库示意：整鸡清汤配葱花姜片（BeautiPin）" loading="lazy" decoding="async">
+            <img src="延吉美食/参鸡汤_砂锅整鸡药膳汤_Yahoo购物中心.jpg" alt="图库示意：砂锅整鸡配红枣枸杞人参（Yahoo购物中心）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">约 ¥38（元奶奶包饭）</div>
+      </div>
+      <div class="food-card">
+        <h4>🍚 石锅拌饭</h4>
+        <p>锅巴焦香、蔬菜鲜爽，拌入酱料咸香入味，有蔬菜、牛肉、金枪鱼等多种口味。拌饭酱通常带辣，可要求酱另放、自己控制。</p>
+        <div class="media-cover"><img src="延吉美食/石锅拌饭_石锅煎蛋拌饭_百度健康.jpg" alt="图库示意：石锅拌饭配煎蛋辣酱（百度健康）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/石锅拌饭_石锅煎蛋拌饭_百度健康.jpg" alt="图库示意：石锅拌饭配煎蛋辣酱" loading="lazy" decoding="async">
+            <img src="延吉美食/石锅拌饭_黑石锅牛肉拌饭_Misoga.jpg" alt="图库示意：黑石锅牛肉拌饭（Misoga）" loading="lazy" decoding="async">
+            <img src="延吉美食/石锅拌饭_石锅拌饭蔬菜煎蛋_大众点评.jpg" alt="图库示意：石锅拌饭配煎蛋蔬菜（大众点评）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">约 ¥25 · 全州拌饭（参花街 142 号，人均约 ¥30，饭点排队）</div>
+      </div>
+      <div class="food-card">
+        <h4>🥬 包饭（菜包肉）</h4>
+        <p>用菜叶包着肉和饭吃，清爽不腻；元奶奶包饭的肘子包饭套餐 2 人份约 ¥88。不辣，包饭酱可少蘸。常年排队，错峰去。</p>
+        <div class="media-cover"><img src="延吉美食/菜包肉_白盘切片五花肉配生菜_李锦记.jpg" alt="图库示意：白盘切片五花肉配生菜辣酱（李锦记）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/菜包肉_白盘切片五花肉配生菜_李锦记.jpg" alt="图库示意：白盘切片五花肉配生菜辣酱" loading="lazy" decoding="async">
+            <img src="延吉美食/菜包肉_包饭全桌小菜_下厨房.jpg" alt="图库示意：白切肉泡菜生菜酱料全桌（下厨房）" loading="lazy" decoding="async">
+            <img src="延吉美食/菜包肉_生菜卤肉配料_下厨房.jpg" alt="图库示意：生菜娃娃菜卤肉辣白菜配料（下厨房）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">人均约 ¥60 · 元奶奶包饭</div>
+      </div>
+    </div>
+
+    <h3 class="food-cat" id="dining-hard">🔥 硬菜 · 围坐吃肉</h3>
+    <div class="media-block">
+      <div class="media-cover"><img src="延吉美食/韩式烤肉.jpg" alt="图库示意：韩式烤肉餐桌（Unsplash）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="延吉美食/韩式烤肉.jpg" alt="图库示意：韩式烤肉餐桌" loading="lazy" decoding="async">
+        <img src="延吉美食/烤肉特写.jpg" alt="图库示意：烤肉特写" loading="lazy" decoding="async">
+        <img src="延吉美食/朝鲜族小菜.jpg" alt="图库示意：同上桌的小菜" loading="lazy" decoding="async">
+        <img src="延吉美食/辣白菜.jpg" alt="图库示意：辣白菜" loading="lazy" decoding="async">
+        <img src="延吉美食/辣白菜特写.jpg" alt="图库示意：辣白菜特写" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>🥩 炭火烤肉</h4>
+        <p>现切鲜肉炭火烤制，焦香多汁，裹上酱料配生菜、苏子叶，适合一家人围坐分享。延边黄牛肉是招牌——肉质细腻、不膩。肉本身不辣，蘸酱可要求少辣。</p>
+        <div class="media-cover"><img src="延吉美食/炭火烤肉_剪刀剪烤五花肉_GoodieFoodie.jpg" alt="图库示意：烤盘剪烤五花肉配泡菜生菜（GoodieFoodie）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/炭火烤肉_剪刀剪烤五花肉_GoodieFoodie.jpg" alt="图库示意：烤盘剪烤五花肉配泡菜生菜" loading="lazy" decoding="async">
+            <img src="延吉美食/炭火烤肉_俯拍烤肉配小菜_Sopumgyeok.jpg" alt="图库示意：俯拍韩式烤肉配多样小菜（Sopumgyeok）" loading="lazy" decoding="async">
+            <img src="延吉美食/炭火烤肉_烤盘烤制蔬菜_GoodieFoodie.jpg" alt="图库示意：烤盘上烤制蔬菜（GoodieFoodie）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">人均约 ¥80 · 姜虎东白丁烤肉（万达广场）等</div>
+      </div>
+      <div class="food-card">
+        <h4>🍢 延边烤串</h4>
+        <p>延边黄牛肉串是招牌；罗宫烤串 2026 年春节翻台率超过 100%。可要求少辣或不刷辣酱。</p>
+        <div class="media-cover"><img src="延吉美食/延边烤串_炭火烤串烟雾_东莞政府网.jpg" alt="图库示意：炭火烤肉串玉米茄子（东莞政府网）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/延边烤串_炭火烤串烟雾_东莞政府网.jpg" alt="图库示意：炭火烤肉串玉米茄子" loading="lazy" decoding="async">
+            <img src="延吉美食/延边烤串_烤架肉串_ACoo.jpg" alt="图库示意：烧烤架肉串烟雾（ACOO）" loading="lazy" decoding="async">
+            <img src="延吉美食/延边烤串_盘装烤串调料_东莞政府网.jpg" alt="图库示意：盘装烤串撒辣椒调料（东莞政府网）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">人均约 ¥60–80 · 丰茂烤串、罗宫烤串、河坝烧烤串城</div>
+      </div>
+      <div class="food-card">
+        <h4>🥟 锅包肉 · 冷面的"绝配"</h4>
+        <p>外酥里嫩、酸甜口，延吉人吃冷面习惯配一盘锅包肉。不辣、酸甜，普遍接受度高；刚出锅烫，让老人稍晾。</p>
+        <div class="media-cover"><img src="延吉美食/锅包肉_金黄锅包肉一盘_百度百科.jpg" alt="图库示意：金黄锅包肉撒胡萝卜丝香菜（百度百科）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/锅包肉_金黄锅包肉一盘_百度百科.jpg" alt="图库示意：金黄锅包肉撒胡萝卜丝香菜" loading="lazy" decoding="async">
+            <img src="延吉美食/锅包肉_筷夹糖醋炸肉_什么值得买.jpg" alt="图库示意：筷夹糖醋炸肉外皮酥脆（什么值得买）" loading="lazy" decoding="async">
+            <img src="延吉美食/锅包肉_蓝花方盘锅包肉_京报网.jpg" alt="图库示意：蓝花方盘糖醋锅包肉（京报网）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">约 ¥38（服务大楼冷面）</div>
+      </div>
+      <div class="food-card">
+        <h4>🌶️ 火辣鸡爪</h4>
+        <p>软糯脱骨，裹满甜辣酱汁，配炒年糕"越吃越上头"。辣——爸妈点，给老人另留不辣的菜。</p>
+        <div class="media-cover"><img src="延吉美食/火辣鸡爪_两碗酱汁鸡爪_下厨房.jpg" alt="图库示意：两碗红亮酱汁鸡爪（下厨房）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/火辣鸡爪_两碗酱汁鸡爪_下厨房.jpg" alt="图库示意：两碗红亮酱汁鸡爪" loading="lazy" decoding="async">
+            <img src="延吉美食/火辣鸡爪_红烧鸡爪撒辣椒圈_下厨房.jpg" alt="图库示意：红烧鸡爪撒芝麻辣椒圈（下厨房）" loading="lazy" decoding="async">
+            <img src="延吉美食/火辣鸡爪_亮泽脱骨辣鸡爪_10000recipe.jpg" alt="图库示意：亮泽脱骨辣鸡爪撒芝麻（10000recipe）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">辣</div>
+      </div>
+    </div>
+
+    <h3 class="food-cat">🧺 市集小吃 · 水上市场与西市场</h3>
+    <p class="section-desc">两个市场在<span class="nb">同一条参花街</span>上，一早一晚正好错开：水上市场吃<b>早饭</b>（只开上午），西市场买<b>手信</b>、吃<b>午饭或下午的粥</b>（开到 17:00）。以下事实来自延吉旅游、延吉市人民政府、国际在线、中新网等公开报道，核实日期 2026-11-27；价格为参考价、注明年份与新旧址。配图为免费图库真实照片（Unsplash），仅作场景示意、<b>不是延吉两个市场的实拍</b>。</p>
+
+    <div class="tips-box" id="market-quick">
+      <div class="tips-box-title">🧭 两个市场怎么排（排进 2/3 这一天）</div>
+      <ul>
+        <li><b>07:00–08:30 水上市场</b>：吃早饭。官方攻略原话——"7 点前到是最稳的；8 点左右到也来得及，但土豆饺子、小鱼饼这类紧俏货去晚了可能扑空"。9:30 后摊位陆续收。</li>
+        <li><b>09:00–10:10 延边博物馆</b>：早市出来正好赶上 9:00 开门（冬季 9:00–16:00），不用在门口挨冻等。</li>
+        <li><b>上午或 2/5 上午 西市场</b>：买手信。营业 8:00–17:00，<b>不要留到下午 16:00 才去</b>——那是收市前最后一小时；更不要指望 2/7 返程当天（按往年惯例初一至初三休市）。</li>
+        <li><b>过年那几天两个市场都不开</b>（2026 年参照）：水上市场休初一初二；西市场休初一至初三、初四初五只开一楼。除夕当天西市场未列提前打烊，是最后的采购机会。</li>
+      </ul>
+    </div>
+
+    <!-- ===== 水上市场 ===== -->
+    <h4 class="market-title" id="market-shuihang">🌅 水上市场（早市）· 参花街 2599 号</h4>
+    <div class="media-block">
+      <div class="media-cover"><img src="延吉美食/泡菜摊大盆.jpg" alt="图库示意：市场里的泡菜摊（Unsplash）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="延吉美食/泡菜摊大盆.jpg" alt="图库示意：市场里的泡菜摊" loading="lazy" decoding="async">
+        <img src="延吉美食/市场摊位.jpg" alt="图库示意：室内市场摊位" loading="lazy" decoding="async">
+        <img src="延吉美食/小吃摊.jpg" alt="图库示意：现做小吃摊" loading="lazy" decoding="async">
+        <img src="延吉美食/市集摊主.jpg" alt="图库示意：市集里的摊主" loading="lazy" decoding="async">
+        <img src="延吉美食/室内市场.jpg" alt="图库示意：室内市场人流" loading="lazy" decoding="async">
+        <img src="延吉美食/夜市巷道.jpg" alt="图库示意：挂满招牌的市集巷道（夜间露天，仅示意氛围）" loading="lazy" decoding="async">
+        <img src="延吉美食/传统市场门面.jpg" alt="图库示意：挂韩文招牌的传统市场门面" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>📍 在哪、怎么去</h4>
+        <p>2026 年 7 月 19 日迁入的<b>全新室内市场</b>：参花街西侧、烟集河东畔（参花街 2599 号），比旧址往北约 1 公里。公交 6 路、23 路、50 路可达，周边新设两处公交站。自驾约 770 个车位，<b>游客车停市场南侧</b>（商户在北侧）。带老人直接打车到门口，<b>电梯进店</b>——官方稿里商户说"老人进店不再爬台阶"。</p>
+        <div class="price">市区内打车 · 从机场、高铁站约 20–30 分钟（估）</div>
+      </div>
+      <div class="food-card">
+        <h4>🏫 三层各是什么</h4>
+        <p><b>一楼</b>是主战场：朝鲜族特色鲜食小吃 50 多种，复刻朝鲜族木屋矮墙，有餐饮区可以坐下吃。<b>二楼</b>是延边特产（人参、泡菜、明太鱼、米酒），35 个门市、196 个摊位，设观景平台可远眺河畔。<b>三楼</b>规划为休闲咖啡、书咖空间，开业时还在设计阶段，是否开放未查到。</p>
+        <div class="price">室内集中供热 · 一层有 4 个公共卫生间</div>
+      </div>
+      <div class="food-card">
+        <h4>⏰ 营业时间与春节</h4>
+        <p>每日 <b>5:00–9:30</b>（延吉市商务局通告）。只开上午——"夜市、全天候"是今后的规划，不是现状。2026 年春节（旧址）：初一初二休息，除夕 13 点起关南门、初三恢复。<b>2027 年安排未公布</b>，春节临近时看"延吉旅游""延边发布"的通告。</p>
+        <div class="price">7 点前到最稳 · 9:30 后收摊</div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <div class="tips-box-title">🥟 一楼吃什么：现做小吃逐项</div>
+      <ul>
+        <li><b>打糕</b>：现捶现卖，裹黄豆粉，"软糯到能拉丝"，几块钱一件（2026 年新址），<b>趁热吃最香</b>。不辣。</li>
+        <li><b>米肠</b>：看着黑乎乎，蘸盐和蒜酱，口感 Q 弹。蘸料可以选辣或不辣。</li>
+        <li><b>土豆饺子</b>：延吉特色，<b>皮是土豆粉做的，里面包辣白菜馅</b>，QQ 弹弹，一份十来块（2026 年新址）。偏辣——老人慎选，是官方点名的"紧俏货"。</li>
+        <li><b>小鱼饼</b>：另一样"去晚了可能扑空"的紧俏货。</li>
+        <li><b>牛肉汤饭</b>：汤底醇厚，配米饭和辣白菜，"是本地人打开清晨的标准方式"。热、不辣，最适合老人。</li>
+        <li><b>紫菜饭、辣白菜、拌桔梗</b>：新址在售（价格未查到）。</li>
+        <li>旧址时期的参考价（2025 年）：土豆饼 10 元/份、米肠 15 元/斤、明月汤饭 18 元、彩色油条 2.5 元/根；人均约 10–20 元。<b>新址价格多数未查到</b>，以现场为准。</li>
+      </ul>
+    </div>
+    <div class="tips-box">
+      <div class="tips-box-title">📝 逛法</div>
+      <ul>
+        <li><b>进门先吃、后买</b>：一楼先找座位吃早饭，趁热；吃完上二楼买手信——<b>泡菜可以免费塑封加冰邮寄，米酒也能快递到家</b>，不用一路拎着。</li>
+        <li><b>能确认的商户</b>：哥们汤饭屋（一楼，羊汤）、安果果古法酸奶、宋玉锦泡菜（老字号）。其余摊位名未查到，到了看哪家排队。</li>
+        <li><b>带老人小孩</b>：全程在室内、有暖气、有卫生间；室外摊位（蔬菜、粮油）和门口冷，少停留。7 点前后天还没大亮，门口路面可能结冰，扶一把。</li>
+        <li><b>支付</b>：旧址时期的游记建议备一点现金，新址的支付方式未查到——揣二三十元零钱以防万一。</li>
+        <li><b>注意</b>：开业首日客流 5.5 万人次，节假日人多；旧址时有本地人觉得"偏贵，旁边西市场便宜"。人均 10–20 元的量级，贵不到哪去，但别把它当采购主力。</li>
+        <li><b>周边</b>：出市场可沿烟集河遛弯；连接市场与对岸烟河街的便民桥"烟集流韵"在 2026 年 10 月还在收尾，是否已通行未查到。</li>
+      </ul>
+    </div>
+
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>🥟 现做的饺子</h4>
+        <p>早市的饺子是现包现蒸。图里是通用示意——延吉的土豆饺子皮是半透明的土豆粉，长得和这不一样。</p>
+        <div class="media-cover"><img src="延吉美食/蒸饺.jpg" alt="图库示意：蒸饺（Unsplash）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="延吉美食/蒸饺.jpg" alt="图库示意：蒸饺" loading="lazy" decoding="async">
+          <img src="延吉美食/饺子拼盘.jpg" alt="图库示意：饺子拼盘" loading="lazy" decoding="async">
+                    <img src="延吉美食/现做饺子_水晶蒸饺半透明皮_BeautiPin.jpg" alt="图库示意：半透明皮水晶蒸饺（BeautiPin）" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="food-card">
+        <h4>🍚 紫菜饭</h4>
+        <p>一楼在售的紫菜饭，和紫菜包饭是近亲。图里是常见的韩式紫菜包饭，仅作示意。</p>
+        <div class="media-cover"><img src="延吉美食/紫菜包饭.jpg" alt="图库示意：紫菜包饭（Unsplash）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="延吉美食/紫菜包饭.jpg" alt="图库示意：紫菜包饭" loading="lazy" decoding="async">
+          <img src="延吉美食/紫菜包饭切面.jpg" alt="图库示意：紫菜包饭切面" loading="lazy" decoding="async">
+                    <img src="延吉美食/紫菜饭_紫菜包饭配泡菜小碟_MasterClass.jpg" alt="图库示意：紫菜包饭配泡菜小碟竹帘（MasterClass）" loading="lazy" decoding="async">
+</div>
+      </div>
+      <div class="food-card">
+        <h4>🫓 现烙的饼</h4>
+        <p>早市有现烙的土豆饼（旧址时期 10 元/份）。图里是现烙葱油饼，仅作"现烙"的示意。</p>
+        <div class="media-cover"><img src="延吉美食/现烙饼.jpg" alt="图库示意：现烙的饼（Unsplash）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="延吉美食/现烙饼.jpg" alt="图库示意：现烙的饼" loading="lazy" decoding="async">
+                    <img src="延吉美食/现烙的饼_金黄土豆丝煎饼_愛料理.jpg" alt="图库示意：金黄土豆丝煎饼（愛料理）" loading="lazy" decoding="async">
+            <img src="延吉美食/现烙的饼_藤篮葱油饼_华人头条.jpg" alt="图库示意：藤篮金黄葱油饼撒葱花（华人头条）" loading="lazy" decoding="async">
+</div>
+      </div>
+    </div>
+
+    <!-- ===== 西市场 ===== -->
+    <h4 class="market-title" id="market-xi">🏙️ 西市场（手信与堂食）· 参花街与新华街口</h4>
+    <div class="media-block">
+      <div class="media-cover"><img src="延吉美食/鱼干摊.jpg" alt="图库示意：市场里的鱼干摊（Unsplash）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="延吉美食/鱼干摊.jpg" alt="图库示意：市场里的鱼干摊" loading="lazy" decoding="async">
+        <img src="延吉美食/小鱼干.jpg" alt="图库示意：小鱼干" loading="lazy" decoding="async">
+        <img src="延吉美食/水果摊.jpg" alt="图库示意：水果摊" loading="lazy" decoding="async">
+        <img src="延吉美食/干货果脯摊.jpg" alt="图库示意：干货与果脯摊" loading="lazy" decoding="async">
+        <img src="延吉美食/市场堂食.jpg" alt="图库示意：市场里的堂食区" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>📍 这是个什么地方</h4>
+        <p>延吉最大的综合集贸市场，"全州最大的集商贸零售、农副产品交易于一体的综合集贸市场"，延边特产零售最集中的地方。上世纪 80 年代始建，2015 年底拆除重建、2019 年 1 月重新开业；总建筑面积约 11.7 万平方米，商户 4000 余家，日均客流 2–3 万人次。参花街、新华街各有一个进出口。</p>
+        <div class="price">占全市集贸经济近 40% · 有扶梯、直梯、中央空调</div>
+      </div>
+      <div class="food-card">
+        <h4>🏫 楼层：逛一楼就够</h4>
+        <p><b>一楼</b>农贸区是重点：泡菜小菜、调料、干货、明太鱼、果蔬、鲜肉，以及打糕、米肠、粥等熟食，设有<b>一楼堂食区</b>，食品区还有两家快递窗口。楼上官方口径是"工贸区和餐饮区"——服装鞋帽、布艺床上用品、文具玩具等；攻略称 4 楼有参茸、5 楼有美食城（牛肉汤、冷面、石锅拌饭），这两条只有一篇个人攻略为据。地下 3 层是停车场。</p>
+        <div class="price">每层分 A、B、C 区 · 楼上有购物引导图</div>
+      </div>
+      <div class="food-card">
+        <h4>⏰ 营业时间与春节</h4>
+        <p>8:00–17:00。2026 年春节：初一至初三（2/17–19）整体休息，初四一楼恢复、初五仍只一楼，初六（2/22）整体恢复；除夕未列提前打烊。另有旅游平台写 9:00–18:30，与延吉旅游的口径不一致，采用后者。</p>
+        <div class="price">买手信排在上午或除夕前 · 别留到返程日</div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <div class="tips-box-title">🍲 一楼堂食区：坐下来吃的那几家（国际在线 2026-01 报道）</div>
+      <ul>
+        <li><b>李玉今米肠摊</b>：在西市场守了 30 多年，米肠"软糯咸鲜"，是不少本地人从小到大的念想。摊主"手托刚出锅的热乎米肠，大方地递给往来客人"。为方便携带添了塑封机，<b>可现场切块封装</b>。</li>
+        <li><b>马拥军水豆腐摊</b>：2002 年起经营 20 多年，"一碗碗乳白颤动的水豆腐"，嫩滑清鲜。</li>
+        <li><b>马女士粥摊</b>：母女接力 20 多年。大碴粥"豆粒饱满开花"；红豆粥绵密黏糊，"还能碰到里头软糯的小糯米团"。<b>午后</b>不少本地人绕路来喝一碗粥、配两样清淡小菜——这是延吉人的"下午茶"。</li>
+        <li><b>权美玲泡菜摊</b>：婆婆传下来的手艺，玻璃柜里码着 20 多种泡菜——辣白菜、牛板筋、小白萝卜。</li>
+        <li>这里的摊子都是<b>当日制作</b>：深夜 11 点到凌晨三四点，摊主就在洗米、熬汤、拌菜。要吃最热乎的，上午去。</li>
+        <li>价格：米肠一份约 15 元（2021 年）；红豆粥 10 元（2026-11）；其余未查到。<b>粥和水豆腐清淡不辣，最适合给老人当一顿</b>；泡菜多数偏辣。</li>
+      </ul>
+    </div>
+    <div class="media-block">
+      <div class="media-cover"><img src="延吉美食/一桌小菜.jpg" alt="图库示意：一桌朝鲜族小菜（Unsplash）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="延吉美食/一桌小菜.jpg" alt="图库示意：一桌朝鲜族小菜" loading="lazy" decoding="async">
+        <img src="延吉美食/市场堂食.jpg" alt="图库示意：市场里的堂食区" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <div class="tips-box" id="market-souvenir">
+      <div class="tips-box-title">🎁 手信怎么买、怎么带上飞机（延吉机场安检 2023 年口径）</div>
+    <div class="food-grid carry-grid">
+      <div class="food-card carry-ok"><h4>朝鲜族泡菜</h4><p>可现场抽真空；春节前真空包装的销量翻几番</p><p class="carry"><b>随身</b>：可以（须包装严密）<br><b>托运</b>：可以</p></div>
+      <div class="food-card carry-no"><h4>散装带汤的泡菜、辣椒酱、大酱、补身汤、冷面</h4><p>含液态成分</p><p class="carry"><b>随身</b>：不可以<br><b>托运</b>：可以</p></div>
+      <div class="food-card carry-no"><h4>米酒、人参酒</h4><p>原厂零售包装；散装自酿的不能托运</p><p class="carry"><b>随身</b>：不可以（酒精饮品）<br><b>托运</b>：可以（酒精含量 ≤24% 不限量；24%–70% 每人不超过 5 升）</p></div>
+      <div class="food-card carry-ok"><h4>米肠、打糕、鱼干、坚果、干人参</h4><p>米肠可现场塑封</p><p class="carry"><b>随身</b>：可以（未列入禁限目录）<br><b>托运</b>：可以</p></div>
+      <div class="food-card carry-ok"><h4>真空包装的延边黄牛肉</h4><p>有礼盒装</p><p class="carry"><b>随身</b>：可以（未列入禁限目录）<br><b>托运</b>：可以</p></div>
+      <div class="food-card carry-no"><h4>螃蟹、鱼类等海鲜</h4><p>须密封打包</p><p class="carry"><b>随身</b>：不可以<br><b>托运</b>：可以</p></div>
+      <div class="food-card carry-no"><h4>带冰袋的肉类、冻梨</h4><p>含冰</p><p class="carry"><b>随身</b>：不可以<br><b>托运</b>：可以</p></div>
+      <div class="food-card carry-ok"><h4>苹果梨</h4><p>常温能放一个月，越放越甜</p><p class="carry"><b>随身</b>：可以<br><b>托运</b>：可以</p></div>
+    </div>
+      <ul style="margin-top:.6rem">
+        <li><b>最省事的办法：直接寄回家。</b>市场里有快递驿站（申通），暑期日均 700–800 单；米肠、辣白菜、干明太鱼、米酒都是热门寄递品类。买了当场打包寄走，"人未到家、心意先达"。</li>
+        <li>以上是延吉机场 2023 年发布的春运提示与国内航班通用规定，<b>以购票航司与机场安检当日口径为准</b>。</li>
+        <li>打糕、米糕保质期短（问答平台称冷藏 3–5 天、冷冻约半月，无权威数字），最后两天再买，回去尽快吃。</li>
+        <li>现场零售价多数未查到；能查到的都是电商批发价，不代表市场现场价，不列。</li>
+      </ul>
+    </div>
+
+    <div class="tips-box">
+      <div class="tips-box-title">📝 逛法</div>
+      <ul>
+        <li><b>一楼上完后直接去堂食区</b>：买完就近坐下吃碗粥或米肠，给老人一个歇脚的地方；市场有扶梯、直梯，不用爬楼。</li>
+        <li><b>采购清单</b>（延吉旅游 2026 年年货清单）：萝卜块、黄瓜条、茄子条、桔梗、牛蹄筋、小根蒜、拌明太鱼等各类泡菜；米肠；米酒（原味、玉米味、糯米味）；延边黄牛肉；打糕与米糕；朝鲜族大酱、辣椒酱、包饭酱；人参枸杞；鱿鱼丝、鳗鱼丝、风味鱼子酱等海味小菜；苹果梨、松子、榛子。中新网还提到木耳、榛蘑等山珍和茄子干、豆角干。</li>
+        <li><b>二月限定</b>：以苹果梨做的<b>冻梨</b>这时候上市，"汁多爽口，过年吃肉后来一个，清爽解腻"。</li>
+        <li><b>公平秤</b>：市场里多处设有公平秤，担心分量可以去复秤。</li>
+        <li><b>人多</b>：日均 2–3 万人次，2023 年春节后外地游客约占八成。带老人走主通道，别往摊位缝里挤。</li>
+        <li><b>带老人小孩的备选</b>：不想挤市场，可以去隆马特、每日隆（韩国零食、俄罗斯饮品，春节 8:00–21:00）或延吉百货大楼超市。</li>
+      </ul>
+    </div>
+
+    <!-- ===== 其它市集 ===== -->
+    <h4 class="market-title" id="market-others">🏪 延吉其它市场（顺路才去）</h4>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>市场</th><th>主营</th><th>平时</th><th>2026 年春节</th></tr></thead>
+        <tbody>
+          <tr><td>东市场</td><td>与西市场同类</td><td>6:00–17:30</td><td>除夕中午关门；初一至初四休</td></tr>
+          <tr><td>河南市场</td><td>与西市场同类</td><td>6:30–17:30</td><td>除夕中午关门；初一至初七休</td></tr>
+          <tr><td>万源批发市场</td><td>批发为主，不推荐游客去</td><td>3:30–12:00</td><td>部分店铺休除夕至初二</td></tr>
+          <tr><td>延边人参交易市场</td><td>买人参可去；在延吉西站东侧约 200 米</td><td>未查到</td><td>除夕、初一至初五都只开到下午</td></tr>
+          <tr><td>夜市</td><td>未查到 2026 年的权威信息</td><td>—</td><td>不建议专门安排</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>🌃 夜市巷道（氛围示意）</h4>
+        <p>延吉的夜市暂未查到 2026 年的权威营业信息，不建议专门安排。这两张是图库里的夜间市集，用来看"东北冬夜市集"的氛围就好——<b>不是延吉，也不在行程里</b>。</p>
+        <div class="media-cover"><img src="延吉美食/夜市摊位.jpg" alt="图库示意：夜市摊位（Unsplash）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="延吉美食/夜市摊位.jpg" alt="图库示意：夜市摊位" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="food-card">
+        <h4>🍳 小馆灶台</h4>
+        <p>市场里的小吃多是"前面卖、后面做"。这张是图库里的市集小馆灶台，示意那种现做现卖的样子。</p>
+        <div class="media-cover"><img src="延吉美食/小馆灶台.jpg" alt="图库示意：小馆灶台（Unsplash）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="延吉美食/小馆灶台.jpg" alt="图库示意：小馆灶台" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 街头小吃与饮品（不属于市集，原归在本小节） ===== -->
+    <h4 class="market-title" id="market-street">🍟 街头小吃与饮品（不在市集里）</h4>
+    <div class="media-block">
+      <div class="media-cover"><img src="延吉美食/炸鸡.jpg" alt="图库示意：炸鸡（Unsplash）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="延吉美食/炸鸡.jpg" alt="图库示意：炸鸡" loading="lazy" decoding="async">
+        <img src="延吉美食/炸鸡薯条.jpg" alt="图库示意：炸鸡配薯条" loading="lazy" decoding="async">
+        <img src="延吉美食/辣炒年糕.jpg" alt="图库示意：辣炒年糕" loading="lazy" decoding="async">
+        <img src="延吉美食/鱼糕炒年糕.jpg" alt="图库示意：鱼糕炒年糕" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>🍗 延吉炸鸡</h4>
+        <p>外酥里嫩、汁水充盈、酱香浓郁，是延吉的网红小吃，本地人常配米饮。原味不辣，孩子喜欢。</p>
+        <div class="media-cover"><img src="延吉美食/延吉炸鸡_甜辣酱炸鸡_Hooos.jpg" alt="图库示意：甜辣酱炸鸡撒芝麻（Hooos）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/延吉炸鸡_甜辣酱炸鸡_Hooos.jpg" alt="图库示意：甜辣酱炸鸡撒芝麻" loading="lazy" decoding="async">
+            <img src="延吉美食/延吉炸鸡_炸鸡蘸辣酱_Hooos.jpg" alt="图库示意：炸鸡蘸辣酱（Hooos）" loading="lazy" decoding="async">
+            <img src="延吉美食/延吉炸鸡_炸鸡淋酱柠檬_Hooos.jpg" alt="图库示意：炸鸡淋酱配柠檬西兰花（Hooos）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">人均约 ¥30–50（估）</div>
+      </div>
+      <div class="food-card">
+        <h4>🌶️ 辣炒年糕</h4>
+        <p>年糕条在甜辣酱里炖得软糯，常配鱼糕。辣，给孩子少量尝味即可。</p>
+        <div class="media-cover"><img src="延吉美食/辣炒年糕_木碗年糕溏心蛋_Cuisinety.jpg" alt="图库示意：木碗辣炒年糕配溏心蛋（Cuisinety）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/辣炒年糕_木碗年糕溏心蛋_Cuisinety.jpg" alt="图库示意：木碗辣炒年糕配溏心蛋" loading="lazy" decoding="async">
+            <img src="延吉美食/辣炒年糕_铸铁锅年糕鱼饼_NoodlePlanet.jpg" alt="图库示意：铸铁锅辣炒年糕配鱼饼（NoodlePlanet）" loading="lazy" decoding="async">
+            <img src="延吉美食/辣炒年糕_铁锅年糕条撒芝麻_新浪.jpg" alt="图库示意：铁锅年糕条撒芝麻葱花（新浪）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">十来元</div>
+      </div>
+      <div class="food-card">
+        <h4>🍶 米露与米酒</h4>
+        <p>本地招牌饮品，温润清甜、度数极低，入口是浓郁米香。奶香米露老少皆宜；米酒香气浓，配烤肉解腻。米酒仍含酒精，老人和小孩选米露。<b>要带回家的米酒必须托运</b>（见上表），或者在市场直接寄。</p>
+        <div class="media-cover"><img src="延吉美食/米露_奶油米露饮品杯_MyFreshDash.jpg" alt="图库示意：奶香米露饮品杯（MyFreshDash）" loading="lazy" decoding="async"></div>        <div class="media-gallery">
+            <img src="延吉美食/米露_奶油米露饮品杯_MyFreshDash.jpg" alt="图库示意：奶香米露饮品杯" loading="lazy" decoding="async">
+            <img src="延吉美食/米酒_乳白米酒入碗_Hooos.jpg" alt="图库示意：乳白米酒倒入碗中（Hooos）" loading="lazy" decoding="async">
+            <img src="延吉美食/米露米酒_韩式传统饮品桌_BeautiPin.jpg" alt="图库示意：韩式传统饮品与米糕桌（BeautiPin）" loading="lazy" decoding="async">
+        </div>
+
+        <div class="price">十来元 · 市集与超市有售</div>
+      </div>
+    </div>
+
+    <h3 class="food-cat" id="dining-coffee">☕ 咖啡之城 · "县咖之王"</h3>
+    <div class="media-block">
+      <div class="media-cover"><img src="延吉美食/拿铁.jpg" alt="图库示意：拿铁（Unsplash）" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="延吉美食/拿铁.jpg" alt="图库示意：拿铁" loading="lazy" decoding="async">
+        <img src="延吉美食/手冲拿铁.jpg" alt="图库示意：拉花中的拿铁" loading="lazy" decoding="async">
+        <img src="延吉美食/咖啡馆吧台.jpg" alt="图库示意：咖啡馆吧台" loading="lazy" decoding="async">
+        <img src="延吉美食/咖啡馆卡座.jpg" alt="图库示意：咖啡馆卡座" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="tips-box">
+      <div class="tips-box-title">为什么延吉的咖啡值得专门喝一杯（新华社 2025-01 报道）</div>
+      <ul>
+        <li>常住人口不足 70 万的小城，有 <b>1000 多家咖啡店</b>，每万人咖啡店拥有量接近上海的 4 倍；两年内从 500 多家翻倍到 1000 多家。</li>
+        <li>网红弹幕墙所在的大学城一带，方圆 1 公里就有百余家咖啡店——<b>看完弹幕墙，拐进街角一家店坐坐，是最省力的"延吉体验"</b>，对老人也友好（室内暖气、有座位）。</li>
+        <li>本地特色口味：苹果梨咖啡（延边特产苹果梨风味）、冻梨美式、米酒卡布奇诺、打糕咖啡、五味子冷萃。</li>
+        <li>"对于很多延吉人来说，喝咖啡就像吃饭"——咖啡在这里是日常，八九十年代就已融入当地生活，不是为游客造的。</li>
+      </ul>
+    </div>
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>☕ 怎么排进行程</h4>
+        <p>D1 晚看完弹幕墙后就近坐一坐（别太晚，老人要休息）；冰雪欢乐谷、梦都美滑雪之后进店暖身；下午"回房歇脚"的时段，不想回房的家人可以换成"咖啡馆歇脚"。</p>
+        <div class="price">拿铁约 ¥20–35（估）</div>
+      </div>
+      <div class="food-card">
+        <h4>🥤 老人不喝咖啡怎么办</h4>
+        <p>多数店有茶、热巧、果汁；延吉还有本土米露。点单前问一句有没有无咖啡因的热饮。</p>
+        <div class="price">—</div>
+      </div>
+    </div>
+
+    <h3 class="food-cat" id="dining-reunion">🧧 年夜饭 · 除夕 2/5</h3>
+    <div class="tips-box">
+      <div class="tips-box-title">订法与备选</div>
+      <ul>
+        <li><b>订房时同时订年夜饭</b>：2026 年延吉各酒店推"朝鲜族风味＋东北特色＋传统年味"套餐，红菊酒店 12 个包房在除夕前两天已订满，延边宾馆、海兰江民俗宫有"吉延家宴·团圆饭"。</li>
+        <li><b>备注清淡、少辣</b>，问能否加热自带的腊味年糕——广东的年味带过去，两边的年一起过。</li>
+        <li><b>备选</b>：订不到包房就订"团圆饭"外送回酒店房间吃；除夕当天百货大楼、百利城只营业到 16:00，别指望当晚下楼找饭馆。</li>
+        <li>除夕到初二小个体店可能休息（推断），那三天优先酒店和商场餐饮；初一初二水上市场、西市场不开。</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">🍽️ 逐餐候选一览（2026-12-12 调研核验）</div>
+      <ul>
+        <li><b>冷面位（午/晚餐）：</b>服务大楼冷面（延大店·延边大学对面·「延吉冷面第一家」口碑）／顺姬冷面（市区多门店·经营多年老店）——双候选核实。</li>
+        <li><b>包饭位：</b>元奶奶包饭·参鸡汤（新兴旗舰店·新兴街新兴小学对面）；另吴氏包饭（虾酱豆腐秘制招牌）为攻略备选。</li>
+        <li><b>拌饭位：</b>全州拌饭（参花街 142 号总店·1996 年开业）。</li>
+        <li><b>烤串位：</b>丰茂烤串（1991 年创于延吉·现穿现烤）——<b>风险注记：2026 年有「连环闭店」风波报道〔新浪财经〕，延吉本地门店现状行前核实</b>，备选罗宫烤串/河坝烧烤串城（美食卡口径）。</li>
+        <li><b>早餐·水上市场（早市 5:00–9:30）：</b>哥们汤饭屋（市场内 20 多年老字号·羊杂/牛肉/补身汤〔延吉市委宣传部口径〕）／兄弟早餐店（市场内·7 种汤饭宝藏老店）。</li>
+        <li><b>D4 除夕年夜饭：</b>红菊酒店 12 包房／延边宾馆／海兰江民俗宫「吉延家宴·团圆饭」（订房时同订——已有三候选）。</li>
+        <li><b>方案 B/C 沿线：</b>二道白河温泉酒店晚餐、珲春海鲜市场帝王蟹现加工（海鲜市场口径）——按立格口径执行。</li>
+      </ul>
+      <p style="font-size:.78rem;color:var(--text-hint);line-height:1.6;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；营业状态与春节档以预订时为准。</p>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      <span class="fd-t">气候与适老评估</span>
+      <span class="fd-hint">零下体感 · 白昼与体感 · 健康要点</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">距出行约 10 周，本节为气候平均值（非临近预报）；<b>出发前一周须复核天气预报与寒潮预警</b>（中央气象台/中国天气网/延边气象）。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🌡️ 延吉 2 月有多冷</h4><p>各来源口径：平均最高 −1～−4℃、平均最低 −14～−16℃、极端最低 −23～−29℃。实际年份：2025 年 2 月上旬每天最高 −14～−2℃；2026 年春节假期最高 −4～11℃。<b>按白天 −5～−10℃、夜间 −17～−22℃ 准备，寒潮时 −25℃ 以下。</b></p></div>
+      <div class="info-card"><h4>🕐 白昼与体感</h4><p>日出 06:37→06:31、日落 16:34→16:41（北京时间，天黑比广州早）；室内外温差 30–40℃（室内暖气足）；路面结冰对老人是比气温更大的风险；手机低温掉电快、易自动关机。</p></div>
+      <div class="info-card"><h4>🏔️ 长白山更冷</h4><p>2026-11-22 官方实况：池北区 −18～−1℃、天池 −22～−13℃、主峰体感 −29～−20℃、风力 7–8 级——当天官方提示"年老体弱者尽量少外出"。主峰停留 20–30 分钟量力而行。</p></div>
+      <div class="info-card"><h4>❤️ 健康要点（国家疾控局《寒潮公众健康防护指南》）</h4><p>寒冷易诱发心绞痛、心肌梗死、脑卒中等，老年人、儿童与慢性病患者是重点防护人群。护住头脸手；避免清晨户外久留；冰雪路面缓步防滑。就医：延边大学附属医院（三甲，局子街 1327 号，心血管专科与卒中中心）。</p></div>
+    </div>
+    <div class="table-scroll" style="margin-top:1rem;">
+      <table class="plan-summary-table">
+        <thead><tr><th>适老维度</th><th>延吉市区</th><th>二道白河（长白山）</th><th>防川（边境线）</th></tr></thead>
+        <tbody>
+          <tr><td>典型白天温度</td><td>−5～−10℃</td><td>再低约 3–5℃（估）</td><td>与延吉相近，江边风大</td></tr>
+          <tr><td>室内取暖点</td><td>密集（博物馆/乐园/商场/餐厅）</td><td>镇区有；景区内靠景区车与温泉</td><td>少</td></tr>
+          <tr><td>步行与台阶</td><td>多数点位平地或室内</td><td>主峰栈道有坡、山下栈道积雪压实</td><td>观景台为主</td></tr>
+          <tr><td>单段车程</td><td>21 km 内</td><td>148 km · 2–2.5h</td><td>161 km · 约 3h</td></tr>
+          <tr><td><b>适老结论</b></td><td><b>可行</b>（防滑＋控户外时长）</td><td><b>有条件可行</b>（不上主峰也值得）</td><td><b>偏累</b>，不推荐专程去</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">判断口径</div>
+      <ul><li>3 位老人如果平时能走 1 小时平路、没有控制不稳的心脑血管或呼吸系统疾病——延吉市区＋长白山山下景点可行；上主峰另议、不去也不遗憾。对照否决条件见<a class="in-doc-link" href="#overview">行程速览</a>。</li></ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="budget">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span class="fd-t">费用估算（7 人）</span>
+      <span class="fd-hint">7 人量级口径 · 三案对照</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">口径：机票为 2026-11-26 查询价、房价为平台 2027 年 2 月日历价折算；高值含 7 人全新购置冬装（¥1 万）。对照：湛江游全程约 ¥2.4万–3.1万。</p>
+    <div class="tips-box">
+      <div class="tips-box-title">三方案共同项（估算口径）</div>
+      <ul>
+        <li><b>往返机票</b>：成人 ¥2,810×2×7 ＝ <b>¥39,300</b>（另机建燃油 ¥700–1,400）——最大的一项，春运全价水平</li>
+        <li><b>当地用车</b>：包车或租车 6 天 ¥5,000–10,000｜<b>餐饮</b>：¥700–1,000/天＋年夜饭 ¥5,700–8,500</li>
+        <li><b>冬季装备</b>：7 人新增购置 ¥3,000–10,000（已有羽绒服、雪地靴会明显降低）｜<b>保险与杂项</b>：¥300–800</li>
+      </ul>
+    </div>
+    <div class="info-grid">
+      <div class="info-card" id="budget-a"><h4>方案 A · 市区慢住</h4><p>住宿（延吉 5 晚）¥0.79–1.10 万｜门票与活动 ¥2,500–4,000<br><b>合计 ¥6.4万–8.4万</b><br>人均 ¥9,200–12,000</p></div>
+      <div class="info-card" id="budget-b"><h4>方案 B · 延吉＋长白山（推荐）</h4><p>住宿（延吉 3 晚＋二道白河 2 晚）¥0.92–2.53 万｜门票与活动 ¥4,500–7,000<br><b>合计 ¥6.8万–10.2万</b><br>人均 ¥9,700–14,600<br><span style="font-size:.8em">低值＝白山大厦＋镇区中档温泉酒店；高值＝希尔顿逸林＋皇冠假日</span></p></div>
+      <div class="info-card" id="budget-c"><h4>方案 C · 延吉＋边境线</h4><p>住宿（延吉 4 晚＋珲春 1 晚）¥0.80–1.09 万｜门票与活动 ¥2,000–3,500<br><b>合计 ¥6.4万–8.4万</b><br>人均 ¥9,100–12,000</p></div>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">💡 省钱的三个杠杆</div>
+      <ul>
+        <li>回程改初一下午（九元 AQ1720，13:35 起）：7 人省约 ¥8,200，代价是只过到初一中午。</li>
+        <li>弟未满 12 周岁可购儿童票（成人全价五折、免机建），以航司规则为准。</li>
+        <li>长白山住镇区中档温泉酒店（替代皇冠假日）：省 1 万以上。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  <details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <span class="fd-t">实用贴士与装备</span>
+      <span class="fd-hint">穿着装备 · 时间线 · 避坑</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+<p class="section-desc">行前、行中提醒；风险处置表在后。</p>
+    <div class="tips-box">
+      <div class="tips-box-title">🧳 冬季装备清单（−15～−20℃ 口径）</div>
+      <ul>
+        <li><b>外层</b>：长款过膝羽绒服（充绒 250g 以上）＋防水束口羽绒裤；<b>内层</b>：速干排汗内衣＋抓绒/轻薄羽绒中层。</li>
+        <li><b>鞋</b>：防滑雪地靴＋厚羊毛袜＋冰爪鞋套；<b>头手</b>：遮耳加绒帽、防水手套、围脖/加绒口罩、墨镜（防雪盲）。</li>
+        <li><b>小物</b>：暖宝宝（腿上可贴 4 片、口袋里给手机贴一片防关机）、保温杯、润唇膏、润肤霜。</li>
+        <li><b>证件</b>：7 人身份证原件（博物馆登记、边境查验、老年票都要）；<b>药品</b>：老人常备药、感冒药、肠胃药、创可贴。</li>
+        <li>厚雪地靴和加绒内衣可到延吉再买（当地买的更管用）；梦都美租滑雪服 ¥50–80。</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;" id="risk-list">
+      <div class="tips-box-title">⚠️ 风险与降级预案</div>
+      <ul>
+        <li><b>去程航班因雪延误/取消</b>：买可退改票＋航班延误险；出发前 3 天盯延吉天气。2/2 走不了改 2/4 班次，砍长白山改走方案 A</li>
+        <li><b>天池主峰关闭</b>：山下照常；D4 上午补一次，仍不开退主峰票（当日 24 点前免费退）</li>
+        <li><b>延吉—二道白河高速因雪封闭</b>：改坐高铁（延吉西 08:01→长白山 09:45）或城际公交；或取消长白山模块改方案 A</li>
+        <li><b>老人不适</b>：缩减户外改室内（恐龙王国/明珠塔/博物馆）；就医去延边大学附属医院（三甲）</li>
+        <li><b>春节闭馆休市</b>：博物馆/水上市场/西市场排在 2–4 日；初一初二只走民俗园、恐龙王国、明珠塔、冰雪欢乐谷</li>
+        <li><b>年夜饭订不到</b>：订房时同时订；订不到改"团圆饭"外送回酒店房间吃</li>
+        <li><b>寒潮（−25℃ 以下）或大风</b>：户外压到 11:00–15:00、单次 ≤30 分钟；放弃天池主峰模块</li>
+        <li><b>自驾打滑</b>：建议直接包车；自驾则冰雪天不出车、只在市区与高速行驶</li>
+      </ul>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">📎 来源与声明</div>
+      <ul>
+        <li>关键事实核实日期 <b>2026-11-26</b>：航班（携程实查）、火车（12306 实查）、房价（Trip.com 2027 年 2 月日历价）、长白山购票规则（官方购票服务）、春节营业（延吉旅游 2026-02 官方攻略）等；主要来源：长白山景区购票服务与帮助、延吉旅游 2026 春节文旅活动全攻略、延吉市人民政府官网、延吉新闻网、国家疾控局寒潮防护指南、吉林省交通运输厅。</li>
+        <li>本页配图均为<b>免费图库真实摄影作品（Unsplash，非 AI 生成、免版税协议）</b>，仅作场景示意、非延吉实拍；出行后按流程以实拍替换。</li>
+        <li>票价、班期、房价为查询时口径，<b>以出票、预订与出行当日官方公告为准</b>；2027 年春节各场馆安排尚未公布，本文春节排期按 2026 年官方安排参照。</li>
+        <li>行程未执行：本页为候选方案规划页，无游记实录；出行后补游记、实拍与"已完成"印章。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+  </div>
+
+  <footer>
+    <div class="footer-line"></div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 延吉春节六日游（候选方案规划页）</div>
+    <div class="footer-version">延吉冰雪季 · v1.0 · 2026-11-26</div>
+  </footer>
+
+  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  
+
+  <script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+    </script>
