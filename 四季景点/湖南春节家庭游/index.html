@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 湖南春节家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 湖南春节家庭游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（往返交通与当地用车／错峰策略／人文背景 · 讲给孩子听／营业时间 & 行程复核／餐饮与年夜饭／气候与适老评估／费用估算／实用贴士与装备）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/湖南春节家庭游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：麓山金橘（承 v4 令牌）；原 v4 版式存档于本目录 index.v4.html（2026-12-13 备份）
+  内容：家人层按 v4 事实重写（必玩榜 8 条目＝v4 景点卡主实体；靖港·铜官窑与天心阁带
+        原文卡平移至攻略层「替代空档」折叠块；高椅岭·马皇丘 v3 实体卡 id=spot-gaoyiling
+        原文逐字保留于必玩榜实体卡「组织者备注」）；攻略层平移 v4 各节（决策分界＋决策
+        结论＋行程方案四案〔方案 D 标题与 DAY 2 丹霞双景行程 v3 口径逐字保留〕＋八块攻略
+        折叠逐字平移）；#dining 承 SPEC-052 逐餐候选一览改 V10 逐餐化结构（候选店名与
+        位置口径与 v4 逐条对应，不增不减；郴州段品类口径照 v4；手信站内无事实、如实留痕待补）
   ============================================================================
 -->
 <head>
@@ -26,7 +26,7 @@
       --xb-deep: #0a0a1a;
       --xb-mid: #140e2e;
       --xb-light: #241a20;
-      --accent: #e8a54f;            /* 麓山金橘（湖南子站 ·「湘江北去」黛青底＋橘洲暖橙） */
+      --accent: #e8a54f;            /* 麓山金橘（湖南子站 ·「湘江北去」黛青底＋橘洲暖橙，承 v4 换肤） */
       --accent2: #f4cd96;
       --accent-glow: rgba(232, 165, 79, 0.15);
       --accent-border: rgba(232, 165, 79, 0.22);
@@ -487,11 +487,221 @@
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
     
     /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
-    
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 测试声明条：正式站不保留（本站无测试条，其 CSS 与配套减高一并移除）===== */
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与第 5 代模板同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
-  <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+<body>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
@@ -535,7 +745,7 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -543,18 +753,21 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">住哪里</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
-      <a href="#transport">往返交通与当地用车</a>
+      <a href="#transport">交通用车</a>
       <a href="#peak">错峰策略</a>
+      <a href="#fold-alternates">替代空档</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮与年夜饭</a>
-      <a href="#weather">气候与适老评估</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">气候适老</a>
       <a href="#budget">费用估算</a>
-      <a href="#tips">实用贴士与装备</a>
+      <a href="#tips">贴士装备</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -563,290 +776,547 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">住哪里</a>
-      <a href="#kids">孩子</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案</a>
       <a href="#transport">往返交通与当地用车</a>
       <a href="#peak">错峰策略</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮与年夜饭</a>
+      <a href="#fold-alternates">错峰替代带 · 空档点位</a>
+      <a href="#culture">人文背景 · 讲给孩子听</a>
+      <a href="#hours">营业时间 & 行程复核</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#weather">气候与适老评估</a>
       <a href="#budget">费用估算</a>
       <a href="#tips">实用贴士与装备</a>
     </div>
   </nav>
-
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="长沙人文/岳麓书院大门.jpg" alt="岳麓书院大门" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="长沙人文/岳麓书院大门.jpg" alt="岳麓书院大门（图库示意，出处见「必玩榜」图片说明）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
-      <span class="fh-seal">长沙</span>
+      <span class="fh-seal">湖南</span>
       <span class="fh-vline">岳麓书院 · 橘子洲 · 莽山云梯 · 湘江北去</span>
     </div>
     <div class="fhero-content">
-      <span class="fh-kicker">6 天 5 晚 · 高铁直达 · 四条候选走法（v2 增补莽山）</span>
+      <span class="fh-kicker">6 天 5 晚 · 高铁直达 · 广州出发</span>
       <h1 class="fh-title">湖南·错峰过年<span>四案任选</span></h1>
-      <p class="fh-slogan">节前工作日的博物院与岳麓是<em>预约制顶流的最松窗口</em>——还能坐着电梯上莽山：全国首个无障碍山岳，3 位老人零台阶登顶 1600 米悬崖。</p>
+      <p class="fh-slogan">节前的博物院与岳麓是全年<em>最松的窗口</em></p>
       <div class="fh-chips">
-        <span class="fh-chip">🚄 去程 G1104 广州站 <b>07:32</b> → 长沙南 10:35</span>
-        <span class="fh-chip">⛰ v2 莽山无障碍——云梯＋电梯<b>坐上悬崖</b>·结冰日停运有预案</span>
-        <span class="fh-chip">🧨 火宫殿新春庙会——除夕至初五<b>连续六天免费</b></span>
-        <span class="fh-chip">💰 7 人全程约 <b>¥2.2万–4.2万</b> · 四案费用各异</span>
+        <span class="fh-chip">除夕初一在长沙过</span>
+        <span class="fh-chip">莽山坐电梯上悬崖</span>
+        <span class="fh-chip">老人绿色通道进博物院</span>
+        <span class="fh-chip">2 月湿冷无供暖·保暖先行</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>长沙＋郴州（v2 双主场）</b><span>广州站/广州北 ⇄ 高铁直达 · 郴州西 1 小时 05 分</span></div>
-      <div class="fs-item"><small>玩什么</small><b>博物院＋岳麓＋莽山云梯</b><span>马王堆 · 岳麓书院 · 无障碍悬崖 · 岳阳楼（走法 B）</span></div>
-      <div class="fs-item"><small>花多久</small><b>6 天 5 晚</b><span>2/3 年廿八出发 · 除夕 2/5、初一 2/6 在湖南过</span></div>
-      <div class="fs-item"><small>花多少</small><b>约 ¥2.2万–4.2万</b><span>7 人全包（高铁＋租车＋3 间房×5 晚＋年夜饭包间；四案各异）</span></div>
-      <div class="fs-item"><small>适合谁</small><b>全家没去过湖南、老人不上台阶的家</b><span>莽山无障碍线 3 位老人零登山 · 无健康硬门槛</span></div>
+      <div class="fs-item"><small>玩几天</small><b>6 天 5 晚</b><span>2/3 年廿八出发 · 初三返程 · 除夕初一在湖南过</span></div>
+      <div class="fs-item"><small>怎么去</small><b>高铁直达＋落地租车</b><span>广州⇄长沙南约 3 小时 · 7 座 MPV 车站取还</span></div>
+      <div class="fs-item"><small>住哪里</small><b>长沙 5 晚 · 3 间房</b><span>只搬一次行李；走法 D 为郴州 1 晚＋长沙 4 晚</span></div>
+      <div class="fs-item"><small>花多少</small><b>7 人约 ¥2.2万–4.2万</b><span>四案各异 · 大头是春节房价与年夜饭</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次与条目＝v4 景点总览节排列，靖港·铜官窑与天心阁带原文卡见攻略层「替代空档」）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>湖南必玩榜</span>
     </h2>
-    <p class="section-desc">核实日期 2026-12-07（v2 郴州增补卡为 2026-12-12；v3 丹霞双景卡为 2026-12-13——图源见卡内口径声明，票务待核）；2027 年春节各点位安排尚未公布，开放与门票列按现行口径与常识参照、出发前一周逐项复核。本节配图为图库真实摄影与公开报道存档示意（非 AI 生成），仅作场景示意、非湖南实拍，出行后以实拍替换；票价为量级参考，以官方当日公告为准。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="spot-hnmuseum">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="长沙人文/湖南博物院素纱单衣陈列.jpg" alt="公开报道存档示意：素纱单衣陈列与观众（红网）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="长沙人文/湖南博物院素纱单衣陈列.jpg" alt="公开报道存档示意：素纱单衣陈列" loading="lazy" decoding="async">
-            <img src="长沙人文/马王堆汉墓木椁展厅_巨型木椁展陈_图库.jpg" alt="图库示意：马王堆汉墓陈列·巨型木椁展陈（图库）" loading="lazy" decoding="async">
-            <img src="长沙人文/马王堆T形帛画_西汉帛画文物_央视网.jpg" alt="公开报道存档示意：马王堆T形帛画（央博·央视网）" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">8 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="长沙人文/湖南博物院素纱单衣陈列.jpg" alt="公开报道存档示意：素纱单衣陈列与观众（红网）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="长沙人文/湖南博物院素纱单衣陈列.jpg" alt="公开报道存档示意：素纱单衣陈列" loading="lazy" decoding="async">
+          <img src="长沙人文/马王堆汉墓木椁展厅_巨型木椁展陈_图库.jpg" alt="图库示意：马王堆汉墓陈列·巨型木椁展陈（图库）" loading="lazy" decoding="async">
+          <img src="长沙人文/马王堆T形帛画_西汉帛画文物_央视网.jpg" alt="公开报道存档示意：马王堆T形帛画（央博·央视网）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>湖南博物院 · 马王堆汉墓陈列</h4><span class="spot-card-dist">东风路 50 号 · 节前 02-04 上午主行程</span></div>
-        <div class="spot-card-body"><p>西汉轪侯利苍与妻辛追家族墓（1972–1974 年发掘，20 世纪最重大考古发现之一）——薄如蝉翼的素纱襌衣〔克重以馆方讲解为准〕、T 形帛画、千余件展品的常设免费陈列。<b>免费实名预约：提前 5 天（不含当天）、每日 20:00 放票</b>；<b>65 岁以上凭证件免预约走绿色通道</b>——3 位老人的保底。2026 年春节实例＝除夕初一闭馆、初二起恢复——<b>只排 02-04 节前</b>，01-30 20:00 抢 4 张成人票。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">节前开门即入</span><span class="spot-tag free">免费预约</span><span class="spot-tag kid">马王堆故事</span></div>
-        <div class="spot-hours"><b>开放：</b>周二至周日 9:00–17:00（16:00 停止入馆），周一闭馆（节假日顺延以通告为准）；2027 春节安排未公布。<b>门票：</b>基本陈列免费。<b>预约：</b>官网/官方微信服务号/支付宝小程序，内地观众凭二代身份证原件入馆。</div>
+        <a class="rt-text" href="#spot-hnmuseum"><b>湖南博物院·马王堆</b><i>素纱单衣与两千年前的湖南</i></a>
       </div>
-      <div class="spot-card" id="spot-yuelu">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="长沙人文/岳麓书院大门.jpg" alt="图库示意：岳麓书院门庭与书院匾额（图库；门庭视角，非大门正面）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="长沙人文/岳麓书院大门.jpg" alt="图库示意：岳麓书院门庭（图库）" loading="lazy" decoding="async">
-            <img src="长沙人文/爱晚亭红枫.jpg" alt="图库示意：爱晚亭（2 月为冬态无红枫，存档为秋景示意）" loading="lazy" decoding="async">
-            <img src="长沙人文/岳麓书院大门正面_惟楚有材匾联_湖南大学.jpg" alt="图库示意：岳麓书院大门正面与「惟楚有材」匾联（湖南大学官网图库）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="长沙人文/岳麓书院大门.jpg" alt="图库示意：岳麓书院门庭与书院匾额（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="长沙人文/岳麓书院大门.jpg" alt="图库示意：岳麓书院门庭（图库）" loading="lazy" decoding="async">
+          <img src="长沙人文/爱晚亭红枫.jpg" alt="图库示意：爱晚亭（2 月为冬态，存档为秋景示意）" loading="lazy" decoding="async">
+          <img src="长沙人文/岳麓书院大门正面_惟楚有材匾联_湖南大学.jpg" alt="图库示意：岳麓书院大门正面与「惟楚有材」匾联（湖南大学官网图库）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>岳麓山 · 岳麓书院 · 爱晚亭</h4><span class="spot-card-dist">河西 · 节前 02-04 午后人文日</span></div>
-        <div class="spot-card-body"><p>岳麓书院＝中国四大书院之一、"千年学府"（"惟楚有材，于斯为盛"匾联在门口）——朱熹、张栻曾在此讲学〔年份口径以现场展陈为准〕；爱晚亭＝"停车坐爱枫林晚"的诗意点位（2 月为冬态苍翠山景）。景区免费、<b>索道上下替老人省去登山</b>（往返 50 元〔口径待核〕）；<b>初一登高峰值坚决避开</b>，只排节前午后。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">节前去</span><span class="spot-tag free">景区免费</span><span class="spot-tag kid">千年学府</span></div>
-        <div class="spot-hours"><b>开放：</b>岳麓山全天；索道上行 30/下行 25/往返 50 元〔口径待核〕。<b>门票：</b>岳麓书院门票与春节开放<b>未核到</b>（出行前以官方渠道复核，历史参考价 40 元口径不作结论）。<b>错峰：</b>节前午后；初三清晨场备选。</div>
+        <a class="rt-text" href="#spot-yuelu"><b>岳麓山·岳麓书院</b><i>千年学府，索道替老人省登山</i></a>
       </div>
-      <div class="spot-card" id="spot-juzizhou">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="长沙人文/橘子洲黄昏湘江.jpg" alt="公开报道存档示意：橘子洲黄昏与湘江（新湖南）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="长沙人文/橘子洲黄昏湘江.jpg" alt="公开报道存档示意：橘子洲黄昏" loading="lazy" decoding="async">
-            <img src="长沙人文/橘子洲青年毛泽东雕像.jpg" alt="公开报道存档示意：青年毛泽东艺术雕塑（红网）" loading="lazy" decoding="async">
-            <img src="长沙人文/湘江夜景大桥.jpg" alt="公开报道存档示意：湘江夜景（红网）" loading="lazy" decoding="async">
-            <img src="长沙人文/杜甫江阁.jpg" alt="公开报道存档示意：杜甫江阁（红网）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="长沙人文/橘子洲黄昏湘江.jpg" alt="公开报道存档示意：橘子洲黄昏与湘江（新湖南）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="长沙人文/橘子洲黄昏湘江.jpg" alt="公开报道存档示意：橘子洲黄昏" loading="lazy" decoding="async">
+          <img src="长沙人文/橘子洲青年毛泽东雕像.jpg" alt="公开报道存档示意：青年毛泽东艺术雕塑（红网）" loading="lazy" decoding="async">
+          <img src="长沙人文/湘江夜景大桥.jpg" alt="公开报道存档示意：湘江夜景（红网）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>橘子洲 · 湘江（"湘江北去"的现场）</h4><span class="spot-card-dist">湘江江心 · 初一清晨场主力</span></div>
-        <div class="spot-card-body"><p>青年毛泽东艺术雕塑立在洲头——"独立寒秋，湘江北去，橘子洲头"〔词句通行口径〕；看江水流向就懂长沙"山水洲城"的地理。免费入园、<b>观光小火车往返替全家省 5 公里步行</b>（40 元/人〔口径待核〕）；<b>社会车辆禁入为常规口径</b>〔推断〕——停外围换乘地铁。焰火若官宣在初一晚，按管制通告改远观、洲内不留到晚间。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">初一清晨场</span><span class="spot-tag free">免费入园</span><span class="spot-tag kid">小火车</span></div>
-        <div class="spot-hours"><b>开放：</b>全天（清晨 6–8 点入洲最佳）；小火车往返 40 元/人〔口径待核〕。<b>门票：</b>免费。<b>错峰：</b>11:00 前撤出；假期白天峰值避开。</div>
+        <a class="rt-text" href="#spot-juzizhou"><b>橘子洲·湘江</b><i>湘江北去的现场，清晨场最舒展</i></a>
       </div>
-      <div class="spot-card" id="spot-tianxin">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="长沙人文/天心阁夜景灯光.jpg" alt="公开报道存档示意：天心阁城墙夜景灯光（央广网）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="长沙人文/天心阁夜景灯光.jpg" alt="公开报道存档示意：天心阁夜景" loading="lazy" decoding="async">
-            <img src="长沙人文/长沙简牍博物馆.jpg" alt="图库示意：长沙简牍博物馆·竖排馆名石墙（百度百科）" loading="lazy" decoding="async">
-            <img src="长沙人文/天心阁翘檐石阶_省文保碑古建筑_百度百科.jpg" alt="图库示意：天心阁翘檐飞阁与省文保碑（百度百科）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="长沙人文/太平街牌坊.jpg" alt="图库示意：太平街石牌坊与街市（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="长沙人文/太平街牌坊.jpg" alt="图库示意：太平街牌坊" loading="lazy" decoding="async">
+          <img src="长沙人文/坡子街美食街区夜景.jpg" alt="图库示意：坡子街美食街区夜景（图库）" loading="lazy" decoding="async">
+          <img src="长沙人文/火宫殿火神庙.jpg" alt="公开报道存档示意：火宫殿火神庙正殿·火神庙金匾（华人头条）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>天心阁古城墙 · 简牍博物馆 · 贾谊故居</h4><span class="spot-card-dist">天心路—太平街一带 · 可步行串联</span></div>
-        <div class="spot-card-body"><p>天心阁是古城墙上的长沙城标之一（存档图为城墙灯光活动场景）；简牍博物馆＝三国吴简专题（免费与否·闭馆日<b>未核到</b>）；贾谊故居就在太平街。三处相邻可半天串联，是<b>顶流之外的"错峰替代带"</b>——人少（P3–P4）、室内点多。注意：<b>馆类周一闭馆</b>（初三＝周一，不排）；除夕初一按惯例闭馆。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">错峰替代带</span><span class="spot-tag free">街区免费</span><span class="spot-tag warn">票务待核</span></div>
-        <div class="spot-hours"><b>开放：</b>三处票务与春节开放<b>均未核到</b>——排节前（02-04 上午与博院二选一）或初二上午；出行前逐一电话/公众号确认。<b>预约：</b>按馆方渠道。</div>
+        <a class="rt-text" href="#spot-taiping"><b>太平街·坡子街·火宫殿</b><i>年味主场：老街＋庙会＋小吃</i></a>
       </div>
-      <div class="spot-card" id="spot-taiping">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="长沙人文/太平街牌坊.jpg" alt="图库示意：太平街石牌坊与街市（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="长沙人文/太平街牌坊.jpg" alt="图库示意：太平街牌坊" loading="lazy" decoding="async">
-            <img src="长沙人文/坡子街美食街区夜景.jpg" alt="图库示意：坡子街美食街区夜景（图库）" loading="lazy" decoding="async">
-            <img src="长沙人文/火宫殿火神庙.jpg" alt="公开报道存档示意：火宫殿火神庙正殿·火神庙金匾（华人头条）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="郴州莽山/MS1_莽山五指峰_崖壁栈道云海_携程.jpg" alt="网络图源示意：莽山五指峰崖壁栈道与云海（携程图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="郴州莽山/MS1_莽山五指峰_崖壁栈道云海_携程.jpg" alt="网络图源示意：崖壁栈道云海（携程图库）" loading="lazy" decoding="async">
+          <img src="郴州莽山/MS1_莽山五指峰_悬空观景台与花岗岩峰林_百度.jpg" alt="图库示意：悬空观景台与花岗岩峰林（图库）" loading="lazy" decoding="async">
+          <img src="郴州莽山/MS2_莽山_航拍五指峰与崖壁电梯_晨视频.jpg" alt="公开报道存档示意：航拍五指峰与崖壁电梯（晨视频）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>太平街 · 坡子街 · 火宫殿</h4><span class="spot-card-dist">五一商圈 · 节前 02-03 傍晚轻逛</span></div>
-        <div class="spot-card-body"><p>太平街＝"既是老街，也是时尚购物街、美食街"，贾谊故居在街上；坡子街＝火宫殿所在美食街区。<b>火宫殿新春庙会</b>是窗口内年味主场（2026 例：除夕至初五连续六天、免费；2027 会期待公布）——但<b>正餐不排火宫殿</b>（"人太多、等号久"[C·攻略口径]），拍外观＋庙会氛围、小吃边逛边吃。<b>庙会期人流叠加晚间峰值</b>——只排节前傍晚。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">节前傍晚</span><span class="spot-tag free">街区免费</span><span class="spot-tag warn">庙会期峰值</span></div>
-        <div class="spot-hours"><b>开放：</b>街区全天；火宫殿（三王街 127 号，地铁 2 号线五一广场站 7 号出口直达）。<b>错峰：</b>节前场＋上午场；庙会期只看外观。</div>
+        <a class="rt-text" href="#spot-mangshan"><b>莽山五指峰</b><i>坐电梯上 1600 米悬崖</i></a>
       </div>
-      <div class="spot-card" id="spot-jinggang">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="长沙周边古镇/靖港古镇白墙.jpg" alt="公开报道存档示意：靖港古镇白墙与红灯笼（望城新闻网）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="长沙周边古镇/靖港古镇白墙.jpg" alt="公开报道存档示意：靖港古镇" loading="lazy" decoding="async">
-            <img src="长沙周边古镇/靖港古镇游船.jpg" alt="公开报道存档示意：靖港古镇游船（凤凰网）" loading="lazy" decoding="async">
-            <img src="长沙周边古镇/铜官窑青釉褐彩瓷碗.jpg" alt="公开报道存档示意：长沙窑青釉褐彩诗文瓷碗（新华网）" loading="lazy" decoding="async">
-            <img src="长沙周边古镇/铜官窑塔夜景.jpg" alt="公开报道存档示意：铜官窑古镇湖畔塔楼夜景（新京报）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">6</span>
+        <div class="media-cover"><img src="郴州周边/飞天山翠江游船丹崖_图库.jpg" alt="图库示意：飞天山翠江游船与丹崖（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="郴州周边/飞天山翠江游船丹崖_图库.jpg" alt="图库示意：翠江游船穿行丹崖（图库）" loading="lazy" decoding="async">
+          <img src="郴州周边/飞天山丹霞峡谷红岩碧水_图库.jpg" alt="图库示意：丹霞峡谷红岩碧水（图库）" loading="lazy" decoding="async">
+          <img src="郴州周边/飞天山云雾丹霞山水_红网.jpg" alt="公开报道存档示意：云雾丹霞山水（湖南红网）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>靖港古镇 · 铜官窑（周边古镇带）</h4><span class="spot-card-dist">望城区 · 除夕空档日主力</span></div>
-        <div class="spot-card-body"><p>靖港＝湘江古镇群代表（"靖港八大碗"、小钵子甜酒等在地吃食），石板老街平整段多、临水防滑慢走；<b>除夕是它的全年空档</b>。铜官窑分两园：<b>国家考古遗址公园</b>（唐代长沙窑谭家坡龙窑遗址，"釉下彩"通行口径〔细节待核〕，小众安静＝"不喜欢人挤人"家庭的替代选项）与<b>新华联铜官窑古镇</b>（仿古＋演艺夜游，约 200 元量级[C]、夜场人流大——本页不排夜场）。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">除夕空档</span><span class="spot-tag warn">车程 1 小时量级</span><span class="spot-tag kid">瓷器出海故事</span></div>
-        <div class="spot-hours"><b>开放：</b>靖港门票（进镇免费与否/联票）<b>未核到</b>；铜官窑遗址公园票务<b>未核到</b>——除夕空档出行，现场以景区公告为准。<b>车程：</b>靖港约 1 小时、铜官窑约 50 分钟〔均待核〕。</div>
+        <a class="rt-text" href="#spot-chenzhou"><b>飞天山·东江湖</b><i>游船平视丹崖，老人不爬山</i></a>
       </div>
-      <div class="spot-card" id="spot-mangshan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="郴州莽山/MS1_莽山五指峰_崖壁栈道云海_携程.jpg" alt="网络图源示意：莽山五指峰崖壁栈道与云海（携程图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="郴州莽山/MS1_莽山五指峰_崖壁栈道云海_携程.jpg" alt="网络图源示意：崖壁栈道云海（携程图库）" loading="lazy" decoding="async">
-            <img src="郴州莽山/MS1_莽山五指峰_悬空观景台与花岗岩峰林_百度.jpg" alt="图库示意：悬空观景台与花岗岩峰林（图库）" loading="lazy" decoding="async">
-            <img src="郴州莽山/MS2_莽山_航拍五指峰与崖壁电梯_晨视频.jpg" alt="公开报道存档示意：航拍五指峰与崖壁电梯（晨视频）" loading="lazy" decoding="async">
-            <img src="郴州莽山/MS2_莽山_贴崖观光电梯近景_腾讯微视.jpg" alt="公开报道存档示意：贴崖观光电梯近景（腾讯微视）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">7</span>
+        <div class="media-cover"><img src="郴州丹霞/高椅岭丹霞湖泊半岛吊桥航拍-华声在线.jpg" alt="公开报道存档示意：高椅岭丹霞湖泊与半岛吊桥航拍（华声在线；示意非实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="郴州丹霞/高椅岭丹霞湖泊半岛吊桥航拍-华声在线.jpg" alt="公开报道存档示意：高椅岭丹霞湖泊半岛吊桥航拍（华声在线）" loading="lazy" decoding="async">
+          <img src="郴州丹霞/高椅岭丹霞山丘蜿蜒碧水航拍-湖南红网.jpg" alt="公开报道存档示意：高椅岭丹霞山丘蜿蜒碧水航拍（湖南红网）" loading="lazy" decoding="async">
+          <img src="郴州丹霞/马皇丘公路穿越红岩绿林航拍-湖南交通.jpg" alt="公开报道存档示意：马皇丘公路穿越红岩绿林航拍（湖南交通）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>莽山五指峰（郴州宜章）· v2 新增</h4><span class="spot-card-dist">走法 D 主场 · 节前 02-03 一整天</span></div>
-        <div class="spot-card-body"><p><b>全国首个全程无障碍山岳景区</b>——索道 3.7 公里（约 8 分钟）＋云梯 12 台＋垂直电梯 3 台＋提升机 7 台（含轮椅斜挂式）＋8.7 公里云间栈道，累计投入逾 10 亿元、60 岁以上已服务 82.6 万人次、2024-09 通过 5A 景观质量评审[A/B·中国旅游新闻网]。<b>3 位老人零台阶"登"上约 1600 米悬崖</b>；山顶游线平缓 2–3 小时，冬季看雾凇云海[C·攻略口径]。硬变量：<b>结冰日电梯停运</b>（2025-02 实例[C]）、雾凇日限流——出发前逐日查"莽山旅游区"公众号，预警日启用郴州市区降级位。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">v2 无障碍主力</span><span class="spot-tag kid">悬崖上的工程课</span><span class="spot-tag warn">结冰停运变量</span></div>
-        <div class="spot-hours"><b>开放：</b>现行口径建议 16:30 前乘索道下山[C·攻略]；索道全程约 8 分钟＋山顶观光车约 10 分钟。<b>门票：</b>五指峰（东门）门票 150 元两天有效[B·腾讯新闻]；"门票＋往返索道"套票约 280 元[B/C·郴州本地宝]；<b>12–3 月淡季 65 岁以上免门票、索道观光车约 130 元</b>[C·OTA 口径——现行票务页出发前复核]。<b>错峰：</b>排节前；10:00–15:00 舒适场。</div>
+        <a class="rt-text" href="#spot-gaoyiling"><b>高椅岭·马皇丘</b><i>丹霞双景：公路穿越＋观景段</i></a>
       </div>
-      <div class="spot-card" id="spot-chenzhou">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="郴州周边/飞天山翠江游船丹崖_图库.jpg" alt="图库示意：飞天山翠江游船与丹崖（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="郴州周边/飞天山翠江游船丹崖_图库.jpg" alt="图库示意：翠江游船穿行丹崖（图库）" loading="lazy" decoding="async">
-            <img src="郴州周边/飞天山丹霞峡谷红岩碧水_图库.jpg" alt="图库示意：丹霞峡谷红岩碧水（图库）" loading="lazy" decoding="async">
-            <img src="郴州周边/飞天山云雾丹霞山水_红网.jpg" alt="公开报道存档示意：云雾丹霞山水（湖南红网）" loading="lazy" decoding="async">
-            <img src="郴州周边/东江湖大坝码头游船_同程.jpg" alt="图库示意：东江湖大坝码头与游船（同程图库）" loading="lazy" decoding="async">
-            <img src="郴州周边/东江湖湖面山色_图库.jpg" alt="图库示意：东江湖湖面山色（图库）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">8</span>
+        <div class="media-cover"><img src="岳阳洞庭/岳阳楼洞庭湖航拍.jpg" alt="图库示意：岳阳楼与洞庭湖航拍（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="岳阳洞庭/岳阳楼洞庭湖航拍.jpg" alt="图库示意：岳阳楼航拍" loading="lazy" decoding="async">
+          <img src="岳阳洞庭/岳阳楼晨雾.jpg" alt="图库示意：岳阳楼晨雾（百科图库）" loading="lazy" decoding="async">
+          <img src="岳阳洞庭/洞庭湖冬季候鸟一.jpg" alt="公开报道存档示意：洞庭湖湿地越冬候鸟（凤凰网）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>飞天山 · 东江湖（郴州周边带）· v2 新增</h4><span class="spot-card-dist">走法 D · 节前 02-04 上午 二选一</span></div>
-        <div class="spot-card-body"><p><b>飞天山</b>（市区约 20km）＝丹霞地貌＋翠江，<b>游船平视丹崖、不爬山</b>——门票＋观光车＋往返游船约 98–115 元、60–64 岁老人票 69 元[C·大河票务]，适老主力。<b>东江湖</b>（资兴，约 40km）＝<b>雾漫小东江是 5–9 月现象、2 月基本无雾</b>[C·攻略口径]——冬季看点改为<b>游湖线（约 178 元含游船＋兜率岛）＋兜率灵岩溶洞</b>（洞内恒温、乘船约 30 分钟上岛）；龙景峡谷台阶多、老人不深入。两处方向相反、<b>二选一</b>；板梁古村（永兴）为第三备选（票价待核）。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">游船平视</span><span class="spot-tag warn">票价以购票为准</span><span class="spot-tag kid">红岩碧水地理课</span></div>
-        <div class="spot-hours"><b>开放：</b>春节游船班次电话确认（大河票务/景区渠道）。<b>车程：</b>郴州市区⇄飞天山约 40 分钟量级〔推断〕、⇄东江湖约 1 小时量级〔推断〕。<b>错峰：</b>排节前上午场；春运高峰按假定错峰。</div>
+        <a class="rt-text" href="#spot-yueyanglou"><b>岳阳楼·洞庭</b><i>千古名楼与越冬候鸟</i></a>
       </div>
-      <div class="spot-card" id="spot-gaoyiling">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="郴州丹霞/高椅岭丹霞湖泊半岛吊桥航拍-华声在线.jpg" alt="公开报道存档示意：高椅岭丹霞湖泊与半岛吊桥航拍（华声在线；示意非实拍，出行后替换）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="郴州丹霞/高椅岭丹霞湖泊半岛吊桥航拍-华声在线.jpg" alt="公开报道存档示意：高椅岭丹霞湖泊半岛吊桥航拍（华声在线）" loading="lazy" decoding="async">
-            <img src="郴州丹霞/高椅岭丹霞山丘蜿蜒碧水航拍-湖南红网.jpg" alt="公开报道存档示意：高椅岭丹霞山丘蜿蜒碧水航拍（湖南红网）" loading="lazy" decoding="async">
-            <img src="郴州丹霞/高椅岭丹霞山脊石阶步道-Trip携程图库.jpg" alt="图库示意：高椅岭丹霞山脊石阶步道（Trip携程图库）" loading="lazy" decoding="async">
-            <img src="郴州丹霞/马皇丘丹霞岩壁公路穿行-搜狐报道配图.jpg" alt="公开报道存档示意：马皇丘丹霞岩壁间公路穿行（搜狐报道配图）" loading="lazy" decoding="async">
-            <img src="郴州丹霞/马皇丘公路穿越红岩绿林航拍-湖南交通.jpg" alt="公开报道存档示意：马皇丘公路穿越红岩绿林航拍（湖南交通）" loading="lazy" decoding="async">
-            <img src="郴州丹霞/马皇丘丹霞峡谷公路航拍-搜狐报道配图.jpg" alt="公开报道存档示意：马皇丘丹霞峡谷公路航拍（搜狐报道配图）" loading="lazy" decoding="async">
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">核实日期 2026-12-07（v2 郴州增补卡 2026-12-12；v3 丹霞双景卡 2026-12-13——图源与口径声明见各卡「组织者备注」原文）；2027 年春节各点位安排尚未公布，开放与门票按现行口径参照、出发前一周逐项复核。本节配图为图库真实摄影与公开报道存档示意（非 AI 生成），仅作场景示意、非实拍，出行后以实拍替换；票价为量级参考，以官方当日公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-hnmuseum">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>湖南博物院 · 马王堆汉墓陈列</b><i>节前开门即入的"史"字头主场</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">节前去</span><span class="spot-tag free">免费预约</span><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="长沙人文/湖南博物院素纱单衣陈列.jpg" alt="公开报道存档示意：素纱单衣陈列与观众（红网）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="长沙人文/湖南博物院素纱单衣陈列.jpg" alt="公开报道存档示意：素纱单衣陈列" loading="lazy" decoding="async">
+              <img src="长沙人文/马王堆汉墓木椁展厅_巨型木椁展陈_图库.jpg" alt="图库示意：马王堆汉墓陈列·巨型木椁展陈（图库）" loading="lazy" decoding="async">
+              <img src="长沙人文/马王堆T形帛画_西汉帛画文物_央视网.jpg" alt="公开报道存档示意：马王堆T形帛画（央博·央视网）" loading="lazy" decoding="async">
+            </div>
           </div>
+          <ul class="rc-why">
+            <li>马王堆：素纱单衣、T 形帛画、辛追夫人的两千年</li>
+            <li>提前 5 天、每日 20:00 放票；65 岁+免预约绿色通道</li>
+            <li>只排节前 02-04——除夕初一闭馆（2026 实例）</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 预约口径（v4 原文）</summary>
+            <div class="org-body"><p>开放：周二至周日 9:00–17:00（16:00 停止入馆），周一闭馆（节假日顺延以通告为准）；2027 春节安排未公布。门票：基本陈列免费。预约：官网/官方微信服务号/支付宝小程序，内地观众凭二代身份证原件入馆。（原文出处：本站 v4 景点卡「湖南博物院」，2026-12-13 平移）</p></div>
+          </details>
         </div>
-        <div class="spot-card-header"><h4>高椅岭 · 马皇丘（郴州丹霞双景）· v3 新增</h4><span class="spot-card-dist">苏仙区 · 走法 D 郴州段 傍晚/顺访位</span></div>
-        <div class="spot-card-body"><p><b>高椅岭</b>（苏仙区〔常识口径〕）＝郴州丹霞带的航拍名片——红崖山脊如龙脊伏地、山间碧水洼点缀〔看点名目以景区现场为准·攻略口径〕；<b>山脊石阶步道台阶多、日晒无遮</b>〔图证：山脊步道段〕，老人量力走观景段、不强行登顶〔推断〕，日落前光线最柔〔攻略口径〕；曾为未围闭野景点、后开发管理——<b>门票与开放口径本次调研通道受限未获可证票务源，以官方当日公告为准（待核）</b>。<b>马皇丘大峡谷</b>（苏仙区、飞天山片区西侧〔常识口径〕）＝<b>丹霞峡谷里的公路穿越</b>——红岩壁立、公路穿谷而行〔图证〕，免费开放式通行〔攻略口径〕，<b>车内观光即达主要景观、不下车徒步也成立</b>＝老人友好位〔推断〕；与飞天山游船同域，可同日组合"游船平视＋公路穿越"两种看丹霞的方式。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">车内观光</span><span class="spot-tag warn">票务待核</span><span class="spot-tag kid">丹霞地理课·2.0</span></div>
-        <div class="spot-hours"><b>图源：</b>高椅岭＝华声在线／湖南红网／Trip携程图库；马皇丘＝搜狐报道配图×2／湖南交通——2026-12-13 访问，示意非实拍。<b>口径声明：</b>门票/围闭状态/最佳时点均未获可证票务源〔本次检索通道受限〕，出发前以"高椅岭旅游区"官方渠道与现场公告为准。<b>车程：</b>郴州市区⇄高椅岭/马皇丘约 40 分钟–1 小时量级〔推断〕；与飞天山顺路可组合。<b>错峰：</b>排节前傍晚或与飞天山同日上午＋午后组合。</div>
-      </div>
-      <div class="spot-card" id="spot-yueyanglou">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="岳阳洞庭/岳阳楼洞庭湖航拍.jpg" alt="图库示意：岳阳楼与洞庭湖航拍（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="岳阳洞庭/岳阳楼洞庭湖航拍.jpg" alt="图库示意：岳阳楼航拍" loading="lazy" decoding="async">
-            <img src="岳阳洞庭/岳阳楼晨雾.jpg" alt="图库示意：岳阳楼晨雾（百科图库）" loading="lazy" decoding="async">
-            <img src="岳阳洞庭/岳阳楼远眺洞庭日落.jpg" alt="公开报道存档示意：古亭远眺洞庭日落（学习强国）" loading="lazy" decoding="async">
+      </details>
+      <details class="rc" id="spot-yuelu">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>岳麓山 · 岳麓书院 · 爱晚亭</b><i>千年学府，索道上下替老人省登山</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">节前去</span><span class="spot-tag free">景区免费</span><span class="spot-tag">老人好走</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="长沙人文/岳麓书院大门.jpg" alt="图库示意：岳麓书院门庭与书院匾额（图库；门庭视角，非大门正面）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="长沙人文/岳麓书院大门.jpg" alt="图库示意：岳麓书院门庭（图库）" loading="lazy" decoding="async">
+              <img src="长沙人文/爱晚亭红枫.jpg" alt="图库示意：爱晚亭（2 月为冬态无红枫，存档为秋景示意）" loading="lazy" decoding="async">
+              <img src="长沙人文/岳麓书院大门正面_惟楚有材匾联_湖南大学.jpg" alt="图库示意：岳麓书院大门正面与「惟楚有材」匾联（湖南大学官网图库）" loading="lazy" decoding="async">
+            </div>
           </div>
+          <ul class="rc-why">
+            <li>"惟楚有材"千年学府＋"停车坐爱枫林晚"的爱晚亭</li>
+            <li>景区免费，索道上下替老人省登山（往返 50 元〔待核〕）</li>
+            <li>初一登高峰值坚决避开，只排节前午后</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 票务口径（v4 原文）</summary>
+            <div class="org-body"><p>开放：岳麓山全天；索道上行 30/下行 25/往返 50 元〔口径待核〕。门票：岳麓书院门票与春节开放未核到（出行前以官方渠道复核，历史参考价 40 元口径不作结论）。错峰：节前午后；初三清晨场备选。（原文出处：本站 v4 景点卡「岳麓山·岳麓书院·爱晚亭」，2026-12-13 平移）</p></div>
+          </details>
         </div>
-        <div class="spot-card-header"><h4>岳阳楼 · 汴河街（初二错峰出城主场）</h4><span class="spot-card-dist">岳阳 · 车程约 1.5–2 小时 · 走法 B 为住宿地</span></div>
-        <div class="spot-card-body"><p>江南三大名楼之一，因范仲淹《岳阳楼记》闻名——"先天下之忧而忧"在课文里，登楼在眼前；<b>背诵《岳阳楼记》全篇可免票</b>（2025-11 媒体实证[B]，2027 春节是否延续现场确认）——哥、弟的挑战项目。《岳阳楼记》诞生 980 周年系列活动在办[A·岳阳市政府网]，2027 或有延续。楼前<b>汴河街</b>＝瞻岳门内宋韵古街（红灯笼＋湖鲜小吃[B·澎湃]），午餐落位。<b>初二 09:30 开门即入</b>，楼内木梯陡——老人在楼下平台与城墙段观洞庭。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">初二开门即入</span><span class="spot-tag kid">背诵免票挑战</span><span class="spot-tag">门票待核</span></div>
-        <div class="spot-hours"><b>开放：</b>门票与开放时间<b>未核到</b>（出行前复核）。<b>错峰：</b>初二上午；背诵队伍上午较短〔推断〕。</div>
-      </div>
-      <div class="spot-card" id="spot-dongting">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="岳阳洞庭/洞庭湖冬季候鸟一.jpg" alt="公开报道存档示意：洞庭湖湿地越冬候鸟（凤凰网）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="岳阳洞庭/洞庭湖冬季候鸟一.jpg" alt="公开报道存档示意：洞庭湖候鸟" loading="lazy" decoding="async">
-            <img src="岳阳洞庭/洞庭湖冬季候鸟二.jpg" alt="公开报道存档示意：白鹭起飞（华声在线）" loading="lazy" decoding="async">
-            <img src="岳阳洞庭/君山岛湘妃祠.jpg" alt="图库示意：君山岛湘妃祠门楼（图库）" loading="lazy" decoding="async">
-            <img src="岳阳洞庭/汨罗屈子祠.jpg" alt="图库示意：汨罗屈子祠（图库）" loading="lazy" decoding="async">
+      </details>
+      <details class="rc" id="spot-juzizhou">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>橘子洲 · 湘江</b><i>"湘江北去"的现场，初一清晨场</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">初一去</span><span class="spot-tag free">免费入园</span><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="长沙人文/橘子洲黄昏湘江.jpg" alt="公开报道存档示意：橘子洲黄昏与湘江（新湖南）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="长沙人文/橘子洲黄昏湘江.jpg" alt="公开报道存档示意：橘子洲黄昏" loading="lazy" decoding="async">
+              <img src="长沙人文/橘子洲青年毛泽东雕像.jpg" alt="公开报道存档示意：青年毛泽东艺术雕塑（红网）" loading="lazy" decoding="async">
+              <img src="长沙人文/湘江夜景大桥.jpg" alt="公开报道存档示意：湘江夜景（红网）" loading="lazy" decoding="async">
+              <img src="长沙人文/杜甫江阁.jpg" alt="公开报道存档示意：杜甫江阁（红网）" loading="lazy" decoding="async">
+            </div>
           </div>
+          <ul class="rc-why">
+            <li>青年毛泽东雕塑立洲头，一眼看懂"山水洲城"</li>
+            <li>观光小火车往返，替全家省 5 公里步行</li>
+            <li>初一清晨 6–8 点入洲最佳，11 点前撤出</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 错峰口径（v4 原文）</summary>
+            <div class="org-body"><p>开放：全天（清晨 6–8 点入洲最佳）；小火车往返 40 元/人〔口径待核〕。门票：免费。错峰：11:00 前撤出；假期白天峰值避开。（原文出处：本站 v4 景点卡「橘子洲·湘江」，2026-12-13 平移）</p></div>
+          </details>
         </div>
-        <div class="spot-card-header"><h4>洞庭湖候鸟 · 君山岛 · 汨罗屈子祠</h4><span class="spot-card-dist">岳阳外围 · 初二下午二选一</span></div>
-        <div class="spot-card-body"><p>洞庭湖是长江中游最重要的候鸟越冬地之一（量级数字未核到）——<b>冬季枯水期湖滩显露＝候鸟聚集的正面窗口</b>："我们回家过年，鸟也回家过冬"。观鸟宜清晨、在堤顶观鸟不下滩涂（望远镜自带）；观鸟点与保护区开放口径<b>未核到</b>，出发前向保护区/岳阳文旅确认。君山岛（湘妃祠、斑竹、银针[B·澎湃]）与汨罗屈子祠（屈原与端午渊源〔通行口径〕，P4 冷门）为二选一备选。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">初二下午</span><span class="spot-tag">P4 人少</span><span class="spot-tag warn">开放待确认</span></div>
-        <div class="spot-hours"><b>开放：</b>君山岛门票与船渡口径、屈子祠门票与春节开放<b>均未核到</b>——不开即跳过，不影响骨架。<b>适老：</b>堤岸步行为主，只在堤顶观鸟。</div>
-      </div>
+      </details>
+      <details class="rc" id="spot-taiping">
+        <summary>
+          <span class="rc-rank">4</span>
+          <span class="rc-t"><b>太平街 · 坡子街 · 火宫殿</b><i>年味主场：庙会看得着，正餐不排</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">节前去</span><span class="spot-tag free">街区免费</span><span class="spot-tag">夜景</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="长沙人文/太平街牌坊.jpg" alt="图库示意：太平街石牌坊与街市（图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="长沙人文/太平街牌坊.jpg" alt="图库示意：太平街牌坊" loading="lazy" decoding="async">
+              <img src="长沙人文/坡子街美食街区夜景.jpg" alt="图库示意：坡子街美食街区夜景（图库）" loading="lazy" decoding="async">
+              <img src="长沙人文/火宫殿火神庙.jpg" alt="公开报道存档示意：火宫殿火神庙正殿·火神庙金匾（华人头条）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>太平街老街＋坡子街美食街区，贾谊故居在街上</li>
+            <li>火宫殿新春庙会＝年味主场（2026 例：除夕至初五免费六天）</li>
+            <li>正餐不排火宫殿（等号久），小吃边逛边吃</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 错峰口径（v4 原文）</summary>
+            <div class="org-body"><p>开放：街区全天；火宫殿（三王街 127 号，地铁 2 号线五一广场站 7 号出口直达）。错峰：节前场＋上午场；庙会期只看外观。（原文出处：本站 v4 景点卡「太平街·坡子街·火宫殿」，2026-12-13 平移）</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-mangshan">
+        <summary>
+          <span class="rc-rank">5</span>
+          <span class="rc-t"><b>莽山五指峰（郴州宜章 · v2）</b><i>全国首个全程无障碍山岳</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">节前去</span><span class="spot-tag">老人好走</span><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="郴州莽山/MS1_莽山五指峰_崖壁栈道云海_携程.jpg" alt="网络图源示意：莽山五指峰崖壁栈道与云海（携程图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="郴州莽山/MS1_莽山五指峰_崖壁栈道云海_携程.jpg" alt="网络图源示意：崖壁栈道云海（携程图库）" loading="lazy" decoding="async">
+              <img src="郴州莽山/MS1_莽山五指峰_悬空观景台与花岗岩峰林_百度.jpg" alt="图库示意：悬空观景台与花岗岩峰林（图库）" loading="lazy" decoding="async">
+              <img src="郴州莽山/MS2_莽山_航拍五指峰与崖壁电梯_晨视频.jpg" alt="公开报道存档示意：航拍五指峰与崖壁电梯（晨视频）" loading="lazy" decoding="async">
+              <img src="郴州莽山/MS2_莽山_贴崖观光电梯近景_腾讯微视.jpg" alt="公开报道存档示意：贴崖观光电梯近景（腾讯微视）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>全国首个全程无障碍山岳，3 位老人零台阶"登"顶</li>
+            <li>索道＋云梯＋电梯＋8.7 公里云间栈道，山顶游线平缓 2–3 小时</li>
+            <li>结冰日电梯停运（2025-02 实例）——预警日不上山有降级预案</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 票务口径（v4 原文）</summary>
+            <div class="org-body"><p>开放：现行口径建议 16:30 前乘索道下山[C·攻略]；索道全程约 8 分钟＋山顶观光车约 10 分钟。门票：五指峰（东门）门票 150 元两天有效[B·腾讯新闻]；"门票＋往返索道"套票约 280 元[B/C·郴州本地宝]；12–3 月淡季 65 岁以上免门票、索道观光车约 130 元[C·OTA 口径——现行票务页出发前复核]。错峰：排节前；10:00–15:00 舒适场。（原文出处：本站 v4 景点卡「莽山五指峰」（v2 新增），2026-12-13 平移）</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-chenzhou">
+        <summary>
+          <span class="rc-rank">6</span>
+          <span class="rc-t"><b>飞天山 · 东江湖（郴州周边带 · v2）</b><i>游船平视丹崖，走法 D 二选一</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">节前去</span><span class="spot-tag">老人好走</span><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="郴州周边/飞天山翠江游船丹崖_图库.jpg" alt="图库示意：飞天山翠江游船与丹崖（图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="郴州周边/飞天山翠江游船丹崖_图库.jpg" alt="图库示意：翠江游船穿行丹崖（图库）" loading="lazy" decoding="async">
+              <img src="郴州周边/飞天山丹霞峡谷红岩碧水_图库.jpg" alt="图库示意：丹霞峡谷红岩碧水（图库）" loading="lazy" decoding="async">
+              <img src="郴州周边/飞天山云雾丹霞山水_红网.jpg" alt="公开报道存档示意：云雾丹霞山水（湖南红网）" loading="lazy" decoding="async">
+              <img src="郴州周边/东江湖大坝码头游船_同程.jpg" alt="图库示意：东江湖大坝码头与游船（同程图库）" loading="lazy" decoding="async">
+              <img src="郴州周边/东江湖湖面山色_图库.jpg" alt="图库示意：东江湖湖面山色（图库）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>游船平视翠江丹崖，不爬山——适老主力</li>
+            <li>东江湖冬季看游湖＋兜率灵岩恒温溶洞（二选一）</li>
+            <li>门票＋观光车＋游船约 98–115 元、老人 69 元</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 票务口径（v4 原文）</summary>
+            <div class="org-body"><p>开放：春节游船班次电话确认（大河票务/景区渠道）。车程：郴州市区⇄飞天山约 40 分钟量级〔推断〕、⇄东江湖约 1 小时量级〔推断〕。错峰：排节前上午场；春运高峰按假定错峰。（原文出处：本站 v4 景点卡「飞天山·东江湖」（v2 新增），2026-12-13 平移）</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-gaoyiling">
+        <summary>
+          <span class="rc-rank">7</span>
+          <span class="rc-t"><b>高椅岭 · 马皇丘（郴州丹霞双景 · v3）</b><i>公路穿越＋观景段，车内观光也成立</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">车内观光</span><span class="spot-tag">老人好走</span><span class="spot-tag kid">丹霞地理课</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="郴州丹霞/高椅岭丹霞湖泊半岛吊桥航拍-华声在线.jpg" alt="公开报道存档示意：高椅岭丹霞湖泊与半岛吊桥航拍（华声在线；示意非实拍，出行后替换）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="郴州丹霞/高椅岭丹霞湖泊半岛吊桥航拍-华声在线.jpg" alt="公开报道存档示意：高椅岭丹霞湖泊半岛吊桥航拍（华声在线）" loading="lazy" decoding="async">
+              <img src="郴州丹霞/高椅岭丹霞山丘蜿蜒碧水航拍-湖南红网.jpg" alt="公开报道存档示意：高椅岭丹霞山丘蜿蜒碧水航拍（湖南红网）" loading="lazy" decoding="async">
+              <img src="郴州丹霞/高椅岭丹霞山脊石阶步道-Trip携程图库.jpg" alt="图库示意：高椅岭丹霞山脊石阶步道（Trip携程图库）" loading="lazy" decoding="async">
+              <img src="郴州丹霞/马皇丘丹霞岩壁公路穿行-搜狐报道配图.jpg" alt="公开报道存档示意：马皇丘丹霞岩壁间公路穿行（搜狐报道配图）" loading="lazy" decoding="async">
+              <img src="郴州丹霞/马皇丘公路穿越红岩绿林航拍-湖南交通.jpg" alt="公开报道存档示意：马皇丘公路穿越红岩绿林航拍（湖南交通）" loading="lazy" decoding="async">
+              <img src="郴州丹霞/马皇丘丹霞峡谷公路航拍-搜狐报道配图.jpg" alt="公开报道存档示意：马皇丘丹霞峡谷公路航拍（搜狐报道配图）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>红崖山脊如龙脊、碧水洼点缀——郴州丹霞航拍名片</li>
+            <li>马皇丘公路穿越，车内观光即达主要景观、不下车也成立</li>
+            <li>老人量力走观景段、不强行登顶，日落前光线最柔</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：v3 实体卡原文逐字保留（图源 · 口径声明）</summary>
+            <div class="org-body"><p>高椅岭（苏仙区〔常识口径〕）＝郴州丹霞带的航拍名片——红崖山脊如龙脊伏地、山间碧水洼点缀〔看点名目以景区现场为准·攻略口径〕；山脊石阶步道台阶多、日晒无遮〔图证：山脊步道段〕，老人量力走观景段、不强行登顶〔推断〕，日落前光线最柔〔攻略口径〕；曾为未围闭野景点、后开发管理——门票与开放口径本次调研通道受限未获可证票务源，以官方当日公告为准（待核）。马皇丘大峡谷（苏仙区、飞天山片区西侧〔常识口径〕）＝丹霞峡谷里的公路穿越——红岩壁立、公路穿谷而行〔图证〕，免费开放式通行〔攻略口径〕，车内观光即达主要景观、不下车徒步也成立＝老人友好位〔推断〕；与飞天山游船同域，可同日组合"游船平视＋公路穿越"两种看丹霞的方式。</p><p>图源：高椅岭＝华声在线／湖南红网／Trip携程图库；马皇丘＝搜狐报道配图×2／湖南交通——2026-12-13 访问，示意非实拍。口径声明：门票/围闭状态/最佳时点均未获可证票务源〔本次检索通道受限〕，出发前以"高椅岭旅游区"官方渠道与现场公告为准。车程：郴州市区⇄高椅岭/马皇丘约 40 分钟–1 小时量级〔推断〕；与飞天山顺路可组合。错峰：排节前傍晚或与飞天山同日上午＋午后组合。（原文出处：本站 v4 景点卡「高椅岭·马皇丘」（v3 新增，id=spot-gaoyiling）原文逐字保留，2026-12-13 平移）</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-yueyanglou">
+        <summary>
+          <span class="rc-rank">8</span>
+          <span class="rc-t"><b>岳阳楼 · 洞庭（初二出城日）</b><i>千古名楼＋越冬候鸟的两样错法</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">初二去</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag warn">门票待核</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="岳阳洞庭/岳阳楼洞庭湖航拍.jpg" alt="图库示意：岳阳楼与洞庭湖航拍（图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="岳阳洞庭/岳阳楼洞庭湖航拍.jpg" alt="图库示意：岳阳楼与洞庭湖航拍" loading="lazy" decoding="async">
+              <img src="岳阳洞庭/岳阳楼晨雾.jpg" alt="图库示意：岳阳楼晨雾（百科图库）" loading="lazy" decoding="async">
+              <img src="岳阳洞庭/岳阳楼远眺洞庭日落.jpg" alt="公开报道存档示意：古亭远眺洞庭日落（学习强国）" loading="lazy" decoding="async">
+              <img src="岳阳洞庭/洞庭湖冬季候鸟一.jpg" alt="公开报道存档示意：洞庭湖湿地越冬候鸟（凤凰网）" loading="lazy" decoding="async">
+              <img src="岳阳洞庭/洞庭湖冬季候鸟二.jpg" alt="公开报道存档示意：白鹭起飞（华声在线）" loading="lazy" decoding="async">
+              <img src="岳阳洞庭/君山岛湘妃祠.jpg" alt="图库示意：君山岛湘妃祠门楼（图库）" loading="lazy" decoding="async">
+              <img src="岳阳洞庭/汨罗屈子祠.jpg" alt="图库示意：汨罗屈子祠（图库）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div id="spot-dongting"></div>
+          <ul class="rc-why">
+            <li>背诵《岳阳楼记》全篇可免票（2027 延续现场确认）——哥弟挑战项目</li>
+            <li>楼前汴河街宋韵古街，湖鲜小吃午餐落位</li>
+            <li>洞庭候鸟越冬——堤顶观鸟不下滩涂，望远镜自带</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 票务口径（v4 原文 · 两卡合并平移）</summary>
+            <div class="org-body"><p>【岳阳楼·汴河街】开放：门票与开放时间未核到（出行前复核）。错峰：初二上午；背诵队伍上午较短〔推断〕。</p><p>【洞庭候鸟·君山岛·屈子祠】开放：君山岛门票与船渡口径、屈子祠门票与春节开放均未核到——不开即跳过，不影响骨架。适老：堤岸步行为主，只在堤顶观鸟。（原文出处：本站 v4 景点卡「岳阳楼·汴河街」＋「洞庭湖候鸟·君山岛·汨罗屈子祠」，2026-12-13 合并平移）</p></div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：推荐方案 A 骨架，六天各一行；B/C/D 见攻略层方案区）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      六天怎么玩（推荐方案 · 方案 A 长沙单站舒缓线骨架）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>六天怎么玩</span>
     </h2>
-    <p class="section-desc">逐日首列看节奏。完整逐日表、方案 B（＋岳阳两站线）、方案 C（长沙慢住线）与方案 D（郴州莽山＋长沙双站线·v2 基础／v3 增丹霞双景）在下方「行程方案」区。</p>
-    <div class="day-label">DAY 2 · 2/4 周四（年廿九）· 博物院＋岳麓（节前顶流日）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>驱车 → 湖南博物院</h4><p>驱车 → 湖南博物院（01-30 20:00 已抢 4 张成人票；3 位老人绿色通道）</p></div>
-      <div class="fday-item"><div class="fday-t">09:00</div><h4>| 马王堆汉墓陈列 | </h4><p>| 马王堆汉墓陈列 | （开馆即入，2.5 小时）</p></div>
-      <div class="fday-item"><div class="fday-t">11:30</div><h4>午餐＋转场岳麓山</h4><p>午餐＋转场岳麓山（30 分钟）</p></div>
+    <p class="lead">推荐方案 A（长沙单站舒缓线）的骨架；方案 B/C/D 完整逐日表在下方「行程方案」区切换对照</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">2/3 周三 · 年廿八</span><b class="fd-theme">高铁抵达＋太平街轻逛</b></div>
+        <div class="fd-steps"><span><b>07:32</b>广州站出发（G1104）</span><span><b>10:35</b>到长沙南 · 取 7 座 MPV</span><span><b>14:00</b>酒店入住</span><span><b>16:00</b>太平街·贾谊故居外围轻逛</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐老字号粉店嗦粉（夏记/周记/刘百味）；晚餐湘菜商场店（费大厨等，嘱减辣）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 2</span><span class="fd-date">2/4 周四 · 年廿九</span><b class="fd-theme">博物院＋岳麓书院</b></div>
+        <div class="fd-steps"><span><b>09:00</b>马王堆汉墓陈列（开馆即入）</span><span><b>13:30</b>岳麓书院（节前平日）</span><span><b>15:00</b>爱晚亭＋索道下山</span><span><b>18:00</b>坡子街外围正餐</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐转场岳麓途中解决；正餐不进火宫殿</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 3</span><span class="fd-date">2/5 周五 · 除夕</span><b class="fd-theme">靖港空档＋年夜饭</b></div>
+        <div class="fd-steps"><span><b>09:00</b>驱车靖港古镇（全年空档）</span><span><b>10:00</b>靖港慢逛（八大碗/小钵子甜酒）</span><span><b>15:00</b>年货采购＋休整</span><span><b>18:30</b>年夜饭包间</span></div>
+        <p class="fd-eat"><b>吃的：</b>年夜饭包间——宴庭或新长福，12 月内锁定</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 4</span><span class="fd-date">2/6 周六 · 初一</span><b class="fd-theme">橘子洲清晨场</b></div>
+        <div class="fd-steps"><span><b>08:00</b>橘子洲清晨场（地铁进洲＋小火车）</span><span><b>14:00</b>酒店午休（避香流时段）</span><span><b>16:30</b>五一商圈轻逛</span><span><b>18:00</b>晚餐＋湘江夜景（焰火视官宣）</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐五一商圈；晚餐后夜观湘江</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 5</span><span class="fd-date">2/7 周日 · 初二</span><b class="fd-theme">出城日：岳阳楼·洞庭</b></div>
+        <div class="fd-steps"><span><b>09:30</b>岳阳楼开门即入（背诵免票挑战）</span><span><b>11:00</b>汴河街湖鲜午餐</span><span><b>13:30</b>洞庭候鸟点或君山岛（二选一）</span><span><b>16:00</b>返程长沙</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐汴河街湖鲜（长休一次）；晚餐新长福/炊烟时代等口碑店（提前订）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 6</span><span class="fd-date">2/8 周一 · 初三</span><b class="fd-theme">还车返穗</b></div>
+        <div class="fd-steps"><span><b>08:00</b>前长沙南还车</span><span><b>08:34</b>G1105 长沙南出发</span><span><b>11:52</b>到广州站</span></div>
+        <p class="fd-eat"><b>吃的：</b>车上早餐；到家午休（候补备选 G1107）</p>
+      </div>
     </div>
-    <div class="day-label">DAY 3 · 2/5 周五（除夕）· 靖港空档＋年夜饭</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">09:00</div><h4>驱车 → 靖港古镇</h4><p>驱车 → 靖港古镇（全年空档；凝冻预警日改市区简牍馆替代）</p></div>
-      <div class="fday-item"><div class="fday-t">10:00</div><h4>靖港慢逛</h4><p>靖港慢逛（八大碗/小钵子甜酒；石板路防滑慢走）</p></div>
-      <div class="fday-item"><div class="fday-t">12:30</div><h4>返城午餐 → 酒店休整</h4><p>返城午餐 → 酒店休整</p></div>
-    </div>
-    <div class="day-label">DAY 4 · 2/6 周六（初一）· 橘子洲清晨场＋夜观湘江</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:00</div><h4>| 橘子洲清晨场 | </h4><p>| 橘子洲清晨场 | （外围停车＋地铁进洲；小火车往返＋青年毛泽东雕像）</p></div>
-      <div class="fday-item"><div class="fday-t">11:30</div><h4>午餐</h4><p>午餐（五一商圈）</p></div>
-      <div class="fday-item"><div class="fday-t">14:00</div><h4>酒店午休</h4><p>酒店午休（初一香流时段整段避开：开福寺/岳麓山不排）</p></div>
-    </div>
-    <div class="day-label">DAY 5 · 2/7 周日（初二）· 出城日：岳阳楼·洞庭</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:30</div><h4>出发岳阳</h4><p>出发岳阳（G4 京港澳；出发前查"湖南高速警察"路况）</p></div>
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>| 岳阳楼开门即入 | </h4><p>| 岳阳楼开门即入 | （背诵免票挑战；老人楼下平台观洞庭）</p></div>
-      <div class="fday-item"><div class="fday-t">11:00</div><h4>汴河街湖鲜午餐</h4><p>汴河街湖鲜午餐（长休一次）</p></div>
-    </div>
-    <p class="fday-note">⏱ 为什么博物院排年廿八上午？节前工作日的预约制顶流最松，01-30 20:00 放票即抢——三案对照见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <p class="fday-note">⏱ 为什么博物院排节前？节前工作日是预约制顶流最松的窗口（01-30 20:00 放票即抢）——方案 B（＋岳阳两站）/ C（长沙慢住）/ D（郴州莽山＋长沙·丹霞双景）对照见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 住哪里（整节逐字平移） ===== -->
-  <section class="section" id="hotels">
+  <!-- ===== 吃什么与手信（V6 必吃榜：图墙；逐餐候选店在攻略层「餐饮安排」）===== -->
+  <section class="section" id="eat">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      住宿（每天 3 间房 · 长沙一地 5 晚）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
     </h2>
-    <p class="section-desc">口径：春节房价为量级估算、以预订平台实价为准。房型搭配 2 双床＋1 大床或 3 双床；老人间要<b>电梯＋近洗手间</b>；<b>酒店必须有停车场</b>——MPV 自驾线的硬条件；只搬一次行李是 A/C 线的核心适老优势。</p>
-    <div class="info-grid">
-      <div class="info-card"><h4>📍 主案：长沙瑞吉酒店（雨花区沙湾路 289 号运达中央广场）</h4><p>万豪官网核实[A]：188 间客房、六家餐厅酒吧、室内泳池；<b>地铁 2 号线长沙大道站旁</b>，距五一广场约 5 站；<b>宴庭中餐厅（湘/粤、两间私人包厢）就在楼下</b>——年夜饭与雨天午餐一体化。3 间房春节房价<b>未核到</b>，以预订时为准（高品质档，2 万量级上下〔估〕）。</p></div>
-      <div class="info-card"><h4>📍 备案：五一广场商圈高星酒店</h4><p>步行圈生活（粉店/商圈/湘江全在脚边），适合方案 C 的"什么都不赶"；本轮<b>未核到符合"确认存在"门槛的具体门店</b>——圈定后在携程/官方 App 按"五一广场＋3 间房＋停车场"筛选核价，中高档量级 3 间×5 晚约 <b>¥7,500–15,000</b>〔估〕。</p></div>
-      <div class="info-card"><h4>📍 走法 B 附加：岳阳 1 晚（初二夜）</h4><p>岳阳楼/南湖商圈酒店本轮<b>未核到</b>——圈定方案 B 后补核；或岳阳当日往返改走法 A。口径：住在岳阳楼商圈步行圈内，初二晚汴河街夜灯＋初三晨直接去候鸟点与岳阳东。</p></div>
-      <div class="info-card"><h4>📍 走法 D 附加：郴州 1 晚（v2·年廿八夜）</h4><p>主案＝<b>郴州市区五岭广场/高铁西站圈商务酒店 3 间房</b>（春节行情未核到，以预订时为准）；备选＝<b>莽山西门森林温泉酒店</b>（住宿集中西门[B·腾讯新闻]、与东门五指峰动线两门相距远[B]，仅老人体力佳时考虑）。郴州 1 晚＋长沙 4 晚＝一次搬城（年廿九傍晚高铁转场）。</p></div>
+    <p class="lead">这趟以「史地」串「吃」：嗦粉是仪式，年夜饭是重头戏；辣度普遍可调，交代"免辣/微辣"</p>
+    <div class="ewall">
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="长沙美食/长沙米粉.jpg" alt="图库示意：一碗湖南米粉（图库）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="长沙美食/长沙米粉.jpg" alt="图库示意：长沙米粉" loading="lazy" decoding="async">
+          <img src="长沙美食/牛肉卤粉卤蛋.jpg" alt="公开报道存档示意：牛肉卤粉配卤蛋" loading="lazy" decoding="async">
+          <img src="长沙美食/常德牛肉粉.jpg" alt="公开报道存档示意：常德牛肉粉（华声在线）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>长沙米粉·嗦粉</b><span>"免辣/原汤"是老人安全早餐</span><i>6 天早餐轮着吃 · 老字号粉店</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="长沙美食/剁椒鱼头.jpg" alt="图库示意：剁椒鱼头（图库）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="长沙美食/剁椒鱼头.jpg" alt="图库示意：剁椒鱼头" loading="lazy" decoding="async">
+          <img src="长沙美食/湘式红烧肉.jpg" alt="图库示意：湘式红烧肉（图库）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>剁椒鱼头</b><span>湘菜正餐招牌，中年桌单点</span><i>湘菜正餐 · 口碑店提前订</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="长沙美食/辣椒炒肉.jpg" alt="图库示意：辣椒炒肉（图库）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="长沙美食/辣椒炒肉.jpg" alt="图库示意：辣椒炒肉" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>辣椒炒肉</b><span>费大厨商场店，出餐快可减辣</span><i>D1 晚 · 五一商圈商场店</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="长沙美食/黑色臭豆腐.jpg" alt="图库示意：黑色臭豆腐（图库）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="长沙美食/黑色臭豆腐.jpg" alt="图库示意：黑色臭豆腐" loading="lazy" decoding="async">
+          <img src="长沙美食/长沙葱油粑粑.jpg" alt="公开报道存档示意：长沙葱油粑粑（腾讯新闻）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>黑色臭豆腐</b><span>选不辣口味摊位，边逛边吃</span><i>节前上午场 · 太平街/坡子街</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="长沙美食/糖油粑粑_透明碗金黄粑粑_新浪.jpg" alt="图库示意：糖油粑粑（新浪）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="长沙美食/糖油粑粑_透明碗金黄粑粑_新浪.jpg" alt="图库示意：糖油粑粑（新浪）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>糖油粑粑</b><span>甜软糯，老人孩子的安全小吃</span><i>边逛边吃 · 庙会期只看不挤</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="长沙美食/团圆饭家宴一.jpg" alt="图库示意：团圆饭家宴（Unsplash 图库）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="长沙美食/团圆饭家宴一.jpg" alt="图库示意：一家人围桌吃饭" loading="lazy" decoding="async">
+          <img src="长沙美食/团圆饭家宴二.jpg" alt="图库示意：圆桌家宴" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>年夜饭团圆饭</b><span>包间年夜饭，两条路径并行询价</span><i>除夕 18:30 · 宴庭或新长福</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="长沙美食/火焙鱼.jpg" alt="图库示意：火焙鱼" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="长沙美食/火焙鱼.jpg" alt="图库示意：火焙鱼" loading="lazy" decoding="async">
+          <img src="岳阳洞庭/汴河街小吃街.jpg" alt="公开报道存档示意：汴河街小吃街（搜狐）" loading="lazy" decoding="async">
+          <img src="岳阳洞庭/汴河街街口.jpg" alt="图库示意：汴河街街口" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>洞庭湖鲜</b><span>白灼清蒸是老人安全牌</span><i>初二午餐 · 岳阳汴河街</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="长沙美食/郴州鱼鲜鱼片汤_奶白鱼片汤_红网.jpg" alt="公开报道存档示意：郴州鱼鲜·奶白鱼片汤（红网）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="长沙美食/郴州鱼鲜鱼片汤_奶白鱼片汤_红网.jpg" alt="公开报道存档示意：郴州鱼鲜·奶白鱼片汤（红网）" loading="lazy" decoding="async">
+          <img src="长沙美食/长沙米粉.jpg" alt="图库示意：湖南米粉（鱼粉同类场景示意）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>栖凤渡鱼粉</b><span>郴州名片，免辣微辣同长沙口径</span><i>走法 D · 郴州 D1 晚/D2 早</i></figcaption>
+      </figure>
     </div>
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">预订提示</div>
-      <ul>
+    <p class="fday-note">🎁 <b>手信带什么：</b>站内暂无手信事实——<b>手信待补（轻量检索后续批次）</b>，如实留痕、不强造。每顿饭吃哪家：<a class="in-doc-link" href="#dining">餐饮安排 · 逐餐候选 ↓</a></p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 住哪里（V7：一段住宿一张紧凑卡；预订细则与备选区位折叠收纳）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里</span>
+    </h2>
+    <p class="lead">长沙一地 5 晚只搬一次行李；走法 D 为郴州 1 晚＋长沙 4 晚</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>长沙瑞吉酒店（主案 · 雨花区沙湾路 289 号运达中央广场）</h4>
+        <span class="stay-nights">5 晚 · 3 间房 · 只搬一次行李</span>
+        <p>万豪官网核实[A]：地铁 2 号线长沙大道站旁；<b>宴庭中餐厅（湘/粤、两间私人包厢）就在楼下</b>——年夜饭与雨天午餐一体化</p>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>188 间客房、六家餐厅酒吧、室内泳池；3 间房春节房价<b>未核到</b>，以预订时为准（高品质档，2 万量级上下〔估〕）。房型搭配 2 双床＋1 大床或 3 双床；老人间要<b>电梯＋近洗手间</b>。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>五一广场商圈高星酒店（备案 · 方案 C 最优）</h4>
+        <span class="stay-nights">5 晚 · 3 间房 · 步行圈生活</span>
+        <p>粉店/商圈/湘江全在脚边，适合方案 C 的"什么都不赶"</p>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>本轮<b>未核到符合"确认存在"门槛的具体门店</b>——圈定后在携程/官方 App 按"五一广场＋3 间房＋停车场"筛选核价，中高档量级 3 间×5 晚约 <b>¥7,500–15,000</b>〔估〕。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>岳阳 1 晚（走法 B 附加 · 初二夜）</h4>
+        <span class="stay-nights">1 晚 · 岳阳楼/南湖商圈</span>
+        <p>初二晚汴河街夜灯＋初三晨直接去候鸟点与岳阳东，不走回头路</p>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>本轮<b>未核到</b>——圈定方案 B 后补核；或岳阳当日往返改走法 A。口径：住在岳阳楼商圈步行圈内。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>郴州 1 晚（走法 D 附加 · 年廿八夜）</h4>
+        <span class="stay-nights">1 晚 · 五岭广场/高铁西站圈</span>
+        <p>主案＝市区商务酒店 3 间房；备选＝莽山西门森林温泉酒店（住宿集中西门，仅老人体力佳时考虑）；郴州 1 晚＋长沙 4 晚＝一次搬城（年廿九傍晚高铁转场）</p>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>春节行情<b>未核到</b>，以预订时为准；与东门五指峰动线两门相距远[B]——选温泉酒店先掂量车程。</p></div></details>
+      </div>
+    </div>
+    <details class="fnote">
+      <summary>预订提示（v4 原文）</summary>
+      <div class="fnote-body"><ul>
         <li>春节房源开价高、取消政策严——锁定走法后尽快订<b>"元旦前可免费取消"档</b>，比价两平台；<b>12 月内完成预订</b>（照年夜饭同款时间纪律）。</li>
         <li><b>订房时同步问酒店年夜饭</b>（见餐饮节）——瑞吉宴庭包间[A·官网]与本地酒楼包间两条路径并行询价。</li>
         <li>行情参照：春节酒店为全年最高点、节后跳水〔通行口径〕——越晚订越贵；高层背街房型避开商圈喧闹。</li>
-      </ul>
-    </div>
+      </ul></div>
+    </details>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
@@ -884,7 +1354,7 @@
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
     <span class="db-seal">给组织者</span>
@@ -1315,11 +1785,9 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
   <!-- ===== 攻略层折叠块 ===== -->
   <div class="section" style="padding-top:1.2rem; position:static;">
-    <p class="section-desc" style="margin-bottom:1rem;">以下八块是完整攻略，默认折叠收纳——展开即完整原文。</p>
-
+    <p class="section-desc" style="margin-bottom:1rem;">以下九块是完整攻略，默认折叠收纳——展开即完整原文。</p>
   <details class="fold" id="transport">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
@@ -1424,6 +1892,46 @@
     </div>
     </div>
   </details>
+  <details class="fold" id="fold-alternates">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      <span class="fd-t">错峰替代带 · 空档点位（原文卡）</span>
+      <span class="fd-hint">天心阁带 · 靖港铜官窑 · v4 景点卡原文平移</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">以下两卡为 v4「景点总览」节原文卡平移（2026-12-13）——天心阁带＝顶流之外的「错峰替代带」、靖港·铜官窑＝除夕空档与替代选项，票务口径与溯源标记照原文保留；必玩榜八条目之外的黑体补充。高椅岭·马皇丘（v3 实体卡 id=spot-gaoyiling）原文逐字保留于家人层必玩榜该实体卡的「组织者备注」。</p>
+      <div class="spot-card" id="spot-tianxin">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="长沙人文/天心阁夜景灯光.jpg" alt="公开报道存档示意：天心阁城墙夜景灯光（央广网）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="长沙人文/天心阁夜景灯光.jpg" alt="公开报道存档示意：天心阁夜景" loading="lazy" decoding="async">
+            <img src="长沙人文/长沙简牍博物馆.jpg" alt="图库示意：长沙简牍博物馆·竖排馆名石墙（百度百科）" loading="lazy" decoding="async">
+            <img src="长沙人文/天心阁翘檐石阶_省文保碑古建筑_百度百科.jpg" alt="图库示意：天心阁翘檐飞阁与省文保碑（百度百科）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>天心阁古城墙 · 简牍博物馆 · 贾谊故居</h4><span class="spot-card-dist">天心路—太平街一带 · 可步行串联</span></div>
+        <div class="spot-card-body"><p>天心阁是古城墙上的长沙城标之一（存档图为城墙灯光活动场景）；简牍博物馆＝三国吴简专题（免费与否·闭馆日<b>未核到</b>）；贾谊故居就在太平街。三处相邻可半天串联，是<b>顶流之外的"错峰替代带"</b>——人少（P3–P4）、室内点多。注意：<b>馆类周一闭馆</b>（初三＝周一，不排）；除夕初一按惯例闭馆。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">错峰替代带</span><span class="spot-tag free">街区免费</span><span class="spot-tag warn">票务待核</span></div>
+        <div class="spot-hours"><b>开放：</b>三处票务与春节开放<b>均未核到</b>——排节前（02-04 上午与博院二选一）或初二上午；出行前逐一电话/公众号确认。<b>预约：</b>按馆方渠道。</div>
+      </div>
+      <div class="spot-card" id="spot-jinggang">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="长沙周边古镇/靖港古镇白墙.jpg" alt="公开报道存档示意：靖港古镇白墙与红灯笼（望城新闻网）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="长沙周边古镇/靖港古镇白墙.jpg" alt="公开报道存档示意：靖港古镇" loading="lazy" decoding="async">
+            <img src="长沙周边古镇/靖港古镇游船.jpg" alt="公开报道存档示意：靖港古镇游船（凤凰网）" loading="lazy" decoding="async">
+            <img src="长沙周边古镇/铜官窑青釉褐彩瓷碗.jpg" alt="公开报道存档示意：长沙窑青釉褐彩诗文瓷碗（新华网）" loading="lazy" decoding="async">
+            <img src="长沙周边古镇/铜官窑塔夜景.jpg" alt="公开报道存档示意：铜官窑古镇湖畔塔楼夜景（新京报）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>靖港古镇 · 铜官窑（周边古镇带）</h4><span class="spot-card-dist">望城区 · 除夕空档日主力</span></div>
+        <div class="spot-card-body"><p>靖港＝湘江古镇群代表（"靖港八大碗"、小钵子甜酒等在地吃食），石板老街平整段多、临水防滑慢走；<b>除夕是它的全年空档</b>。铜官窑分两园：<b>国家考古遗址公园</b>（唐代长沙窑谭家坡龙窑遗址，"釉下彩"通行口径〔细节待核〕，小众安静＝"不喜欢人挤人"家庭的替代选项）与<b>新华联铜官窑古镇</b>（仿古＋演艺夜游，约 200 元量级[C]、夜场人流大——本页不排夜场）。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">除夕空档</span><span class="spot-tag warn">车程 1 小时量级</span><span class="spot-tag kid">瓷器出海故事</span></div>
+        <div class="spot-hours"><b>开放：</b>靖港门票（进镇免费与否/联票）<b>未核到</b>；铜官窑遗址公园票务<b>未核到</b>——除夕空档出行，现场以景区公告为准。<b>车程：</b>靖港约 1 小时、铜官窑约 50 分钟〔均待核〕。</div>
+      </div>
+    </div>
+  </details>
   <details class="fold" id="culture">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1518,100 +2026,263 @@
   <details class="fold" id="dining">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      <span class="fd-t">餐饮与年夜饭（这趟的重头戏）</span>
-      <span class="fd-hint">嗦粉与年夜饭</span>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">7 个餐位 · 16 家候选</span>
       <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
     </summary>
     <div class="fold-body">
-<p class="section-desc">湘菜以辣闻名，但<b>辣度普遍可调</b>（点单交代"免辣/微辣"〔推断〕）——两位老人有安全牌：原汤粉、蒸蛋炖汤、糖油粑粑、白灼湖鲜。<b>店名纪律：只收本轮调研确认存在者</b>（官网/米其林指南榜单/权威媒体），网络热店未核到的一律不列。春节营业风险：假期内部分小店歇业——正餐落在酒店餐厅、米其林榜单店与连锁商场店，小吃集中节前解决；出发前逐店核对营业状态。</p>
-    <div class="media-block">
-      <div class="media-cover"><img src="长沙美食/团圆饭家宴一.jpg" alt="图库示意：团圆饭家宴（Unsplash 图库）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="长沙美食/团圆饭家宴一.jpg" alt="图库示意：一家人围桌吃饭" loading="lazy" decoding="async">
-        <img src="长沙美食/团圆饭家宴二.jpg" alt="图库示意：圆桌家宴" loading="lazy" decoding="async">
+      <p class="section-desc">湘菜以辣闻名，但<b>辣度普遍可调</b>（点单交代"免辣/微辣"〔推断〕）——两位老人有安全牌：原汤粉、蒸蛋炖汤、糖油粑粑、白灼湖鲜。<b>店名纪律：只收本轮调研确认存在者</b>（官网/榜单/权威媒体），网络热店未核到的一律不列。春节营业风险：假期内部分小店歇业——正餐落在酒店餐厅、榜单店与连锁商场店，小吃集中节前解决；出发前逐店核对营业状态。</p>
+      <p class="meal-note">图片口径：下列图片为门店／招牌菜示意，非实拍，出行后替换；站内没有对应图的店显示「实景图待补」占位（不以同一张图重复计数、不用无关图冒充）。</p>
+      <div class="meal-list">
+        <!-- D1 午餐 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1 午餐</span>
+            <span class="meal-loc">长沙（南站进城途中—市区）</span>
+            <span class="meal-stores">夏记粉店／周记粉店／刘百味</span>
+            <span class="meal-n">3 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：老字号粉店三候选任选——长沙米粉扁粉骨汤、常德牛肉粉圆粉红汤是两个流派；码子默认带辣，交代"免辣/原汤"就是老人的安全早餐。人均约 ¥10–20（估，到店为准）。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>夏记粉店</h4>
+                <p class="meal-addr">芙蓉·观音井巷近黄兴步行街〔2026-12-12 调研核实：知乎/搜狐双源，门牌两源有出入不给门牌〕</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="长沙美食/长沙米粉.jpg" alt="招牌菜·示意非实拍：长沙米粉" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="长沙美食/长沙米粉.jpg" alt="招牌菜·示意非实拍：长沙米粉" loading="lazy" decoding="async">
+                  </div>
+                  <div class="meal-missing">实景图待补（1/3）</div>
+                </div>
+                <p class="meal-desc">长沙老口子公认粉店[C·攻略口径]；市井小店、翻台快。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>周记粉店</h4>
+                <p class="meal-addr">县正街</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">长沙老口子公认粉店[C·攻略口径]。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>刘百味</h4>
+                <p class="meal-addr">位置口径到店即选〔本轮未核到门牌〕</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">长沙老口子公认粉店[C·攻略口径]。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- D1 晚餐 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1 晚餐</span>
+            <span class="meal-loc">五一商圈商场店</span>
+            <span class="meal-stores">费大厨辣椒炒肉／炊烟时代</span>
+            <span class="meal-n">2 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：商场店出餐快、辣度中等可嘱减辣，7 人正餐友好；剁椒鱼头给中年桌单独点。人均约 ¥50–120（估，到店为准）。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>费大厨辣椒炒肉（商场店）</h4>
+                <p class="meal-addr">直营 200+ 家、只堂食不外卖[A·官网]·五一商圈商场店</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="长沙美食/辣椒炒肉.jpg" alt="招牌菜·示意非实拍：辣椒炒肉" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="长沙美食/辣椒炒肉.jpg" alt="招牌菜·示意非实拍：辣椒炒肉" loading="lazy" decoding="async">
+                  </div>
+                  <div class="meal-missing">实景图待补（1/3）</div>
+                </div>
+                <p class="meal-desc">招牌辣椒炒肉；7 人正餐友好、嘱减辣。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>炊烟时代（五一商圈）</h4>
+                <p class="meal-addr">五一商圈</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">招牌小炒黄牛肉；本地人气湘菜口碑榜[C·163/知乎攻略]。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- D3 晚餐（除夕年夜饭） -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D3 晚餐 · 年夜饭</span>
+            <span class="meal-loc">酒店包间／社餐包间</span>
+            <span class="meal-stores">长沙瑞吉·宴庭中餐厅／新长福</span>
+            <span class="meal-n">2 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：①酒店包间（推荐）——宴庭＝现代风格豪华粤菜＋正宗湘菜、设两间私人包厢[A·万豪官网]，湘粤兼容正合广州家庭；②本地酒楼包间——新长福＝2026 黑珍珠长沙上榜〔报道口径〕宴请级、软烂菜式多、距五一广场需打车。两条路径并行询价、<b>12 月内锁定</b>（提前 1–2 个月致电预订〔通用经验〕）；备选：酒店餐厅套餐 → 湘菜口碑馆子散台 → 年夜饭外送回酒店（提前一天下单）。年俗一句话：除夕团圆饭是湖南最重的年俗节点[C·本地宝]；腊味与鱼头在年节餐桌地位高[C·本地宝]——让孩子负责点一道"全家福"式的合蒸菜〔现场按菜单〕。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>长沙瑞吉·宴庭中餐厅</h4>
+                <p class="meal-addr">雨花区沙湾路 289 号运达中央广场（瑞吉楼下）</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="长沙美食/团圆饭家宴一.jpg" alt="年夜饭场景·示意非实拍：团圆饭家宴（Unsplash 图库）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="长沙美食/团圆饭家宴一.jpg" alt="年夜饭场景·示意非实拍：团圆饭家宴" loading="lazy" decoding="async">
+                    <img src="长沙美食/团圆饭家宴二.jpg" alt="年夜饭场景·示意非实拍：圆桌家宴" loading="lazy" decoding="async">
+                  </div>
+                  <div class="meal-missing">实景图待补（2/3）</div>
+                </div>
+                <p class="meal-desc">豪华粤菜＋正宗湘菜、两间私人包厢[A·万豪官网]；套餐与价格未核到。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>新长福（人民东路）</h4>
+                <p class="meal-addr">人民东路 · 距五一广场需打车</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">2026 黑珍珠长沙上榜〔报道口径〕；宴请级包间、软烂菜式多；包间容量与春节营业电话确认。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- D4 午餐 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D4 午餐</span>
+            <span class="meal-loc">五一商圈</span>
+            <span class="meal-stores">火宫殿／炊烟时代／笨萝卜浏阳菜馆</span>
+            <span class="meal-n">3 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：火宫殿庙会期"人太多、等号久"[C·攻略口径]——拍外观＋庙会氛围、小吃边逛边吃，<b>正餐外移</b>；商圈内三候选任选。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>火宫殿（坡子街总店）</h4>
+                <p class="meal-addr">三王街 127 号 · 地铁 2 号线五一广场站 7 号出口直达 · 中华老字号</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="长沙美食/黑色臭豆腐.jpg" alt="招牌小吃·示意非实拍：黑色臭豆腐" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="长沙美食/黑色臭豆腐.jpg" alt="招牌小吃·示意非实拍：黑色臭豆腐" loading="lazy" decoding="async">
+                    <img src="长沙美食/糖油粑粑_透明碗金黄粑粑_新浪.jpg" alt="招牌小吃·示意非实拍：糖油粑粑（新浪）" loading="lazy" decoding="async">
+                  </div>
+                  <div class="meal-missing">实景图待补（2/3）</div>
+                </div>
+                <p class="meal-desc">小吃边逛边吃（臭豆腐选不辣摊位、糖油粑粑安全牌）；庙会期人从多，正餐外移。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>炊烟时代</h4>
+                <p class="meal-addr">五一商圈</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">招牌小炒黄牛肉；正餐外移的商圈候选。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>笨萝卜浏阳菜馆</h4>
+                <p class="meal-addr">五一商圈〔门店圈定后核〕</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">本地人气湘菜口碑榜[C·163/知乎攻略]。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- D5 午餐 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D5 午餐</span>
+            <span class="meal-loc">岳阳汴河街</span>
+            <span class="meal-stores">汴河街美食街（聚集区口径）／猪肉婆婆烧烤／细毛私房菜馆</span>
+            <span class="meal-n">2 家具名＋聚集区口径</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：初二午餐主场＝汴河街（瞻岳门内宋韵古街：绿豆饼、糖油粑粑、烤苕皮、臭豆腐等小吃[B·澎湃]）＋楼前餐馆的洞庭湖鲜——点鱼时问一句"今日湖鲜"〔推断〕；白灼与清蒸是两位老人的安全牌，姜辣类留给中年桌。街上湖鲜馆子具名未获可证来源，按聚集区口径执行；近旁已核实备份两家。汴河街小吃约 ¥15–40；湖鲜正餐人均约 ¥60–120（估）。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>汴河街美食街（聚集区口径）</h4>
+                <p class="meal-addr">岳阳楼景区旁 · 洞庭湖畔</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="岳阳洞庭/汴河街小吃街.jpg" alt="街区存档·示意非实拍：汴河街小吃街（搜狐）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="岳阳洞庭/汴河街小吃街.jpg" alt="街区存档·示意非实拍：汴河街小吃街" loading="lazy" decoding="async">
+                    <img src="岳阳洞庭/汴河街街口.jpg" alt="街区存档·示意非实拍：汴河街街口" loading="lazy" decoding="async">
+                    <img src="长沙美食/火焙鱼.jpg" alt="湖鲜品类·示意非实拍：火焙鱼" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">洞庭湖畔湖鲜与岳阳小吃聚集区〔具名馆子未获可证来源，按聚集区口径执行〕。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>猪肉婆婆烧烤</h4>
+                <p class="meal-addr">岳阳楼景区停车场对面 · 24 年老店</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">近旁已核实备份〔2026-12-12 调研〕。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>细毛私房菜馆</h4>
+                <p class="meal-addr">德胜南路湘都巷</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">近旁已核实备份〔2026-12-12 调研〕。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- D5 晚餐 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D5 晚餐</span>
+            <span class="meal-loc">长沙（初二回城收官）</span>
+            <span class="meal-stores">新长福／炊烟时代／笨萝卜浏阳菜馆／壹盏灯（雨花亭店）</span>
+            <span class="meal-n">4 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：本地人气湘菜榜多候选任选[C·163/知乎攻略]，提前订；人均约 ¥50–120（估，到店为准）。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>新长福（人民东路）</h4>
+                <p class="meal-addr">人民东路</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">2026 黑珍珠长沙上榜〔报道口径〕宴请级。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>炊烟时代</h4>
+                <p class="meal-addr">五一商圈等</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">招牌小炒黄牛肉。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>笨萝卜浏阳菜馆</h4>
+                <p class="meal-addr">门店圈定后核</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">浏阳菜馆；本地人气湘菜榜。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>壹盏灯（雨花亭店）</h4>
+                <p class="meal-addr">雨花亭店</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">本地人气湘菜口碑榜[C·163/知乎攻略]。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- 走法 D 郴州段 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">走法 D 郴州段</span>
+            <span class="meal-loc">郴州（D1 晚 / D2 早）</span>
+            <span class="meal-stores">栖凤渡鱼粉／东江鱼</span>
+            <span class="meal-n">品类口径 · 未核到具名店</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：<b>栖凤渡鱼粉＝郴州名片</b>（红汤鱼粉＋油条的早餐仪式[C·知乎攻略摘要]）——D1 晚与 D2 早各安排一次，交代"免辣/微辣"与长沙同口径〔推断〕；<b>东江鱼</b>（东江湖库区鱼鲜）存在性常识口径——清蒸/白灼是老人安全牌。鱼粉人均约 ¥10–20（估，到店为准）。</p>
+            <p class="meal-none"><b>郴州具名店调研未获可证来源，不列店名</b>——品类口径到店即选；年夜饭仍在长沙（走法 D 除夕已抵长沙），郴州段不涉及。</p>
+          </div>
+        </details>
       </div>
-    </div>
-    <h3 class="food-cat" id="dining-reunion">🧧 年夜饭 · 除夕 2/5（湘味团圆饭）</h3>
-    <div class="tips-box">
-      <div class="tips-box-title">两条路径（推荐①）＋年俗一句话</div>
-      <ul>
-        <li><b>① 酒店包间（推荐）</b>：<b>长沙瑞吉"宴庭"中餐厅</b>——现代风格豪华粤菜和正宗湘菜、设两间私人包厢[A·万豪官网]，湘粤兼容正合广州家庭；套餐与价格未核到，按行业惯例<b>提前 1–2 个月致电餐饮部预订</b>〔通用经验〕——<b>2026-12 内锁定</b>。</li>
-        <li><b>② 本地酒楼包间</b>：<b>新长福（人民东路）＝长沙 4 家米其林一星之一</b>（2027 湖南省米其林指南[C·本地宝转引官方发布]）——宴请级包间、软烂菜式多、距五一广场需打车；包间容量与春节营业电话确认，同样 12 月内订。</li>
-        <li><b>备选</b>：两条路都订不到，改"酒店餐厅套餐 → 湘菜口碑馆子散台 → 年夜饭外送回酒店"（提前一天下单）。</li>
-        <li><b>年俗一句话</b>：除夕团圆饭是湖南最重的年俗节点[C·本地宝]；腊味与鱼头在年节餐桌地位高[C·本地宝]（寓意菜细节不作名称/数字断言）——让孩子负责点一道"全家福"式的合蒸菜〔现场按菜单〕。</li>
-      </ul>
-    </div>
-    <h3 class="food-cat" id="dining-daily">🥣 日常怎么吃（"吃"就是这趟的人文课）</h3>
-    <div class="food-grid">
-      <div class="food-card">
-        <h4>🍜 嗦粉：长沙人的早餐主场</h4>
-        <p>长沙米粉以扁粉、骨汤底、现盖码子为主〔通行口径，未核独立来源〕，与常德牛肉粉（圆粉红汤）是两个流派。<b>夏记粉店（芙蓉·观音井巷近黄兴步行街〔2026-12-12 调研核实：知乎/搜狐双源，门牌两源有出入不给门牌〕）、周记粉店（县正街）、刘百味</b>＝长沙老口子公认粉店[C·攻略口径]〔2026-12-12 复核更正：原稿「2027 湖南省米其林指南必比登推介」表述经调研无来源可证（湖南暂无米其林指南，2026 内地新发为福建指南）——已按证据更正〕——市井小店、翻台快，码子默认带辣、<b>交代"免辣/原汤"就是老人的安全早餐</b>。6 天早上轮着吃，把"嗦粉"吃成仪式。</p>
-        <div class="media-cover"><img src="长沙美食/长沙米粉.jpg" alt="图库示意：一碗湖南米粉（图库）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="长沙美食/长沙米粉.jpg" alt="图库示意：长沙米粉" loading="lazy" decoding="async">
-          <img src="长沙美食/牛肉卤粉卤蛋.jpg" alt="公开报道存档示意：牛肉卤粉配卤蛋" loading="lazy" decoding="async">
-          <img src="长沙美食/常德牛肉粉.jpg" alt="公开报道存档示意：常德牛肉粉（华声在线）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">人均约 ¥10–20（估，到店为准）</div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
+        <ul>
+          <li><b>🥤 茶颜悦色</b>——五一广场一带门店密度高（"每隔十几米一家"[C·攻略]），不必死等一家，路过即买；奶茶约 ¥15–25（估）。</li>
+          <li><b>🥟 小吃集中在节前与上午场解决</b>——黑色臭豆腐选明确标注不辣口味的摊位、糖油粑粑甜软糯安全牌[C·知乎攻略]；庙会期只看不挤。</li>
+          <li><b>🍲 靖港八大碗 · 小钵子甜酒</b>——除夕靖港空档日的在地吃食（D3 上午慢逛时逛吃，正餐返城解决）。</li>
+        </ul>
       </div>
-      <div class="food-card">
-        <h4>🥩 湘菜正餐：连锁商场店＋米其林榜单</h4>
-        <p><b>费大厨辣椒炒肉</b>（直营 200+ 家、只堂食不外卖[A·官网]）：商场店出餐快、辣度中等可嘱减辣，7 人正餐友好；<b>新长福</b>（2026 黑珍珠指南长沙上榜〔报道口径〕）宴请级；本地人气湘菜口碑榜还有<b>炊烟时代（小炒黄牛肉）、笨萝卜浏阳菜馆、壹盏灯（雨花亭店）、老街鱼嘴巴</b>[C·163/知乎攻略——2026-12-12 调研复核更正：原稿「米其林一星/必比登」及原列四店（老许家鱼市/凉塘腊味馆/陆幺陆家菜馆/湘在光脑壳）经调研未获来源可证，已移除并以已核实店名替换]。剁椒鱼头给中年桌单独点。</p>
-        <div class="media-cover"><img src="长沙美食/剁椒鱼头.jpg" alt="图库示意：剁椒鱼头（图库）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="长沙美食/剁椒鱼头.jpg" alt="图库示意：剁椒鱼头" loading="lazy" decoding="async">
-          <img src="长沙美食/辣椒炒肉.jpg" alt="图库示意：辣椒炒肉" loading="lazy" decoding="async">
-          <img src="长沙美食/湘式红烧肉.jpg" alt="图库示意：湘式红烧肉（图库）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">人均约 ¥50–120（估，到店为准）</div>
-      </div>
-      <div class="food-card">
-        <h4>🥟 小吃与饮品：边逛边吃的一路</h4>
-        <p><b>黑色臭豆腐</b>——"闻着臭吃着香"，选明确标注不辣口味的摊位；<b>糖油粑粑</b>——甜软糯口，老人孩子的安全小吃[C·知乎攻略]；<b>茶颜悦色</b>——五一广场一带门店密度高（"每隔十几米一家"[C·攻略]），不必死等一家，路过即买。小吃集中在节前与上午场解决，庙会期只看不挤。</p>
-        <div class="media-cover"><img src="长沙美食/黑色臭豆腐.jpg" alt="图库示意：黑色臭豆腐（图库）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="长沙美食/黑色臭豆腐.jpg" alt="图库示意：黑色臭豆腐" loading="lazy" decoding="async">
-          <img src="长沙美食/长沙葱油粑粑.jpg" alt="公开报道存档示意：长沙葱油粑粑（腾讯新闻）" loading="lazy" decoding="async">
-          <img src="长沙美食/糖油粑粑_透明碗金黄粑粑_新浪.jpg" alt="图库示意：糖油粑粑（新浪）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">小吃约 ¥10–30；奶茶约 ¥15–25（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🐟 岳阳味：洞庭湖鲜与汴河街</h4>
-        <p>初二岳阳日的午餐主场＝<b>汴河街</b>（瞻岳门内宋韵古街：绿豆饼、糖油粑粑、烤苕皮、臭豆腐等小吃[B·澎湃]）＋楼前餐馆的<b>洞庭湖鲜</b>——点鱼时问一句"今日湖鲜"〔推断〕；"巴陵全鱼席"名宴口径与鱼巷子现状<b>未核到，不列店名</b>。白灼与清蒸是两位老人的安全牌，姜辣类留给中年桌。</p>
-        <div class="media-cover"><img src="岳阳洞庭/汴河街小吃街.jpg" alt="公开报道存档示意：汴河街小吃街（搜狐）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="岳阳洞庭/汴河街小吃街.jpg" alt="公开报道存档示意：汴河街小吃街" loading="lazy" decoding="async">
-          <img src="岳阳洞庭/汴河街街口.jpg" alt="图库示意：汴河街街口" loading="lazy" decoding="async">
-          <img src="长沙美食/火焙鱼.jpg" alt="图库示意：火焙鱼" loading="lazy" decoding="async">
-        </div>
-        <div class="price">汴河街小吃约 ¥15–40；湖鲜正餐人均约 ¥60–120（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🌶️ 郴州味（v2 · 走法 D）：栖凤渡鱼粉与东江鱼</h4>
-        <p><b>栖凤渡鱼粉＝郴州名片</b>（红汤鱼粉＋油条的早餐仪式[C·知乎攻略摘要]）——走法 D 的 D1 晚与 D2 早各安排一次，交代"免辣/微辣"与长沙同口径〔推断〕；<b>东江鱼</b>（东江湖库区鱼鲜）存在性常识口径、具体店名未核到不列——清蒸/白灼是老人安全牌。年夜饭仍在长沙（走法 D 除夕已抵长沙），郴州段不涉及。</p>
-        <div class="media-cover"><img src="长沙美食/长沙米粉.jpg" alt="图库示意：一碗湖南米粉（图库）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="长沙美食/长沙米粉.jpg" alt="图库示意：湖南米粉（鱼粉同类场景示意）" loading="lazy" decoding="async">
-          <img src="长沙美食/牛肉卤粉卤蛋.jpg" alt="公开报道存档示意：牛肉卤粉配卤蛋" loading="lazy" decoding="async">
-          <img src="长沙美食/郴州鱼鲜鱼片汤_奶白鱼片汤_红网.jpg" alt="公开报道存档示意：郴州鱼鲜·奶白鱼片汤（红网）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">鱼粉人均约 ¥10–20（估，到店为准）</div>
-      </div>
-    </div>
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">🍽️ 逐餐候选一览（2026-12-12 调研核验）</div>
-      <ul>
-        <li><b>D1 午餐｜嗦粉：</b>夏记粉店（芙蓉·观音井巷近黄兴步行街〔知乎/搜狐双源核实〕）／周记粉店／刘百味——老字号粉店三候选。</li>
-        <li><b>D1 晚餐｜湘菜正餐：</b>费大厨辣椒炒肉（直营 200+ 家·商场店）／炊烟时代（小炒黄牛肉·五一商圈）。</li>
-        <li><b>D3 晚餐｜除夕年夜饭：</b>长沙瑞吉·宴庭中餐厅（沙湾路 289 号运达中央广场·豪华粤菜＋正宗湘菜·两间私人包厢）／新长福（2026 黑珍珠长沙上榜〔报道口径〕）——酒店包间与社餐双路径，均需提前预订。</li>
-        <li><b>D4 午餐｜五一商圈：</b>火宫殿（坡子街·中华老字号，拍氛围正餐外移）／炊烟时代／笨萝卜浏阳菜馆——商圈内三候选任选。</li>
-        <li><b>D5 午餐｜岳阳汴河街：</b>汴河街美食街（岳阳楼景区旁·洞庭湖畔湖鲜与岳阳小吃聚集区）〔街上湖鲜馆子具名未获可证来源，按聚集区口径执行〕；近旁已核实备份：猪肉婆婆烧烤（岳阳楼景区停车场对面·24 年老店）／细毛私房菜馆（德胜南路湘都巷）。</li>
-        <li><b>D5 晚餐｜长沙收官：</b>新长福／炊烟时代／笨萝卜浏阳菜馆／壹盏灯（雨花亭店）——本地人气湘菜榜多候选（〔2026-12-12 复核：原稿「必比登」表述无源可证已更正〕）。</li>
-        <li><b>走法 D 郴州段：</b>栖凤渡鱼粉（D1 晚/D2 早·品类口径到店即选）＋东江鱼（品类口径）——郴州具名店调研未获可证来源，不列店名。</li>
-      </ul>
-      <p style="font-size:.78rem;color:var(--text-hint);line-height:1.6;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；本页原稿 8 处「米其林/必比登」表述经调研证伪已更正（湖南暂无米其林指南）；营业状态与春节档以预订时为准。</p>
-    </div>
+      <p class="meal-note" style="margin-top:.8rem;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；本页原稿 8 处「米其林/必比登」表述经调研证伪已更正（湖南暂无米其林指南）；营业状态与春节档以预订时为准。</p>
     </div>
   </details>
   <details class="fold" id="weather">
@@ -1743,14 +2414,11 @@
     </div>
   </details>
   </div>
-
   <footer>
-    <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 湖南春节家庭游（候选方案规划页）</div>
-    <div class="footer-version">湖南春节 · 错峰窗口 2027-02-03 → 02-08 · v2.0（增补郴州莽山走法 D）· 2026-12-12</div>
+    <p>湖南·错峰过年四案任选 · 长沙＋郴州双主场（v3 增郴州丹霞双景）</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-12-07 · v2 郴州 2026-12-12 · v3 丹霞双景 2026-12-13（v5 版式 · SPEC-055）</p>
   </footer>
-
-  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
@@ -1760,9 +2428,7 @@
     <div class="lb-cap" id="lbCap"></div>
   </div>
 
-  
-
-  <script>
+<script>
     (function () {
       // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
       function openFoldsFor(el) {
@@ -1985,7 +2651,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -2096,8 +2768,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>

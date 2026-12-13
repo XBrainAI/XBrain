@@ -2,23 +2,18 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 香港周末家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 香港周末家庭游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（人文背景 · 讲给孩子听／营业时间 & 行程复核／天气影响评估／实用贴士）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/香港周末家庭游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：香港蓝／魔法紫（承 v4 令牌）；原 v4 版式存档于本目录 index.v4.html（2026-12-13 备份）
+  内容：家人层按 v4 事实重写；攻略层平移 v4 各节；茶餐厅候选与品类图承 SPEC-052 B12 交付
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>香港迪士尼周末家庭游 · XBrain</title>
-<style>
+  <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* ===== 主题令牌（换肤只需改这里）===== */
@@ -487,17 +482,223 @@
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
     
     /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
-    .tips-box.danger { border-left: 3px solid var(--danger); }
-    .tips-box.success { border-left: 3px solid var(--success); }
-    .tips-box.info { border-left: 3px solid var(--accent); }
-    .price-cny { color: var(--success); font-weight: 700; white-space: nowrap; }
-    .price-hkd { color: var(--warn); font-weight: 700; white-space: nowrap; }
-    .tag { display: inline-block; padding: .1rem .5rem; border-radius: 4px; font-size: .7rem; border: 1px solid var(--accent-border); color: var(--accent2); }
-    .tag.green { border-color: var(--success); color: var(--success); }
-    .tag.red { border-color: var(--danger); color: var(--danger); }
-    .tag.yellow { border-color: var(--warn); color: var(--warn); }
-    .tag.blue { border-color: #4da6ff; color: #80bfff; }
-    .sub-h { color: var(--accent); font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 .8rem; }
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 本页补充（潮汕家人版演示 · SPEC-054）：只加一条测试声明条；其余样式与 src/site-template-v5-test.html 一致 ===== */
+    .demo-banner { position: relative; z-index: 1; text-align: center; padding: .5rem 1rem; margin-top: 52px; background: var(--accent-glow); border-bottom: 1px solid var(--accent-border); font-size: .9rem; line-height: 1.55; color: var(--text); }
+    .demo-banner a { color: var(--accent2); font-weight: 700; }
+    @media (max-width: 640px) {
+      .demo-banner { margin-top: 48px; }
+      /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
+      .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与 src/site-template-v5-test.html 同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
   <body>
@@ -545,7 +746,7 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -553,13 +754,18 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
+      <a href="#hotels">酒店对比</a>
+      <a href="#transport">交通票务</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#weather">天气影响评估</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">天气评估</a>
       <a href="#tips">实用贴士</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
@@ -569,22 +775,26 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
-      <a href="#kids">孩子</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
-      <a href="#plans">行程方案</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">营业时间</a>
+      <a href="#plans">行程方案（两案切换）</a>
+      <a href="#hotels">酒店对比</a>
+      <a href="#transport">交通票务完全指南</a>
+      <a href="#culture">人文背景 · 讲给孩子听</a>
+      <a href="#hours">营业时间 & 行程复核</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#weather">天气影响评估</a>
-      <a href="#tips">实用贴士</a>
+      <a href="#tips">实用贴士与费用预算</a>
     </div>
   </nav>
-
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="images/transport/01-hsr-train.jpg" alt="高铁列车" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="images/disney/01-castle.jpg" alt="香港迪士尼城堡（站内既有实景；出处见必玩榜图片说明）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
       <span class="fh-seal">港迪</span>
@@ -593,260 +803,370 @@
     <div class="fhero-content">
       <span class="fh-kicker">两天一夜 · 高铁直达 · 无需驾车</span>
       <h1 class="fh-title">香港·乐园全天＋<span>烟花秀</span></h1>
-      <p class="fh-slogan">香港迪士尼 <em>8 大主题园区</em>（全球独家的魔雪奇缘世界、灰熊山谷、迷离庄园）；20:30 城堡星空烟花秀；回程佐敦一带 8 家地道茶餐厅。</p>
+      <p class="fh-slogan">全球最小迪士尼，一天刷完 8 大园区</p>
       <div class="fh-chips">
-        <span class="fh-chip">🚄 广州南 → 香港西九龙 · 高铁约 <b>51–60 分钟</b></span>
-        <span class="fh-chip">🎆 城堡星空烟花秀 <b>20:30</b> · 闭园 21:00</span>
-        <span class="fh-chip">🌧️ 8/1–2 降雨雷暴偏高——<b>暴雨保底行程</b>备好</span>
-        <span class="fh-chip">💳 支付宝「港铁乘车码」扫码进闸 · 无需八达通</span>
+        <span class="fh-chip">🚄 广州南直达 · 约 51–60 分钟</span>
+        <span class="fh-chip">🎆 烟花秀 20:30 · 闭园 21:00</span>
+        <span class="fh-chip">🌧️ 暴雨保底行程已备好</span>
+        <span class="fh-chip">💳 乘车码进闸 · 无需八达通</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>香港西九龙—大屿山</b><span>广州南 ⇄ 香港西九龙 · 高铁一地两检</span></div>
-      <div class="fs-item"><small>玩什么</small><b>迪士尼 8 大主题园区</b><span>烟花秀 20:30 · 回程茶餐厅 8 家</span></div>
-      <div class="fs-item"><small>花多久</small><b>2 天 1 夜</b><span>Day1 乐园全天 · Day2 茶餐厅＋返程</span></div>
-      <div class="fs-item"><small>花多少</small><b>高铁二等座 ¥215/人</b><span>乐园门票与酒店口径见页内</span></div>
-      <div class="fs-item"><small>适合谁</small><b>首刷港迪的家</b><span>无需驾车 · 轨道通勤全程</span></div>
+      <div class="fs-item"><small>玩几天</small><b>2 天 1 夜</b><span>Day1 乐园全天 · Day2 茶餐厅＋返程</span></div>
+      <div class="fs-item"><small>怎么去</small><b>高铁 广州南 ⇄ 西九龙</b><span>二等座 ¥215/人 · 一地两检</span></div>
+      <div class="fs-item"><small>住哪里</small><b>迪士尼官方酒店 1 晚</b><span>首选探索家 · 穿梭巴士约 5 分钟</span></div>
+      <div class="fs-item"><small>花多少</small><b>2 大 1 小约 ¥7,200–7,800</b><span>全包明细在组织者区「费用预算」</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次沿用 v4 景点节主实体排列）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点 & 餐厅总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>香港周末必玩榜</span>
     </h2>
-    <p class="section-desc">按行程顺序排列：白天是迪士尼乐园（8 大主题园区），回程当晚是佐敦一带地道茶餐厅。</p>
-
-    <div class="spot-card" id="spot-disney">
-      <div class="media-block" style="border:0;border-radius:0;margin:0;">
-        <div class="media-cover"><img src="images/disney/01-castle.jpg" alt="迪士尼城堡" loading="lazy" decoding="async"></div>
+    <p class="lead">4 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="images/disney/01-castle.jpg" alt="香港迪士尼城堡（站内既有实景）" loading="lazy" decoding="async"></div>
         <div class="media-gallery">
-          <img src="images/disney/01-castle.jpg" alt="迪士尼城堡" loading="lazy" decoding="async">
-          <img src="images/disney/02-castle-dusk.jpg" alt="黄昏城堡" loading="lazy" decoding="async">
-          <img src="images/disney/03-castle-dusk2.jpg" alt="夜色城堡" loading="lazy" decoding="async">
-          <img src="images/disney/04-fireworks.jpg" alt="烟花秀" loading="lazy" decoding="async">
-          <img src="images/disney/05-victorian-hotel.jpg" alt="维多利亚酒店" loading="lazy" decoding="async">
+          <img src="images/disney/01-castle.jpg" alt="香港迪士尼城堡" loading="lazy" decoding="async">
           <img src="images/disney/06-carousel.jpg" alt="旋转木马" loading="lazy" decoding="async">
-          <img src="images/disney/07-ferry-pier.jpg" alt="码头" loading="lazy" decoding="async">
+          <img src="images/disney/02-castle-dusk.jpg" alt="黄昏城堡" loading="lazy" decoding="async">
         </div>
+        <a class="rt-text" href="#spot-disney"><b>香港迪士尼乐园</b><i>8 大园区一天刷完·排队短</i></a>
       </div>
-      <div class="spot-card-header"><h4>🏰 香港迪士尼乐园</h4><span class="spot-card-dist">大屿山 · 港铁迪士尼线终点 · 开园 10:00 / 闭园 21:00</span></div>
-      <div class="spot-card-body"><p>全球<strong>面积最小</strong>的迪士尼，但排队短（热门25-40分钟、普通20分钟内），一天可刷完全部重点项目。园区由 8 大主题区组成，其中<strong>魔雪奇缘世界、灰熊山谷、迷离庄园</strong>为全球 / 港迪独家。详见 <a class="in-doc-link" href="#plans">行程方案</a> 中的逐区玩法与必玩清单。</p></div>
-      <div class="spot-card-footer"><span class="spot-tag recommended">主目标</span><span class="spot-tag kid">全年龄</span><span class="spot-tag">8大园区</span><span class="spot-tag free">烟花秀</span></div>
-      <div class="spot-hours"><b>开放：</b>约 10:00-21:00（以官方 App 当日公告为准）。<b>门票：</b>成人 <span class="price-cny">¥517-670</span>，儿童 <span class="price-cny">¥386-506</span>。</div>
-    </div>
-
-    <h3 class="sub-h">🍜 回程地道茶餐厅总览（8 家 · 佐敦 / 西九龙站周边）</h3>
-    <div class="media-block">
-      <div class="media-cover"><img src="images/food/01-toast-drink.jpg" alt="茶餐厅美食" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="images/food/01-toast-drink.jpg" alt="菠萝油奶茶" loading="lazy" decoding="async">
-        <img src="images/food/02-toast-beige.jpg" alt="多士" loading="lazy" decoding="async">
-        <img src="images/food/03-sandwich.jpg" alt="三文治" loading="lazy" decoding="async">
-        <img src="images/food/04-toasted-sandwich.jpg" alt="烤三文治" loading="lazy" decoding="async">
-        <img src="images/food/05-breakfast.jpg" alt="早餐" loading="lazy" decoding="async">
-      </div>
-    </div>
-
-    <div class="spots-grid">
-      <div class="spot-card">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="images/food/菠萝油_酥皮特写_MunchingTraveller.jpg" alt="冰火菠萝油特写（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="images/food/菠萝油_酥皮特写_MunchingTraveller.jpg" alt="冰火菠萝油" loading="lazy" decoding="async">
-            <img src="images/food/菠萝油_掰开黄油_RinaMichael.jpg" alt="菠萝油掰开露出黄油" loading="lazy" decoding="async">
-            <img src="images/food/丝袜奶茶_杯碟热奶茶_DeepArrival.jpg" alt="丝袜奶茶（品类示意·非本店实拍）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="images/disney/04-fireworks.jpg" alt="城堡星空烟花秀（站内既有实景）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="images/disney/04-fireworks.jpg" alt="烟花秀" loading="lazy" decoding="async">
+          <img src="images/disney/03-castle-dusk2.jpg" alt="夜色城堡" loading="lazy" decoding="async">
+          <img src="images/disney/02-castle-dusk.jpg" alt="黄昏城堡" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🥇 金二少冰室</h4><span class="spot-card-dist">柯士甸道71号 · 西九龙站步行7分钟</span></div>
-        <div class="spot-card-body"><p><strong>必点：</strong>冰火菠萝油 HK$22、丝袜奶茶 HK$20、沙嗲牛肉公仔面 HK$48、瑞士鸡翼 HK$38、法兰西多士 HK$30。口味·环境·服务三项全 4.8。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">首选</span><span class="spot-tag food">HK$50-80/人</span><span class="spot-tag">07:00-22:00</span></div>
+        <a class="rt-text" href="#spot-fireworks"><b>城堡烟花秀</b><i>20:30 星梦光影之旅收尾</i></a>
       </div>
-      <div class="spot-card">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="images/food/酥皮焗叉烧包_咬开馅料_去哪儿.jpg" alt="酥皮焗叉烧包咬开露馅（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="images/food/酥皮焗叉烧包_咬开馅料_去哪儿.jpg" alt="酥皮焗叉烧包" loading="lazy" decoding="async">
-            <img src="images/food/焗叉烧包_手持掰开_mayawang.jpg" alt="焗叉烧包手持掰开" loading="lazy" decoding="async">
-            <img src="images/food/蒸笼点心_三品淋酱_周末香港.jpg" alt="竹蒸笼点心三品" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="images/transport/09-disney-station.jpg" alt="港铁迪士尼站（站内既有实景）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="images/transport/09-disney-station.jpg" alt="迪士尼站" loading="lazy" decoding="async">
+          <img src="images/transport/01-hsr-train.jpg" alt="高铁列车" loading="lazy" decoding="async">
+          <img src="images/transport/05-mtr-station.jpg" alt="港铁站" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🥈 添好运（西九龙站店）</h4><span class="spot-card-dist">西九龙站 B1 层 · 站内0分钟</span></div>
-        <div class="spot-card-body"><p><strong>米其林一星。</strong>必点酥皮焗叉烧包 HK$33、凤爪排骨饭 HK$42、韭王鲜虾肠 HK$38。站内最方便，但略贵、排队长。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">米其林</span><span class="spot-tag food">HK$60-100/人</span><span class="spot-tag">09:00-21:00</span></div>
+        <a class="rt-text" href="#spot-mtr"><b>迪士尼线米奇专列</b><i>一地两检过关·轨道直达乐园</i></a>
       </div>
-      <div class="spot-card">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="images/food/水晶虾饺_蒸笼_搜狐.jpg" alt="水晶虾饺蒸笼（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="images/food/水晶虾饺_蒸笼_搜狐.jpg" alt="水晶虾饺" loading="lazy" decoding="async">
-            <img src="images/food/蟹籽烧卖_蒸笼枸杞_去哪儿.jpg" alt="蟹籽烧卖" loading="lazy" decoding="async">
-            <img src="images/food/豉汁凤爪_蒸笼辣椒圈_文秘苑.jpg" alt="豉汁蒸凤爪（品类示意·非本店实拍）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="images/food/01-toast-drink.jpg" alt="茶餐厅菠萝油与奶茶（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="images/food/01-toast-drink.jpg" alt="菠萝油奶茶" loading="lazy" decoding="async">
+          <img src="images/food/03-sandwich.jpg" alt="三文治" loading="lazy" decoding="async">
+          <img src="images/food/05-breakfast.jpg" alt="早餐" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🥉 点点心点心专门店</h4><span class="spot-card-dist">佐敦文汇街28号 · 步行4分钟</span></div>
-        <div class="spot-card-body"><p>凤爪 HK$28、虾饺 HK$32、蟹籽烧卖 HK$30、蒸饭 HK$45-55。评分 4.8，添好运排队太久时的省心替代。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">4.8分</span><span class="spot-tag food">HK$50-70/人</span><span class="spot-tag">10:00-22:00</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="images/food/港式蛋挞_烤箱烘烤_什么值得买.jpg" alt="酥皮蛋挞出炉（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="images/food/港式蛋挞_烤箱烘烤_什么值得买.jpg" alt="港式蛋挞" loading="lazy" decoding="async">
-            <img src="images/food/港式奶茶_冻奶茶双杯_Chowhound.jpg" alt="港式冻奶茶" loading="lazy" decoding="async">
-            <img src="images/food/碟头饭_红烧牛腩饭_Trip.jpg" alt="碟头饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>牛奶冰室（尖沙咀）</h4><span class="spot-card-dist">柯士甸道108号 · 步行10分钟</span></div>
-        <div class="spot-card-body"><p>碟头饭套餐 HK$48-58、蛋挞 HK$10/个、港式奶茶 HK$18。性价比高、环境干净，适合带小朋友简餐。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">4.7分</span><span class="spot-tag food">HK$40-70/人</span><span class="spot-tag">07:00-21:30</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="images/food/焗猪扒饭_芝士拉丝_下厨房.jpg" alt="芝士焗猪扒饭拉丝（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="images/food/焗猪扒饭_芝士拉丝_下厨房.jpg" alt="芝士焗猪扒饭" loading="lazy" decoding="async">
-            <img src="images/food/焗猪扒饭_肉排烩饭_豆果.jpg" alt="猪扒肉排烩饭" loading="lazy" decoding="async">
-            <img src="images/food/西多士_蓝盘黄油_TatlerAsia.jpg" alt="西多士（品类示意·非本店实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>友喜冰室</h4><span class="spot-card-dist">佐敦道37E-37H号 · 步行6分钟</span></div>
-        <div class="spot-card-body"><p>常餐（全日供应）HK$42-55、焗猪扒饭 HK$58。营业最长（06:00-23:00），早到晚走都能吃。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">4.6分</span><span class="spot-tag food">HK$45-75/人</span><span class="spot-tag">06:00-23:00</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="images/food/云吞面_筷子挑面_食力.jpg" alt="鲜虾云吞面（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="images/food/云吞面_筷子挑面_食力.jpg" alt="云吞面" loading="lazy" decoding="async">
-            <img src="images/food/及第粥_明火熬粥_就係媒體.jpg" alt="明火熬粥" loading="lazy" decoding="async">
-            <img src="images/food/及第粥_肉块粥碗_星岛环球.jpg" alt="及第粥（品类示意·非本店实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>夏铭记（佐敦店）</h4><span class="spot-card-dist">白加士街5号 · 步行7分钟</span></div>
-        <div class="spot-card-body"><p>云吞面 HK$38（鲜虾云吞、汤底清甜）、及第粥 HK$42。粥面专门店，清淡适合小朋友，评分 4.8。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">4.8分</span><span class="spot-tag food">HK$50-80/人</span><span class="spot-tag">11:00-22:00</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="images/food/煲仔饭_炭火瓦煲_香港文汇报.jpg" alt="炭火瓦煲煲仔饭（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="images/food/煲仔饭_炭火瓦煲_香港文汇报.jpg" alt="炭火煲仔饭" loading="lazy" decoding="async">
-            <img src="images/food/广式点心_三品摆盘_名厨.jpg" alt="广式点心三品" loading="lazy" decoding="async">
-            <img src="images/food/点心蒸笼_奶黄包虾饺_Tripadvisor.jpg" alt="蒸笼点心（品类示意·非本店实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>幸运茶点点心</h4><span class="spot-card-dist">庙街239号 · 步行6分钟</span></div>
-        <div class="spot-card-body"><p>各式点心 HK$25-35、煲仔饭 HK$55-68。营业到凌晨2点，赶晚班车也能吃，庙街氛围独特。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">4.8分</span><span class="spot-tag food">HK$50-70/人</span><span class="spot-tag">08:00-02:00</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="images/food/碟头饭_滑蛋叉烧饭_香港人游香港.jpg" alt="滑蛋叉烧饭碟头饭（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="images/food/碟头饭_滑蛋叉烧饭_香港人游香港.jpg" alt="滑蛋叉烧饭" loading="lazy" decoding="async">
-            <img src="images/food/茶餐厅餐点_滑蛋虾仁西多士_凤凰网.jpg" alt="茶餐厅餐点" loading="lazy" decoding="async">
-            <img src="images/food/冻柠茶_柠檬冰饮_FeedGrump.jpg" alt="冻柠茶（品类示意·非本店实拍）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>丽莎餐厅</h4><span class="spot-card-dist">白加士街15号 · 步行8分钟</span></div>
-        <div class="spot-card-body"><p>碟头饭 HK$45-55、经典港式饮品。老字号，当地人也常去，口味地道经典，评分 4.5。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">4.5分</span><span class="spot-tag food">HK$50-70/人</span><span class="spot-tag">07:00-22:00</span></div>
+        <a class="rt-text" href="#spot-dimsum"><b>佐敦茶餐厅 8 家</b><i>回程前早午餐·任选一家</i></a>
       </div>
     </div>
-
-    <div class="tips-box warn" style="margin-top:1.2rem;">
-      <div class="tips-box-title">⚠️ 茶餐厅实用提醒</div>
-      <ul>
-        <li><strong>现金！</strong>老式茶餐厅很多只收现金，每人备 HK$200-300 最稳妥</li>
-        <li><strong>拼桌文化</strong> — 饭点人多可能被安排拼桌，正常现象</li>
-        <li><strong>快速点单</strong> — 常餐 / 快餐 / 特餐是套餐，含主食+饮品</li>
-        <li><strong>冻饮加钱</strong> — 热饮免费配，改冻饮通常加 HK$2-5</li>
-        <li><strong>勿带外食</strong> — 绝大多数茶餐厅不允许外带食物饮品</li>
-      </ul>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">本页配图为站内既有实景与公开报道存档（迪士尼园区、高铁与港铁沿线车站、茶餐厅品类示意），仅作场景示意、非官方宣传照；茶餐厅菜品图为品类示意·非各店实拍（SPEC-052 B12 交付口径）。票价、开放与营业口径核实日期 2026-12-12，出行前以官方当日公告复核。探索家酒店站内仅有大堂／走廊环境参考 2 张，不足实体卡 3 图口径，故不冒充入榜——酒店口径见「住哪里」。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-disney">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>香港迪士尼乐园</b><i>8 大园区一天刷完·排队短</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">雨天也行</span><span class="spot-tag">哪天去：Day1 全天</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="images/disney/01-castle.jpg" alt="香港迪士尼城堡（站内既有实景）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="images/disney/01-castle.jpg" alt="香港迪士尼城堡" loading="lazy" decoding="async">
+              <img src="images/disney/06-carousel.jpg" alt="旋转木马" loading="lazy" decoding="async">
+              <img src="images/disney/07-ferry-pier.jpg" alt="码头" loading="lazy" decoding="async">
+              <img src="images/disney/02-castle-dusk.jpg" alt="黄昏城堡" loading="lazy" decoding="async">
+              <img src="images/disney/05-victorian-hotel.jpg" alt="维多利亚酒店" loading="lazy" decoding="async">
+              <img src="images/disney/04-fireworks.jpg" alt="烟花秀" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>全球面积最小的迪士尼，热门项目排队 25–40 分钟</li>
+            <li>魔雪奇缘世界、灰熊山谷、迷离庄园＝全球／港迪独家</li>
+            <li>入园先冲最热门，逆时针一圈刷到闭园</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：门票 · 开放 · 预约口径</summary>
+            <div class="org-body">开放约 10:00-21:00（以官方 App 当日公告为准）。门票：成人 ¥517-670、儿童 ¥386-506、长者约 ¥386；2 日连玩票 HK$1,132（儿童约 HK$866），适合住一晚家庭。官网购票后需在 App 预约入园日期；暑假周末人多，住园区酒店可购「提前1小时入园证」。8 月限定「Pixar夏日派对」（6/12-8/31）皮克斯花车巡游＋限定美食。原文出处：本站 v4「景点&餐厅总览／实用贴士」节平移（2026-12-13）。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-fireworks">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>城堡烟花秀</b><i>20:30 星梦光影之旅收尾</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">夜景</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">哪天去：Day1 晚</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="images/disney/04-fireworks.jpg" alt="城堡星空烟花秀（站内既有实景）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="images/disney/04-fireworks.jpg" alt="烟花秀" loading="lazy" decoding="async">
+              <img src="images/disney/03-castle-dusk2.jpg" alt="夜色城堡" loading="lazy" decoding="async">
+              <img src="images/disney/02-castle-dusk.jpg" alt="黄昏城堡" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>星梦光影之旅＝无人机＋投影＋烟花＋喷泉合演</li>
+            <li>约 20:30 开演，看完 21:00 闭园回酒店</li>
+            <li>雨／风即取消——方案 B 把烟花提前到 Day1</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：时段与取消风险</summary>
+            <div class="org-body">烟花秀约 20:30；雨天／风球可能取消——8/1-2 香港降雨雷暴概率偏高，烟花取消概率很高、8/2 尤甚。对策：城堡前提前占位（18:00 起）、备透明雨衣；把 8/1 当主力烟花夜。原文出处：本站 v4「行程方案／天气影响评估」节平移（2026-12-13）。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-mtr">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>迪士尼线米奇专列</b><i>一地两检过关·轨道直达乐园</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">哪天去：Day1 早 · Day2 午</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="images/transport/09-disney-station.jpg" alt="港铁迪士尼站（站内既有实景）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="images/transport/09-disney-station.jpg" alt="迪士尼站" loading="lazy" decoding="async">
+              <img src="images/transport/01-hsr-train.jpg" alt="高铁列车" loading="lazy" decoding="async">
+              <img src="images/transport/02-hsr-station.jpg" alt="高铁站" loading="lazy" decoding="async">
+              <img src="images/transport/05-mtr-station.jpg" alt="港铁站" loading="lazy" decoding="async">
+              <img src="images/transport/08-mtr-jordan.jpg" alt="佐敦站" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>高铁一地两检：出境＋入境同一大厅约 5–10 分钟</li>
+            <li>迪士尼专线车窗是米奇头、车厢有雕像，超好拍</li>
+            <li>九龙站→欣澳→迪士尼约 30 分钟，对面月台换乘</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：票务 · 支付 · 接驳</summary>
+            <div class="org-body">高铁二等座 ¥215/人（12306 提前 15 天放票，暑假周末票紧张记得买往返）；港铁用支付宝「出行-香港」乘车码扫紫色闸机，自动按汇率扣人民币，小孩可用微信「同行码」帮扫；九龙→欣澳→迪士尼成人单程约 HK$23（≈¥21）；高铁→港铁接驳跟「港铁九龙站」指示牌走（约 5 分钟通道）。原文出处：本站 v4「决策结论·交通票务完全指南」节平移（2026-12-13）。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-dimsum">
+        <summary>
+          <span class="rc-rank">4</span>
+          <span class="rc-t"><b>佐敦茶餐厅 8 家</b><i>回程前早午餐·任选一家</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">哪天去：Day2 午</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="images/food/01-toast-drink.jpg" alt="茶餐厅菠萝油与奶茶（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="images/food/01-toast-drink.jpg" alt="菠萝油奶茶" loading="lazy" decoding="async">
+              <img src="images/food/02-toast-beige.jpg" alt="多士" loading="lazy" decoding="async">
+              <img src="images/food/03-sandwich.jpg" alt="三文治" loading="lazy" decoding="async">
+              <img src="images/food/04-toasted-sandwich.jpg" alt="烤三文治" loading="lazy" decoding="async">
+              <img src="images/food/05-breakfast.jpg" alt="早餐" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>佐敦／西九龙站周边 8 家地道茶餐厅任选</li>
+            <li>首选金二少冰室：菠萝油＋丝袜奶茶</li>
+            <li>米其林一星添好运就在西九龙站 B1 层</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：8 家清单 · 人均 · 支付</summary>
+            <div class="org-body">8 家＝金二少冰室／添好运（西九龙站店）／点点心／牛奶冰室／友喜冰室／夏铭记／幸运茶点／丽莎餐厅，人均 HK$40-100；老式茶餐厅多收现金，每人备 HK$200-300；幸运茶点营业至凌晨 2 点。逐店候选与图见<a class="in-doc-link" href="#dining">「餐饮安排」↓</a>。原文出处：本站 v4「景点&餐厅总览」节平移（2026-12-13）。</div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：一天一张行卡；方案 A 晴天主力行程骨架）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      两天怎么玩（方案 A 晴天主力行程骨架）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>两天怎么玩</span>
     </h2>
-    <p class="section-desc">逐段车步行程看节奏。方案 B（暴雨保底行程）在下方「行程方案」区切换。</p>
-    <div class="day-label">DAY 1 · 8月1日（周五）广州 → 香港迪士尼</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:00</div><h4>君荟名轩 → 西村C口</h4><p>君荟名轩 → 西村C口（楼下即到）</p></div>
-      <div class="fday-item"><div class="fday-t">07:00-07:50</div><h4>5号线 → 2号线 → 广州南站</h4><p>5号线 → 2号线 → 广州南站</p></div>
-      <div class="fday-item"><div class="fday-t">08:15-09:15</div><h4>广州南 → 香港西九龙</h4><p>广州南 → 香港西九龙，二等座 ¥215/人</p></div>
-    </div>
-    <div class="day-label">DAY 2 · 8月2日（周六）香港迪士尼 → 茶餐厅 → 广州</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:00-09:30</div><h4>探索家酒店自助早餐 + 室外泳池</h4><p>探索家酒店自助早餐 + 室外泳池</p></div>
-      <div class="fday-item"><div class="fday-t">09:30-10:00</div><h4>行李寄存礼宾部</h4><p>行李寄存礼宾部</p></div>
-      <div class="fday-item"><div class="fday-t">10:00-10:35</div><h4>迪士尼 → 欣澳 → 九龙站</h4><p>迪士尼 → 欣澳 → 九龙站</p></div>
-    </div>
-    <p class="fday-note">⏱ 为什么 Day1 整天给乐园？开园 10:00、烟花秀约 20:30 收尾——完整逐段表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <section class="section" id="hotels">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      酒店推荐
-    </h2>
-    <p class="section-desc">三家均为迪士尼度假区官方酒店，享<strong>免费穿梭巴士</strong>（约5分钟直达乐园）、<strong>提前入园</strong>等专属礼遇。本次首选探索家度假酒店。</p>
-    <div class="media-block">
-      <div class="media-cover"><img src="images/hotel/03-hotel-hall.jpg" alt="酒店大堂" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="images/hotel/03-hotel-hall.jpg" alt="酒店大堂" loading="lazy" decoding="async">
-        <img src="images/hotel/04-hotel-hallway.jpg" alt="酒店走廊" loading="lazy" decoding="async">
+    <p class="lead">晴天主力行程（方案 A）骨架；暴雨保底（方案 B）在组织者区切换</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">8/1 周五</span><b class="fd-theme">广州 → 乐园全天＋烟花秀</b></div>
+        <div class="fd-steps"><span><b>07:00</b>西村C口出发</span><span><b>08:15</b>广州南乘高铁</span><span><b>09:15</b>西九龙一地两检</span><span><b>10:30</b>酒店寄存·入园</span><span><b>20:30</b>城堡烟花秀</span></div>
+        <p class="fd-eat"><b>吃的：</b>园内解决——餐券或皇室宴会厅／大街餐厅（候选见下方「餐饮安排」）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 2</span><span class="fd-date">8/2 周六</span><b class="fd-theme">酒店早餐 → 茶餐厅 → 返穗</b></div>
+        <div class="fd-steps"><span><b>08:00</b>酒店早餐＋泳池</span><span><b>10:00</b>退房寄存·港铁返九龙</span><span><b>10:35</b>佐敦茶餐厅</span><span><b>13:00</b>西九龙高铁返穗</span></div>
+        <p class="fd-eat"><b>吃的：</b>早餐酒店云龙轩自助；早午餐佐敦茶餐厅（金二少／添好运等 8 家）</p>
       </div>
     </div>
-    <p style="font-size:.78rem;color:var(--text-dim);margin:.4rem 0 1rem;">⚠️ 说明：以上为酒店大堂 / 走廊<strong>环境参考</strong>实景，非三家酒店专属外观。受沙箱网络限制（携程 / 大众点评 / 马蜂窝等图床防盗链），未能获取三家官方酒店专属外观图；你可在本地用真实照片替换 <code>images/hotel/</code> 下文件后刷新即可。</p>
+    <p class="fday-note">⏱ 为什么 Day1 整天给乐园？开园 10:00、烟花秀约 20:30 收尾——完整逐段表与暴雨保底方案见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
 
-    <div class="table-scroll">
-      <table class="plan-summary-table">
-        <thead><tr><th>对比维度</th><th>迪士尼探索家度假酒店 <span class="tag green">首选</span></th><th>香港迪士尼乐园酒店</th><th>迪士尼好莱坞酒店</th></tr></thead>
-        <tbody>
-          <tr><td><strong>开业年份</strong></td><td>2017年（最新）</td><td>2005年</td><td>2005年（翻新过）</td></tr>
-          <tr><td><strong>设计风格</strong></td><td>🌍 四大洲探险主题，异国风情</td><td>🏰 维多利亚式宫殿</td><td>🎬 美式好莱坞复古</td></tr>
-          <tr><td><strong>评分</strong></td><td>⭐ 9.2/10（Trip.com 1.1万+条）</td><td>⭐ 4.5/5</td><td>⭐ 4.4/5</td></tr>
-          <tr><td><strong>8月1日房价</strong></td><td><span class="price-hkd">HK$2,035 — 2,506</span></td><td><span class="price-hkd">HK$2,800 — 3,200</span></td><td><span class="price-hkd">HK$800 — 1,200</span></td></tr>
-          <tr><td><strong>房型面积</strong></td><td>标准/豪华 34m²，可住4人；家庭相连房 68m²</td><td>标准 35m²；国宾厅享酒廊</td><td>标准 29m²，相对较小</td></tr>
-          <tr><td><strong>泳池</strong></td><td>🏊 大型室外泳池（全年开放）</td><td>室内+室外双泳池</td><td>钢琴造型室外泳池+滑水梯</td></tr>
-          <tr><td><strong>儿童设施</strong></td><td>✅ 儿童游乐场、俱乐部、手作工坊、免费婴儿用品</td><td>✅ 童话天地、米奇迷宫花园</td><td>✅ 儿童游戏室</td></tr>
-          <tr><td><strong>到乐园交通</strong></td><td>免费穿梭巴士，约5分钟</td><td>免费穿梭巴士，约5-8分钟</td><td>穿梭巴士或步行10分钟</td></tr>
-        </tbody>
-      </table>
+  <!-- ===== 吃什么与手信（V6 必吃图墙；§14.16.5 节名完整；逐店候选在攻略层「餐饮安排」）===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
+    </h2>
+    <p class="lead">Day2 回程前的佐敦茶餐厅寻味线——11 样必吃，点图看大图</p>
+    <div class="ewall">
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/菠萝油_酥皮特写_MunchingTraveller.jpg" alt="冰火菠萝油（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/菠萝油_酥皮特写_MunchingTraveller.jpg" alt="冰火菠萝油（品类示意·非本店实拍）" loading="lazy" decoding="async">
+          <img src="images/food/菠萝油_掰开黄油_RinaMichael.jpg" alt="菠萝油掰开露出黄油（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>冰火菠萝油</b><span>出炉酥皮夹冻黄油 HK$22</span><i>Day2 · 金二少冰室</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/丝袜奶茶_杯碟热奶茶_DeepArrival.jpg" alt="丝袜奶茶（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/丝袜奶茶_杯碟热奶茶_DeepArrival.jpg" alt="丝袜奶茶（品类示意·非本店实拍）" loading="lazy" decoding="async">
+          <img src="images/food/港式奶茶_冻奶茶双杯_Chowhound.jpg" alt="港式冻奶茶（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>丝袜奶茶</b><span>茶餐厅灵魂，热饮免费配</span><i>Day2 · 金二少／牛奶冰室</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/酥皮焗叉烧包_咬开馅料_去哪儿.jpg" alt="酥皮焗叉烧包（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/酥皮焗叉烧包_咬开馅料_去哪儿.jpg" alt="酥皮焗叉烧包（品类示意·非本店实拍）" loading="lazy" decoding="async">
+          <img src="images/food/焗叉烧包_手持掰开_mayawang.jpg" alt="焗叉烧包手持掰开（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>酥皮焗叉烧包</b><span>米其林一星必点 HK$33</span><i>Day2 · 添好运（西九龙站 B1）</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/水晶虾饺_蒸笼_搜狐.jpg" alt="水晶虾饺（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/水晶虾饺_蒸笼_搜狐.jpg" alt="水晶虾饺（品类示意·非本店实拍）" loading="lazy" decoding="async">
+          <img src="images/food/蟹籽烧卖_蒸笼枸杞_去哪儿.jpg" alt="蟹籽烧卖（品类示意·非本店实拍）" loading="lazy" decoding="async">
+          <img src="images/food/豉汁凤爪_蒸笼辣椒圈_文秘苑.jpg" alt="豉汁蒸凤爪（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>虾饺烧卖凤爪</b><span>点点心 4.8 分 HK$28-32</span><i>Day2 · 点点心（佐敦）</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/港式蛋挞_烤箱烘烤_什么值得买.jpg" alt="港式蛋挞（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/港式蛋挞_烤箱烘烤_什么值得买.jpg" alt="港式蛋挞（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>港式蛋挞</b><span>酥皮蛋挞 HK$10/个</span><i>Day2 · 牛奶冰室</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/焗猪扒饭_芝士拉丝_下厨房.jpg" alt="芝士焗猪扒饭（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/焗猪扒饭_芝士拉丝_下厨房.jpg" alt="芝士焗猪扒饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+          <img src="images/food/焗猪扒饭_肉排烩饭_豆果.jpg" alt="猪扒肉排烩饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>焗猪扒饭</b><span>友喜 HK$58 · 常餐全日供应</span><i>Day2 · 友喜冰室</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/云吞面_筷子挑面_食力.jpg" alt="鲜虾云吞面（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/云吞面_筷子挑面_食力.jpg" alt="云吞面（品类示意·非本店实拍）" loading="lazy" decoding="async">
+          <img src="images/food/及第粥_明火熬粥_就係媒體.jpg" alt="明火熬粥（品类示意·非本店实拍）" loading="lazy" decoding="async">
+          <img src="images/food/及第粥_肉块粥碗_星岛环球.jpg" alt="及第粥（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>云吞面与及第粥</b><span>汤底清甜，清淡适合小朋友</span><i>Day2 · 夏铭记（佐敦）</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/煲仔饭_炭火瓦煲_香港文汇报.jpg" alt="炭火瓦煲煲仔饭（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/煲仔饭_炭火瓦煲_香港文汇报.jpg" alt="炭火煲仔饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>煲仔饭</b><span>炭火瓦煲 HK$55-68</span><i>Day2 · 幸运茶点（庙街）</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/碟头饭_滑蛋叉烧饭_香港人游香港.jpg" alt="滑蛋叉烧饭（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/碟头饭_滑蛋叉烧饭_香港人游香港.jpg" alt="滑蛋叉烧饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+          <img src="images/food/碟头饭_红烧牛腩饭_Trip.jpg" alt="红烧牛腩碟头饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>碟头饭</b><span>滑蛋叉烧／牛腩饭 HK$45-58</span><i>Day2 · 牛奶冰室／丽莎餐厅</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/冻柠茶_柠檬冰饮_FeedGrump.jpg" alt="冻柠茶（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/冻柠茶_柠檬冰饮_FeedGrump.jpg" alt="冻柠茶（品类示意·非本店实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>冻柠茶</b><span>经典港式饮品</span><i>Day2 · 丽莎餐厅等</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="images/food/01-toast-drink.jpg" alt="茶餐厅西多士与常餐（品类示意·非本店实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="images/food/01-toast-drink.jpg" alt="菠萝油奶茶" loading="lazy" decoding="async">
+          <img src="images/food/02-toast-beige.jpg" alt="多士" loading="lazy" decoding="async">
+          <img src="images/food/03-sandwich.jpg" alt="三文治" loading="lazy" decoding="async">
+          <img src="images/food/04-toasted-sandwich.jpg" alt="烤三文治" loading="lazy" decoding="async">
+          <img src="images/food/05-breakfast.jpg" alt="早餐" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>西多士与常餐</b><span>常餐／快餐含主食＋饮品</span><i>Day2 · 各茶餐厅通用</i></figcaption>
+      </figure>
     </div>
-    <div class="tips-box success" style="margin-top:1rem;">
-      <div class="tips-box-title">✅ 结论：探索家度假酒店 最适合你们家</div>
-      <ul>
-        <li><strong>最新（2017年）</strong> — 设施新、装修精致，比2005年开业的另外两家好很多。</li>
-        <li><strong>最适合亲子</strong> — 9.2 超高评分中"亲子"标签最突出，儿童设施多、免费提供婴儿用品。</li>
-        <li><strong>价格合理</strong> — 8月1日 HK$2,035 起，园区酒店中性价比最高。</li>
-        <li><strong>预算收紧备选：</strong>好莱坞酒店 HK$800-1,200，同为官方酒店享全部住客权益。</li>
-      </ul>
+    <p class="fday-note">每顿饭吃哪家、怎么选：<a class="in-doc-link" href="#dining">餐饮安排 · 逐餐候选一览 ↓</a></p>
+    <div class="info-grid" style="margin-top:.9rem;">
+      <div class="info-card"><h4>🎁 手信带什么</h4><p><b>手信待补（轻量检索后续批次）</b>——v4 站内暂无手信／特产事实（预算表仅列「纪念品」一项），如实留痕不强造；站内唯一既有购物口径＝「迪士尼主题服装园内买贵」，建议自带主题服装入园。</p></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 住哪里（V7：三家园内官方酒店各一张紧凑卡；对比总表折叠收纳）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里</span>
+    </h2>
+    <p class="lead">住迪士尼官方酒店 1 晚——免费穿梭巴士约 5 分钟，还享提前入园礼遇</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>迪士尼探索家度假酒店（首选）</h4>
+        <span class="stay-nights">1 晚 · 8/1–8/2 · Trip.com 9.2 分</span>
+        <p>2017 年开业最新，四大洲探险主题；亲子标签突出，儿童俱乐部＋免费婴儿用品</p>
+        <div class="rc-tags"><span class="spot-tag recommended">首选</span><span class="spot-tag">穿梭巴士约 5 分钟</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>8/1 房价 <b>HK$2,035–2,506</b>；标准／豪华房 34m² 可住 4 人，家庭相连房 68m²；大型室外泳池全年开放；入住 15:00／退房 11:00，行李免费寄存礼宾部；住客可购「提前1小时入园证」。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>迪士尼好莱坞酒店（预算收紧备选）</h4>
+        <span class="stay-nights">1 晚 · 比探索家省约 ¥1,200–1,500</span>
+        <p>2005 年开业（翻新过）、美式好莱坞复古；钢琴造型室外泳池＋滑水梯</p>
+        <div class="rc-tags"><span class="spot-tag">HK$800–1,200</span><span class="spot-tag">官方住客权益同享</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>8/1 房价 <b>HK$800–1,200</b>；标准房 29m² 相对较小；穿梭巴士或步行 10 分钟到乐园；同为官方酒店，享全部住客权益。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>香港迪士尼乐园酒店（宫殿风）</h4>
+        <span class="stay-nights">1 晚 · 8/1–8/2</span>
+        <p>2005 年开业、维多利亚式宫殿；室内＋室外双泳池、童话天地与米奇迷宫花园</p>
+        <div class="rc-tags"><span class="spot-tag">HK$2,800–3,200</span><span class="spot-tag">国宾厅享酒廊</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>8/1 房价 <b>HK$2,800–3,200</b>；标准房 35m²，国宾厅享酒廊；免费穿梭巴士约 5–8 分钟。</p></div></details>
+      </div>
+    </div>
+    <details class="fnote">
+      <summary>三家对比总表与图片说明</summary>
+      <div class="fnote-body">三家逐维对比（开业年份／风格／评分／房价／房型／泳池／儿童设施／到乐园交通）在<a class="in-doc-link" href="#hotels">「酒店对比」折叠块 ↓</a>。站内仅有酒店大堂／走廊环境参考实景 2 张（非三家专属外观；官方图源受平台防盗链限制未获取），不足 §14.16.2 实体卡 3 图口径，故本节不放酒店图、不冒充——出行后以自摄实拍替换 images/hotel/ 下文件。</div>
+    </details>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡；完整故事在攻略层「人文背景」折叠块）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
-      讲给孩子听（出发前 2 个小故事）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg><span>讲给孩子听（出发前 2 个小故事）</span>
     </h2>
     <p class="section-desc">读懂脚下这片土地，才能理解口岸一地两检与全球独家园区。每个故事都有现场小任务。</p>
     <div class="fkid-grid">
@@ -856,11 +1176,10 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么（轻量条） ===== -->
+  <!-- ===== 带什么（行装清单）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      出发带什么（一分钟点完）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>出发带什么（一分钟点完）</span>
     </h2>
     <div class="fbring">
       <span>🪪 <b>港澳通行证</b>——西九龙站一地两检（出境＋入境）</span>
@@ -872,18 +1191,18 @@
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
     <span class="db-seal">给组织者</span>
     <div class="db-text">
       <h2>到这里是给组织者的决策信息</h2>
-      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、交通核证、错峰策略、费用量级、天气预案、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+      <p>上方是给家人的宣传页；以下是完整攻略——两案对比、交通票务、酒店比选、餐饮逐餐、天气预案、费用预算一样不少，细节默认折叠收纳，按需展开。</p>
     </div>
     <a class="db-top" href="#top">↑ 回到游玩视角</a>
   </div>
 
-  <!-- ===== 决策结论（旧「行程速览」逐字平移） ===== -->
+  <!-- ===== 决策结论（v4「决策结论」节平移；交通票务指南拆入下方折叠块） ===== -->
   <section class="section" id="conclusion">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -894,59 +1213,6 @@
       <div class="info-card"><h4>路线总览</h4><p>君荟名轩楼下西村站C口 → 5号线 → 2号线 → 广州南站 → <strong>高铁 G字头（约51-60分钟）</strong> → 香港西九龙（一地两检）→ 港铁东涌线/迪士尼线 → 探索家度假酒店 → 乐园全天 → 次日茶餐厅 → 高铁返穗。</p></div>
       <div class="info-card"><h4>核心看点</h4><p>香港迪士尼<strong>8 大主题园区</strong>（全球独家的魔雪奇缘世界、灰熊山谷、迷离庄园）；20:30 城堡星空烟花秀；回程佐敦一带 8 家地道茶餐厅。</p></div>
       <div class="info-card"><h4>天气提醒</h4><p>8/1-2 香港<strong>降雨与雷暴概率偏高</strong>，是本次头号风险；直接台风概率当前偏低。逐环节风雨影响与保底方案见 <a class="in-doc-link" href="#weather">天气影响评估</a>。</p></div>
-    </div>
-
-    <h3 class="sub-h">🚄 交通票务完全指南（内地游客必读）</h3>
-    <p style="color:var(--text-dim);font-size:.88rem;margin-bottom:1rem;">很多内地朋友第一次去香港，最困惑的就是"怎么买地铁票""要准备多少现金"。下面用最直白的方式讲清楚。</p>
-    <h4 style="color:var(--accent);margin-bottom:.6rem;">第一步：高铁票（广州南 ⇄ 香港西九龙）</h4>
-    <div class="info-grid">
-      <div class="info-card"><h4>📱 购票方式</h4><ul>
-        <li><strong>12306 APP</strong> — 最方便，提前15天放票，电子票直接刷身份证乘车</li>
-        <li><strong>携程 / 同程</strong> — 可用支付宝 / 微信支付，自动抢票</li>
-        <li><strong>车站窗口</strong> — 凭身份证购买，支持现金 / 扫码</li>
-        <li>⚠️ 记得买<strong>往返票</strong>！暑假周末票紧张</li>
-      </ul></div>
-      <div class="info-card"><h4>💰 票价参考</h4><ul>
-        <li>二等座：<span class="price-cny">¥215/人</span></li>
-        <li>一等座：<span class="price-cny">¥344/人</span></li>
-        <li>商务座：<span class="price-cny">¥645/人</span></li>
-        <li>儿童票（1.2-1.5m）：半价</li>
-        <li>📍 推荐二等座，性价比最高</li>
-      </ul></div>
-    </div>
-
-    <h4 style="color:var(--accent);margin:1.5rem 0 .6rem;">第二步：香港港铁怎么坐？（四种支付方式）</h4>
-    <div class="info-grid">
-      <div class="info-card"><h4>📱 支付宝（推荐！）</h4><p>打开支付宝 → "出行" → 城市选<strong>"香港"</strong> → 领取"港铁乘车码"。扫<strong>紫色闸机</strong>进出，自动按汇率扣人民币。<br><span class="tag green">无需八达通，无需现金</span></p></div>
-      <div class="info-card"><h4>📱 微信支付</h4><p>搜索"搭车码"小程序 → 城市切"香港" → 实名认证 → 扫码乘车。支持<strong>"同行码"</strong>（一部手机最多帮2位家人扫码，非常适合带娃！）同样走紫色闸机。</p></div>
-      <div class="info-card"><h4>💳 八达通（传统）</h4><p>地铁站客服中心可购（HK$150，含$50押金），便利店/茶餐厅/巴士通用。iPhone 可<strong>直接开通电子八达通</strong>，无需实体卡。</p></div>
-      <div class="info-card"><h4>💵 现金 / 单程票</h4><p>红色售票机买塑料单程票：触屏选目的地→选票种→投币 / 扫码。单程票价 <strong>HK$5~65</strong>（按距离）。找零可能给硬币，不太方便。</p></div>
-    </div>
-
-    <div class="tips-box success" style="margin-top:1.2rem;">
-      <div class="tips-box-title">✅ 家庭出行推荐方案</div>
-      <p><strong>大人用支付宝 / 微信乘车码</strong>（各自扫各自手机），<strong>小孩用微信"同行码"</strong>（家长手机帮扫），一部手机搞定全家地铁出行，无需买八达通、无需排队购票。</p>
-      <p style="margin-top:.4rem;"><strong>迪士尼段费用：</strong>九龙 → 欣澳 → 迪士尼，成人单程约 <span class="price-hkd">HK$23</span>，支付宝自动扣 ~<span class="price-cny">¥21</span>。</p>
-    </div>
-    <div class="tips-box info" style="margin-top:1rem;">
-      <div class="tips-box-title">📍 高铁 → 港铁 接驳关键信息</div>
-      <p>到达西九龙站后，跟着"<strong>港铁九龙站</strong>"指示牌走（约5分钟通道连接）。九龙站、柯士甸站都在西九龙站地下连通，去迪士尼<strong>从九龙站出发最方便</strong>：</p>
-      <p style="margin-top:.4rem;"><strong>九龙站 → 东涌线（往东涌）→ 欣澳站（第5站）→ 换乘迪士尼线（往迪士尼）→ 迪士尼站（终点）</strong>，全程约30分钟，欣澳换乘只需走对面月台。</p>
-    </div>
-
-    <div class="media-block" style="margin-top:1.2rem;">
-      <div class="media-cover"><img src="images/transport/01-hsr-train.jpg" alt="高铁列车" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="images/transport/01-hsr-train.jpg" alt="高铁列车" loading="lazy" decoding="async">
-        <img src="images/transport/02-hsr-station.jpg" alt="高铁站" loading="lazy" decoding="async">
-        <img src="images/transport/03-station-platform.jpg" alt="站台" loading="lazy" decoding="async">
-        <img src="images/transport/04-gangxia-hsr.jpg" alt="车厢" loading="lazy" decoding="async">
-        <img src="images/transport/05-mtr-station.jpg" alt="港铁站" loading="lazy" decoding="async">
-        <img src="images/transport/06-mtr-crowd.jpg" alt="港铁车厢" loading="lazy" decoding="async">
-        <img src="images/transport/07-mtr-symmetry.jpg" alt="港铁对称" loading="lazy" decoding="async">
-        <img src="images/transport/08-mtr-jordan.jpg" alt="佐敦站" loading="lazy" decoding="async">
-        <img src="images/transport/09-disney-station.jpg" alt="迪士尼站" loading="lazy" decoding="async">
-      </div>
     </div>
 
     <div class="day-label">两个方案怎么选（点开看完整逐段表 ↓）</div>
@@ -968,7 +1234,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 行程方案（整节逐字平移） ===== -->
+  <!-- ===== 行程方案（v4 整节逐字平移，方案切换门控原样保留） ===== -->
   <section class="section" id="plans">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1180,9 +1446,115 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 攻略层折叠块 ===== -->
-  <div class="section" style="padding-top:1.2rem; position:static;">
-    <p class="section-desc" style="margin-bottom:1rem;">以下四块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+  <!-- ===== 攻略折叠块（v4 各节逐字平移；#dining 按 V10 逐餐化重做）===== -->
+
+  <details class="fold" id="hotels">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+      <span class="fd-t">酒店对比 · 三家官方酒店</span>
+      <span class="fd-hint">对比表 · 结论 · 环境参考图</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+    <p class="section-desc">三家均为迪士尼度假区官方酒店，享<strong>免费穿梭巴士</strong>（约5分钟直达乐园）、<strong>提前入园</strong>等专属礼遇。本次首选探索家度假酒店。</p>
+    <div class="media-block">
+      <div class="media-cover"><img src="images/hotel/03-hotel-hall.jpg" alt="酒店大堂" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="images/hotel/03-hotel-hall.jpg" alt="酒店大堂" loading="lazy" decoding="async">
+        <img src="images/hotel/04-hotel-hallway.jpg" alt="酒店走廊" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <p style="font-size:.78rem;color:var(--text-dim);margin:.4rem 0 1rem;">⚠️ 说明：以上为酒店大堂 / 走廊<strong>环境参考</strong>实景，非三家酒店专属外观。受沙箱网络限制（携程 / 大众点评 / 马蜂窝等图床防盗链），未能获取三家官方酒店专属外观图；你可在本地用真实照片替换 <code>images/hotel/</code> 下文件后刷新即可。</p>
+
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>对比维度</th><th>迪士尼探索家度假酒店 <span class="tag green">首选</span></th><th>香港迪士尼乐园酒店</th><th>迪士尼好莱坞酒店</th></tr></thead>
+        <tbody>
+          <tr><td><strong>开业年份</strong></td><td>2017年（最新）</td><td>2005年</td><td>2005年（翻新过）</td></tr>
+          <tr><td><strong>设计风格</strong></td><td>🌍 四大洲探险主题，异国风情</td><td>🏰 维多利亚式宫殿</td><td>🎬 美式好莱坞复古</td></tr>
+          <tr><td><strong>评分</strong></td><td>⭐ 9.2/10（Trip.com 1.1万+条）</td><td>⭐ 4.5/5</td><td>⭐ 4.4/5</td></tr>
+          <tr><td><strong>8月1日房价</strong></td><td><span class="price-hkd">HK$2,035 — 2,506</span></td><td><span class="price-hkd">HK$2,800 — 3,200</span></td><td><span class="price-hkd">HK$800 — 1,200</span></td></tr>
+          <tr><td><strong>房型面积</strong></td><td>标准/豪华 34m²，可住4人；家庭相连房 68m²</td><td>标准 35m²；国宾厅享酒廊</td><td>标准 29m²，相对较小</td></tr>
+          <tr><td><strong>泳池</strong></td><td>🏊 大型室外泳池（全年开放）</td><td>室内+室外双泳池</td><td>钢琴造型室外泳池+滑水梯</td></tr>
+          <tr><td><strong>儿童设施</strong></td><td>✅ 儿童游乐场、俱乐部、手作工坊、免费婴儿用品</td><td>✅ 童话天地、米奇迷宫花园</td><td>✅ 儿童游戏室</td></tr>
+          <tr><td><strong>到乐园交通</strong></td><td>免费穿梭巴士，约5分钟</td><td>免费穿梭巴士，约5-8分钟</td><td>穿梭巴士或步行10分钟</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box success" style="margin-top:1rem;">
+      <div class="tips-box-title">✅ 结论：探索家度假酒店 最适合你们家</div>
+      <ul>
+        <li><strong>最新（2017年）</strong> — 设施新、装修精致，比2005年开业的另外两家好很多。</li>
+        <li><strong>最适合亲子</strong> — 9.2 超高评分中"亲子"标签最突出，儿童设施多、免费提供婴儿用品。</li>
+        <li><strong>价格合理</strong> — 8月1日 HK$2,035 起，园区酒店中性价比最高。</li>
+        <li><strong>预算收紧备选：</strong>好莱坞酒店 HK$800-1,200，同为官方酒店享全部住客权益。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+
+  <details class="fold" id="transport">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><line x1="6" y1="18" x2="6" y2="21"/><line x1="18" y1="18" x2="18" y2="21"/><circle cx="7" cy="12" r="1.4"/><circle cx="17" cy="12" r="1.4"/></svg>
+      <span class="fd-t">交通票务完全指南</span>
+      <span class="fd-hint">高铁购票 · 港铁支付 · 接驳</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+    <h3 class="sub-h">🚄 交通票务完全指南（内地游客必读）</h3>
+    <p style="color:var(--text-dim);font-size:.88rem;margin-bottom:1rem;">很多内地朋友第一次去香港，最困惑的就是"怎么买地铁票""要准备多少现金"。下面用最直白的方式讲清楚。</p>
+    <h4 style="color:var(--accent);margin-bottom:.6rem;">第一步：高铁票（广州南 ⇄ 香港西九龙）</h4>
+    <div class="info-grid">
+      <div class="info-card"><h4>📱 购票方式</h4><ul>
+        <li><strong>12306 APP</strong> — 最方便，提前15天放票，电子票直接刷身份证乘车</li>
+        <li><strong>携程 / 同程</strong> — 可用支付宝 / 微信支付，自动抢票</li>
+        <li><strong>车站窗口</strong> — 凭身份证购买，支持现金 / 扫码</li>
+        <li>⚠️ 记得买<strong>往返票</strong>！暑假周末票紧张</li>
+      </ul></div>
+      <div class="info-card"><h4>💰 票价参考</h4><ul>
+        <li>二等座：<span class="price-cny">¥215/人</span></li>
+        <li>一等座：<span class="price-cny">¥344/人</span></li>
+        <li>商务座：<span class="price-cny">¥645/人</span></li>
+        <li>儿童票（1.2-1.5m）：半价</li>
+        <li>📍 推荐二等座，性价比最高</li>
+      </ul></div>
+    </div>
+
+    <h4 style="color:var(--accent);margin:1.5rem 0 .6rem;">第二步：香港港铁怎么坐？（四种支付方式）</h4>
+    <div class="info-grid">
+      <div class="info-card"><h4>📱 支付宝（推荐！）</h4><p>打开支付宝 → "出行" → 城市选<strong>"香港"</strong> → 领取"港铁乘车码"。扫<strong>紫色闸机</strong>进出，自动按汇率扣人民币。<br><span class="tag green">无需八达通，无需现金</span></p></div>
+      <div class="info-card"><h4>📱 微信支付</h4><p>搜索"搭车码"小程序 → 城市切"香港" → 实名认证 → 扫码乘车。支持<strong>"同行码"</strong>（一部手机最多帮2位家人扫码，非常适合带娃！）同样走紫色闸机。</p></div>
+      <div class="info-card"><h4>💳 八达通（传统）</h4><p>地铁站客服中心可购（HK$150，含$50押金），便利店/茶餐厅/巴士通用。iPhone 可<strong>直接开通电子八达通</strong>，无需实体卡。</p></div>
+      <div class="info-card"><h4>💵 现金 / 单程票</h4><p>红色售票机买塑料单程票：触屏选目的地→选票种→投币 / 扫码。单程票价 <strong>HK$5~65</strong>（按距离）。找零可能给硬币，不太方便。</p></div>
+    </div>
+
+    <div class="tips-box success" style="margin-top:1.2rem;">
+      <div class="tips-box-title">✅ 家庭出行推荐方案</div>
+      <p><strong>大人用支付宝 / 微信乘车码</strong>（各自扫各自手机），<strong>小孩用微信"同行码"</strong>（家长手机帮扫），一部手机搞定全家地铁出行，无需买八达通、无需排队购票。</p>
+      <p style="margin-top:.4rem;"><strong>迪士尼段费用：</strong>九龙 → 欣澳 → 迪士尼，成人单程约 <span class="price-hkd">HK$23</span>，支付宝自动扣 ~<span class="price-cny">¥21</span>。</p>
+    </div>
+    <div class="tips-box info" style="margin-top:1rem;">
+      <div class="tips-box-title">📍 高铁 → 港铁 接驳关键信息</div>
+      <p>到达西九龙站后，跟着"<strong>港铁九龙站</strong>"指示牌走（约5分钟通道连接）。九龙站、柯士甸站都在西九龙站地下连通，去迪士尼<strong>从九龙站出发最方便</strong>：</p>
+      <p style="margin-top:.4rem;"><strong>九龙站 → 东涌线（往东涌）→ 欣澳站（第5站）→ 换乘迪士尼线（往迪士尼）→ 迪士尼站（终点）</strong>，全程约30分钟，欣澳换乘只需走对面月台。</p>
+    </div>
+
+    <div class="media-block" style="margin-top:1.2rem;">
+      <div class="media-cover"><img src="images/transport/01-hsr-train.jpg" alt="高铁列车" loading="lazy" decoding="async"></div>
+      <div class="media-gallery">
+        <img src="images/transport/01-hsr-train.jpg" alt="高铁列车" loading="lazy" decoding="async">
+        <img src="images/transport/02-hsr-station.jpg" alt="高铁站" loading="lazy" decoding="async">
+        <img src="images/transport/03-station-platform.jpg" alt="站台" loading="lazy" decoding="async">
+        <img src="images/transport/04-gangxia-hsr.jpg" alt="车厢" loading="lazy" decoding="async">
+        <img src="images/transport/05-mtr-station.jpg" alt="港铁站" loading="lazy" decoding="async">
+        <img src="images/transport/06-mtr-crowd.jpg" alt="港铁车厢" loading="lazy" decoding="async">
+        <img src="images/transport/07-mtr-symmetry.jpg" alt="港铁对称" loading="lazy" decoding="async">
+        <img src="images/transport/08-mtr-jordan.jpg" alt="佐敦站" loading="lazy" decoding="async">
+        <img src="images/transport/09-disney-station.jpg" alt="迪士尼站" loading="lazy" decoding="async">
+      </div>
+    </div>
+    </div>
+  </details>
 
   <details class="fold" id="culture">
     <summary>
@@ -1247,6 +1619,182 @@
     </div>
     </div>
   </details>
+
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">2 个餐位 · 10 家候选</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">两天一夜的吃分两段：Day1 在迪士尼园内解决（餐券或两家园内餐厅候选）；Day2 退房后、返高铁前，佐敦／西九龙站周边 8 家地道茶餐厅任选一家做早午餐。园内两家的候选口径为 2026-12-12 官网核实；茶餐厅营业与价格以到店为准。</p>
+      <p class="meal-note">图片口径：下列图片为品类／招牌菜示意，非各店实拍（品类实景·SPEC-052 B12 交付口径），出行后替换；检索不到图源的店显示「实景图待补」占位（不以同一张图重复计数、不用无关图冒充）。</p>
+      <div class="meal-list">
+        <!-- D2 早餐（住客早餐，无馆餐候选） -->
+        <p class="meal-none"><b>D2 早餐：</b>探索家度假酒店云龙轩自助（HK$200+/人，有时迪士尼朋友来打招呼）——住客早餐随房安排、仅此一家，无候选可比；想省可并入佐敦茶餐厅早午餐。</p>
+        <!-- D1 园内（午餐＋晚餐） -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1 午餐＋晚餐</span>
+            <span class="meal-loc">迪士尼乐园内</span>
+            <span class="meal-stores">皇室宴会厅／大街餐厅</span>
+            <span class="meal-n">2 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：省心优先买「二合一餐券」约 ¥240（午餐＋小食）或三合一约 ¥300，比单点省 50-80 港币；想坐下来吃选皇室宴会厅（四美食站快餐），想吃经典美式餐桌服务选大街餐厅。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>皇室宴会厅</h4>
+                <p class="meal-addr">幻想世界 · 美式/日式/中式四美食站快餐</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">园内快餐主力候选（2026-12-12 官网核实存在）；均须有效乐园门票，当日营运时间以 App 为准。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>大街餐厅</h4>
+                <p class="meal-addr">美国小镇大街 · 由 Coca-Cola 呈献</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">经典美式餐桌服务（2026-12-12 官网核实存在）；均须有效乐园门票，当日营运时间以 App 为准。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- D2 早午餐（佐敦／西九龙站周边 8 家） -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D2 早午餐</span>
+            <span class="meal-loc">佐敦／西九龙站周边</span>
+            <span class="meal-stores">金二少冰室／添好运／点点心／牛奶冰室／友喜冰室／夏铭记／幸运茶点／丽莎餐厅</span>
+            <span class="meal-n">8 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：首刷选金二少冰室（菠萝油＋丝袜奶茶）；赶时间选添好运（西九龙站 B1，站内 0 分钟）；添好运排队太久选点点心（4.8 分省心替代）；带小朋友吃清淡选夏铭记粥面；赶晚班车选幸运茶点（营业到凌晨 2 点）。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>🥇 金二少冰室</h4>
+                <p class="meal-addr">柯士甸道71号 · 西九龙站步行7分钟</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="images/food/菠萝油_酥皮特写_MunchingTraveller.jpg" alt="冰火菠萝油（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="images/food/菠萝油_酥皮特写_MunchingTraveller.jpg" alt="冰火菠萝油（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/菠萝油_掰开黄油_RinaMichael.jpg" alt="菠萝油掰开露出黄油（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/丝袜奶茶_杯碟热奶茶_DeepArrival.jpg" alt="丝袜奶茶（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">必点：冰火菠萝油 HK$22、丝袜奶茶 HK$20、沙嗲牛肉公仔面 HK$48、瑞士鸡翼 HK$38、法兰西多士 HK$30。口味·环境·服务三项全 4.8。</p>
+              </div>
+              <div class="meal-card">
+                <h4>🥈 添好运（西九龙站店）</h4>
+                <p class="meal-addr">西九龙站 B1 层 · 站内0分钟</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="images/food/酥皮焗叉烧包_咬开馅料_去哪儿.jpg" alt="酥皮焗叉烧包（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="images/food/酥皮焗叉烧包_咬开馅料_去哪儿.jpg" alt="酥皮焗叉烧包（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/焗叉烧包_手持掰开_mayawang.jpg" alt="焗叉烧包手持掰开（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/蒸笼点心_三品淋酱_周末香港.jpg" alt="竹蒸笼点心三品（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">米其林一星。必点酥皮焗叉烧包 HK$33、凤爪排骨饭 HK$42、韭王鲜虾肠 HK$38。站内最方便，但略贵、排队长。</p>
+              </div>
+              <div class="meal-card">
+                <h4>🥉 点点心点心专门店</h4>
+                <p class="meal-addr">佐敦文汇街28号 · 步行4分钟</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="images/food/水晶虾饺_蒸笼_搜狐.jpg" alt="水晶虾饺（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="images/food/水晶虾饺_蒸笼_搜狐.jpg" alt="水晶虾饺（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/蟹籽烧卖_蒸笼枸杞_去哪儿.jpg" alt="蟹籽烧卖（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/豉汁凤爪_蒸笼辣椒圈_文秘苑.jpg" alt="豉汁蒸凤爪（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">凤爪 HK$28、虾饺 HK$32、蟹籽烧卖 HK$30、蒸饭 HK$45-55。评分 4.8，添好运排队太久时的省心替代。</p>
+              </div>
+              <div class="meal-card">
+                <h4>牛奶冰室（尖沙咀）</h4>
+                <p class="meal-addr">柯士甸道108号 · 步行10分钟</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="images/food/港式蛋挞_烤箱烘烤_什么值得买.jpg" alt="港式蛋挞（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="images/food/港式蛋挞_烤箱烘烤_什么值得买.jpg" alt="港式蛋挞（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/港式奶茶_冻奶茶双杯_Chowhound.jpg" alt="港式冻奶茶（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/碟头饭_红烧牛腩饭_Trip.jpg" alt="红烧牛腩碟头饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">碟头饭套餐 HK$48-58、蛋挞 HK$10/个、港式奶茶 HK$18。性价比高、环境干净，适合带小朋友简餐。</p>
+              </div>
+              <div class="meal-card">
+                <h4>友喜冰室</h4>
+                <p class="meal-addr">佐敦道37E-37H号 · 步行6分钟</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="images/food/焗猪扒饭_芝士拉丝_下厨房.jpg" alt="芝士焗猪扒饭（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="images/food/焗猪扒饭_芝士拉丝_下厨房.jpg" alt="芝士焗猪扒饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/焗猪扒饭_肉排烩饭_豆果.jpg" alt="猪扒肉排烩饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/西多士_蓝盘黄油_TatlerAsia.jpg" alt="西多士（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">常餐（全日供应）HK$42-55、焗猪扒饭 HK$58。营业最长（06:00-23:00），早到晚走都能吃。</p>
+              </div>
+              <div class="meal-card">
+                <h4>夏铭记（佐敦店）</h4>
+                <p class="meal-addr">白加士街5号 · 步行7分钟</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="images/food/云吞面_筷子挑面_食力.jpg" alt="鲜虾云吞面（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="images/food/云吞面_筷子挑面_食力.jpg" alt="云吞面（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/及第粥_明火熬粥_就係媒體.jpg" alt="明火熬粥（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/及第粥_肉块粥碗_星岛环球.jpg" alt="及第粥（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">云吞面 HK$38（鲜虾云吞、汤底清甜）、及第粥 HK$42。粥面专门店，清淡适合小朋友，评分 4.8。</p>
+              </div>
+              <div class="meal-card">
+                <h4>幸运茶点点心</h4>
+                <p class="meal-addr">庙街239号 · 步行6分钟</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="images/food/煲仔饭_炭火瓦煲_香港文汇报.jpg" alt="炭火瓦煲煲仔饭（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="images/food/煲仔饭_炭火瓦煲_香港文汇报.jpg" alt="炭火煲仔饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/广式点心_三品摆盘_名厨.jpg" alt="广式点心三品（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/点心蒸笼_奶黄包虾饺_Tripadvisor.jpg" alt="蒸笼点心（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">各式点心 HK$25-35、煲仔饭 HK$55-68。营业到凌晨2点，赶晚班车也能吃，庙街氛围独特。</p>
+              </div>
+              <div class="meal-card">
+                <h4>丽莎餐厅</h4>
+                <p class="meal-addr">白加士街15号 · 步行8分钟</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="images/food/碟头饭_滑蛋叉烧饭_香港人游香港.jpg" alt="滑蛋叉烧饭（品类示意·非本店实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="images/food/碟头饭_滑蛋叉烧饭_香港人游香港.jpg" alt="滑蛋叉烧饭（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/茶餐厅餐点_滑蛋虾仁西多士_凤凰网.jpg" alt="茶餐厅餐点（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                    <img src="images/food/冻柠茶_柠檬冰饮_FeedGrump.jpg" alt="冻柠茶（品类示意·非本店实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">碟头饭 HK$45-55、经典港式饮品。老字号，当地人也常去，口味地道经典，评分 4.5。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法与提醒（不落在固定餐位上）</div>
+        <ul>
+          <li><strong>现金！</strong>老式茶餐厅很多只收现金，每人备 HK$200-300 最稳妥</li>
+          <li><strong>拼桌文化</strong> — 饭点人多可能被安排拼桌，正常现象</li>
+          <li><strong>快速点单</strong> — 常餐 / 快餐 / 特餐是套餐，含主食+饮品</li>
+          <li><strong>冻饮加钱</strong> — 热饮免费配，改冻饮通常加 HK$2-5</li>
+          <li><strong>勿带外食</strong> — 绝大多数茶餐厅不允许外带食物饮品</li>
+          <li><strong>园内喝水与小食</strong> — 乐园有免费饮水站（自带空水杯，省 HK$20-35/瓶）；未开封小零食可入园</li>
+        </ul>
+      </div>
+      <p class="meal-note" style="margin-top:.8rem;">候选店名与位置口径与 v4「景点&餐厅总览」逐条对应、不增不减（人均 HK$40-100）；茶餐厅营业状态以到店／电话为准，园内餐厅以官方 App 当日公告为准。</p>
+    </div>
+  </details>
+
   <details class="fold" id="weather">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
@@ -1421,15 +1969,12 @@
     </div>
     </div>
   </details>
-  </div>
-
   <footer>
-    <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 香港迪士尼周末家庭游</div>
-    <div class="footer-version">template/official · v1.0</div>
+    <p>香港·迪士尼周末家庭游 · 两天一夜乐园烟花之旅</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-12-12（v4 口径平移 · v5 版式 2026-12-13 · SPEC-055）</p>
   </footer>
-
-  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+  <!-- ===== 全屏灯箱遮罩 ===== -->
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
@@ -1438,8 +1983,6 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
     <div class="lb-cap" id="lbCap"></div>
   </div>
-
-  
 
   <script>
     (function () {
@@ -1664,7 +2207,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -1775,8 +2324,32 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
+

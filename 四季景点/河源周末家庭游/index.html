@@ -2,24 +2,20 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 河源周末家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 河源周末家庭游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B1 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层（人文背景 4 卡＋串讲故事/
-     营业时间与行程复核/天气影响评估/实用贴士 6 卡）自改造前 v1.0 页逐字提取收纳；
-     景点总览 9 卡＋方案 A/B/C 全量＋费用对比表＋酒店推荐 5 卡整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 骨架〕/孩子钩子/带什么/三案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站（琥珀 #e8a850）；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，本次按模板 §14.13 标准补接线；本站旧版无待圈定节，不虚构补建。
-  改造前整站备份：.migration-backup/河源周末家庭游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：琥珀金系（承 v4 令牌）；原 v4 版式存档于本目录 index.v4.html（2026-12-13 备份）
+  内容：家人层按 v4 事实重写；攻略层平移 v4 各节；酒店推荐整节入折叠块；
+        餐饮候选承 SPEC-052 交付（V10 逐餐化，口径不增不减）；
+        枫树坝水库实景图未获得〔SPEC-052 留痕〕——降级为攻略层卡，不冒充
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>河源周末家庭游 · XBrain</title>
-<style>
+  <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* ===== 主题令牌（换肤只需改这里）===== */
@@ -488,17 +484,228 @@
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
     
     /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
-    .subsection-title { font-family: 'Noto Serif SC', serif; font-size: 1.1rem; font-weight: 700; margin: 1.8rem 0 .8rem; color: var(--accent); }
-    .culture-card .culture-tag { margin-left: auto; font-size: .68rem; padding: .1rem .5rem; border-radius: 4px; border: 1px solid var(--accent-border); color: var(--accent2); }
-    .culture-card h5 { font-size: .82rem; color: var(--accent2); margin: .6rem 0 .3rem; font-weight: 700; }
-    .highlight-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
-    .highlight-box h5 { font-family: 'Noto Serif SC', serif; color: var(--accent); font-size: 1rem; margin-bottom: .5rem; }
-    .highlight-box p { font-size: .88rem; color: var(--text); line-height: 1.7; }
-    .plan-summary-table tbody tr.total td { color: var(--accent); font-weight: 700; border-top: 1px solid var(--accent-border); }
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 本页补充（潮汕家人版演示 · SPEC-054）：只加一条测试声明条；其余样式与 src/site-template-v5-test.html 一致 ===== */
+    .demo-banner { position: relative; z-index: 1; text-align: center; padding: .5rem 1rem; margin-top: 52px; background: var(--accent-glow); border-bottom: 1px solid var(--accent-border); font-size: .9rem; line-height: 1.55; color: var(--text); }
+    .demo-banner a { color: var(--accent2); font-weight: 700; }
+    @media (max-width: 640px) {
+      .demo-banner { margin-top: 48px; }
+      /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
+      .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与 src/site-template-v5-test.html 同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
-  <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 景点导航">
+<body>
+<!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
@@ -542,7 +749,7 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -550,10 +757,18 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">住哪里</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
-      <a href="#plans">行程方案</a>
+      <a href="#plans">方案</a>
+      <a href="#hotels">酒店</a>
+      <a href="#lakes">水库</a>
+      <a href="#culture">人文</a>
+      <a href="#hours">复核</a>
+      <a href="#weather">天气</a>
+      <a href="#dining">餐饮</a>
       <a href="#tips">贴士</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
@@ -563,430 +778,467 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">景点与餐厅总览</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">酒店推荐</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案 A/B/C</a>
-      <a href="#culture">人文背景</a>
+      <a href="#hotels">酒店推荐</a>
+      <a href="#lakes">两大水库评估</a>
+      <a href="#culture">人文背景 · 讲给孩子听</a>
       <a href="#hours">营业时间与复核</a>
       <a href="#weather">天气影响评估</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#tips">实用贴士</a>
     </div>
   </nav>
 
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆主图" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆主图（文博园图库存档；出处见必玩榜图片说明）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
-      <span class="fh-seal">恐龙</span>
+      <span class="fh-seal">河源</span>
       <span class="fh-vline">岭南首邑 · 客家古邑 · 两江交汇</span>
     </div>
     <div class="fhero-content">
-      <span class="fh-kicker">2天1夜 · 广州自驾2.5h · 亲子友好</span>
+      <span class="fh-kicker">2 天 1 夜 · 广州自驾 2.5h · 亲子友好</span>
       <h1 class="fh-title">河源·中华<span>恐龙</span>之乡</h1>
-      <p class="fh-slogan">岭南首邑 · 客家古邑 · <em>世界恐龙蛋化石之都</em>——馆藏近 2 万枚恐龙蛋的文博园、2225 年的秦代古城与苏东坡后裔的画里乡村，两天一夜串成一条线。</p>
+      <p class="fh-slogan">看世界之最的恐龙蛋，访千年客家古邑</p>
       <div class="fh-chips">
-        <span class="fh-chip">🚗 广州自驾 <b>2.5h</b> · 全程高速</span>
-        <span class="fh-chip">🦖 恐龙蛋化石 <b>近 2 万枚</b> · 吉尼斯世界纪录</span>
-        <span class="fh-chip">🏛 三馆一塔 <b>周一闭馆</b> · 务必周六出发</span>
-        <span class="fh-chip">👨‍👩‍👦 2大1小全包估算 约 <b>¥1,180–1,350</b> · 住 1 晚</span>
+        <span class="fh-chip">🦖 恐龙蛋 <b>近 2 万枚</b> · 吉尼斯纪录</span>
+        <span class="fh-chip">🚗 广州自驾约 <b>2.5 小时</b> · 全程高速</span>
+        <span class="fh-chip">🏛 三馆一塔 <b>周一闭馆</b></span>
+        <span class="fh-chip">👨‍👩‍👦 恐龙迷＋人文爱好者都合适</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>河源市区（粤东北）</b><span>距广州约 190 公里 · 自驾 2–2.5 小时</span></div>
-      <div class="fs-item"><small>玩什么</small><b>恐龙文博园＋客家古村</b><span>三馆一塔 · 佗城 · 苏家围 · 太平古街</span></div>
-      <div class="fs-item"><small>花多久</small><b>2 天 1 夜</b><span>Day1 沿线人文 · Day2 恐龙馆后返穗</span></div>
-      <div class="fs-item"><small>花多少</small><b>约 ¥1,180–1,350</b><span>2大1小全包估算（含住宿一晚）</span></div>
-      <div class="fs-item"><small>适合谁</small><b>恐龙迷＋人文爱好者的家</b><span>周一闭馆多 · 务必周六出发</span></div>
+      <div class="fs-item"><small>玩几天</small><b>2 天 1 夜</b><span>Day1 沿线人文 · Day2 恐龙馆后返穗</span></div>
+      <div class="fs-item"><small>怎么去</small><b>自驾约 190 公里 · 2–2.5h</b><span>或高铁广州东→河源东约 40 分钟</span></div>
+      <div class="fs-item"><small>住哪里</small><b>河源市区 · 住 1 晚</b><span>首选翔丰国际（喷泉步行 5 分钟）</span></div>
+      <div class="fs-item"><small>花多少</small><b>约 ¥1,180–1,350</b><span>2大1小全包估算（含住宿 1 晚）</span></div>
     </div>
   </div>
 
-  <!-- ===== 景点与餐厅总览（整节逐字平移） ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次与条目口径＝v4 景点节排列；枫树坝水库无图降级见攻略层）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点 & 餐厅总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>河源必玩榜</span>
     </h2>
-    <p class="section-desc">河源恐龙文博园为国家 AAAA 级景区，园内包含恐龙博物馆（收费）、龟峰塔（国保·5 元）、河源市博物馆（免费）三馆一塔，均步行可达。以下逐一介绍，另附河源周边人文历史与自然地理景点。</p>
-    <div class="spots-grid">
-      <!-- 河源恐龙博物馆 -->
-      <div class="spot-card" id="spot-dino-museum">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 2.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 3.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 4.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 5.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 6.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 7.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 8.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 10.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 11.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 12.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 13.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 14.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-            <img src="河源恐龙博物馆/image copy 15.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">8 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆主图" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+          <img src="河源恐龙博物馆/image.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+          <img src="河源恐龙博物馆/image copy.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+          <img src="河源恐龙博物馆/image copy 2.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>河源恐龙博物馆</h4></div>
-        <div class="spot-card-body">
-          <p>又名「中国古动物馆恐龙蛋馆」，2010 年建成开放，2013 年与中科院古脊椎动物与古人类研究所合作共建。建筑面积 8300m²，展览面积 2800m²。馆藏恐龙蛋化石 <strong>近 2 万枚</strong>（全球之冠）、恐龙骨骼化石 <strong>20 多具</strong>、恐龙足迹模型 8 组 168 个。</p>
-          <p>一楼分《恐龙产房》《恐龙足迹》《恐龙故乡》三个基本陈列；二楼《旋出美丽——菊石主题展》；三楼《小昆虫 大世界——昆虫标本科普展》。馆内还有「史前部落」恐龙科普主题乐园。</p>
-          <p style="margin-top:0.5rem;"><strong>镇馆之宝——黄氏河源龙：</strong>1999 年发现于市郊黄沙村，属窃蛋龙类，身长 2–3 米，体重约 100 公斤，是恐龙向鸟类演化的中间生物。以发现者、河源恐龙博物馆原馆长黄东姓氏命名。国家一级重点保护古生物化石，广东省唯一获此等级的化石。</p>
-        </div>
-        <div class="spot-card-footer">
-          <span class="spot-tag recommended">世界纪录</span>
-          <span class="spot-tag kid">亲子必去</span>
-          <span class="spot-tag">AAAA景区</span>
-        </div>
-        <div class="spot-hours"><b>开放：</b>9:00–17:30（17:00 停售/停入），周一闭馆（法定节假日除外）。<br><b>门票：</b>成人 30 元/人，儿童 15 元/人。龟峰塔另收 5 元/人。</div>
+        <a class="rt-text" href="#spot-dino-museum"><b>河源恐龙博物馆</b><i>馆藏恐龙蛋近 2 万枚 · 全球之冠</i></a>
       </div>
-
-      <!-- 龟峰塔 -->
-      <div class="spot-card" id="spot-guifeng">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="龟峰塔/index.png" alt="龟峰塔主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="龟峰塔/index.png" alt="龟峰塔" loading="lazy" decoding="async">
-            <img src="龟峰塔/image copy.png" alt="龟峰塔" loading="lazy" decoding="async">
-            <img src="龟峰塔/龟峰塔_塔檐斗拱风铃_Tripcom图库.jpg" alt="图库示意：龟峰塔塔檐斗拱与风铃（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="龟峰塔/index.png" alt="龟峰塔主图" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="龟峰塔/index.png" alt="龟峰塔" loading="lazy" decoding="async">
+          <img src="龟峰塔/image copy.png" alt="龟峰塔" loading="lazy" decoding="async">
+          <img src="龟峰塔/龟峰塔_塔檐斗拱风铃_Tripcom图库.jpg" alt="图库示意：龟峰塔塔檐斗拱与风铃（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>龟峰塔</h4></div>
-        <div class="spot-card-body">
-          <p>南宋绍兴二年（1132 年）建，六角七层楼阁式砖塔，高约 35 米，全国重点文物保护单位。登塔可俯瞰东江与新丰江「两江交汇」的壮丽景色。与恐龙博物馆同在文博园内，步行可达。</p>
-        </div>
-        <div class="spot-card-footer">
-          <span class="spot-tag">国保单位</span>
-          <span class="spot-tag">南宋古建</span>
-        </div>
-        <div class="spot-hours"><b>开放：</b>9:00–17:30（17:00 停售），周一闭馆。<br><b>门票：</b>5 元/人。</div>
+        <a class="rt-text" href="#spot-guifeng"><b>龟峰塔</b><i>900 年南宋古塔，俯瞰两江交汇</i></a>
       </div>
-
-      <!-- 河源市博物馆 -->
-      <div class="spot-card" id="spot-history-museum">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="河源市博物馆/index.png" alt="河源市博物馆主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="河源市博物馆/index.png" alt="河源市博物馆" loading="lazy" decoding="async">
-            <img src="河源市博物馆/河源市博物馆_外景正门_百度百科.jpg" alt="图库示意：河源市博物馆外景与馆名（百度百科图库；非本站实拍）" loading="lazy" decoding="async">
-            <img src="河源市博物馆/河源市博物馆_民俗展柜_馆方官网.jpg" alt="图库示意：河源市博物馆客家民俗展柜（文博园馆方网站图库；非本站实拍）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="河源市博物馆/index.png" alt="河源市博物馆主图" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="河源市博物馆/index.png" alt="河源市博物馆" loading="lazy" decoding="async">
+          <img src="河源市博物馆/河源市博物馆_外景正门_百度百科.jpg" alt="图库示意：河源市博物馆外景与馆名（百度百科图库；非本站实拍）" loading="lazy" decoding="async">
+          <img src="河源市博物馆/河源市博物馆_民俗展柜_馆方官网.jpg" alt="图库示意：河源市博物馆客家民俗展柜（文博园馆方网站图库；非本站实拍）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>河源市博物馆</h4></div>
-        <div class="spot-card-body">
-          <p>2016 年建成开放，与恐龙博物馆同属文博园。展览分《河源历史文化》《河源客家民俗》两大基本陈列，展现河源从新石器时代到近现代的 5000 多年文明。馆藏文物 56000 多件。</p>
-        </div>
-        <div class="spot-card-footer">
-          <span class="spot-tag free">免费参观</span>
-          <span class="spot-tag">客家文化</span>
-        </div>
-        <div class="spot-hours"><b>开放：</b>周二至周日 9:00–17:30（17:00 停止领票），周一闭馆。<br><b>门票：</b>免费，凭有效证件领票进入。每日限 3000 张。</div>
+        <a class="rt-text" href="#spot-history-museum"><b>河源市博物馆</b><i>一站读懂河源 5000 年与客家民俗</i></a>
       </div>
-    </div>
-
-    <h3 class="subsection-title">周边人文历史景点</h3>
-    <div class="spots-grid">
-      <!-- 龙川佗城 -->
-      <div class="spot-card" id="spot-tuocheng">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="龙川佗城/index.png" alt="龙川佗城主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="龙川佗城/index.png" alt="龙川佗城" loading="lazy" decoding="async">
-            <img src="龙川佗城/image.png" alt="龙川佗城" loading="lazy" decoding="async">
-            <img src="龙川佗城/image copy.png" alt="龙川佗城" loading="lazy" decoding="async">
-            <img src="龙川佗城/image copy 3.png" alt="龙川佗城" loading="lazy" decoding="async">
-            <img src="龙川佗城/image copy 3.png" alt="龙川佗城" loading="lazy" decoding="async">
-            <img src="龙川佗城/image copy 4.png" alt="龙川佗城" loading="lazy" decoding="async">
-            <img src="龙川佗城/image copy 5.png" alt="龙川佗城" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="龙川佗城/index.png" alt="龙川佗城主图" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="龙川佗城/index.png" alt="龙川佗城" loading="lazy" decoding="async">
+          <img src="龙川佗城/image.png" alt="龙川佗城" loading="lazy" decoding="async">
+          <img src="龙川佗城/image copy.png" alt="龙川佗城" loading="lazy" decoding="async">
+          <img src="龙川佗城/image copy 3.png" alt="龙川佗城" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>龙川佗城 · 岭南第一古镇</h4><span class="spot-card-dist">距河源市区 1h</span></div>
-        <div class="spot-card-body">
-          <p>公元前 214 年秦置龙川县治所，<strong>2225 年历史</strong>，秦朝岭南四大古邑中唯一保存最完整的古城。为纪念首任县令——后来的南越王赵佗而得名。全国罕见的「学宫与考棚共存」之地，有「中华姓氏古祠堂博物馆」之誉（4 万人口 179 个姓）。</p>
-          <p style="margin-top:0.4rem;">保存秦代越王井/赵佗故居遗址、唐代正相塔、宋代古城墙/越王庙、明代城隍庙、清代学宫/考棚等 <strong>100 多处古迹</strong>。1991 年评为广东省首批历史文化名城，2010 年获联合国地名专家组「千年古县」认证。</p>
-        </div>
-        <div class="spot-card-footer">
-          <span class="spot-tag recommended">4A景区</span>
-          <span class="spot-tag free">8月1日起免费</span>
-          <span class="spot-tag">秦朝古城</span>
-        </div>
-        <div class="spot-hours"><b>开放：</b>8:30–17:30，节假日正常开放。<br><b>门票：</b>免费（学宫/南越王庙/越王井/考棚/商会五大景点）。<br><b>地址：</b>河源市龙川县佗城镇学宫旁，免费停车。</div>
+        <a class="rt-text" href="#spot-tuocheng"><b>龙川佗城</b><i>2225 年秦城，找找自家的姓</i></a>
       </div>
-
-      <!-- 苏家围 -->
-      <div class="spot-card" id="spot-sujiawei">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="苏家围/index.png" alt="苏家围主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="苏家围/index.png" alt="苏家围" loading="lazy" decoding="async">
-            <img src="苏家围/image.png" alt="苏家围" loading="lazy" decoding="async">
-            <img src="苏家围/image copy.png" alt="苏家围" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="苏家围/index.png" alt="苏家围主图" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="苏家围/index.png" alt="苏家围" loading="lazy" decoding="async">
+          <img src="苏家围/image.png" alt="苏家围" loading="lazy" decoding="async">
+          <img src="苏家围/image copy.png" alt="苏家围" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>苏家围 · 南中国画里乡村</h4><span class="spot-card-dist">距河源市区 30min</span></div>
-        <div class="spot-card-body">
-          <p><strong>北宋大文豪苏东坡后裔</strong>的聚居地，已有 700 多年历史。全村 18 座围屋，其中 <strong>5 座为明代建筑</strong>。东江与久社河在南面交汇，山水环绕，获评「广东省最美乡村」「广东省古村落文化遗产」保护单位。</p>
-          <p style="margin-top:0.4rem;">可看明清客家围龙屋、千年古榕、东江古道、客家农耕展、竹筏游东江。是了解 <strong>客家建筑文化与宗族社会</strong> 的活态博物馆。</p>
-        </div>
-        <div class="spot-card-footer">
-          <span class="spot-tag">客家古村</span>
-          <span class="spot-tag">苏东坡后人</span>
-          <span class="spot-tag kid">亲子友好</span>
-        </div>
-        <div class="spot-hours"><b>开放：</b>8:30–17:30。<br><b>门票：</b>成人 22 元，儿童/学生 15 元。<br><b>地址：</b>河源市东源县义合镇苏家围，免费停车。</div>
+        <a class="rt-text" href="#spot-sujiawei"><b>苏家围</b><i>苏东坡后裔的 700 年画里乡村</i></a>
       </div>
-
-      <!-- 太平古街 + 亚洲第一高喷泉 -->
-      <div class="spot-card" id="spot-night">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="太平古街/index.png" alt="太平古街主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="太平古街/index.png" alt="太平古街" loading="lazy" decoding="async">
-            <img src="太平古街/image.png" alt="太平古街" loading="lazy" decoding="async">
-            <img src="太平古街/image copy.png" alt="太平古街" loading="lazy" decoding="async">
-            <img src="亚洲第一高喷泉/index.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
-            <img src="亚洲第一高喷泉/image.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
-            <img src="亚洲第一高喷泉/image copy 2.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">6</span>
+        <div class="media-cover"><img src="太平古街/index.png" alt="太平古街主图" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="太平古街/index.png" alt="太平古街" loading="lazy" decoding="async">
+          <img src="太平古街/image.png" alt="太平古街" loading="lazy" decoding="async">
+          <img src="亚洲第一高喷泉/index.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
+          <img src="亚洲第一高喷泉/image.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>太平古街 + 亚洲第一高喷泉</h4><span class="spot-card-dist">河源市区 · 步行可达</span></div>
-        <div class="spot-card-body">
-          <p><strong>太平古街：</strong>百年骑楼建筑群，全天开放、免费。客家特色小吃密集（老鼠粉、萝卜粄、腌面、猪脚粉），夜间灯笼亮起拍照氛围感极佳。</p>
-          <p style="margin-top:0.4rem;"><strong>亚洲第一高喷泉：</strong>位于新丰江中心，喷高达 <strong>169 米</strong>，配合激光与音乐变幻造型。每晚 <strong>20:00–20:30</strong> 一场，免费观赏。站在新丰江大桥观景台，水幕与江中倒影构成立体画卷。距翔丰国际酒店步行 5 分钟。</p>
+        <a class="rt-text" href="#spot-night"><b>太平古街＋高喷泉</b><i>骑楼小吃街＋169 米免费喷泉</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">7</span>
+        <div class="media-cover"><img src="南园古村/index.png" alt="南园古村主图" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="南园古村/index.png" alt="南园古村" loading="lazy" decoding="async">
+          <img src="南园古村/image copy.png" alt="南园古村" loading="lazy" decoding="async">
+          <img src="南园古村/image copy 2.png" alt="南园古村" loading="lazy" decoding="async">
+          <img src="南园古村/image copy 3.png" alt="南园古村" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-footer">
-          <span class="spot-tag free">免费</span>
-          <span class="spot-tag">夜景</span>
-          <span class="spot-tag">美食街</span>
+        <a class="rt-text" href="#spot-nanyuan"><b>南园古村</b><i>440 年围屋群，书院与炮楼</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">8</span>
+        <div class="media-cover"><img src="河源万绿湖/index.png" alt="万绿湖主图" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="河源万绿湖/index.png" alt="万绿湖" loading="lazy" decoding="async">
+          <img src="河源万绿湖/image.png" alt="万绿湖" loading="lazy" decoding="async">
+          <img src="河源万绿湖/image copy.png" alt="万绿湖" loading="lazy" decoding="async">
+          <img src="河源万绿湖/image copy 3.png" alt="万绿湖" loading="lazy" decoding="async">
         </div>
-        <div class="spot-hours"><b>太平古街：</b>全天开放，店铺 9:00–23:00。<br><b>喷泉：</b>每晚 20:00–20:30 一场（如遇大雨可能暂停）。</div>
+        <a class="rt-text" href="#spot-wanlvhu"><b>万绿湖</b><i>华南第一大人工湖，可选加项</i></a>
       </div>
     </div>
-
-    <h3 class="subsection-title">周边人文古村 · 自然地理补充</h3>
-    <div class="spots-grid">
-      <!-- 南园古村 -->
-      <div class="spot-card" id="spot-nanyuan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="南园古村/index.png" alt="南园古村主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="南园古村/index.png" alt="南园古村" loading="lazy" decoding="async">
-            <img src="南园古村/image copy.png" alt="南园古村" loading="lazy" decoding="async">
-            <img src="南园古村/image copy 2.png" alt="南园古村" loading="lazy" decoding="async">
-            <img src="南园古村/image copy 3.png" alt="南园古村" loading="lazy" decoding="async">
-            <img src="南园古村/image copy 4.png" alt="南园古村" loading="lazy" decoding="async">
-            <img src="南园古村/image copy 5.png" alt="南园古村" loading="lazy" decoding="async">
-            <img src="南园古村/image copy 6.png" alt="南园古村" loading="lazy" decoding="async">
-            <img src="南园古村/image copy 7.png" alt="南园古村" loading="lazy" decoding="async">
-            <img src="南园古村/image copy 8.png" alt="南园古村" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>南园古村 · 400年潘氏客家围屋群</h4><span class="spot-card-dist">距河源市区 20min</span></div>
-        <div class="spot-card-body">
-          <p>始建于 <strong>明朝万历年间</strong>（约 1580 年），已有 440 多年历史，由潘氏后裔始建的纯客家古村落。占地 1.5 平方公里，保存 <strong>21 幢明清时期客家方形围屋</strong>，是「潘氏」同姓聚居的代表性客家古村，<strong>广东省文物保护单位</strong>、<strong>国家 3A 级景区</strong>。</p>
-          <p style="margin-top:0.4rem;">核心看点：<strong>柳溪书院</strong>（1824 年·市级非遗「开笔礼」）→ <strong>古炮楼遗址</strong>（「粽墙」·糯米红糖夯筑·墙厚 80cm）→ <strong>老衙门/新衙门</strong>（罕见乡村级清代行政遗址）→ <strong>大夫第</strong>（潘氏官宦宅第）。村内有网红咖啡馆、手染基地，古今交融。</p>
-        </div>
-        <div class="spot-card-footer">
-          <span class="spot-tag free">免费</span>
-          <span class="spot-tag">明代古村</span>
-          <span class="spot-tag kid">亲子友好</span>
-        </div>
-        <div class="spot-hours"><b>开放：</b>8:30–17:00，全天开放。<br><b>门票：</b>免费。<br><b>地址：</b>河源市东源县仙塘镇红光村，免费停车。</div>
-      </div>
-
-      <!-- 万绿湖 -->
-      <div class="spot-card" id="spot-wanlvhu">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="河源万绿湖/index.png" alt="万绿湖主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="河源万绿湖/index.png" alt="万绿湖" loading="lazy" decoding="async">
-            <img src="河源万绿湖/image.png" alt="万绿湖" loading="lazy" decoding="async">
-            <img src="河源万绿湖/image copy.png" alt="万绿湖" loading="lazy" decoding="async">
-            <img src="河源万绿湖/image copy 3.png" alt="万绿湖" loading="lazy" decoding="async">
-            <img src="河源万绿湖/image copy 3.png" alt="万绿湖" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>万绿湖（新丰江水库）</h4><span class="spot-card-dist">距河源市区 30min</span></div>
-        <div class="spot-card-body">
-          <p><strong>华南第一大人工湖</strong>，水域面积 370km²，储水量 139 亿 m³。水质常年保持国家一类地表水标准，是东深供水工程的核心水源——香港、深圳、东莞的饮用水都来自这里。因四季常青、处处皆绿而得名，与西双版纳、鼎湖山并称北回归线「沙漠腰带上的东三奇」。</p>
-          <p style="margin-top:0.4rem;">乘船游湖约 3–4 小时，经水月湾→龙凤岛→镜花缘→客家风情馆。不想坐船可只逛 <strong>镜花缘景区</strong>——湖边栈道步行，1.5–2 小时足够，票价仅 ¥35/成人。</p>
-        </div>
-        <div class="spot-card-footer">
-          <span class="spot-tag">5A景区</span>
-          <span class="spot-tag">港深水源地</span>
-          <span class="spot-tag">自然地理</span>
-        </div>
-        <div class="spot-hours"><b>开放：</b>9:00–16:00（游船整点发班）。<br><b>门票·船线：</b>成人 175 元 儿童 125 元（2 大 1 小≈475 元）。<br><b>门票·镜花缘：</b>成人 35 元 儿童 20 元（2 大 1 小≈90 元，不坐船）。<br><b>地址：</b>河源市东源县新港镇港中路 17 号。免费停车。</div>
-      </div>
-
-      <!-- 枫树坝水库（无实拍图，渐变占位） -->
-      <div class="spot-card" id="spot-fengshuba">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover">
-            <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a3a2a 0%,#2a5a3a 50%,#1a3a2a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
-              <span style="font-size:3rem;filter:drop-shadow(0 0 16px rgba(100,220,160,0.4));">🏞️</span>
-              <span style="font-size:15px;font-weight:700;color:rgba(200,230,210,0.95);font-family:'Noto Serif SC',serif;letter-spacing:1px;text-shadow:0 1px 8px rgba(0,0,0,0.5);">枫树坝水库</span>
-              <span style="font-size:11px;color:rgba(180,220,200,0.7);letter-spacing:1px;">青龙湖·广东第二大水库·自然保护区</span>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">河源恐龙文博园为国家 AAAA 级景区，园内包含恐龙博物馆（收费）、龟峰塔（国保·5 元）、河源市博物馆（免费）三馆一塔，均步行可达（v4 景点节导语平移）。本节配图为图库与官方渠道存档示意（真实摄影、非 AI），仅作场景示意、非本站实拍，出行后以自摄实拍替换。枫树坝水库实景图未获得〔SPEC-052 留痕〕，不作图墙条目、降级为攻略层「两大水库」折叠块。核实日期 2026-12-12，票价与营业状态以官方当日公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-dino-museum">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>河源恐龙博物馆</b><i>馆藏恐龙蛋近 2 万枚 · 全球之冠</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">雨天也行</span><span class="spot-tag">Day2 上午去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆主图" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="河源恐龙博物馆/index.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 2.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 3.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 4.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 5.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 6.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 7.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 8.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 10.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 11.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 12.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 13.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 14.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
+              <img src="河源恐龙博物馆/image copy 15.png" alt="河源恐龙博物馆" loading="lazy" decoding="async">
             </div>
           </div>
+          <ul class="rc-why">
+            <li>恐龙蛋＋骨骼＋脚印「三位一体」，世界独一无二</li>
+            <li>近 2 万枚恐龙蛋＋20 多具骨骼，还有「史前部落」乐园</li>
+            <li>镇馆之宝黄氏河源龙——恐龙向鸟类演化的中间生物</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 展陈</summary>
+            <div class="org-body"><p><b>开放：</b>9:00–17:30（17:00 停售/停入），周一闭馆（法定节假日除外）。</p><p><b>门票：</b>成人 30 元/人，儿童 15 元/人；龟峰塔另收 5 元/人。</p><p><b>馆藏：</b>恐龙蛋化石近 2 万枚（全球之冠）、恐龙骨骼化石 20 多具、恐龙足迹模型 8 组 168 个。</p><p><b>展陈：</b>2010 年建成开放，2013 年与中科院古脊椎动物与古人类研究所合作共建；建筑面积 8300m²、展览面积 2800m²。一楼《恐龙产房》《恐龙足迹》《恐龙故乡》三个基本陈列，二楼《旋出美丽——菊石主题展》，三楼《小昆虫 大世界》；馆内「史前部落」科普乐园另收费。黄氏河源龙 1999 年发现于市郊黄沙村，国家一级重点保护古生物化石，广东省唯一获此等级的化石。原文出处：本站 v4「景点总览」节平移。</p></div>
+          </details>
         </div>
-        <div class="spot-card-header"><h4>枫树坝水库（青龙湖）</h4><span class="spot-card-dist">距河源市区2h+ · 龙川县</span></div>
-        <div class="spot-card-body">
-          <p><strong>广东省第二大水库</strong>，又名青龙湖。位于龙川县北部、东江上游，1970 年动工、1974 年投产。大坝高 91.5 米、坝顶长 418 米，属空腹重力坝。周边 15671 公顷为省级自然保护区，有植物 500 多种、野生动物 70 多种（含白颈长尾雉、豹、蟒蛇等 15 种珍稀物种）。</p>
-          <p style="margin-top:0.4rem;">可看大坝雄姿、坐当地渔船游湖（需自行联系）、春夏秋三季风景各异。但 <strong>距河源市区 140km、车程 2 小时以上</strong>，旅游配套极少，携程仅 19 条点评。</p>
+      </details>
+      <details class="rc" id="spot-guifeng">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>龟峰塔</b><i>900 年南宋古塔，俯瞰两江交汇</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">Day2 去</span><span class="spot-tag">与恐龙馆同园</span><span class="spot-tag">5 元登塔</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="龟峰塔/index.png" alt="龟峰塔主图" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="龟峰塔/index.png" alt="龟峰塔" loading="lazy" decoding="async">
+              <img src="龟峰塔/image copy.png" alt="龟峰塔" loading="lazy" decoding="async">
+              <img src="龟峰塔/龟峰塔_塔檐斗拱风铃_Tripcom图库.jpg" alt="图库示意：龟峰塔塔檐斗拱与风铃（Trip.com 图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>南宋绍兴二年（1132 年）建，六角七层、高约 35 米</li>
+            <li>登塔俯瞰东江与新丰江「两江交汇」</li>
+            <li>全国重点文物保护单位，与恐龙博物馆步行可达</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票</summary>
+            <div class="org-body"><p><b>开放：</b>9:00–17:30（17:00 停售），周一闭馆。</p><p><b>门票：</b>5 元/人。</p><p><b>备注：</b>塔内楼梯较窄（v4 营业时间表口径）。原文出处：本站 v4「景点总览／营业时间」节平移。</p></div>
+          </details>
         </div>
-        <div class="spot-card-footer">
-          <span class="spot-tag">自然保护区</span>
-          <span class="spot-tag">免费</span>
-          <span class="spot-tag">偏远</span>
+      </details>
+      <details class="rc" id="spot-history-museum">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>河源市博物馆</b><i>一站读懂河源 5000 年与客家民俗</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag">雨天也行</span><span class="spot-tag">凭证件领票</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="河源市博物馆/index.png" alt="河源市博物馆主图" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="河源市博物馆/index.png" alt="河源市博物馆" loading="lazy" decoding="async">
+              <img src="河源市博物馆/河源市博物馆_外景正门_百度百科.jpg" alt="图库示意：河源市博物馆外景与馆名（百度百科图库；非本站实拍）" loading="lazy" decoding="async">
+              <img src="河源市博物馆/河源市博物馆_民俗展柜_馆方官网.jpg" alt="图库示意：河源市博物馆客家民俗展柜（文博园馆方网站图库；非本站实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>2016 年开放，与恐龙博物馆同属文博园</li>
+            <li>两大陈列：河源历史文化＋河源客家民俗</li>
+            <li>从新石器时代到近现代 5000 多年，馆藏 56000 多件</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 领票</summary>
+            <div class="org-body"><p><b>开放：</b>周二至周日 9:00–17:30（17:00 停止领票），周一闭馆。</p><p><b>门票：</b>免费，凭有效证件领票进入，每日限 3000 张。原文出处：本站 v4「景点总览」节平移。</p></div>
+          </details>
         </div>
-        <div class="spot-hours"><b>开放：</b>全天开放（无售票窗口，非正式景区）。<br><b>门票：</b>免费。<br><b>⚠️ 不推荐 2 天行程</b>——往返 4 小时车程，会严重挤占其他景点时间。适合 3 天以上深度自驾。</div>
-      </div>
-    </div>
-
-    <div class="tips-box" style="margin-top:1.2rem;">
-      <div class="tips-box-title">两大水库可行性评估</div>
-      <ul>
-        <li><b>万绿湖：✅ 可行，推荐作为可选加项。</b>距市区仅 30 分钟，半日游即可（镜花缘 1.5–2h / 船线 3–4h）。地理教育价值高——让孩子看到「港深水塔」的真面目、理解水库如何供水。最大障碍是 <strong>票价偏高</strong>（船线 ¥475/家）。建议选镜花缘轻量方案（¥90/家），或替换方案 B 的苏家围上午段。</li>
-        <li><b>枫树坝水库：❌ 不推荐 2 天行程。</b>距河源市区 140km、单程 2 小时以上，往返即消耗半天。景区无正式旅游配套，更适合 3 天以上的深度自驾游或户外探险。如果你计划延长行程到 3 天，可将枫树坝作为龙川佗城的延伸（两者同在龙川县，相距约 60km、车程 1 小时）。此处仅作知识性收录。</li>
-      </ul>
+      </details>
+      <details class="rc" id="spot-tuocheng">
+        <summary>
+          <span class="rc-rank">4</span>
+          <span class="rc-t"><b>龙川佗城</b><i>2225 年秦城，找找自家的姓</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag">Day1 去</span><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="龙川佗城/index.png" alt="龙川佗城主图" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="龙川佗城/index.png" alt="龙川佗城" loading="lazy" decoding="async">
+              <img src="龙川佗城/image.png" alt="龙川佗城" loading="lazy" decoding="async">
+              <img src="龙川佗城/image copy.png" alt="龙川佗城" loading="lazy" decoding="async">
+              <img src="龙川佗城/image copy 3.png" alt="龙川佗城" loading="lazy" decoding="async">
+              <img src="龙川佗城/image copy 4.png" alt="龙川佗城" loading="lazy" decoding="async">
+              <img src="龙川佗城/image copy 5.png" alt="龙川佗城" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>公元前 214 年秦置龙川县治所，2225 年历史</li>
+            <li>「学宫与考棚共存」，4 万人口 179 个姓——找找自家祠堂</li>
+            <li>100 多处古迹：越王井、宋代古城墙、南越王庙</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 地址</summary>
+            <div class="org-body"><p><b>开放：</b>8:30–17:30，节假日正常开放。</p><p><b>门票：</b>免费（学宫/南越王庙/越王井/考棚/商会五大景点，8 月 1 日起免费）。</p><p><b>地址：</b>河源市龙川县佗城镇学宫旁，免费停车；距河源市区约 1h。</p><p><b>得名：</b>为纪念首任县令——后来的南越王赵佗而得名；有「中华姓氏古祠堂博物馆」之誉。</p><p><b>认证：</b>秦朝岭南四大古邑中唯一保存最完整的古城；1991 年广东省首批历史文化名城，2010 年获联合国地名专家组「千年古县」认证。原文出处：本站 v4「景点总览」节平移。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-sujiawei">
+        <summary>
+          <span class="rc-rank">5</span>
+          <span class="rc-t"><b>苏家围</b><i>苏东坡后裔的 700 年画里乡村</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">客家古村</span><span class="spot-tag">竹筏游东江</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="苏家围/index.png" alt="苏家围主图" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="苏家围/index.png" alt="苏家围" loading="lazy" decoding="async">
+              <img src="苏家围/image.png" alt="苏家围" loading="lazy" decoding="async">
+              <img src="苏家围/image copy.png" alt="苏家围" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>北宋苏东坡后裔聚居地，700 多年、18 座围屋（5 座明代）</li>
+            <li>东江与久社河交汇，「广东省最美乡村」</li>
+            <li>围龙屋、千年古榕、东江古道，可乘竹筏游东江</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 地址</summary>
+            <div class="org-body"><p><b>开放：</b>8:30–17:30。</p><p><b>门票：</b>成人 22 元，儿童/学生 15 元。</p><p><b>地址：</b>河源市东源县义合镇苏家围，免费停车；距河源市区约 30min。</p><p><b>荣誉：</b>「广东省最美乡村」「广东省古村落文化遗产」保护单位；客家建筑文化与宗族社会的活态博物馆。原文出处：本站 v4「景点总览」节平移。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-night">
+        <summary>
+          <span class="rc-rank">6</span>
+          <span class="rc-t"><b>太平古街＋亚洲第一高喷泉</b><i>骑楼小吃街＋169 米免费喷泉</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag">夜景</span><span class="spot-tag">Day1 晚去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="太平古街/index.png" alt="太平古街主图" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="太平古街/index.png" alt="太平古街" loading="lazy" decoding="async">
+              <img src="太平古街/image.png" alt="太平古街" loading="lazy" decoding="async">
+              <img src="太平古街/image copy.png" alt="太平古街" loading="lazy" decoding="async">
+              <img src="亚洲第一高喷泉/index.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
+              <img src="亚洲第一高喷泉/image.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
+              <img src="亚洲第一高喷泉/image copy 2.png" alt="亚洲第一高喷泉" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>百年骑楼客家小吃密集：老鼠粉、萝卜粄、腌面、猪脚粉</li>
+            <li>喷泉位于新丰江中心，喷高 169 米，配激光与音乐</li>
+            <li>每晚 20:00–20:30 一场，新丰江大桥观景台免费看</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 场次</summary>
+            <div class="org-body"><p><b>太平古街：</b>全天开放，店铺 9:00–23:00；夜间灯笼亮起拍照氛围感极佳。</p><p><b>喷泉：</b>每晚 20:00–20:30 一场（如遇大雨可能暂停）；距翔丰国际酒店步行 5 分钟。原文出处：本站 v4「景点总览」节平移。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-nanyuan">
+        <summary>
+          <span class="rc-rank">7</span>
+          <span class="rc-t"><b>南园古村</b><i>440 年围屋群，书院与炮楼</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">顺路加游</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="南园古村/index.png" alt="南园古村主图" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="南园古村/index.png" alt="南园古村" loading="lazy" decoding="async">
+              <img src="南园古村/image copy.png" alt="南园古村" loading="lazy" decoding="async">
+              <img src="南园古村/image copy 2.png" alt="南园古村" loading="lazy" decoding="async">
+              <img src="南园古村/image copy 3.png" alt="南园古村" loading="lazy" decoding="async">
+              <img src="南园古村/image copy 4.png" alt="南园古村" loading="lazy" decoding="async">
+              <img src="南园古村/image copy 5.png" alt="南园古村" loading="lazy" decoding="async">
+              <img src="南园古村/image copy 6.png" alt="南园古村" loading="lazy" decoding="async">
+              <img src="南园古村/image copy 7.png" alt="南园古村" loading="lazy" decoding="async">
+              <img src="南园古村/image copy 8.png" alt="南园古村" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>明万历年间建村 440 多年，21 幢明清方形围屋</li>
+            <li>柳溪书院开笔礼、糯米红糖「粽墙」炮楼、老衙门</li>
+            <li>村内有网红咖啡馆、手染基地，古今交融</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 地址</summary>
+            <div class="org-body"><p><b>开放：</b>8:30–17:00，全天开放。</p><p><b>门票：</b>免费。</p><p><b>地址：</b>河源市东源县仙塘镇红光村，免费停车；距河源市区约 20min。广东省文物保护单位、国家 3A 级景区。</p><p><b>看点：</b>始建明万历年间（约 1580 年），潘氏同姓聚居的代表性客家古村，占地 1.5 平方公里；核心看点柳溪书院（1824 年·市级非遗「开笔礼」）→古炮楼遗址（「粽墙」糯米红糖夯筑·墙厚 80cm）→老衙门/新衙门（罕见乡村级清代行政遗址）→大夫第（潘氏官宦宅第）。原文出处：本站 v4「景点总览」节平移。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-wanlvhu">
+        <summary>
+          <span class="rc-rank">8</span>
+          <span class="rc-t"><b>万绿湖（新丰江水库）</b><i>华南第一大人工湖，可选加项</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">可选加项</span><span class="spot-tag">半日</span><span class="spot-tag">自然地理</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="河源万绿湖/index.png" alt="万绿湖主图" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="河源万绿湖/index.png" alt="万绿湖" loading="lazy" decoding="async">
+              <img src="河源万绿湖/image.png" alt="万绿湖" loading="lazy" decoding="async">
+              <img src="河源万绿湖/image copy.png" alt="万绿湖" loading="lazy" decoding="async">
+              <img src="河源万绿湖/image copy 3.png" alt="万绿湖" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>水域 370km²、国家一类地表水——港深的饮用水源</li>
+            <li>乘船游湖 3–4 小时；不坐船可只逛镜花缘（1.5–2h）</li>
+            <li>与西双版纳、鼎湖山并称北回归线「沙漠腰带上的东三奇」</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 地址 · 评估</summary>
+            <div class="org-body"><p><b>开放：</b>9:00–16:00（游船整点发班）。</p><p><b>门票·船线：</b>成人 175 元 儿童 125 元（2 大 1 小≈475 元）；<b>门票·镜花缘：</b>成人 35 元 儿童 20 元（2 大 1 小≈90 元，不坐船）。</p><p><b>船线：</b>乘船游湖约 3–4 小时，经水月湾→龙凤岛→镜花缘→客家风情馆；不想坐船可只逛镜花缘——湖边栈道步行 1.5–2 小时。</p><p><b>地址：</b>河源市东源县新港镇港中路 17 号，免费停车；距河源市区约 30min。水域面积 370km²、储水量 139 亿 m³，东深供水工程核心水源。原文出处：本站 v4「景点总览」节平移。</p><p><b>可行性：</b>✅ 可行、推荐作为可选加项——票价偏高，建议选镜花缘轻量方案（评估原文见攻略层「两大水库」）。原文出处：本站 v4「景点总览」节平移。</p></div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：推荐方案 A 一天一张行卡）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      两天怎么玩（推荐方案 · 方案 A 历史纵深线骨架）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>两天怎么玩（推荐方案 A 骨架）</span>
     </h2>
-    <p class="section-desc">七个节点看完两天节奏。完整逐日表、方案 B（客家寻根线）与方案 C（文博双馆线）在下方「行程方案」区。</p>
-    <div class="day-label">DAY 1 · 周六</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:00</div><h4>广州出发</h4><p>广河＋长深高速直达佗城（280km，3h），避开出城高峰。</p></div>
-      <div class="fday-item"><div class="fday-t">10:00</div><h4>龙川佗城</h4><p>2225 年秦朝古城：越王井→学宫→考棚→城墙→南越王庙（免费）。</p></div>
-      <div class="fday-item"><div class="fday-t">13:30</div><h4>赴河源市区</h4><p>佗城午餐后 1h 车程到酒店，入住＋休整（小孩小睡）。</p></div>
-      <div class="fday-item"><div class="fday-t">18:00</div><h4>太平古街晚餐</h4><p>百年骑楼客家小吃；20:00 看亚洲第一高喷泉（169 米·免费）。</p></div>
-    </div>
-    <div class="day-label">DAY 2 · 周日</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>恐龙博物馆</h4><p>开园即入深度 3h——有前一天的历史铺垫，理解更深。</p></div>
-      <div class="fday-item"><div class="fday-t">12:30</div><h4>登龟峰塔＋午餐</h4><p>900 年南宋古塔俯瞰两江交汇。</p></div>
-      <div class="fday-item"><div class="fday-t">13:30</div><h4>返程广州</h4><p>190km 广河高速 2.5h，16:00 前到家避开返城高峰。</p></div>
+    <p class="lead">七个节点看完两天节奏；完整逐日表与方案 B／C 在下方「行程方案」</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">周六 · 驾驶约 4h</span><b class="fd-theme">广州→佗城→市区，夜看喷泉</b></div>
+        <div class="fd-steps"><span><b>07:00</b>广州出发（广河＋长深高速 280km）</span><span><b>10:00</b>龙川佗城（越王井→学宫→考棚）</span><span><b>13:30</b>赴河源市区，入住酒店休整</span><span><b>18:00</b>太平古街晚餐 · 20:00 看喷泉</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐佗城客家菜；晚餐太平古街客家小吃（候选见「餐饮安排」）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 2</span><span class="fd-date">周日 · 返程 2.5h</span><b class="fd-theme">恐龙馆深度 3 小时后返穗</b></div>
+        <div class="fd-steps"><span><b>09:30</b>恐龙博物馆（开园即入）</span><span><b>12:30</b>登龟峰塔＋午餐</span><span><b>13:30</b>返程广州（190km，16:00 前到家）</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐龟峰塔下简餐／客家美食</p>
+      </div>
     </div>
     <p class="fday-note">⏱ 为什么 Day1 跑最远？佗城 280km 单程最长，放 Day1 换 Day2 只开 2.5h——三案对照与费用表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 住哪里（酒店推荐整节逐字平移） ===== -->
-  <section class="section" id="hotels">
+  <!-- ===== 吃什么与手信（V6 变体：站内无菜品图——信息卡式，硬规则 §14.16.5）===== -->
+  <section class="section" id="eat">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      酒店推荐
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
     </h2>
-    <p class="section-desc">以恐龙文博园为中心，按推荐优先度排列。前两家紧邻喷泉/江景，末家为亲子度假首选。</p>
-
-    <div class="spots-grid">
-      <div class="spot-card" id="hotel-xiangfeng">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="住宿候选/翔丰国际_夜景外观_Klook.jpg" alt="图库示意：翔丰国际酒店夜景外观（Klook 酒店页图库；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="住宿候选/翔丰国际_夜景外观_Klook.jpg" alt="图库示意：翔丰国际酒店夜景外观" loading="lazy" decoding="async">
-            <img src="住宿候选/翔丰国际_露天泳池_Klook.jpg" alt="图库示意：酒店露天泳池与遮阳伞（Klook 酒店页图库）" loading="lazy" decoding="async">
-            <img src="住宿候选/翔丰国际_大堂穹顶_Klook.jpg" alt="图库示意：酒店大堂棕榈树与穹顶壁画（Klook 酒店页图库）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>翔丰国际酒店 · 首选</h4><span class="spot-card-dist">沿江东路1号 · 5星</span></div>
-        <div class="spot-card-body"><p>携程 <strong>4.8分 · 4500+评论</strong>。独揽东江与新丰江两江交汇美景，步行 5 分钟到亚洲第一高喷泉，车程 8 分钟到恐龙文博园。<strong>室外无边泳池</strong>、一线江景房、亲子主题房。约 <b>¥343起</b>。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">首选推荐</span><span class="spot-tag kid">亲子</span><span class="spot-tag">江景泳池</span></div>
-      </div>
-
-      <div class="spot-card" id="hotel-times">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="住宿候选/时代云端_大堂水晶吊灯_酒店官网.jpg" alt="图库示意：时代云端国际酒店大堂水晶吊灯（酒店官网图库；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="住宿候选/时代云端_大堂水晶吊灯_酒店官网.jpg" alt="图库示意：酒店大堂水晶吊灯与环形沙发（酒店官网图库）" loading="lazy" decoding="async">
-            <img src="住宿候选/时代云端_大堂镜面穹顶_酒店官网.jpg" alt="图库示意：酒店大堂镜面穹顶与拼花地面（酒店官网图库）" loading="lazy" decoding="async">
-            <img src="住宿候选/时代云端_会议厅_酒店官网.jpg" alt="图库示意：酒店会议厅（酒店官网图库）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>时代云端国际酒店</h4><span class="spot-card-dist">永康大道东407号 · 5星</span></div>
-        <div class="spot-card-body"><p>携程 <strong>4.7分 · 1500+评论</strong>。现代欧式装修，<strong>3.6 米层高</strong> 空间感极佳。充电桩、早餐丰盛。距恐龙文博园约 6km（10 分钟车程）。约 <b>¥308起</b>，性价比最高的五星级选项。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">高性价比</span><span class="spot-tag">充电桩</span><span class="spot-tag">5星</span></div>
-      </div>
-
-      <div class="spot-card" id="hotel-hilton">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="住宿候选/汇景希尔顿逸林_夜景外观_KKday.jpg" alt="图库示意：汇景希尔顿逸林酒店夜景外观（KKday 酒店页图库；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="住宿候选/汇景希尔顿逸林_夜景外观_KKday.jpg" alt="图库示意：希尔顿逸林酒店夜景外观" loading="lazy" decoding="async">
-            <img src="住宿候选/汇景希尔顿逸林_双床客房_Expedia.jpg" alt="图库示意：酒店双床客房（Expedia 酒店页图库）" loading="lazy" decoding="async">
-            <img src="住宿候选/汇景希尔顿逸林_景观泳池_Tripadvisor.jpg" alt="图库示意：酒店景观泳池（Tripadvisor 酒店页图库；与该酒店对应关系待补检复核）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>汇景希尔顿逸林酒店</h4><span class="spot-card-dist">坚基购物中心旁 · 国际品牌</span></div>
-        <div class="spot-card-body"><p>携程 <strong>4.6分 · 3100+评论</strong>。<strong>房间最小 46㎡</strong>，空间宽敞。室外景观泳池、亲子主题房、可携带宠物。毗邻坚基购物中心，购物餐饮便利。约 <b>¥400–600</b>。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">国际品牌</span><span class="spot-tag">大房间</span><span class="spot-tag">购物便利</span></div>
-      </div>
-
-      <div class="spot-card" id="hotel-hampton">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="住宿候选/希尔顿欢朋_正门外观_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋酒店正门与招牌（希尔顿中国官网图库；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="住宿候选/希尔顿欢朋_正门外观_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋酒店正门与招牌（希尔顿中国官网图库）" loading="lazy" decoding="async">
-            <img src="住宿候选/希尔顿欢朋_航拍外观_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋酒店航拍外观（希尔顿中国官网图库）" loading="lazy" decoding="async">
-            <img src="住宿候选/希尔顿欢朋_双床客房_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋双床客房与壁画床头（希尔顿中国官网图库）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>希尔顿欢朋酒店</h4><span class="spot-card-dist">客家文化公园旁 · 国际品牌</span></div>
-        <div class="spot-card-body"><p>携程 <strong>4.8分 · 2300+评论</strong>。早餐口碑极佳（种类丰富、干净美味），充电桩、免费停车、机器人服务。近坚基购物中心。约 <b>¥350–500</b>。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">早餐好评</span><span class="spot-tag">国际品牌</span><span class="spot-tag">高评分</span></div>
-      </div>
-
-      <div class="spot-card" id="hotel-spring">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="住宿候选/巴伐利亚福朋喜来登_航拍外观_Bilibili.jpg" alt="图库示意：巴伐利亚庄园福朋喜来登湖畔航拍（Bilibili 公开视频图库；非本站实拍）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="住宿候选/巴伐利亚福朋喜来登_航拍外观_Bilibili.jpg" alt="图库示意：福朋喜来登湖畔航拍" loading="lazy" decoding="async">
-            <img src="住宿候选/巴伐利亚福朋喜来登_双床客房_Klook.jpg" alt="图库示意：酒店双床客房（Klook 酒店页图库）" loading="lazy" decoding="async">
-            <img src="住宿候选/巴伐利亚福朋喜来登_客房客厅_Klook.jpg" alt="图库示意：酒店客房与沙发休憩区（Klook 酒店页图库）" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>巴伐利亚庄园福朋喜来登</h4><span class="spot-card-dist">距市区19km · 度假型</span></div>
-        <div class="spot-card-body"><p>携程 <strong>4.5分 · 2600+评论</strong>。欧式城堡，<strong>温泉+水上乐园+恒温泳池+儿童俱乐部</strong> 一站式亲子度假。适合以酒店本身为目的地的家庭。缺点：距恐龙馆约 25 分钟车程。约 <b>¥600–1000</b>。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag kid">亲子首选</span><span class="spot-tag">温泉</span><span class="spot-tag">水上乐园</span></div>
-      </div>
-    </div>
-
-    <div class="tips-box" style="margin-top:1.5rem;">
-      <div class="tips-box-title">酒店选择建议</div>
-      <ul>
-        <li><b>翔丰国际</b>位置最优——距喷泉步行 5 分钟、恐龙馆 8 分钟车程，江景无边泳池，亲子友好，综合首选。</li>
-        <li><b>时代云端</b>性价比最高——五星级 ¥308 起，3.6 米层高，适合预算敏感的家庭。</li>
-        <li><b>希尔顿逸林/欢朋</b>品牌稳定——国际连锁品质有保障，房间大/早餐好，近购物中心。</li>
-        <li><b>巴伐利亚喜来登</b>适合「泡酒店」——如果孩子小、想在酒店玩一整天，选它没错。</li>
-        <li>所有酒店均有停车场，入住 14:00 后，退房 12:00 前。建议提前在携程/同程预订。</li>
-      </ul>
+    <p class="lead">河源两件事：一桌客家菜，一枚恐龙蛋文创</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🍜 客家菜吃什么</h4><p><b>河源三宝</b>——猪脚粉、酿三宝（酿豆腐/苦瓜/茄子）、五指毛桃汤（五指毛桃根煲汤、有椰香味、清热祛湿）；<b>客家酿豆腐</b>必点，嫩豆腐酿肉馅、孩子最爱；逛<b>太平古街</b>夜市吃老鼠粉、萝卜粄、腌面、猪脚粉。逐餐候选店与位置见<a class="in-doc-link" href="#dining">「餐饮安排」↓</a>。</p></div>
+      <div class="info-card"><h4>🎁 手信带什么</h4><p>博物馆商店的<b>恐龙主题文创</b>——恐龙蛋模型或化石拓片（v4「带什么」既有口径）；给孩子留一点文创预算，看完展挑一件当纪念，比街头随手买更有出处。</p></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
+  <!-- ===== 住哪里（V7：每段住宿一张紧凑卡；5 家候选酒店实体卡在攻略层「酒店推荐」）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里</span>
+    </h2>
+    <p class="lead">只住一段：河源市区 1 晚，以恐龙文博园为中心选</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>河源市区 · 恐龙文博园一带</h4>
+        <span class="stay-nights">1 晚 · Day1–Day2</span>
+        <p>首选<b>翔丰国际</b>——独揽两江交汇，步行 5 分钟到喷泉、车程 8 分钟到恐龙馆；预算敏感选<b>时代云端</b>（¥308 起五星级）</p>
+        <div class="rc-tags"><span class="spot-tag recommended">首选 · 江景泳池</span><span class="spot-tag">高性价比备选</span></div>
+        <details class="org"><summary>预订细则</summary><div class="org-body"><p>所有酒店均有停车场，入住 14:00 后、退房 12:00 前；建议提前在携程/同程预订（v4 口径）。5 家候选酒店的评分、价位与逐家实景图见攻略层<a class="in-doc-link" href="#hotels">「酒店推荐」↓</a>。</p></div></details>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
   <!-- ===== 讲给孩子听（钩子卡） ===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
@@ -1020,6 +1272,8 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
+
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
     <span class="db-seal">给组织者</span>
@@ -1029,6 +1283,7 @@
     </div>
     <a class="db-top" href="#top">↑ 回到游玩视角</a>
   </div>
+
 
   <!-- ===== 决策结论（旧「行程速览」逐字平移） ===== -->
   <section class="section" id="conclusion">
@@ -1069,6 +1324,7 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
+
 
   <!-- ===== 行程方案（整节逐字平移） ===== -->
   <section class="section" id="plans">
@@ -1246,9 +1502,126 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 攻略层折叠块 ===== -->
-  <div class="section" style="padding-top:1.2rem; position:static;">
-    <p class="section-desc" style="margin-bottom:1rem;">以下四块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+  <!-- ===== 攻略层：酒店推荐（v4 整节逐字平移入折叠块；每家候选 ≥3 图）===== -->
+  <details class="fold" id="hotels">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      <span class="fd-t">酒店推荐 · 5 家候选</span>
+      <span class="fd-hint">以文博园为中心 · 按推荐优先度</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+    <div class="spots-grid">
+      <div class="spot-card" id="hotel-xiangfeng">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/翔丰国际_夜景外观_Klook.jpg" alt="图库示意：翔丰国际酒店夜景外观（Klook 酒店页图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/翔丰国际_夜景外观_Klook.jpg" alt="图库示意：翔丰国际酒店夜景外观" loading="lazy" decoding="async">
+            <img src="住宿候选/翔丰国际_露天泳池_Klook.jpg" alt="图库示意：酒店露天泳池与遮阳伞（Klook 酒店页图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/翔丰国际_大堂穹顶_Klook.jpg" alt="图库示意：酒店大堂棕榈树与穹顶壁画（Klook 酒店页图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>翔丰国际酒店 · 首选</h4><span class="spot-card-dist">沿江东路1号 · 5星</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.8分 · 4500+评论</strong>。独揽东江与新丰江两江交汇美景，步行 5 分钟到亚洲第一高喷泉，车程 8 分钟到恐龙文博园。<strong>室外无边泳池</strong>、一线江景房、亲子主题房。约 <b>¥343起</b>。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">首选推荐</span><span class="spot-tag kid">亲子</span><span class="spot-tag">江景泳池</span></div>
+      </div>
+
+      <div class="spot-card" id="hotel-times">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/时代云端_大堂水晶吊灯_酒店官网.jpg" alt="图库示意：时代云端国际酒店大堂水晶吊灯（酒店官网图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/时代云端_大堂水晶吊灯_酒店官网.jpg" alt="图库示意：酒店大堂水晶吊灯与环形沙发（酒店官网图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/时代云端_大堂镜面穹顶_酒店官网.jpg" alt="图库示意：酒店大堂镜面穹顶与拼花地面（酒店官网图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/时代云端_会议厅_酒店官网.jpg" alt="图库示意：酒店会议厅（酒店官网图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>时代云端国际酒店</h4><span class="spot-card-dist">永康大道东407号 · 5星</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.7分 · 1500+评论</strong>。现代欧式装修，<strong>3.6 米层高</strong> 空间感极佳。充电桩、早餐丰盛。距恐龙文博园约 6km（10 分钟车程）。约 <b>¥308起</b>，性价比最高的五星级选项。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag free">高性价比</span><span class="spot-tag">充电桩</span><span class="spot-tag">5星</span></div>
+      </div>
+
+      <div class="spot-card" id="hotel-hilton">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/汇景希尔顿逸林_夜景外观_KKday.jpg" alt="图库示意：汇景希尔顿逸林酒店夜景外观（KKday 酒店页图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/汇景希尔顿逸林_夜景外观_KKday.jpg" alt="图库示意：希尔顿逸林酒店夜景外观" loading="lazy" decoding="async">
+            <img src="住宿候选/汇景希尔顿逸林_双床客房_Expedia.jpg" alt="图库示意：酒店双床客房（Expedia 酒店页图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/汇景希尔顿逸林_景观泳池_Tripadvisor.jpg" alt="图库示意：酒店景观泳池（Tripadvisor 酒店页图库；与该酒店对应关系待补检复核）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>汇景希尔顿逸林酒店</h4><span class="spot-card-dist">坚基购物中心旁 · 国际品牌</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.6分 · 3100+评论</strong>。<strong>房间最小 46㎡</strong>，空间宽敞。室外景观泳池、亲子主题房、可携带宠物。毗邻坚基购物中心，购物餐饮便利。约 <b>¥400–600</b>。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">国际品牌</span><span class="spot-tag">大房间</span><span class="spot-tag">购物便利</span></div>
+      </div>
+
+      <div class="spot-card" id="hotel-hampton">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/希尔顿欢朋_正门外观_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋酒店正门与招牌（希尔顿中国官网图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/希尔顿欢朋_正门外观_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋酒店正门与招牌（希尔顿中国官网图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/希尔顿欢朋_航拍外观_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋酒店航拍外观（希尔顿中国官网图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/希尔顿欢朋_双床客房_希尔顿官网.jpg" alt="图库示意：希尔顿欢朋双床客房与壁画床头（希尔顿中国官网图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>希尔顿欢朋酒店</h4><span class="spot-card-dist">客家文化公园旁 · 国际品牌</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.8分 · 2300+评论</strong>。早餐口碑极佳（种类丰富、干净美味），充电桩、免费停车、机器人服务。近坚基购物中心。约 <b>¥350–500</b>。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag">早餐好评</span><span class="spot-tag">国际品牌</span><span class="spot-tag">高评分</span></div>
+      </div>
+
+      <div class="spot-card" id="hotel-spring">
+        <div class="media-block" style="border:0;border-radius:0;margin:0;">
+          <div class="media-cover"><img src="住宿候选/巴伐利亚福朋喜来登_航拍外观_Bilibili.jpg" alt="图库示意：巴伐利亚庄园福朋喜来登湖畔航拍（Bilibili 公开视频图库；非本站实拍）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="住宿候选/巴伐利亚福朋喜来登_航拍外观_Bilibili.jpg" alt="图库示意：福朋喜来登湖畔航拍" loading="lazy" decoding="async">
+            <img src="住宿候选/巴伐利亚福朋喜来登_双床客房_Klook.jpg" alt="图库示意：酒店双床客房（Klook 酒店页图库）" loading="lazy" decoding="async">
+            <img src="住宿候选/巴伐利亚福朋喜来登_客房客厅_Klook.jpg" alt="图库示意：酒店客房与沙发休憩区（Klook 酒店页图库）" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>巴伐利亚庄园福朋喜来登</h4><span class="spot-card-dist">距市区19km · 度假型</span></div>
+        <div class="spot-card-body"><p>携程 <strong>4.5分 · 2600+评论</strong>。欧式城堡，<strong>温泉+水上乐园+恒温泳池+儿童俱乐部</strong> 一站式亲子度假。适合以酒店本身为目的地的家庭。缺点：距恐龙馆约 25 分钟车程。约 <b>¥600–1000</b>。</p></div>
+        <div class="spot-card-footer"><span class="spot-tag kid">亲子首选</span><span class="spot-tag">温泉</span><span class="spot-tag">水上乐园</span></div>
+      </div>
+    </div>
+
+    <div class="tips-box" style="margin-top:1.5rem;">
+      <div class="tips-box-title">酒店选择建议</div>
+      <ul>
+        <li><b>翔丰国际</b>位置最优——距喷泉步行 5 分钟、恐龙馆 8 分钟车程，江景无边泳池，亲子友好，综合首选。</li>
+        <li><b>时代云端</b>性价比最高——五星级 ¥308 起，3.6 米层高，适合预算敏感的家庭。</li>
+        <li><b>希尔顿逸林/欢朋</b>品牌稳定——国际连锁品质有保障，房间大/早餐好，近购物中心。</li>
+        <li><b>巴伐利亚喜来登</b>适合「泡酒店」——如果孩子小、想在酒店玩一整天，选它没错。</li>
+        <li>所有酒店均有停车场，入住 14:00 后，退房 12:00 前。建议提前在携程/同程预订。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
+
+  <!-- ===== 攻略层：两大水库（万绿湖加项评估＋枫树坝降级卡——实景图未获得〔SPEC-052 留痕〕）===== -->
+  <details class="fold" id="lakes">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6"/><path d="M3 12h18"/><path d="M5 16c1.5 2 3 3 7 3s5.5-1 7-3"/><path d="M2 20c1.5 2 3 2 5 2"/></svg>
+      <span class="fd-t">两大水库 · 加项评估</span>
+      <span class="fd-hint">万绿湖可行 · 枫树坝不推荐 2 天行程</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <div class="info-card" id="spot-fengshuba">
+        <h4>枫树坝水库（青龙湖）· 实景图未获得〔SPEC-052 留痕〕</h4>
+          <p><strong>广东省第二大水库</strong>，又名青龙湖。位于龙川县北部、东江上游，1970 年动工、1974 年投产。大坝高 91.5 米、坝顶长 418 米，属空腹重力坝。周边 15671 公顷为省级自然保护区，有植物 500 多种、野生动物 70 多种（含白颈长尾雉、豹、蟒蛇等 15 种珍稀物种）。</p>
+          <p style="margin-top:0.4rem;">可看大坝雄姿、坐当地渔船游湖（需自行联系）、春夏秋三季风景各异。但 <strong>距河源市区 140km、车程 2 小时以上</strong>，旅游配套极少，携程仅 19 条点评。</p>
+        <p><b>开放：</b>全天开放（无售票窗口，非正式景区）；<b>门票：</b>免费；<b>⚠️ 不推荐 2 天行程</b>——往返 4 小时车程，会严重挤占其他景点时间，适合 3 天以上深度自驾（v4 口径）。</p>
+        <p class="img-credit">🞄 本实体无实拍图入库：检索未获得可靠图源（SPEC-052「未获得」留痕，本站改版延续该口径、不冒充）；如需延伸可作龙川佗城的 3 天线延伸（两者同在龙川县，相距约 60km、车程 1 小时）。原文出处：本站 v4「景点总览」节平移。</p>
+      </div>
+    <div class="tips-box" style="margin-top:1.2rem;">
+      <div class="tips-box-title">两大水库可行性评估</div>
+      <ul>
+        <li><b>万绿湖：✅ 可行，推荐作为可选加项。</b>距市区仅 30 分钟，半日游即可（镜花缘 1.5–2h / 船线 3–4h）。地理教育价值高——让孩子看到「港深水塔」的真面目、理解水库如何供水。最大障碍是 <strong>票价偏高</strong>（船线 ¥475/家）。建议选镜花缘轻量方案（¥90/家），或替换方案 B 的苏家围上午段。</li>
+        <li><b>枫树坝水库：❌ 不推荐 2 天行程。</b>距河源市区 140km、单程 2 小时以上，往返即消耗半天。景区无正式旅游配套，更适合 3 天以上的深度自驾游或户外探险。如果你计划延长行程到 3 天，可将枫树坝作为龙川佗城的延伸（两者同在龙川县，相距约 60km、车程 1 小时）。此处仅作知识性收录。</li>
+      </ul>
+    </div>
+    </div>
+  </details>
 
     <details class="fold" id="culture">
     <summary>
@@ -1341,6 +1714,7 @@
     </div>
     </div>
   </details>
+
   <details class="fold" id="hours">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -1381,6 +1755,7 @@
     </div>
     </div>
   </details>
+
   <details class="fold" id="weather">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
@@ -1418,6 +1793,151 @@
     </div>
     </div>
   </details>
+
+  <!-- ===== 攻略层：餐饮安排（V10 逐餐化 · §14.16.6；候选口径＝v4「逐餐候选一览」逐条对应，不增不减）===== -->
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">3 个餐位 · 13 家候选</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">河源吃客家菜：河源三宝（猪脚粉／酿三宝〔酿豆腐、苦瓜、茄子〕／五指毛桃汤）、客家酿豆腐；推荐片区＝源城区沿江路一带客家菜馆聚集区，或博物馆周边就近解决（v4「实用贴士·美食」口径）。行程固定餐位三顿：D1 午餐（佗城／龙川县城）→ D1+D2 晚餐（太平古街夜市·城区）→ D2 午餐（博物馆/龟峰塔片区），按行程顺序点哪餐展开哪餐。</p>
+      <p class="meal-note">图片口径：站内暂无门店／菜品实拍，下列候选店一律显示「实景图待补（0/3）」缺图占位——卡在、说明照写、不冒充；图注口径「门店／招牌菜·示意非实拍，出行后替换」。</p>
+      <div class="meal-list">
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1 午餐</span>
+            <span class="meal-loc">佗城 · 龙川县城</span>
+            <span class="meal-stores">龙川县客满天公馆餐饮店／龙川县长诚酒家</span>
+            <span class="meal-n">2 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：两家均为河源市政府「乐游河源」龙川篇官方推荐打卡点，主打佗城三宝——豆腐丸／卷春／香信风味。<b>注记：</b>两家为龙川县级官方推荐，未核实位于佗城古镇景区内，按「龙川县城美食打卡点＋佗城三宝风味」口径执行（v4 原注）。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>龙川县客满天公馆餐饮店</h4>
+                <p class="meal-addr">龙川县城 · 官方「乐游河源」龙川篇推荐打卡点</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">佗城三宝风味：豆腐丸／卷春／香信。营业状态以到店/电话为准。</p>
+              </div>
+              <div class="meal-card">
+                <h4>龙川县长诚酒家</h4>
+                <p class="meal-addr">龙川县城 · 官方「乐游河源」龙川篇推荐打卡点</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">佗城三宝风味：豆腐丸／卷春／香信。营业状态以到店/电话为准。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1·D2 晚餐</span>
+            <span class="meal-loc">太平古街夜市 · 河源城区</span>
+            <span class="meal-stores">太平老街夜市（聚集区口径）／老公园粥档／宇通客家食府／铁炉农家菜馆／德意酒楼德源店／滨江金利大酒店／铭厨世家酒楼／客天下食府</span>
+            <span class="meal-n">8 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：街内具名档口调研未获可证来源——按「太平老街夜市＋老城客家菜」聚集区口径进街随吃（骑楼小吃：老鼠粉、萝卜粄、腌面、猪脚粉）；要坐店吃，选城区已核实替代（老公园粥档／宇通客家食府）或官方源城篇具名五家（v4 原注）。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>太平老街夜市（聚集区口径）</h4>
+                <p class="meal-addr">河源城区 · 太平古街（百年骑楼）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">类型＋聚集区口径：百年骑楼客家小吃密集；街内具名档口未核实到可证来源，本卡按聚集区计入候选、不冒充具名店。</p>
+              </div>
+              <div class="meal-card">
+                <h4>老公园粥档</h4>
+                <p class="meal-addr">下角东北直街 62 号</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">40 余年粥档〔2022 攻略级来源〕；城区已核实替代。</p>
+              </div>
+              <div class="meal-card">
+                <h4>宇通客家食府</h4>
+                <p class="meal-addr">城北</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">客家菜专门店；城区已核实替代。</p>
+              </div>
+              <div class="meal-card">
+                <h4>铁炉农家菜馆</h4>
+                <p class="meal-addr">源城区 · 官方「乐游河源」源城篇推荐（街道地址以来源清单为准）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">官方源城篇具名五家之一（均带街道地址，v4 未逐条抄录）。</p>
+              </div>
+              <div class="meal-card">
+                <h4>德意酒楼德源店</h4>
+                <p class="meal-addr">源城区 · 官方「乐游河源」源城篇推荐（街道地址以来源清单为准）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">官方源城篇具名五家之一（均带街道地址，v4 未逐条抄录）。</p>
+              </div>
+              <div class="meal-card">
+                <h4>滨江金利大酒店</h4>
+                <p class="meal-addr">源城区 · 官方「乐游河源」源城篇推荐（街道地址以来源清单为准）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">官方源城篇具名五家之一（均带街道地址，v4 未逐条抄录）。</p>
+              </div>
+              <div class="meal-card">
+                <h4>铭厨世家酒楼</h4>
+                <p class="meal-addr">源城区 · 官方「乐游河源」源城篇推荐（街道地址以来源清单为准）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">官方源城篇具名五家之一（均带街道地址，v4 未逐条抄录）。</p>
+              </div>
+              <div class="meal-card">
+                <h4>客天下食府</h4>
+                <p class="meal-addr">源城区 · 官方「乐游河源」源城篇推荐（街道地址以来源清单为准）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">官方源城篇具名五家之一（均带街道地址，v4 未逐条抄录）。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D2 午餐</span>
+            <span class="meal-loc">博物馆 / 龟峰塔片区</span>
+            <span class="meal-stores">老城客家菜馆（沿江路聚集区口径）／新港镇渔家河鲜馆／新回龙镇宴湖居餐厅</span>
+            <span class="meal-n">3 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：看馆日午餐在文博园片区就近解决——按「沿江路一带客家菜馆聚集区」口径（页内既有指引）；若 Day2 上午去了苏家围（方案 B/C），苏家围/义合镇农家乐具名店未获可证来源——官方替代：东源县「十佳名店」公示名单（东源县政府 2025-07 公示）。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>老城客家菜馆（聚集区口径）</h4>
+                <p class="meal-addr">沿江路一带客家菜馆聚集区（页内既有指引）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">类型＋聚集区口径：沿江路一带客家菜馆聚集区；未核实到具名店，本卡按聚集区计入候选、不冒充具名店。</p>
+              </div>
+              <div class="meal-card">
+                <h4>新港镇渔家河鲜馆</h4>
+                <p class="meal-addr">东源县新港镇 · 东源县「十佳名店」公示名单</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">官方替代候选：东源县政府 2025-07 公示「十佳名店」；河鲜口径。</p>
+              </div>
+              <div class="meal-card">
+                <h4>新回龙镇宴湖居餐厅</h4>
+                <p class="meal-addr">东源县新回龙镇 · 东源县「十佳名店」公示名单</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">官方替代候选：东源县政府 2025-07 公示「十佳名店」（v4 名单为「等」字口径，不止两家）。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
+        <ul>
+          <li><b>🍵 客家擂茶</b>：客家茶俗，与围龙屋、客家山歌、酿豆腐同列河源客家文化符号（v4「人文背景·客家人」口径）。</li>
+          <li><b>🕘 太平古街店铺 9:00–23:00</b>：白天也开，不只夜市——场次与闭馆口径见「营业时间 & 行程复核」折叠块。</li>
+        </ul>
+      </div>
+      <p class="meal-note" style="margin-top:.8rem;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；门牌粒度以来源页可证口径表述；营业状态以到店/电话为准。</p>
+    </div>
+  </details>
+
   <details class="fold" id="tips">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
@@ -1488,26 +2008,16 @@
         </ul>
       </div>
     </div>
-      <div class="tips-box" style="margin-top:1rem;">
-        <div class="tips-box-title">🍽️ 逐餐候选一览（2026-12-12 调研核验）</div>
-        <ul>
-          <li><b>D1 午餐｜佗城客家菜：</b>龙川县客满天公馆餐饮店／龙川县长诚酒家（河源市政府「乐游河源」龙川篇官方推荐打卡点·佗城三宝豆腐丸/卷春/香信风味）——<b>注记：两家为龙川县级官方推荐，未核实位于佗城古镇景区内，按「龙川县城美食打卡点＋佗城三宝风味」口径执行。</b></li>
-          <li><b>D1/D2 晚餐｜太平古街夜市：</b>街内具名档口调研未获可证来源——按「太平老街夜市＋老城客家菜」聚集区口径；城区已核实替代：老公园粥档（下角东北直街 62 号·40 余年粥档〔2022 攻略级来源〕）／宇通客家食府（城北·客家菜专门店）；官方源城篇具名五家（铁炉农家菜馆/德意酒楼德源店/滨江金利大酒店/铭厨世家酒楼/客天下食府·均带街道地址）。</li>
-          <li><b>D2 午餐｜博物馆/龟峰塔片区：</b>老城客家菜馆（沿江路一带客家菜馆聚集区〔页内既有指引〕）；苏家围/义合镇农家乐具名店未获可证来源——官方替代：东源县「十佳名店」公示名单（新港镇渔家河鲜馆/新回龙镇宴湖居餐厅等·东源县政府 2025-07 公示）。</li>
-        </ul>
-        <p style="font-size:.78rem;color:var(--text-hint);line-height:1.6;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；营业状态以到店/电话为准。</p>
-      </div>
+      <p class="section-desc" style="margin-bottom:0;">本块原「🍽️ 逐餐候选一览」已独立为<a class="in-doc-link" href="#dining">「餐饮安排」折叠块</a>（第 5 代改版迁移，候选口径不增不减）。</p>
     </div>
   </details>
-  </div>
 
   <footer>
-    <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 河源周末家庭游</div>
-    <div class="footer-version">template/official · v1.0 · 2026-08-11</div>
+    <p>河源·中华恐龙之乡 · 河源周末家庭游</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-12-12（v5 版式 · SPEC-055）</p>
   </footer>
 
-  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
@@ -1517,9 +2027,8 @@
     <div class="lb-cap" id="lbCap"></div>
   </div>
 
-  
 
-  <script>
+<script>
     (function () {
       // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
       function openFoldsFor(el) {
@@ -1742,7 +2251,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -1853,8 +2368,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
