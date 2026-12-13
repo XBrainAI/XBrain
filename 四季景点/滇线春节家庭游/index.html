@@ -2,45 +2,14 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · src/site-template.html · 四季景点基础通用模板 · 第 4 代（SPEC-048 · 2026-12-11）
+  XBrain · 四季景点 子站 · 滇线春节家庭游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ 升格自「阳春春湾石林一日游 v2.0」双读者版面（SPEC-046 采纳版；基线快照见
-     site-template-baseline.html）；本文件在其上按 11 个已完成站结构分析做七项修订。
-     轻记录型站点（生活点滴等）仍用 site-template-travelogue.html，勿用本模板。
-
-  ▎底层诉求（11 已完成站结构扫描归纳，证据见 SPEC-048 §5.2）与修订映射：
-    D1 双读者（km 三轮迭代终局）→ 版式主轴：前半宣传页（家人）＋后半攻略折叠层（组织者）＋实录压轴；
-    D2 结构家族 → 三段骨架＋槽位可裁剪（住哪里/决策地图/酒店选型＝可选块）；
-    D3 决策工具族 → 方案区（selector＋A/B/C＋共同首日）＋折叠块（路线/周边/票务/天气/贴士/待圈定）；
-    D4 实录族 → R2 游记模块（log-entry/视频/偏差盒）＋ R3 已执行印章；
-    D5 讲给孩子听 → 钩子卡（宣传层）＋全卡（攻略层 culture 折叠块）双层；
-    D6 餐饮两态 → 宣传层图墙/三卡＋攻略层候选卡与一览表；完成页加 food-grid 美食发现（注释示例）；
-    D7 媒体族 → media-block＋灯箱（含视频）＋图片墙＋来源/非实拍声明（alt 口径）；
-    D8 状态口径 → 下表配置；
-    D9 品牌与门户 → XBrain brand（IP 规范）＋ SITES 登记（cover 引站点内 index.html.jpg）＋三令牌换肤；
-    D10 移动与可访问基线 → 已固化：正文 ≥16px、触控 ≥44px、文字令牌不透明、锚点落点校正 v2、
-       窄屏表格横滑提示、无 Google Fonts 外链（TD-021/029/030/034 由此清偿）。
-
-  ▎规划页 / 完成页 配置（D8）：
-    | 槽位 | 规划页（行程未执行） | 完成页（已出行） |
-    | 决策结论首卡 | 一句话结论（成行条件） | 已执行档案条（日期·方案·同行） |
-    | 方案按钮 | 无印章 | has-stamp＋plan-stamp（已执行/日期） |
-    | 游记实录 #log | 整章删除（TD-023：勿留门控死锚点） | 保留、置于最后不折叠 |
-    | 美食发现 #food | 删除（用图墙＋候选） | 可选保留 food-grid |
-    | 待圈定 #pending | 保留（km 决策清单） | 删除 |
-    | footer 声明 | 出行后按项目流程以实拍替换 | 实拍来源口径 |
-
-  ▎第 4 代修订（相对基线）：
-    R1 宣传层槽位通用化：速览条/时刻条/钩子卡 auto-fit（项数不限）、时刻条按天分组、新增「住哪里」槽；
-    R2 实录模块：log-entry 系 CSS＋JS 媒体主机纳入 .log-entry/.log-chapter/.food-card（TD-032 清偿）＋视频灯箱接线；
-    R3 已执行印章：plan-stamp＋has-stamp 右侧留白（TD-033 清偿）；
-    R4 导航断点 ≤1024 收汉堡（TD-022 导航半项清偿；dish/food 网格 min-width:0 半项由基线清偿）；
-    R5 媒体主机选择器两处统一（含 .log-entry）；
-    R6 本头注（诉求分析＋配置表＋使用指南）；
-    R7 门户登记指引：SITES 条目（name/title/region/theme/type/hasLog/updated/cover/desc）＋封面截图 index.html.jpg。
-
-  ▎使用三步：① 复制本文件到子站目录改名 index.html；② 换肤三令牌＋按配置表裁剪槽位；
-     ③ 全文替换 {{...}} 占位（导航/hero/各节），图片改真实路径并写全 alt 来源口径。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：红土暖阳系（令牌自 index.v4.html :root 原样提取）；原 v4 版式存档于本目录
+        index.v4.html（2026-12-13 备份，逐字节不动）
+  内容：家人层按 v4 事实重写；攻略层平移 v4 各节（方案 A/B/C 门控切换整体保留）；
+        属地名「滇线」＝门户 SITES.title 前缀「滇线合并」为方案名 → 取地名「滇线」
+        （§14.16.1，先例已留痕）；餐饮候选承 v4 逐餐候选一览（2026-12-12 调研）
   ============================================================================
 -->
 <head>
@@ -514,9 +483,229 @@
 
     /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 本页补充（潮汕家人版演示 · SPEC-054）：只加一条测试声明条；其余样式与 src/site-template-v5-test.html 一致 ===== */
+    .demo-banner { position: relative; z-index: 1; text-align: center; padding: .5rem 1rem; margin-top: 52px; background: var(--accent-glow); border-bottom: 1px solid var(--accent-border); font-size: .9rem; line-height: 1.55; color: var(--text); }
+    .demo-banner a { color: var(--accent2); font-weight: 700; }
+    @media (max-width: 640px) {
+      .demo-banner { margin-top: 48px; }
+      /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
+      .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与 src/site-template-v5-test.html 同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
-  <body>
+<body>
+<body>
   <!-- ===== XBrain Logo（IP 规范）===== -->
 <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
@@ -564,27 +753,28 @@
 
     
 
-    <!-- ===== TOP NAV ===== -->
+      <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
-      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a class="back" href="../index.html">← 返回</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">住哪里</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">孩子</a>
-      <a href="#decide">决策区（给组织者）</a>
+      <a href="#bring">带什么</a>
+      <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
-      <a href="#transport">往返交通与当地用车</a>
+      <a href="#transport">交通用车</a>
       <a href="#peak">错峰策略</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮与年夜饭</a>
-      <a href="#weather">气候与适老评估</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">气候适老</a>
       <a href="#budget">费用估算</a>
-      <a href="#tips">实用贴士与装备</a>
-    </div>
+      <a href="#tips">贴士装备</a>    </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
@@ -592,24 +782,25 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">住哪里</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案</a>
       <a href="#transport">往返交通与当地用车</a>
       <a href="#peak">错峰策略</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮与年夜饭</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#weather">气候与适老评估</a>
       <a href="#budget">费用估算</a>
-      <a href="#tips">实用贴士与装备</a>
-    </div>
+      <a href="#tips">实用贴士与装备</a>  </div>
   </nav>
 
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
     <img class="fhero-bg" src="元阳梯田/YY1_元阳梯田_多依树日落云海.jpg" alt="网络图源示意：元阳多依树梯田日落云海（对比稿图集存档）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
@@ -620,12 +811,12 @@
     <div class="fhero-content">
       <span class="fh-kicker">7 天 6 晚 · 空铁进昆 · ③＋③⁺ 滇线合并候选</span>
       <h1 class="fh-title">滇线·广东冬天的<span>反义词</span></h1>
-      <p class="fh-slogan">昆明的 2 月是<em>晴、燥、暖</em>——红嘴鸥落在掌心，清晨的元阳梯田把云海倒进水里；这是"服药老人最友好"的一条线。</p>
+      <p class="fh-slogan">红嘴鸥落在掌心，梯田把云海倒进水里</p>
       <div class="fh-chips">
-        <span class="fh-chip">🌤 2 月体感 <b>16.9～23.7℃</b> · 零冰点零雨雪</span>
-        <span class="fh-chip">🕊 翠湖红嘴鸥 <b>11 月—3 月</b>在季 · 清晨投喂</span>
-        <span class="fh-chip">🌄 多依树日出 <b>7:10–8:00</b> · 观景台 6:00 开门即入</span>
-        <span class="fh-chip">💰 7 人全程约 <b>¥3.0万–4.5万</b> · 三案各异</span>
+        <span class="fh-chip">🌤 2 月体感 <b>16.9～23.7℃</b></span>
+        <span class="fh-chip">🕊 红嘴鸥季 <b>11 月—3 月</b></span>
+        <span class="fh-chip">🌄 多依树日出 <b>7:10–8:00</b></span>
+        <span class="fh-chip">🧆 井水豆腐 <b>600 年</b> · 除夕围炉</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
@@ -634,224 +825,501 @@
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>昆明进出 · 滇东南</b><span>广州⇄昆明直飞约 2h15m（或高铁 6.5–8h）</span></div>
-      <div class="fs-item"><small>玩什么</small><b>红嘴鸥＋土林＋梯田</b><span>③ 昆明—元谋—石屏 ＋ ③⁺ 元阳合并候选</span></div>
-      <div class="fs-item"><small>花多久</small><b>7 天 6 晚</b><span>02-02 年廿六出发 · 除夕初一经石屏/元阳</span></div>
-      <div class="fs-item"><small>花多少</small><b>约 ¥3.0万–4.5万</b><span>7 人全包（空铁＋动车包车＋3 间房×6 晚）</span></div>
-      <div class="fs-item"><small>适合谁</small><b>怕冷的家里 · 服药老人最友好</b><span>零冰点零雨雪 · 无高原无严寒应激</span></div>
+      <div class="fs-item"><small>玩几天</small><b>7 天 6 晚</b><span>02-02 年廿六出发 · 初三 02-08 返</span></div>
+      <div class="fs-item"><small>怎么去</small><b>广州⇄昆明直飞约 2h15m</b><span>高铁 6.5–8h 备选 · 当地动车＋包车</span></div>
+      <div class="fs-item"><small>住哪里</small><b>昆明·石屏·元阳山顶·蒙自</b><span>3 间房×6 晚 · 走法 B/C 加元谋 2 晚</span></div>
+      <div class="fs-item"><small>花多少</small><b>约 ¥3.0万–4.5万</b><span>7 人全包估算 · 三案各异 · 以预订为准</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩 ===== -->
+  <!-- ===== 家人层容器（.fam）：吸顶页签装在首位，滚到决策分界即随容器滚走 ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次沿用 v4 景点节顺序）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>滇线必玩榜</span>
     </h2>
-    <p class="section-desc">核实日期 2026-12-12；2027 年春节各点位安排尚未公布，开放与门票列按现行口径与常识参照、出发前一周逐项复核。本节配图为图库真实摄影与公开报道存档示意（非 AI 生成），仅作场景示意、非滇线实拍，出行后以实拍替换；票价为量级参考，以官方当日公告为准。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="spot-cuihu">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="昆明翠湖讲武堂/E1_昆明翠湖_红嘴鸥群_百度.jpg" alt="图库示意：昆明翠湖红嘴鸥群（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="昆明翠湖讲武堂/E1_昆明翠湖_红嘴鸥群_百度.jpg" alt="图库示意：翠湖红嘴鸥群" loading="lazy" decoding="async">
-            <img src="昆明翠湖讲武堂/翠湖红嘴鸥_喂鸥人群_昆明网.jpg" alt="公开报道存档示意：翠湖畔游客喂鸥人群（昆明网）" loading="lazy" decoding="async">
-            <img src="昆明翠湖讲武堂/翠湖红嘴鸥_石栏群鸥_太平洋.jpg" alt="图库示意：红嘴鸥立于石栏（太平洋摄影）" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">8 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="昆明翠湖讲武堂/E1_昆明翠湖_红嘴鸥群_百度.jpg" alt="图库示意：昆明翠湖红嘴鸥群（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="昆明翠湖讲武堂/E1_昆明翠湖_红嘴鸥群_百度.jpg" alt="图库示意：翠湖红嘴鸥群" loading="lazy" decoding="async">
+          <img src="昆明翠湖讲武堂/翠湖红嘴鸥_喂鸥人群_昆明网.jpg" alt="公开报道存档示意：翠湖畔游客喂鸥人群（昆明网）" loading="lazy" decoding="async">
+          <img src="昆明翠湖讲武堂/E2_云南陆军讲武堂_米黄主楼正门_搜狐.jpg" alt="公开报道存档示意：云南陆军讲武堂米黄主楼正门（搜狐）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>翠湖 · 红嘴鸥（"海鸥来昆明过年"）</h4><span class="spot-card-dist">昆明五一路 · D2 清晨场主力</span></div>
-        <div class="spot-card-body"><p>每年 11 月初到次年 3 月，西伯利亚红嘴鸥飞几千公里到昆明越冬——"我们回家过年，鸥也回家过冬"。翠湖是投喂主场：**投喂最佳 8:30–10:30 与 15:30–16:30**、出片清晨 7–10 点[B·昆明本地宝/光明网]；掌心摊开，鸥会落上来叼走面包——3 位老人与 2 个孩子共同的"哇"时刻。免费。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">清晨场</span><span class="spot-tag free">免费</span><span class="spot-tag kid">掌心喂鸥</span></div>
-        <div class="spot-hours"><b>开放：</b>公园全天；红嘴鸥季 11 月—3 月[B]。<b>门票：</b>免费。<b>错峰：</b>春节观鸥季＋假期人流叠加——8:30 前到〔调研口径〕；投喂区外围步道宽松。</div>
+        <a class="rt-text" href="#spot-cuihu"><b>翠湖红嘴鸥＋讲武堂</b><i>掌心喂鸥，讲武堂同线串联</i></a>
       </div>
-      <div class="spot-card" id="spot-jiangwutang">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="昆明翠湖讲武堂/E2_云南陆军讲武堂_米黄主楼正门_搜狐.jpg" alt="公开报道存档示意：云南陆军讲武堂米黄主楼正门（搜狐）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="昆明翠湖讲武堂/E2_云南陆军讲武堂_米黄主楼正门_搜狐.jpg" alt="公开报道存档示意：讲武堂主楼正门" loading="lazy" decoding="async">
-            <img src="昆明翠湖讲武堂/讲武堂_大门游客_去哪儿.jpg" alt="公开报道存档示意：讲武堂大门与参观游客（去哪儿）" loading="lazy" decoding="async">
-            <img src="昆明翠湖讲武堂/讲武堂_黄楼红窗蓝天_中关村.jpg" alt="图库示意：讲武堂黄墙红窗（中关村论坛图库）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="元谋土林/Y1_元谋物茂土林_金色土柱.jpg" alt="图库示意：元谋物茂土林金色土柱（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="元谋土林/Y1_元谋物茂土林_金色土柱.jpg" alt="图库示意：物茂土林金色土柱" loading="lazy" decoding="async">
+          <img src="元谋土林/Y2_元谋浪巴铺土林_日落倒影.jpg" alt="图库示意：浪巴铺土林日落倒影" loading="lazy" decoding="async">
+          <img src="元谋土林/元谋人陈列馆_复原铜像_中国民族网.jpg" alt="图库示意：元谋人复原头像铜像（中国民族网）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>云南陆军讲武堂</h4><span class="spot-card-dist">翠湖西岸 · D2 与翠湖串联</span></div>
-        <div class="spot-card-body"><p>清末民初的"黄埔军校前辈"——朱德、叶剑英从这里走出〔通行口径〕；米黄色走马转角楼围出一座四合院操場，是中国近代军事史的活教室。免费开放〔常识口径〕；<b>春节档闭馆日安排待确认</b>——馆类排节前或初二（TD-028 ② 口径）。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">节前去</span><span class="spot-tag free">免费</span><span class="spot-tag kid">近代史现场课</span></div>
-        <div class="spot-hours"><b>开放：</b>常规 9:00–17:00 量级〔开放细节与春节闭馆待确认〕。<b>门票：</b>免费。<b>错峰：</b>与翠湖同日串联，午后留白。</div>
+        <a class="rt-text" href="#spot-tulin"><b>元谋土林＋元谋人馆</b><i>土的森林＋170 万年的牙齿</i></a>
       </div>
-      <div class="spot-card" id="spot-tulin">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="元谋土林/Y1_元谋物茂土林_金色土柱.jpg" alt="图库示意：元谋物茂土林金色土柱（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="元谋土林/Y1_元谋物茂土林_金色土柱.jpg" alt="图库示意：物茂土林金色土柱" loading="lazy" decoding="async">
-            <img src="元谋土林/Y2_元谋浪巴铺土林_日落倒影.jpg" alt="图库示意：浪巴铺土林日落倒影" loading="lazy" decoding="async">
-            <img src="元谋土林/元谋土林橙黄土柱蓝天_百度百科.jpg" alt="图库示意：橙黄土柱与蓝天（百度百科）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="石屏古城/E3_石屏古城_青石板老街_搜狐.jpg" alt="公开报道存档示意：石屏古城青石板老街（搜狐）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="石屏古城/E3_石屏古城_青石板老街_搜狐.jpg" alt="公开报道存档示意：石屏古城青石板老街" loading="lazy" decoding="async">
+          <img src="石屏古城/异龙湖湖城远山航拍_文旅头条.jpg" alt="公开报道存档示意：异龙湖湖城远山航拍（文旅头条）" loading="lazy" decoding="async">
+          <img src="石屏古城/石屏古建_牌坊泮池航拍_石屏县政府.jpg" alt="公开报道存档示意：石屏古建筑群牌坊与泮池航拍（石屏县人民政府）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>元谋土林（物茂＋浪巴铺）</h4><span class="spot-card-dist">元谋县 · 走法 B/C 黄昏场主场</span></div>
-        <div class="spot-card-body"><p>沙土在百万年流水切割下立成的"土的森林"——金色土柱群在黄昏斜光里最魔幻（<b>日落场为最佳</b>〔游记共识·C〕，2 月日落约 18:30–19:00〔估，待确认〕）。物茂土林门票约 70 元、浪巴铺约 50 元[C·攻略口径，以购票为准]；08:00–18:00[C·途牛]；观光车费用待确认。"沙子的森林"对孩子是天然奇幻片场。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">黄昏场锁死</span><span class="spot-tag kid">土的森林</span><span class="spot-tag">票价以购票为准</span></div>
-        <div class="spot-hours"><b>开放：</b>08:00–18:00[C·途牛口径]。<b>门票：</b>物茂约 70／浪巴铺约 50[C·待复核]。<b>错峰：</b>黄昏场人流低于正午〔推断〕；春节增速快〔对比稿"增速快"短板〕——开门即入。</div>
+        <a class="rt-text" href="#spot-shiping"><b>石屏古城 · 异龙湖</b><i>井水豆腐 600 年的慢城</i></a>
       </div>
-      <div class="spot-card" id="spot-yuanmouren">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="元谋土林/元谋人陈列馆_复原铜像_中国民族网.jpg" alt="图库示意：元谋人复原头像铜像（中国民族网）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="元谋土林/元谋人陈列馆_复原铜像_中国民族网.jpg" alt="图库示意：古人类复原头像铜像" loading="lazy" decoding="async">
-            <img src="元谋土林/元谋人陈列馆_场景复原篝火_抖音百科.jpg" alt="图库示意：先民生活场景复原（篝火，抖音百科）" loading="lazy" decoding="async">
-            <img src="元谋土林/元谋人陈列馆_先民居所复原_元谋县文化馆.jpg" alt="公开报道存档示意：先民居所复原（元谋县文化馆）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="元阳梯田/YY1_元阳梯田_多依树日落云海.jpg" alt="网络图源示意：元阳多依树梯田日落云海（对比稿图集存档）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="元阳梯田/YY1_元阳梯田_多依树日落云海.jpg" alt="网络图源示意：多依树日落云海" loading="lazy" decoding="async">
+          <img src="元阳梯田/YY2_元阳老虎嘴_日落.jpg" alt="网络图源示意：老虎嘴日落（对比稿图集存档）" loading="lazy" decoding="async">
+          <img src="元阳梯田/元阳梯田_云霞日落山田_六人游.jpg" alt="图库示意：云霞映照山间梯田日落（六人游）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>元谋人陈列馆</h4><span class="spot-card-dist">元谋县城元马镇 · 走法 B/C 节前排</span></div>
-        <div class="spot-card-body"><p>"170 万年前的人类牙齿"——元谋人是中国境内迄今发现最早的古人类之一〔通行表述，展厅口径为准〕；陈列馆在元谋县城（元马镇滨江大道，9:00–17:00[C·携程]）。<b>免费与否、周一闭馆与春节开放均待确认</b>——馆类排节前，不开即跳过不影响骨架。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">节前去</span><span class="spot-tag warn">开放待确认</span><span class="spot-tag kid">170 万年的牙齿</span></div>
-        <div class="spot-hours"><b>开放：</b>9:00–17:00[C·携程口径；春节安排待确认]。<b>门票：</b>待确认。<b>错峰：</b>县城馆、人少〔推断〕。</div>
+        <a class="rt-text" href="#spot-duoyishu"><b>元阳梯田观景台</b><i>日出把云海倒进灌水梯田</i></a>
       </div>
-      <div class="spot-card" id="spot-shiping">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="石屏古城/E3_石屏古城_青石板老街_搜狐.jpg" alt="公开报道存档示意：石屏古城青石板老街（搜狐）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="石屏古城/E3_石屏古城_青石板老街_搜狐.jpg" alt="公开报道存档示意：石屏古城青石板老街" loading="lazy" decoding="async">
-            <img src="石屏古城/异龙湖湖城远山航拍_文旅头条.jpg" alt="公开报道存档示意：异龙湖湖城远山航拍（文旅头条）" loading="lazy" decoding="async">
-            <img src="石屏古城/石屏古建_牌坊泮池航拍_石屏县政府.jpg" alt="公开报道存档示意：石屏古建筑群牌坊与泮池航拍（石屏县人民政府）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="元阳梯田/阿者科蘑菇房云海群落_解放日报.jpg" alt="公开报道存档示意：阿者科蘑菇房云海群落（解放日报）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="元阳梯田/阿者科蘑菇房云海群落_解放日报.jpg" alt="公开报道存档示意：阿者科蘑菇房云海群落" loading="lazy" decoding="async">
+          <img src="元阳梯田/阿者科茅草顶村落梯田薄雾_云南日报.jpg" alt="公开报道存档示意：阿者科茅草顶村落与梯田薄雾（云南日报）" loading="lazy" decoding="async">
+          <img src="元阳梯田/阿者科_蘑菇房村民生活_文旅头条.jpg" alt="公开报道存档示意：蘑菇房村民生活场景（文旅头条）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>石屏古城 · 异龙湖（豆腐的故乡）</h4><span class="spot-card-dist">石屏县 · 三案共用锚点 · 1 晚</span></div>
-        <div class="spot-card-body"><p>低商业化的明清古城——青石板老街慢逛免费；<b>井水（酸水）点豆腐的技艺 600 余年</b>[A/B·石屏县文旅局/北门豆腐厂 1956 建厂]，烧豆腐"甩着卖"、蘸水可调（广州家庭友好）；古城豆腐摊市井体验即够〔专门作坊体验项目未核到成熟商业产品——待确认〕。城边异龙湖＝免票湿地〔常识口径〕，环湖慢行看冬水田与远山。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">除夕/初一锚点</span><span class="spot-tag free">古城免费</span><span class="spot-tag kid">井水点豆腐</span></div>
-        <div class="spot-hours"><b>开放：</b>古城街区全天；异龙湖湿地免票〔口径待复核〕。<b>门票：</b>古城免费。<b>错峰：</b>低商业化、春节增量有限〔推断〕；除夕上午最空〔推断〕。</div>
+        <a class="rt-text" href="#spot-azheke"><b>阿者科哈尼村</b><i>蘑菇房里的四素同构活标本</i></a>
       </div>
-      <div class="spot-card" id="spot-duoyishu">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="元阳梯田/YY1_元阳梯田_多依树日落云海.jpg" alt="网络图源示意：元阳多依树梯田日落云海（对比稿图集存档）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="元阳梯田/YY1_元阳梯田_多依树日落云海.jpg" alt="网络图源示意：多依树日落云海" loading="lazy" decoding="async">
-            <img src="元阳梯田/YY2_元阳老虎嘴_日落.jpg" alt="网络图源示意：老虎嘴日落（对比稿图集存档）" loading="lazy" decoding="async">
-            <img src="元阳梯田/元阳梯田_云霞日落山田_六人游.jpg" alt="图库示意：云霞映照山间梯田日落（六人游）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">6</span>
+        <div class="media-cover"><img src="蒙自碧色寨/碧色寨老站房水塔远山_文旅中国.jpg" alt="公开报道存档示意：碧色寨老站房水塔与远山（文旅中国）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="蒙自碧色寨/碧色寨老站房水塔远山_文旅中国.jpg" alt="公开报道存档示意：碧色寨老站房" loading="lazy" decoding="async">
+          <img src="蒙自碧色寨/碧色寨_黄墙红瓦站房_行客旅游网.jpg" alt="公开报道存档示意：黄墙红瓦老站房（行客旅游网）" loading="lazy" decoding="async">
+          <img src="蒙自碧色寨/碧色寨_站台铁轨游客_搜狐.jpg" alt="公开报道存档示意：老站台与铁轨（搜狐）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>元阳梯田观景台（多依树 · 老虎嘴 · 坝达）</h4><span class="spot-card-dist">元阳县 · 走法 A/B 主场 · 山顶 1 晚锁死</span></div>
-        <div class="spot-card-body"><p>哈尼人 1300 年"雕刻"的大地艺术——<b>多依树＝日出云海主场（冬季日出约 7:10–8:00[C·游记口径]，观景台 6:00 开门；6:30 已站两排人、7:40 无前排——春节开门即到或提前 45–60 分钟[C·游记口径]）</b>；老虎嘴＝日落视角（全量合并线大概率放弃——车程判读见方案区）；坝达＝日落千级阶梯。套票口径分裂：<b>70 元全域联票 3 日有效 vs 100 元 2 日有效且点位限次</b>[C·两口径并存——以购票渠道现场为准，待确认]。凌晨观景体感约 3–6℃〔海拔折算推断〕——羽绒服＋暖宝宝。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">日出锁死</span><span class="spot-tag warn">联票口径分裂</span><span class="spot-tag kid">水的雕刻</span></div>
-        <div class="spot-hours"><b>开放：</b>观景台 6:00 开门[C·游记口径]。<b>门票：</b>套票 70–100 元两口径[C·待确认]。<b>错峰：</b>2023 春节元阳全县 24 万余人次[B·云南网]；基线"6.93 万＋122%"沿用——<b>多依树清晨占位是全案第一错峰动作</b>。</div>
+        <a class="rt-text" href="#spot-bisezhai"><b>蒙自碧色寨</b><i>百年车站，《芳华》取景地</i></a>
       </div>
-      <div class="spot-card" id="spot-azheke">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="元阳梯田/阿者科蘑菇房云海群落_解放日报.jpg" alt="公开报道存档示意：阿者科蘑菇房云海群落（解放日报）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="元阳梯田/阿者科蘑菇房云海群落_解放日报.jpg" alt="公开报道存档示意：阿者科蘑菇房云海群落" loading="lazy" decoding="async">
-            <img src="元阳梯田/阿者科茅草顶村落梯田薄雾_云南日报.jpg" alt="公开报道存档示意：阿者科茅草顶村落与梯田薄雾（云南日报）" loading="lazy" decoding="async">
-            <img src="元阳梯田/阿者科_蘑菇房村民生活_文旅头条.jpg" alt="公开报道存档示意：蘑菇房村民生活场景（文旅头条）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">7</span>
+        <div class="media-cover"><img src="建水过路/建水双龙桥十七孔桥_文旅头条.jpg" alt="公开报道存档示意：建水双龙桥十七孔桥（文旅头条）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="建水过路/建水双龙桥十七孔桥_文旅头条.jpg" alt="公开报道存档示意：双龙桥十七孔桥" loading="lazy" decoding="async">
+          <img src="建水过路/建水双龙桥_柳枝倒影_厦门国旅.jpg" alt="图库示意：柳枝垂映双龙桥（厦门国旅）" loading="lazy" decoding="async">
+          <img src="建水过路/建水双龙桥_金柳倒影_中国故事.jpg" alt="图库示意：金柳下的双龙桥倒影（中国故事）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>阿者科哈尼村（世界遗产"四素同构"活标本）</h4><span class="spot-card-dist">元阳 · 走法 A/B · 日出后上午场</span></div>
-        <div class="spot-card-body"><p>蘑菇房＋森林＋水系＋梯田——哈尼"四素同构"世界遗产的活标本；"阿者科计划"（中山大学保继刚团队 2018 年起）让门票收入七成归村民分红[C·头条口径]；<b>2024 年入选联合国"最佳旅游乡村"</b>[C]。入村费常见口径约 100 元/人（是否含导览待确认）——村道有台阶与坡道，老人慢行、杖 helpful〔推断〕。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">日出后上午</span><span class="spot-tag kid">蘑菇房童话</span><span class="spot-tag">入村费待确认</span></div>
-        <div class="spot-hours"><b>开放：</b>白天村道开放〔春节安排待确认〕。<b>门票：</b>常见口径约 100 元/人[C·待确认]。<b>错峰：</b>日出人群散去后的上午窗口〔推断〕。</div>
+        <a class="rt-text" href="#spot-jianshui"><b>建水双龙桥（过路）</b><i>十七孔桥数孔，桥头 2 小时</i></a>
       </div>
-      <div class="spot-card" id="spot-bisezhai">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="蒙自碧色寨/碧色寨老站房水塔远山_文旅中国.jpg" alt="公开报道存档示意：碧色寨老站房水塔与远山（文旅中国）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="蒙自碧色寨/碧色寨老站房水塔远山_文旅中国.jpg" alt="公开报道存档示意：碧色寨老站房" loading="lazy" decoding="async">
-            <img src="蒙自碧色寨/碧色寨_黄墙红瓦站房_行客旅游网.jpg" alt="公开报道存档示意：黄墙红瓦老站房（行客旅游网）" loading="lazy" decoding="async">
-            <img src="蒙自碧色寨/碧色寨_站台铁轨游客_搜狐.jpg" alt="公开报道存档示意：老站台与铁轨（搜狐）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">8</span>
+        <div class="media-cover"><img src="东川红土地/HD1_东川红土地_环形红土台地与沟壑_百度.jpg" alt="图库示意：东川红土地环形红土台地（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="东川红土地/HD1_东川红土地_环形红土台地与沟壑_百度.jpg" alt="图库示意：环形红土台地与沟壑" loading="lazy" decoding="async">
+          <img src="东川红土地/HD1_东川红土地_红绿条田白地膜与村落_百度.jpg" alt="图库示意：红绿条田白地膜与村落" loading="lazy" decoding="async">
+          <img src="东川红土地/东川红土地_彩田航拍_搜狐.jpg" alt="图库示意：红绿黄彩田航拍（搜狐）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>蒙自碧色寨（滇越铁路的"东方小巴黎"）</h4><span class="spot-card-dist">蒙自市 · 三案收官锚点 · 1 晚</span></div>
-        <div class="spot-card-body"><p>1910 年通车的滇越铁路上的百年车站——黄墙老站房、锈色水塔、《芳华》取景地〔通行口径〕；<b>免门票</b>、开放约 8:00–18:00[C·携程/攻略口径]，景区交通 20–30 元/人或自驾到村口步行 1.8km[C]。米轨与寸轨交会的地磅房、法国时钟——"中国最慢的火车曾在最快的世界里跑"。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">收官下午</span><span class="spot-tag free">免门票</span><span class="spot-tag kid">百年车站课</span></div>
-        <div class="spot-hours"><b>开放：</b>约 8:00–18:00[C·待复核]。<b>门票：</b>免费（景区交通 20–30 元[C]）。<b>错峰：</b>春节短视频引流增量〔推断〕——午后场较松。</div>
+        <a class="rt-text" href="#spot-dongchuan"><b>东川红土地</b><i>色的拼贴（加项 · 二选一）</i></a>
       </div>
-      <div class="spot-card" id="spot-jianshui">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="建水过路/建水双龙桥十七孔桥_文旅头条.jpg" alt="公开报道存档示意：建水双龙桥十七孔桥（文旅头条）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="建水过路/建水双龙桥十七孔桥_文旅头条.jpg" alt="公开报道存档示意：双龙桥十七孔桥" loading="lazy" decoding="async">
-            <img src="建水过路/建水双龙桥_柳枝倒影_厦门国旅.jpg" alt="图库示意：柳枝垂映双龙桥（厦门国旅）" loading="lazy" decoding="async">
-            <img src="建水过路/建水双龙桥_金柳倒影_中国故事.jpg" alt="图库示意：金柳下的双龙桥倒影（中国故事）" loading="lazy" decoding="async">
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">核实日期 2026-12-12；2027 年春节各点位安排尚未公布，开放与门票列按现行口径与常识参照、出发前一周逐项复核。本节配图为图库真实摄影与公开报道存档示意（非 AI 生成），仅作场景示意、非滇线实拍，出行后以实拍替换；票价为量级参考，以官方当日公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-cuihu">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>翠湖红嘴鸥＋讲武堂</b><i>掌心喂鸥，讲武堂同线串联</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag free">免费</span><span class="spot-tag">清晨场</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="昆明翠湖讲武堂/E1_昆明翠湖_红嘴鸥群_百度.jpg" alt="图库示意：昆明翠湖红嘴鸥群（图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="昆明翠湖讲武堂/E1_昆明翠湖_红嘴鸥群_百度.jpg" alt="图库示意：翠湖红嘴鸥群" loading="lazy" decoding="async">
+              <img src="昆明翠湖讲武堂/翠湖红嘴鸥_喂鸥人群_昆明网.jpg" alt="公开报道存档示意：翠湖畔游客喂鸥人群（昆明网）" loading="lazy" decoding="async">
+              <img src="昆明翠湖讲武堂/翠湖红嘴鸥_石栏群鸥_太平洋.jpg" alt="图库示意：红嘴鸥立于石栏（太平洋摄影）" loading="lazy" decoding="async">
+              <img src="昆明翠湖讲武堂/E2_云南陆军讲武堂_米黄主楼正门_搜狐.jpg" alt="公开报道存档示意：云南陆军讲武堂米黄主楼正门（搜狐）" loading="lazy" decoding="async">
+              <img src="昆明翠湖讲武堂/讲武堂_大门游客_去哪儿.jpg" alt="公开报道存档示意：讲武堂大门与参观游客（去哪儿）" loading="lazy" decoding="async">
+              <img src="昆明翠湖讲武堂/讲武堂_黄楼红窗蓝天_中关村.jpg" alt="图库示意：讲武堂黄墙红窗（中关村论坛图库）" loading="lazy" decoding="async">
+            </div>
           </div>
+          <ul class="rc-why">
+            <li>红嘴鸥 11 月—3 月在昆明越冬，掌心摊开就落上来</li>
+            <li>投喂最佳 8:30–10:30 与 15:30–16:30，清晨最出片</li>
+            <li>讲武堂＝"黄埔军校前辈"，米黄走马转角楼围出四合院</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 错峰（v4 原文）</summary>
+            <div class="org-body"><p><b>翠湖 · 红嘴鸥（"海鸥来昆明过年"）：</b><b>开放：</b>公园全天；红嘴鸥季 11 月—3 月[B]。<b>门票：</b>免费。<b>错峰：</b>春节观鸥季＋假期人流叠加——8:30 前到〔调研口径〕；投喂区外围步道宽松。每年 11 月初到次年 3 月，西伯利亚红嘴鸥飞几千公里到昆明越冬——投喂最佳 8:30–10:30 与 15:30–16:30、出片清晨 7–10 点[B·昆明本地宝/光明网]；掌心摊开，鸥会落上来叼走面包——3 位老人与 2 个孩子共同的"哇"时刻。免费。</p><p><b>云南陆军讲武堂：</b><b>开放：</b>常规 9:00–17:00 量级〔开放细节与春节闭馆待确认〕。<b>门票：</b>免费〔常识口径〕。<b>错峰：</b>与翠湖同日串联，午后留白。清末民初的"黄埔军校前辈"——朱德、叶剑英从这里走出〔通行口径〕；是中国近代军事史的活教室；<b>春节档闭馆日安排待确认</b>——馆类排节前或初二（TD-028 ② 口径）。</p></div>
+          </details>
         </div>
-        <div class="spot-card-header"><h4>建水古城（过路口径：双龙桥＋紫陶街）</h4><span class="spot-card-dist">建水县 · 动车接驳点 · 2h 停留</span></div>
-        <div class="spot-card-body"><p><b>对比稿口径：建水古城人多、只作过路</b>——但过路本身值得 2 小时：<b>双龙桥（十七孔桥）</b>＝日落机位与"桥上有楼"的孤例[C·攻略口径]；紫陶街夜市/陶艺体验＝汽锅鸡那口汽锅的原产地[C·常识口径]。朱家花园门票未核到——过路口径不排。昆明南⇄建水 C 字头城际最快 1h54m、二等 51–60 元[C·携程口径]＝走法 A 的接驳枢纽。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">过路 2h</span><span class="spot-tag free">桥头免费</span><span class="spot-tag kid">十七孔桥数孔</span></div>
-        <div class="spot-hours"><b>开放：</b>双龙桥全天；紫陶街夜市傍晚起〔口径待确认〕。<b>门票：</b>桥免费。<b>错峰：</b>古城人多〔对比稿口径〕——只停桥头与车站动线、不进城中心。</div>
-      </div>
-      <div class="spot-card" id="spot-dongchuan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="东川红土地/HD1_东川红土地_环形红土台地与沟壑_百度.jpg" alt="图库示意：东川红土地环形红土台地（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="东川红土地/HD1_东川红土地_环形红土台地与沟壑_百度.jpg" alt="图库示意：环形红土台地与沟壑" loading="lazy" decoding="async">
-            <img src="东川红土地/HD1_东川红土地_红绿条田白地膜与村落_百度.jpg" alt="图库示意：红绿条田白地膜与村落" loading="lazy" decoding="async">
-            <img src="东川红土地/东川红土地_彩田航拍_搜狐.jpg" alt="图库示意：红绿黄彩田航拍（搜狐）" loading="lazy" decoding="async">
+      </details>
+      <details class="rc" id="spot-tulin">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>元谋土林＋元谋人馆</b><i>土的森林＋170 万年的牙齿</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">黄昏场锁死</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="元谋土林/Y1_元谋物茂土林_金色土柱.jpg" alt="图库示意：元谋物茂土林金色土柱（图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="元谋土林/Y1_元谋物茂土林_金色土柱.jpg" alt="图库示意：物茂土林金色土柱" loading="lazy" decoding="async">
+              <img src="元谋土林/Y2_元谋浪巴铺土林_日落倒影.jpg" alt="图库示意：浪巴铺土林日落倒影" loading="lazy" decoding="async">
+              <img src="元谋土林/元谋土林橙黄土柱蓝天_百度百科.jpg" alt="图库示意：橙黄土柱与蓝天（百度百科）" loading="lazy" decoding="async">
+              <img src="元谋土林/元谋人陈列馆_复原铜像_中国民族网.jpg" alt="图库示意：古人类复原头像铜像（中国民族网）" loading="lazy" decoding="async">
+              <img src="元谋土林/元谋人陈列馆_场景复原篝火_抖音百科.jpg" alt="图库示意：先民生活场景复原（篝火，抖音百科）" loading="lazy" decoding="async">
+              <img src="元谋土林/元谋人陈列馆_先民居所复原_元谋县文化馆.jpg" alt="公开报道存档示意：先民居所复原（元谋县文化馆）" loading="lazy" decoding="async">
+            </div>
           </div>
+          <ul class="rc-why">
+            <li>金色土柱群在黄昏斜光里最魔幻，像"沙子的森林"</li>
+            <li>元谋人馆看 170 万年前的牙齿与先民场景复原</li>
+            <li>2 月日落约 18:30–19:00，黄昏场是最佳场次</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 错峰（v4 原文）</summary>
+            <div class="org-body"><p><b>元谋土林（物茂＋浪巴铺）：</b><b>开放：</b>08:00–18:00[C·途牛口径]。<b>门票：</b>物茂约 70／浪巴铺约 50[C·攻略口径，以购票为准；待复核]。<b>错峰：</b>黄昏场人流低于正午〔推断〕；春节增速快〔对比稿"增速快"短板〕——开门即入。日落场为最佳〔游记共识·C〕，2 月日落约 18:30–19:00〔估，待确认〕；观光车费用待确认。"沙子的森林"对孩子是天然奇幻片场。</p><p><b>元谋人陈列馆：</b><b>开放：</b>9:00–17:00[C·携程口径；春节安排待确认]。<b>门票：</b>待确认。<b>错峰：</b>县城馆、人少〔推断〕。馆在元谋县城元马镇滨江大道；"170 万年前的人类牙齿"——元谋人是中国境内迄今发现最早的古人类之一〔通行表述，展厅口径为准〕；<b>免费与否、周一闭馆与春节开放均待确认</b>——馆类排节前，不开即跳过不影响骨架。</p></div>
+          </details>
         </div>
-        <div class="spot-card-header"><h4>东川红土地（加项 D · 与合并线互斥）</h4><span class="spot-card-dist">昆明东北约 170km · 单独占用一整天</span></div>
-        <div class="spot-card-body"><p>"元的阳是水的雕刻，红土地是色的拼贴"——落霞沟、千年龙树免票〔常识口径〕；但<b>昆明单程约 170km/4h[C·2017 旧数据待确认]、加项 D 单独占用一整天车程，与合并线互斥</b>——只在"砍元阳保土林"变体（走法 C）里作为替换项评估，主骨架不排。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">加项 D 互斥</span><span class="spot-tag warn">车程待复核</span><span class="spot-tag kid">色的拼贴</span></div>
-        <div class="spot-hours"><b>开放：</b>观景点全天〔口径待确认〕。<b>门票：</b>落霞沟/千年龙树免票〔常识口径〕。<b>取舍：</b>与梯田二选一——"水的雕刻"与"色的拼贴"各占一整天车程。</div>
-      </div>
+      </details>
+      <details class="rc" id="spot-shiping">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>石屏古城 · 异龙湖</b><i>井水豆腐 600 年的慢城</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">古城免费</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">除夕·初一去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="石屏古城/E3_石屏古城_青石板老街_搜狐.jpg" alt="公开报道存档示意：石屏古城青石板老街（搜狐）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="石屏古城/E3_石屏古城_青石板老街_搜狐.jpg" alt="公开报道存档示意：石屏古城青石板老街" loading="lazy" decoding="async">
+              <img src="石屏古城/异龙湖湖城远山航拍_文旅头条.jpg" alt="公开报道存档示意：异龙湖湖城远山航拍（文旅头条）" loading="lazy" decoding="async">
+              <img src="石屏古城/石屏古建_牌坊泮池航拍_石屏县政府.jpg" alt="公开报道存档示意：石屏古建筑群牌坊与泮池航拍（石屏县人民政府）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>井水点豆腐 600 余年，烧豆腐"甩着卖"不会碎</li>
+            <li>青石板老街慢逛免费，低商业化三案共用锚点</li>
+            <li>城边异龙湖免票湿地，环湖看冬水田与远山</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 错峰（v4 原文）</summary>
+            <div class="org-body"><p><b>石屏古城 · 异龙湖（豆腐的故乡）：</b><b>开放：</b>古城街区全天；异龙湖湿地免票〔口径待复核〕。<b>门票：</b>古城免费。<b>错峰：</b>低商业化、春节增量有限〔推断〕；除夕上午最空〔推断〕。井水（酸水）点豆腐的技艺 600 余年[A/B·石屏县文旅局/北门豆腐厂 1956 建厂]，烧豆腐"甩着卖"、蘸水可调（广州家庭友好）；古城豆腐摊市井体验即够〔专门作坊体验项目未核到成熟商业产品——待确认〕。城边异龙湖＝免票湿地〔常识口径〕，环湖慢行看冬水田与远山。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-duoyishu">
+        <summary>
+          <span class="rc-rank">4</span>
+          <span class="rc-t"><b>元阳梯田观景台（多依树 · 坝达）</b><i>日出把云海倒进灌水梯田</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">日出锁死</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag recommended">老人好走</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="元阳梯田/YY1_元阳梯田_多依树日落云海.jpg" alt="网络图源示意：元阳多依树梯田日落云海（对比稿图集存档）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="元阳梯田/YY1_元阳梯田_多依树日落云海.jpg" alt="网络图源示意：多依树日落云海" loading="lazy" decoding="async">
+              <img src="元阳梯田/YY2_元阳老虎嘴_日落.jpg" alt="网络图源示意：老虎嘴日落（对比稿图集存档）" loading="lazy" decoding="async">
+              <img src="元阳梯田/元阳梯田_云霞日落山田_六人游.jpg" alt="图库示意：云霞映照山间梯田日落（六人游）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>哈尼人 1300 年"雕刻"的大地艺术，四素同构</li>
+            <li>多依树冬季日出约 7:10–8:00，云海从山谷漫上来</li>
+            <li>凌晨体感约 3–6℃——羽绒服＋暖宝宝再出门</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 错峰（v4 原文）</summary>
+            <div class="org-body"><p><b>元阳梯田观景台（多依树 · 老虎嘴 · 坝达）：</b><b>开放：</b>观景台 6:00 开门[C·游记口径]。<b>门票：</b>套票口径分裂：<b>70 元全域联票 3 日有效 vs 100 元 2 日有效且点位限次</b>[C·两口径并存——以购票渠道现场为准，待确认]。<b>错峰：</b>2023 春节元阳全县 24 万余人次[B·云南网]；基线"6.93 万＋122%"沿用——<b>多依树清晨占位是全案第一错峰动作</b>。多依树＝日出云海主场（冬季日出约 7:10–8:00[C·游记口径]，6:30 已站两排人、7:40 无前排——春节开门即到或提前 45–60 分钟[C·游记口径]）；老虎嘴＝日落视角（全量合并线大概率放弃——车程判读见方案区）；坝达＝日落千级阶梯。凌晨观景体感约 3–6℃〔海拔折算推断〕——羽绒服＋暖宝宝。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-azheke">
+        <summary>
+          <span class="rc-rank">5</span>
+          <span class="rc-t"><b>阿者科哈尼村</b><i>蘑菇房里的四素同构活标本</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">日出后上午去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="元阳梯田/阿者科蘑菇房云海群落_解放日报.jpg" alt="公开报道存档示意：阿者科蘑菇房云海群落（解放日报）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="元阳梯田/阿者科蘑菇房云海群落_解放日报.jpg" alt="公开报道存档示意：阿者科蘑菇房云海群落" loading="lazy" decoding="async">
+              <img src="元阳梯田/阿者科茅草顶村落梯田薄雾_云南日报.jpg" alt="公开报道存档示意：阿者科茅草顶村落与梯田薄雾（云南日报）" loading="lazy" decoding="async">
+              <img src="元阳梯田/阿者科_蘑菇房村民生活_文旅头条.jpg" alt="公开报道存档示意：蘑菇房村民生活场景（文旅头条）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>蘑菇房＋森林＋水系＋梯田＝世界遗产活标本</li>
+            <li>旅游收入七成归村民，2024 年入选"最佳旅游乡村"</li>
+            <li>日出人群散去后的上午场，村道慢行</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 错峰（v4 原文）</summary>
+            <div class="org-body"><p><b>阿者科哈尼村（世界遗产"四素同构"活标本）：</b><b>开放：</b>白天村道开放〔春节安排待确认〕。<b>门票：</b>常见口径约 100 元/人（是否含导览待确认）[C·待确认]。<b>错峰：</b>日出人群散去后的上午窗口〔推断〕。"阿者科计划"（中山大学保继刚团队 2018 年起）让门票收入七成归村民分红[C·头条口径]；<b>2024 年入选联合国"最佳旅游乡村"</b>[C]。村道有台阶与坡道，老人慢行、杖 helpful〔推断〕。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-bisezhai">
+        <summary>
+          <span class="rc-rank">6</span>
+          <span class="rc-t"><b>蒙自碧色寨</b><i>百年车站，《芳华》取景地</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免门票</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">收官下午去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="蒙自碧色寨/碧色寨老站房水塔远山_文旅中国.jpg" alt="公开报道存档示意：碧色寨老站房水塔与远山（文旅中国）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="蒙自碧色寨/碧色寨老站房水塔远山_文旅中国.jpg" alt="公开报道存档示意：碧色寨老站房" loading="lazy" decoding="async">
+              <img src="蒙自碧色寨/碧色寨_黄墙红瓦站房_行客旅游网.jpg" alt="公开报道存档示意：黄墙红瓦老站房（行客旅游网）" loading="lazy" decoding="async">
+              <img src="蒙自碧色寨/碧色寨_铁轨黄墙站房_行客旅游网.jpg" alt="公开报道存档示意：铁轨与黄墙站房（行客旅游网）" loading="lazy" decoding="async">
+              <img src="蒙自碧色寨/碧色寨_站台铁轨游客_搜狐.jpg" alt="公开报道存档示意：老站台与铁轨（搜狐）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>1910 年通车的滇越铁路百年车站，黄墙老站房</li>
+            <li>米轨与寸轨交会：地磅房、水塔与法国时钟同框</li>
+            <li>免门票；三案收官锚点，蒙自过桥米线就在这里</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 错峰（v4 原文）</summary>
+            <div class="org-body"><p><b>蒙自碧色寨（滇越铁路的"东方小巴黎"）：</b><b>开放：</b>约 8:00–18:00[C·携程/攻略口径；待复核]。<b>门票：</b>免费（景区交通 20–30 元[C]，或自驾到村口步行 1.8km[C]）。<b>错峰：</b>春节短视频引流增量〔推断〕——午后场较松。《芳华》取景地〔通行口径〕；米轨与寸轨交会的地磅房、法国时钟——"中国最慢的火车曾在最快的世界里跑"。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-jianshui">
+        <summary>
+          <span class="rc-rank">7</span>
+          <span class="rc-t"><b>建水双龙桥（过路口径）</b><i>十七孔桥数孔，桥头 2 小时</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">桥头免费</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">过路 2h</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="建水过路/建水双龙桥十七孔桥_文旅头条.jpg" alt="公开报道存档示意：建水双龙桥十七孔桥（文旅头条）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="建水过路/建水双龙桥十七孔桥_文旅头条.jpg" alt="公开报道存档示意：双龙桥十七孔桥" loading="lazy" decoding="async">
+              <img src="建水过路/建水双龙桥_柳枝倒影_厦门国旅.jpg" alt="图库示意：柳枝垂映双龙桥（厦门国旅）" loading="lazy" decoding="async">
+              <img src="建水过路/建水双龙桥_金柳倒影_中国故事.jpg" alt="图库示意：金柳下的双龙桥倒影（中国故事）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>双龙桥＝"桥上有楼"的孤例，日落机位</li>
+            <li>过路口径只停 2 小时：桥头拍照，不进城中心</li>
+            <li>紫陶街＝汽锅鸡那口汽锅的原产地</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 错峰（v4 原文）</summary>
+            <div class="org-body"><p><b>建水古城（过路口径：双龙桥＋紫陶街）：</b><b>开放：</b>双龙桥全天；紫陶街夜市傍晚起〔口径待确认〕。<b>门票：</b>桥免费。<b>错峰：</b>古城人多〔对比稿口径〕——只停桥头与车站动线、不进城中心。对比稿口径：建水古城人多、只作过路——但过路本身值得 2 小时：双龙桥（十七孔桥）＝日落机位与"桥上有楼"的孤例[C·攻略口径]；紫陶街夜市/陶艺体验＝汽锅鸡那口汽锅的原产地[C·常识口径]。朱家花园门票未核到——过路口径不排。昆明南⇄建水 C 字头城际最快 1h54m、二等 51–60 元[C·携程口径]＝走法 A 的接驳枢纽。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-dongchuan">
+        <summary>
+          <span class="rc-rank">8</span>
+          <span class="rc-t"><b>东川红土地（加项 D）</b><i>色的拼贴（加项 · 二选一）</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">落霞沟免票</span><span class="spot-tag">与梯田二选一</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="东川红土地/HD1_东川红土地_环形红土台地与沟壑_百度.jpg" alt="图库示意：东川红土地环形红土台地（图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="东川红土地/HD1_东川红土地_环形红土台地与沟壑_百度.jpg" alt="图库示意：环形红土台地与沟壑" loading="lazy" decoding="async">
+              <img src="东川红土地/HD1_东川红土地_红绿条田白地膜与村落_百度.jpg" alt="图库示意：红绿条田白地膜与村落" loading="lazy" decoding="async">
+              <img src="东川红土地/东川红土地_彩田航拍_搜狐.jpg" alt="图库示意：红绿黄彩田航拍（搜狐）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>红土台地与彩田航拍，"色的拼贴"</li>
+            <li>落霞沟、千年龙树免票</li>
+            <li>与梯田二选一：单独占用一整天车程</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 取舍（v4 原文）</summary>
+            <div class="org-body"><p><b>东川红土地（加项 D · 与合并线互斥）：</b><b>开放：</b>观景点全天〔口径待确认〕。<b>门票：</b>落霞沟/千年龙树免票〔常识口径〕。<b>取舍：</b>与梯田二选一——"水的雕刻"与"色的拼贴"各占一整天车程。"元的阳是水的雕刻，红土地是色的拼贴"；但<b>昆明单程约 170km/4h[C·2017 旧数据待确认]、加项 D 单独占用一整天车程，与合并线互斥</b>——只在"砍元阳保土林"变体（走法 C）里作为替换项评估，主骨架不排。</p></div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩 ===== -->
+  <!-- ===== 怎么玩（V5：七天一览；推荐走法 A 骨架，D1／D7 取三方案共同骨架）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      七天怎么玩（推荐方案 · 方案 A 昆明—石屏—元阳—蒙自合并线骨架）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>7 天怎么玩</span>
     </h2>
-    <p class="section-desc">逐日首列看节奏。完整逐日表、方案 B（全量合并线·含元谋土林）与方案 C（砍元阳保土林·基线③）在下方「行程方案」区。</p>
-    <div class="day-label">DAY 4 · 2/5 周五（除夕）· 石屏古城豆腐宴＋异龙湖（除夕空档日）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>石屏古城慢逛</h4><p>石屏古城慢逛（除夕城中偏空〔推断〕；井水豆腐 600 年[A/B]）</p></div>
-      <div class="fday-item"><div class="fday-t">11:30</div><h4>豆腐宴午餐</h4><p>豆腐宴午餐（烧豆腐蘸水可调不辣〔口径待确认〕）</p></div>
-      <div class="fday-item"><div class="fday-t">14:00</div><h4>异龙湖环湖慢行</h4><p>异龙湖环湖慢行（免票湿地〔常识口径〕；午后留白）</p></div>
+    <p class="lead">推荐走法 A（砍元谋保元阳）的骨架；完整逐日表与走法 B／C 在下方「行程方案」。</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">2/2 周二 · 年廿六</span><b class="fd-theme">空铁进昆，黄昏喂鸥</b></div>
+        <div class="fd-steps"><span><b>早班</b>广州→昆明长水（直飞约 2h15m，高铁备选）</span><span><b>午后</b>机场→翠湖片区酒店入住</span><span><b>16:00</b>翠湖黄昏投喂场（15:30–16:30 最佳）</span><span><b>傍晚</b>云南映象晚餐或过桥米线初见</span></div>
+        <p class="fd-eat"><b>吃的：</b>云南映象或过桥米线初见（清汤底可交代）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 2</span><span class="fd-date">2/3 周三 · 年廿七</span><b class="fd-theme">昆明深度：观鸥＋讲武堂</b></div>
+        <div class="fd-steps"><span><b>08:00</b>翠湖清晨场（投喂 8:30–10:30 最佳）</span><span><b>10:30</b>云南陆军讲武堂（走马转角楼一圈）</span><span><b>12:00</b>午餐＋回酒店午休（午后留白）</span><span><b>15:30</b>翠湖黄昏第二场＋文林街茶歇</span></div>
+        <p class="fd-eat"><b>吃的：</b>晚餐过桥米线初见（清汤底），早归</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 3</span><span class="fd-date">2/4 周四 · 年廿八</span><b class="fd-theme">动车下滇南：建水过路→石屏</b></div>
+        <div class="fd-steps"><span><b>08:30</b>昆明南→建水（C 字头最快 1h54m）</span><span><b>10:30</b>双龙桥过路 2h（不进城中心）</span><span><b>12:30</b>包车→石屏（约 1h）＋古城午餐</span><span><b>14:00</b>石屏古城慢逛（井水豆腐摊）</span></div>
+        <p class="fd-eat"><b>吃的：</b>古城晚餐，宿古宅民宿（候选见餐饮安排）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 4</span><span class="fd-date">2/5 周五 · 除夕</span><b class="fd-theme">豆腐宴＋异龙湖＋围炉年夜饭</b></div>
+        <div class="fd-steps"><span><b>09:30</b>石屏古城年味慢逛（除夕城中偏空）</span><span><b>11:30</b>豆腐宴午餐（蘸水可调）</span><span><b>14:30</b>异龙湖环湖慢行（免票湿地）</span><span><b>19:00</b>除夕围炉年夜饭→守岁</span></div>
+        <p class="fd-eat"><b>吃的：</b>年夜饭＝汽锅鸡＋石屏豆腐＋长菜（孩子学"甩豆腐"）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 5</span><span class="fd-date">2/6 周六 · 初一</span><b class="fd-theme">转场元阳，坝达看日落</b></div>
+        <div class="fd-steps"><span><b>08:30</b>包车出发元阳（约 131km/3–3.5h）</span><span><b>12:30</b>胜村午餐＋观景房民宿入住</span><span><b>14:00</b>民宿休整（转场日留白）</span><span><b>16:30</b>坝达日落（千级阶梯反光）</span></div>
+        <p class="fd-eat"><b>吃的：</b>胜村午餐；晚餐民宿哈尼餐保底</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 6</span><span class="fd-date">2/7 周日 · 初二</span><b class="fd-theme">多依树日出＋阿者科→蒙自</b></div>
+        <div class="fd-steps"><span><b>05:50</b>多依树占位（6:00 开门即入；羽绒服＋暖宝宝）</span><span><b>10:00</b>阿者科村（蘑菇房＋四素同构）</span><span><b>13:00</b>午餐＋包车→蒙自（约 2–2.5h）</span><span><b>16:00</b>碧色寨傍晚→蒙自市区晚餐</span></div>
+        <p class="fd-eat"><b>吃的：</b>晚餐＝过桥米线发源地蒙自的"正片"</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 7</span><span class="fd-date">2/8 周一 · 初三</span><b class="fd-theme">动车回昆明，午后航班返穗</b></div>
+        <div class="fd-steps"><span><b>07:30</b>蒙自出发→红河站</span><span><b>09:00</b>动车回昆明南（约 1.5h）→转长水机场</span><span><b>午后</b>昆明→广州（直飞约 2h15m）</span></div>
+        <p class="fd-eat"><b>吃的：</b>返程日（本站餐饮安排未列餐位）</p>
+      </div>
     </div>
-    <div class="day-label">DAY 5 · 2/6 周六（初一）· 石屏→元阳（转场日）＋坝达黄昏</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>出发元阳</h4><p>出发元阳（约 131km＋山路，合计 3–3.5h[C·租租车＋游记口径]——超 1.5h 路段拆分见方案区）</p></div>
-      <div class="fday-item"><div class="fday-t">12:30</div><h4>胜村午餐</h4><p>胜村午餐＋民宿入住（观景房须提前锁定[C·春节 600–900 元/晚]）</p></div>
-      <div class="fday-item"><div class="fday-t">16:30</div><h4>坝达日落</h4><p>坝达日落（千级阶梯灌水反光；老人在观景平台座位段〔推断〕）</p></div>
-    </div>
-    <div class="day-label">DAY 6 · 2/7 周日（初二）· 多依树日出＋阿者科＋转场蒙自</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">05:50</div><h4>多依树占位</h4><p>多依树占位（6:00 开门即入[C·游记口径]；日出 7:10–8:00；羽绒服＋暖宝宝）</p></div>
-      <div class="fday-item"><div class="fday-t">10:00</div><h4>阿者科村</h4><p>阿者科村（入村费约 100 元口径[C·待确认]；蘑菇房＋四素同构）</p></div>
-      <div class="fday-item"><div class="fday-t">14:00</div><h4>驱车蒙自</h4><p>驱车蒙自（约 130–150km/2–2.5h[D·待确认]）→ 碧色寨傍晚＋过桥米线发源地晚餐</p></div>
-    </div>
-    <p class="fday-note">⏱ 为什么多依树要提前一晚住山顶？建水→多依树约 150km 弯多坡陡、清晨赶日出不可行[C·游记口径]——宿多依树/胜村是全案硬约束。三案对照见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <p class="fday-note">⏱ 为什么多依树要提前一晚住山顶？建水→多依树约 150km 弯多坡陡、清晨赶日出不可行——宿多依树/胜村是全案硬约束（口径原文见方案区）。三案对照见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 住哪里 ===== -->
-  <section class="section" id="hotels">
+  <!-- ===== 吃什么与手信（V6：菜品图墙＋手信卡；逐餐候选见攻略层「餐饮安排」，硬规则 §14.16.5）===== -->
+  <section class="section" id="eat">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      住宿（每天 3 间房 · 四站各 1–2 晚）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
     </h2>
-    <p class="section-desc">口径：春节房价为量级估算、以预订平台实价为准。房型搭配 2 双床＋1 大床或 3 双床；老人间要<b>电梯＋近洗手间</b>；合并线换宿 3–4 站＝行李逐站搬运是最大适老变量（对照表见气候节）。</p>
-    <div class="info-grid">
-      <div class="info-card"><h4>📍 昆明 1–2 晚：翠湖片区</h4><p>步行圈＝清晨观鸥＋讲武堂串联；翠湖周边酒店价高于其他片区[C·口径]，春节 3 间房约 400/间量级〔估·调研口径〕——以预订实价为准。</p></div>
-      <div class="info-card"><h4>📍 元谋（走法 B/C）：景区口替代县城</h4><p>对比稿硬门槛"元谋县城住宿一般"<b>复核成立</b>——县城以经济型为主（元谋新胜大酒店为代表，4.7 分亲子房[C·携程]）；<b>替代＝物茂乡土林街 1 号景区口住宿</b>（土林 08:00 开门，利于黄昏＋清晨两场；房量待确认）。</p></div>
-      <div class="info-card"><h4>📍 石屏 1 晚：古宅民宿</h4><p>古城古宅民宿成熟——屏院老宅（4.9 分，2024 年开业）、水云居（北正街古宅）[C·携程/红河旅游口径]；除夕夜在 600 年豆腐的古城围炉＝全案年味锚点。</p></div>
-      <div class="info-card"><h4>📍 多依树/胜村 1 晚：观景房硬约束</h4><p><b>淡季普通房 150–250 元、观景房约 300 元；春节翻 2–3 倍至 600–900 元/晚且一房难求[C·游记口径]——3 间观景房约 1,800–2,700 元/晚，锁定走法后第一时间预订。</b></p></div>
-      <div class="info-card"><h4>📍 蒙自 1 晚：市区商务酒店</h4><p>市区商务酒店充裕[C·常识口径，未单查]——近碧色寨动线与红河站（初三返程动车出发站）；春节行情未核到。</p></div>
+    <p class="lead">豆腐宴、过桥米线、汽锅鸡、长街宴——"吃"就是这趟的人文课</p>
+    <div class="ewall">
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/过桥米线_汤碗配菜_凤凰网.jpg" alt="图库示意：过桥米线汤碗与配菜碟（凤凰网）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/过桥米线_汤碗配菜_凤凰网.jpg" alt="图库示意：过桥米线汤碗与配菜" loading="lazy" decoding="async">
+          <img src="美食/过桥米线_菊花锅配菜_单山.jpg" alt="图库示意：米线配菜拼摆（单山图库）" loading="lazy" decoding="async">
+          <img src="美食/过桥米线_套餐全景_腾讯新闻.jpg" alt="图库示意：过桥米线套餐全景（腾讯新闻）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>过桥米线</b><span>清汤底可交代，老人安全牌</span><i>D2 昆明初见 · D6 蒙自正片</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="图库示意：外焦里嫩的包浆豆腐（淘宝好物，品类示意）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="图库示意：筷子夹起嫩豆腐（品类示意）" loading="lazy" decoding="async">
+          <img src="美食/石屏豆腐_香辣豆腐块_搜狐.jpg" alt="图库示意：香辣烧豆腐块（搜狐，品类示意）" loading="lazy" decoding="async">
+          <img src="美食/石屏豆腐_豆腐蘸水_搜狐.jpg" alt="图库示意：豆腐与干蘸水（搜狐，品类示意）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>石屏豆腐</b><span>烧豆腐"甩着卖"，蘸水可调</span><i>D3–D4 · 石屏古城</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/汽锅鸡_双桌汽锅宴_凤凰网.jpg" alt="图库示意：汽锅鸡与配菜托盘（凤凰网）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/汽锅鸡_双桌汽锅宴_凤凰网.jpg" alt="图库示意：汽锅鸡双桌宴" loading="lazy" decoding="async">
+          <img src="美食/汽锅鸡_砂锅舀鸡_搜狐视频.jpg" alt="图库示意：砂锅舀起炖鸡（搜狐视频，品类示意）" loading="lazy" decoding="async">
+          <img src="美食/汽锅鸡_砂锅热气_文旅头条.jpg" alt="公开报道存档示意：砂锅热气（文旅头条，品类示意）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>汽锅鸡</b><span>紫陶汽锅蒸汽凝汤，一滴水不加</span><i>D3 过路建水 · D4 年夜饭</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/哈尼长街宴_夜宴灯笼_百度百科.jpg" alt="公开报道存档示意：长街宴夜宴灯笼（百度百科词条图）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/哈尼长街宴_夜宴灯笼_百度百科.jpg" alt="公开报道存档示意：长街宴夜宴" loading="lazy" decoding="async">
+          <img src="美食/梯田红米_杂粮饭示意_下厨房.jpg" alt="图库示意：红米杂粮饭（下厨房，品类示意）" loading="lazy" decoding="async">
+          <img src="美食/哈尼梯田_日落云雾_抖音百科.jpg" alt="图库示意：梯田红米的产地日落（抖音百科）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>哈尼长街宴与红米</b><span>百米长桌村宴；红米作手信</span><i>D5–D6 · 元阳（场次待公布）</i></figcaption>
+      </figure>
     </div>
-    <div class="tips-box" style="margin-top:1rem;">
+    <div class="info-grid" style="margin-top:1rem;">
+      <div class="info-card"><h4>🎁 手信带什么</h4><p><b>梯田红米</b>——元阳特产伴手礼〔常识口径〕。站内手信事实暂止于此，其余手信待后续批次补齐；想带"故事"回家：汽锅鸡那口紫陶汽锅的本源在建水（过路口径顺访）。</p></div>
+    </div>
+    <p class="fday-note">每顿饭吃哪家：<a class="in-doc-link" href="#dining">餐饮安排 · 逐餐候选一览 ↓</a></p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 住哪里（V7：每段住宿一张紧凑卡；口径与预订提示原文折叠收纳）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里</span>
+    </h2>
+    <p class="lead">四站各 1–2 晚 · 3 间房×6 晚 · 行李逐站搬运是最大适老变量</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>昆明 · 翠湖片区</h4>
+        <span class="stay-nights">1–2 晚 · 走法 A/C 2 晚、B 1 晚</span>
+        <p>步行圈＝清晨观鸥＋讲武堂串联</p>
+        <div class="rc-tags"><span class="spot-tag recommended">近翠湖步行圈</span></div>
+        <details class="org"><summary>预订细则与价位（v4 原文）</summary><div class="org-body"><p>步行圈＝清晨观鸥＋讲武堂串联；翠湖周边酒店价高于其他片区[C·口径]，春节 3 间房约 400/间量级〔估·调研口径〕——以预订实价为准。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>元谋（走法 B/C）· 景区口替代县城</h4>
+        <span class="stay-nights">2 晚 · 仅走法 B/C</span>
+        <p>利于土林黄昏＋清晨两场</p>
+        <div class="rc-tags"><span class="spot-tag">走法 B/C 专用</span></div>
+        <details class="org"><summary>预订细则与价位（v4 原文）</summary><div class="org-body"><p>对比稿硬门槛"元谋县城住宿一般"<b>复核成立</b>——县城以经济型为主（元谋新胜大酒店为代表，4.7 分亲子房[C·携程]）；<b>替代＝物茂乡土林街 1 号景区口住宿</b>（土林 08:00 开门，利于黄昏＋清晨两场；房量待确认）。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>石屏 · 古宅民宿</h4>
+        <span class="stay-nights">1 晚 · 除夕</span>
+        <p>除夕夜在 600 年豆腐的古城围炉＝全案年味锚点</p>
+        <div class="rc-tags"><span class="spot-tag recommended">除夕围炉</span></div>
+        <details class="org"><summary>预订细则与价位（v4 原文）</summary><div class="org-body"><p>古城古宅民宿成熟——屏院老宅（4.9 分，2024 年开业）、水云居（北正街古宅）[C·携程/红河旅游口径]；除夕夜在 600 年豆腐的古城围炉＝全案年味锚点。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>多依树/胜村 · 观景房</h4>
+        <span class="stay-nights">1 晚 · 山顶</span>
+        <p>观景房是全案最紧供给——锁定走法立即锁</p>
+        <div class="rc-tags"><span class="spot-tag warn">最紧供给</span></div>
+        <details class="org"><summary>预订细则与价位（v4 原文）</summary><div class="org-body"><p><b>淡季普通房 150–250 元、观景房约 300 元；春节翻 2–3 倍至 600–900 元/晚且一房难求[C·游记口径]——3 间观景房约 1,800–2,700 元/晚，锁定走法后第一时间预订。</b></p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>蒙自 · 市区商务酒店</h4>
+        <span class="stay-nights">1 晚 · 收官</span>
+        <p>近碧色寨动线与红河站（初三返程出发站）</p>
+        <div class="rc-tags"><span class="spot-tag">近红河站</span></div>
+        <details class="org"><summary>预订细则与价位（v4 原文）</summary><div class="org-body"><p>市区商务酒店充裕[C·常识口径，未单查]——近碧色寨动线与红河站（初三返程动车出发站）；春节行情未核到。</p></div></details>
+      </div>
+    </div>
+    <details class="fnote">
+      <summary>房价口径 · 预订提示</summary>
+      <div class="fnote-body"><p>口径：春节房价为量级估算、以预订平台实价为准。房型搭配 2 双床＋1 大床或 3 双床；老人间要<b>电梯＋近洗手间</b>；合并线换宿 3–4 站＝行李逐站搬运是最大适老变量（对照表见气候节）。</p><div class="tips-box" style="margin-top:1rem;">
       <div class="tips-box-title">预订提示</div>
       <ul>
         <li><b>多依树观景房是全案最紧供给</b>——锁定走法后立即下单"元旦前可免费取消"档，比价两平台。</li>
         <li><b>订房时同步问年夜饭</b>（见餐饮节）——石屏古宅民宿除夕围炉与蒙自/石屏本地食府两条路径并行询价。</li>
         <li>行情参照：春节为全年最高点、节后跳水〔通行口径〕——越晚订越贵。</li>
       </ul>
-    </div>
+    </div></div>
+    </details>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 讲给孩子听（钩子卡，v4 整节平移）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
@@ -867,7 +1335,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么 ===== -->
+  <!-- ===== 带什么（行装清单，v4 整节平移）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -884,6 +1352,7 @@
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
 
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
@@ -894,7 +1363,6 @@
     </div>
     <a class="db-top" href="#top">↑ 回到游玩视角</a>
   </div>
-
   <!-- ===== 决策结论 ===== -->
   <section class="section" id="conclusion">
     <h2 class="section-title">
@@ -938,7 +1406,6 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
   <!-- ===== 行程方案 ===== -->
   <section class="section" id="plans">
     <h2 class="section-title">
@@ -1204,7 +1671,6 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
   <!-- ===== 攻略层折叠块 ===== -->
   <div class="section" style="padding-top:1.2rem; position:static;">
     <p class="section-desc" style="margin-bottom:1rem;">以下八块是完整攻略，默认折叠收纳——展开即完整原文。</p>
@@ -1382,88 +1848,285 @@
   <details class="fold" id="dining">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      <span class="fd-t">餐饮与年夜饭（这趟的重头戏）</span>
-      <span class="fd-hint">豆腐宴与年夜饭</span>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">7 个餐位 · 17 家候选</span>
       <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
     </summary>
     <div class="fold-body">
-<p class="section-desc">滇味以鲜与酸香为主，<b>蘸水与辣度普遍可调</b>（石屏烧豆腐"蘸水不辣"为对比稿口径[C]，干蘸/湿蘸可调整〔待确认〕）——两位老人的安全牌：清汤过桥米线、汽锅鸡、蒸蛋、白灼时蔬。<b>店名纪律：只收本轮调研确认存在者</b>；春节营业风险：假期小店歇业——正餐落民宿围炉/本地食府/连锁，出发前逐店核对。</p>
-    <div class="media-block">
-      <div class="media-cover"><img src="石屏古城/E3_石屏古城_青石板老街_搜狐.jpg" alt="公开报道存档示意：石屏古城老街（搜狐）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="石屏古城/E3_石屏古城_青石板老街_搜狐.jpg" alt="公开报道存档示意：石屏古城老街" loading="lazy" decoding="async">
+      <p class="section-desc">滇味以鲜与酸香为主，<b>蘸水与辣度普遍可调</b>（石屏烧豆腐"蘸水不辣"为对比稿口径[C]，干蘸/湿蘸可调整〔待确认〕）——两位老人的安全牌：清汤过桥米线、汽锅鸡、蒸蛋、白灼时蔬。<b>店名纪律：只收本轮调研确认存在者</b>；春节营业风险：假期小店歇业——正餐落民宿围炉/本地食府/连锁，出发前逐店核对。</p>
+      <p class="meal-note">图片口径：下列图片为门店／招牌菜示意，非实拍，出行后替换；检索不到可靠图源的店显示「实景图待补」占位（不以同一张图重复计数、不用无关图冒充）。品类口径候选（具名店未核证）如实标注，不编造店名。</p>
+      <div class="meal-list">
+        <!-- 餐位 1 · D1/D2 晚餐 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1/D2 晚餐</span>
+            <span class="meal-loc">昆明 · 翠湖片区</span>
+            <span class="meal-stores">石屏会馆·灵兰雅宴／翠府</span>
+            <span class="meal-n">2 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：过桥米线初见与昆明正餐双候选——清代会馆文物古建里吃石屏豆腐招牌选石屏会馆；民国风独栋、二楼俯瞰翠湖选翠府（连续 8 年黑珍珠一钻）。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>石屏会馆·灵兰雅宴</h4>
+                <p class="meal-addr">翠湖南路中和巷 24 号</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="招牌菜·示意非实拍：石屏豆腐（品类示意；出行后替换）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="招牌菜·示意非实拍：筷子夹起嫩豆腐（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/石屏豆腐_香辣豆腐块_搜狐.jpg" alt="招牌菜·示意非实拍：香辣烧豆腐块（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/石屏豆腐_豆腐蘸水_搜狐.jpg" alt="招牌菜·示意非实拍：豆腐与干蘸水（品类示意）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">清代会馆文物古建滇菜；石屏豆腐招牌——昆明正餐候选。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>翠府</h4>
+                <p class="meal-addr">翠湖北路</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">民国风独栋；连续 8 年黑珍珠一钻、二楼俯瞰翠湖。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- 餐位 2 · D3 石屏豆腐宴 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D3 午/晚餐</span>
+            <span class="meal-loc">石屏古城 · 豆腐宴</span>
+            <span class="meal-stores">言午菜馆（石屏店）／水云轩＋备选 3 家</span>
+            <span class="meal-n">5 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：两家主候选均列石屏县融媒体「状元豆腐宴推荐单位」官方名单——烧豆腐蘸水可调不辣〔口径待确认〕；三家备选同名单，按当日位置与排队现场取舍。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>言午菜馆（石屏店）</h4>
+                <p class="meal-addr">西正街 6 号状元书院</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="美食/石屏豆腐_豆腐蘸水_搜狐.jpg" alt="招牌菜·示意非实拍：豆腐与蘸水（品类示意；出行后替换）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="美食/石屏豆腐_豆腐蘸水_搜狐.jpg" alt="招牌菜·示意非实拍：豆腐与干蘸水（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/石屏豆腐_香辣豆腐块_搜狐.jpg" alt="招牌菜·示意非实拍：香辣烧豆腐块（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="招牌菜·示意非实拍：筷子夹起嫩豆腐（品类示意）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">「状元豆腐宴推荐单位」；井水豆腐 600 年技艺的豆腐宴主候选。</p>
+              </div>
+              <div class="meal-card">
+                <h4>水云轩</h4>
+                <p class="meal-addr">西正街×南正街口西北 100 米</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="美食/石屏豆腐_香辣豆腐块_搜狐.jpg" alt="招牌菜·示意非实拍：烧豆腐块（品类示意；出行后替换）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="美食/石屏豆腐_香辣豆腐块_搜狐.jpg" alt="招牌菜·示意非实拍：香辣烧豆腐块（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/石屏豆腐_豆腐蘸水_搜狐.jpg" alt="招牌菜·示意非实拍：豆腐与干蘸水（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="招牌菜·示意非实拍：筷子夹起嫩豆腐（品类示意）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">「状元豆腐宴推荐单位」；古城动线顺路候选。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>异香阁</h4>
+                <p class="meal-addr">同上名单（位置未单列）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">石屏县「状元豆腐宴推荐单位」官方名单备选。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>彝龙驿·石屏味道</h4>
+                <p class="meal-addr">同上名单（位置未单列）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">同上名单备选。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>永健餐厅</h4>
+                <p class="meal-addr">同上名单（位置未单列）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">同上名单备选。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- 餐位 3 · D4 除夕年夜饭 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D4 除夕年夜饭</span>
+            <span class="meal-loc">石屏 · 围炉</span>
+            <span class="meal-stores">屏院老宅／水云居（民宿承接）；本地食府包间（品类口径）</span>
+            <span class="meal-n">3 条候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：推荐①古宅民宿围炉——老宅天井围炉、豆腐宴定制，<b>民宿除夕供餐能力电话确认、12 月内锁定</b>；②本地食府包间为备位（本轮未核到符合"确认存在"门槛的具名门店）；若除夕行程后移，蒙自口径备选（市区商务酒店餐厅＋过桥米线宴〔口径待确认〕）。年俗一句话：滇南年夜饭桌上的"长菜"（一根到头的青菜，寓意长长久久）与汽锅鸡〔通行年俗口径〕——让孩子负责点一份烧豆腐，学"甩豆腐"的手艺。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>屏院老宅（古宅民宿·围炉）</h4>
+                <p class="meal-addr">石屏古城</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="美食/汽锅鸡_双桌汽锅宴_凤凰网.jpg" alt="招牌菜·示意非实拍：汽锅鸡双桌宴（品类示意；出行后替换）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="美食/汽锅鸡_双桌汽锅宴_凤凰网.jpg" alt="招牌菜·示意非实拍：汽锅鸡双桌宴（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/汽锅鸡_砂锅舀鸡_搜狐视频.jpg" alt="招牌菜·示意非实拍：砂锅舀起炖鸡（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/汽锅鸡_砂锅热气_文旅头条.jpg" alt="招牌菜·示意非实拍：砂锅热气（品类示意）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">4.9 分、2024 年开业；老宅天井围炉＋豆腐宴定制——除夕年夜饭主候选（订房时锁定）。</p>
+              </div>
+              <div class="meal-card">
+                <h4>水云居（古宅民宿·围炉）</h4>
+                <p class="meal-addr">北正街古宅</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="招牌菜·示意非实拍：豆腐宴（品类示意；出行后替换）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="招牌菜·示意非实拍：豆腐宴（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/石屏豆腐_香辣豆腐块_搜狐.jpg" alt="招牌菜·示意非实拍：烧豆腐块（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/石屏豆腐_豆腐蘸水_搜狐.jpg" alt="招牌菜·示意非实拍：豆腐与蘸水（品类示意）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">北正街古宅民宿；除夕围炉承接口径——订房时同步锁定年夜饭。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>本地食府包间（品类口径）</h4>
+                <p class="meal-addr">石屏县城／古城内</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">未核到符合"确认存在"门槛的具名门店——圈定后按点评/电话筛选；堂食 Backup（豆腐宴双候选见上餐位）。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- 餐位 4 · D5 元阳午餐 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D5 午餐</span>
+            <span class="meal-loc">元阳 · 胜村</span>
+            <span class="meal-stores">梯田片区农家菜（品类口径）／民宿哈尼餐</span>
+            <span class="meal-n">2 条候选（品类口径）</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：梯田片区农家菜为品类口径、具名未核证——<b>民宿哈尼餐为保底</b>；遇上长街宴即入席（场次见「其他吃法」）。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>梯田片区农家菜（品类口径）</h4>
+                <p class="meal-addr">胜村一带</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">品类口径、具名未核证——不编造店名；到店按当日营业取舍。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>民宿哈尼餐（保底）</h4>
+                <p class="meal-addr">多依树/胜村民宿</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="美食/哈尼长街宴_夜宴灯笼_百度百科.jpg" alt="招牌菜·示意非实拍：哈尼长街宴（品类示意；出行后替换）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="美食/哈尼长街宴_夜宴灯笼_百度百科.jpg" alt="招牌菜·示意非实拍：长街宴夜宴（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/梯田红米_杂粮饭示意_下厨房.jpg" alt="招牌菜·示意非实拍：红米杂粮饭（品类示意）" loading="lazy" decoding="async">
+                  </div>
+                  <div class="meal-missing">实景图待补（2/3）</div>
+                </div>
+                <p class="meal-desc">民宿餐保底口径；哈尼味人均约 ¥30–60（估）。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- 餐位 5 · 走法 B/C 元谋县城午餐 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">走法 B/C 午餐</span>
+            <span class="meal-loc">元谋县城</span>
+            <span class="meal-stores">元谋凉鸡／羊汤锅＋县城菜市场片区（品类口径）</span>
+            <span class="meal-n">2 条候选（品类口径）</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：县城具名餐馆调研未获可证来源、<b>不列店名</b>——元谋凉鸡与羊汤锅为品类口径，聚集区在县城菜市场片区。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>元谋凉鸡（品类口径）</h4>
+                <p class="meal-addr">元谋县城</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">品类口径——调研未获可证来源，不列店名。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>羊汤锅＋县城菜市场片区（品类口径）</h4>
+                <p class="meal-addr">元谋县城菜市场片区</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">同品类口径；聚集区县城菜市场片区。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- 餐位 6 · D6 蒙自午餐 -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D6 午餐</span>
+            <span class="meal-loc">蒙自 · 过桥米线正片</span>
+            <span class="meal-stores">王怀德故居·言午菜馆／火烧房子菊花米线＋备选 南湖情缘</span>
+            <span class="meal-n">3 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：过桥米线发源地在蒙自（东大街为根脉之地[B·蒙自发布]）——认「东大街」三个字；<b>警示：连锁品牌「蒙自源」为东莞起家、非蒙自老店</b>[C·mengziyuan.com 自我口径]。清汤底/免辣可交代〔推断〕＝老人安全牌；D1 昆明先吃"预告片"、D6 蒙自吃"正片"。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>王怀德故居·言午菜馆</h4>
+                <p class="meal-addr">蒙自 · 东大街</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="美食/过桥米线_汤碗配菜_凤凰网.jpg" alt="招牌菜·示意非实拍：过桥米线汤碗与配菜（品类示意；出行后替换）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="美食/过桥米线_汤碗配菜_凤凰网.jpg" alt="招牌菜·示意非实拍：过桥米线汤碗与配菜（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/过桥米线_菊花锅配菜_单山.jpg" alt="招牌菜·示意非实拍：米线配菜拼摆（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/过桥米线_套餐全景_腾讯新闻.jpg" alt="招牌菜·示意非实拍：过桥米线套餐全景（品类示意）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">开于省级非遗传承人王怀德故居；2026-12-12 调研核实店名——原稿「王怀德故居菜馆」为故居指称、实际店名「言午菜馆」（店名以实际注册为准）。人均约 ¥20–50（估，到店为准）。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>火烧房子菊花米线</h4>
+                <p class="meal-addr">蒙自城区</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="美食/过桥米线_菊花锅配菜_单山.jpg" alt="招牌菜·示意非实拍：菊花米线配菜（品类示意；出行后替换）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="美食/过桥米线_菊花锅配菜_单山.jpg" alt="招牌菜·示意非实拍：菊花锅配菜（品类示意）" loading="lazy" decoding="async">
+                    <img src="美食/过桥米线_套餐全景_腾讯新闻.jpg" alt="招牌菜·示意非实拍：米线套餐全景（品类示意）" loading="lazy" decoding="async">
+                  </div>
+                  <div class="meal-missing">实景图待补（2/3）</div>
+                </div>
+                <p class="meal-desc">「网红排名第一」游记口径；菊花米线担当。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>南湖情缘（备选）</h4>
+                <p class="meal-addr">东大街新店</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">备选；滇菜烹饪大赛冠军背书。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <!-- 餐位 7 · D6 晚餐（走法 A 收官） -->
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D6 晚餐</span>
+            <span class="meal-loc">蒙自 · 收官</span>
+            <span class="meal-stores">王怀德故居·言午菜馆／火烧房子菊花米线／南湖情缘（同午餐三家任选）</span>
+            <span class="meal-n">3 家候选（同上）</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：同 D6 午餐三家任选（店卡见上行「D6 午餐｜蒙自」）；碧色寨日下午返回蒙自城区用餐。</p>
+          </div>
+        </details>
       </div>
-    </div>
-    <h3 class="food-cat" id="dining-reunion">🧧 年夜饭 · 除夕 2/5（石屏围炉）</h3>
-    <div class="tips-box">
-      <div class="tips-box-title">两条路径（推荐①）＋年俗一句话</div>
-      <ul>
-        <li><b>① 古宅民宿围炉（推荐）</b>：石屏古宅民宿（屏院老宅/水云居口径[C]）——老宅天井围炉、豆腐宴定制；<b>民宿除夕供餐能力电话确认</b>、12 月内锁定。</li>
-        <li><b>② 本地食府包间</b>：石屏县城/古城内食府包间（本轮未核到符合"确认存在"门槛的具体门店——圈定后按点评/电话筛选）。</li>
-        <li><b>备选</b>：蒙自口径（若除夕行程后移）——蒙自市区商务酒店餐厅＋过桥米线宴〔口径待确认〕。</li>
-        <li><b>年俗一句话</b>：滇南年夜饭桌上的"长菜"（一根到头的青菜，寓意长长久久）与汽锅鸡〔通行年俗口径，细节不作断言〕——让孩子负责点一份烧豆腐，学"甩豆腐"的手艺。</li>
-      </ul>
-    </div>
-    <h3 class="food-cat" id="dining-daily">🥣 日常怎么吃（"吃"就是这趟的人文课）</h3>
-    <div class="food-grid">
-      <div class="food-card">
-        <h4>🍲 过桥米线：发源地在蒙自</h4>
-        <p><b>蒙自＝过桥米线发源地</b>（东大街为根脉之地[B·蒙自发布]）；确认存在的老店＝<b>言午菜馆</b>（开于省级非遗传承人王怀德故居，东大街〔2026-12-12 调研核实店名，蒙自发布报道口径——原稿「王怀德故居菜馆」为故居指称、实际店名「言午菜馆」〕）。<b>警示：连锁品牌"蒙自源"为东莞起家、非蒙自老店</b>[C·mengziyuan.com 自我口径]——认"东大街"三个字。清汤底/免辣可交代〔推断〕＝老人安全牌；D1 昆明先吃"预告片"、D6 蒙自吃"正片"。</p>
-        <div class="media-cover"><img src="美食/过桥米线_汤碗配菜_凤凰网.jpg" alt="图库示意：过桥米线汤碗与配菜碟（凤凰网）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="美食/过桥米线_汤碗配菜_凤凰网.jpg" alt="图库示意：过桥米线汤碗与配菜" loading="lazy" decoding="async">
-          <img src="美食/过桥米线_菊花锅配菜_单山.jpg" alt="图库示意：米线配菜拼摆（单山图库）" loading="lazy" decoding="async">
-          <img src="美食/过桥米线_套餐全景_腾讯新闻.jpg" alt="图库示意：过桥米线套餐全景（腾讯新闻）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">人均约 ¥20–50（估，到店为准）</div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
+        <ul>
+          <li><b>🍵 文林街茶歇</b>——D2 翠湖黄昏第二场后（行程骨架内）。</li>
+          <li><b>🧨 哈尼长街宴</b>——百米长桌村宴：哈播村 2026-01-04 实办[B·环球网转人民网]；<b>2027 春节档场次未公布——日期随哈尼历法浮动</b>，绿春十月年长街宴在 11 月非春节档[B·红河旅游]——遇上即入席、遇不上民宿哈尼菜补位〔推断〕。</li>
+          <li><b>🌾 梯田红米</b>——元阳特产伴手礼〔常识口径〕。</li>
+        </ul>
       </div>
-      <div class="food-card">
-        <h4>🧆 石屏豆腐：井水点的 600 年</h4>
-        <p>井水（酸水）点制、韧性强"甩着卖"、600 余年技艺[A/B·县文旅局/北门豆腐厂 1956 建厂]；县文旅局推荐豆腐宴/烧豆腐凉米线[A]——古城豆腐摊市井体验即够。对比稿"蘸水不辣"口径[C]＋干蘸/湿蘸可调〔待确认〕＝三代同桌友好。</p>
-        <div class="media-cover"><img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="图库示意：外焦里嫩的包浆豆腐（淘宝好物，品类示意）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="美食/石屏豆腐_筷子夹嫩豆腐_淘宝好物.jpg" alt="图库示意：筷子夹起嫩豆腐（品类示意）" loading="lazy" decoding="async">
-          <img src="美食/石屏豆腐_香辣豆腐块_搜狐.jpg" alt="图库示意：香辣烧豆腐块（搜狐，品类示意）" loading="lazy" decoding="async">
-          <img src="美食/石屏豆腐_豆腐蘸水_搜狐.jpg" alt="图库示意：豆腐与干蘸水（搜狐，品类示意）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">烧豆腐约 ¥2–5/块（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🐔 汽锅鸡：一只紫陶锅的蒸法</h4>
-        <p>器具本源＝建水紫陶汽锅[C·常识口径]——蒸汽从锅中央空嘴进、凝成汤，一滴水不加。过路口径停建水时配一锅；具体老店名未逐一核证——以"紫陶汽锅"器具辨识而非店名〔口径说明〕。鸡汤＝老人蛋白质安全主菜。</p>
-        <div class="media-cover"><img src="美食/汽锅鸡_双桌汽锅宴_凤凰网.jpg" alt="图库示意：汽锅鸡与配菜托盘（凤凰网）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="美食/汽锅鸡_双桌汽锅宴_凤凰网.jpg" alt="图库示意：汽锅鸡双桌宴" loading="lazy" decoding="async">
-          <img src="美食/汽锅鸡_砂锅舀鸡_搜狐视频.jpg" alt="图库示意：砂锅舀起炖鸡（搜狐视频，品类示意）" loading="lazy" decoding="async">
-          <img src="美食/汽锅鸡_砂锅热气_文旅头条.jpg" alt="公开报道存档示意：砂锅热气（文旅头条，品类示意）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">人均约 ¥40–80（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🌾 哈尼味与伴手礼：长街宴与梯田红米</h4>
-        <p>哈尼长街宴＝百米长桌村宴（哈播村 2026-01-04 实办[B·环球网转人民网]；<b>2027 春节档场次未公布——日期随哈尼历法浮动</b>，绿春十月年长街宴在 11 月非春节档[B·红河旅游]）——遇上即入席、遇不上民宿哈尼菜补位〔推断〕；<b>梯田红米</b>＝元阳特产伴手礼〔常识口径〕。</p>
-        <div class="media-cover"><img src="美食/哈尼长街宴_夜宴灯笼_百度百科.jpg" alt="公开报道存档示意：长街宴夜宴灯笼（百度百科词条图）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="美食/哈尼长街宴_夜宴灯笼_百度百科.jpg" alt="公开报道存档示意：长街宴夜宴" loading="lazy" decoding="async">
-          <img src="美食/哈尼梯田_日落云雾_抖音百科.jpg" alt="图库示意：梯田红米的产地日落（抖音百科）" loading="lazy" decoding="async">
-          <img src="美食/梯田红米_杂粮饭示意_下厨房.jpg" alt="图库示意：红米杂粮饭（下厨房，品类示意）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">民宿哈尼餐人均约 ¥30–60（估）</div>
-      </div>
-    </div>
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">🍽️ 逐餐候选一览（2026-12-12 调研核验）</div>
-      <ul>
-        <li><b>D1/D2 晚餐｜昆明（翠湖片区）：</b>石屏会馆·灵兰雅宴（翠湖南路中和巷 24 号·清代会馆文物古建滇菜·石屏豆腐招牌）／翠府（翠湖北路·民国风独栋·连续 8 年黑珍珠一钻·二楼俯瞰翠湖）——过桥米线初见与昆明正餐双候选。</li>
-        <li><b>D3 午/晚餐｜石屏古城（豆腐宴）：</b>言午菜馆（石屏店·西正街 6 号状元书院）／水云轩（西正街×南正街口西北 100 米）——均列石屏县融媒体「状元豆腐宴推荐单位」官方名单；备选：异香阁／彝龙驿·石屏味道／永健餐厅（同名单）。</li>
-        <li><b>D4 除夕围炉年夜饭｜石屏：</b>屏院老宅／水云居民宿承接（已具名，订房时锁定）——豆腐宴双候选（上行）作堂食 Backup。</li>
-        <li><b>D5 午餐｜元阳胜村：</b>梯田片区农家菜〔品类口径，具名未核证〕——民宿哈尼餐为保底（见哈尼味卡）。</li>
-        <li><b>走法 B/C 元谋县城午餐：</b>元谋凉鸡／羊汤锅＋县城菜市场片区〔品类口径——县城具名餐馆调研未获可证来源，不列店名〕。</li>
-        <li><b>D6 午餐｜蒙自（过桥米线正片）：</b>王怀德故居·言午菜馆（东大街·省级非遗传承人故居）／火烧房子菊花米线（城区·「网红排名第一」游记口径）；备选：南湖情缘（东大街新店·滇菜烹饪大赛冠军背书）。</li>
-        <li><b>走法 A D6 晚餐｜蒙自收官：</b>同上三家任选；碧色寨日下午返回蒙自城区用餐。</li>
-      </ul>
-      <p style="font-size:.78rem;color:var(--text-hint);line-height:1.6;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；原稿「王怀德故居菜馆」依调研更正为「王怀德故居·言午菜馆」（店名以实际注册为准）；营业状态与春节档以预订时为准。</p>
-    </div>
+      <p class="meal-note" style="margin-top:.8rem;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；原稿「王怀德故居菜馆」依调研更正为「王怀德故居·言午菜馆」（店名以实际注册为准）；营业状态与春节档以预订时为准。</p>
     </div>
   </details>
   <details class="fold" id="weather">
@@ -1605,26 +2268,14 @@
   </details>
   </div>
 
-  <!-- ===== FOOTER ===== -->
   <footer>
     <div class="footer-line"></div>
     <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 滇线春节家庭游（候选方案规划页）</div>
-    <div class="footer-version">滇线合并（③＋③⁺）· 错峰窗口 2027-02-02 → 02-08 · v1.0 · 2026-12-12</div>
+    <div class="footer-version">滇线合并（③＋③⁺）· 错峰窗口 2027-02-02 → 02-08 · 第 5 代版式（SPEC-055）· 核实日期 2026-12-12</div>
     <div class="footer-version" style="margin-top:.3rem;">配图说明：图库真实摄影与公开报道存档示意（非 AI 生成）；规划页「出行后按项目流程以实拍替换」。</div>
   </footer>
 
-  <!-- ===== 全屏灯箱遮罩 ===== -->
-<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
-    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
-    <span class="lb-count" id="lbCount"></span>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
-    <img class="lb-media" id="lbImg" alt="">
-    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
-    <div class="lb-cap" id="lbCap"></div>
-  </div>
-
-  <script>
+<script>
     (function () {
       // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
       function openFoldsFor(el) {
@@ -1847,7 +2498,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -1958,9 +2615,30 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
 </body>

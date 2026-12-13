@@ -2,16 +2,13 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 厦门春节家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 厦门春节家庭游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（往返交通与当地用车／错峰策略／人文背景 · 讲给孩子听／营业时间 & 行程复核／餐饮与年夜饭／气候与适老评估／费用估算／实用贴士与装备）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/厦门春节家庭游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：海湾青碧（承 v4 令牌）；原 v4 版式存档于本目录 index.v4.html（2026-12-13 备份）
+  内容：家人层按 v4 事实重写；攻略层平移 v4 各节（决策分界＋决策结论＋行程方案三案
+        ＋七块攻略折叠逐字平移）；#dining 承 SPEC-052 逐餐候选一览改 V10 逐餐化结构
+        （候选店名与位置口径与 v4 逐条对应，不增不减）
   ============================================================================
 -->
 <head>
@@ -487,11 +484,221 @@
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
     
     /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
-    
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 测试声明条 .demo-banner：正式站不保留（本站无测试条，其 CSS 与配套减高一并移除）===== */
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与第 5 代模板同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
-  <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+<body>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
@@ -535,7 +742,7 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -543,18 +750,20 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">住哪里</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
-      <a href="#transport">往返交通与当地用车</a>
+      <a href="#transport">交通用车</a>
       <a href="#peak">错峰策略</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮与年夜饭</a>
-      <a href="#weather">气候与适老评估</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">气候适老</a>
       <a href="#budget">费用估算</a>
-      <a href="#tips">实用贴士与装备</a>
+      <a href="#tips">贴士装备</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -563,26 +772,27 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">住哪里</a>
-      <a href="#kids">孩子</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案</a>
       <a href="#transport">往返交通与当地用车</a>
       <a href="#peak">错峰策略</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮与年夜饭</a>
+      <a href="#culture">人文背景 · 讲给孩子听</a>
+      <a href="#hours">营业时间 & 行程复核</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#weather">气候与适老评估</a>
       <a href="#budget">费用估算</a>
       <a href="#tips">实用贴士与装备</a>
     </div>
   </nav>
-
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="鼓浪屿/鼓浪屿俯瞰厦门湾.jpg" alt="鼓浪屿俯瞰厦门湾" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="鼓浪屿/鼓浪屿俯瞰厦门湾.jpg" alt="鼓浪屿俯瞰厦门湾（图库示意，出处见「必玩榜」图片说明）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
       <span class="fh-seal">琴岛</span>
@@ -591,212 +801,482 @@
     <div class="fhero-content">
       <span class="fh-kicker">7 天 6 晚 · 高铁直达 · 除夕初一在厦门过</span>
       <h1 class="fh-title">厦门·岛内经典<span>舒缓</span>线</h1>
-      <p class="fh-slogan">本窗口天然含 <em>3 个节前工作日</em>——厦门全年难得的低峰段，把最想去的顶流点位（鼓浪屿）放在这两天，全程住岛内一处不挪窝。</p>
+      <p class="fh-slogan">首班船上鼓浪屿，除夕初一住岛内过年</p>
       <div class="fh-chips">
-        <span class="fh-chip">🚄 去程 G3040 广州站 <b>15:27</b> → 厦门北 20:03</span>
-        <span class="fh-chip">🏝️ 鼓浪屿船票 <b>实名预约</b> · 首班船先锁</span>
-        <span class="fh-chip">🚗 7 座 MPV · 岛内停车是<b>全程最大摩擦点</b></span>
-        <span class="fh-chip">💰 7 人全程约 <b>¥2.7万–4.3万</b> · 含年夜饭</span>
+        <span class="fh-chip">高铁直达 4 小时 36 分</span>
+        <span class="fh-chip">全程住岛内一处不挪窝</span>
+        <span class="fh-chip">鼓浪屿船票实名预约</span>
+        <span class="fh-chip">2 月白天 15–20℃ 舒适</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>厦门岛内（闽南）</b><span>广州站 ⇄ 厦门北 · 高铁直达 4 小时 36 分</span></div>
-      <div class="fs-item"><small>玩什么</small><b>鼓浪屿＋集美＋南普陀</b><span>万国建筑 · 嘉庚建筑群 · 环岛路 · 植物园</span></div>
-      <div class="fs-item"><small>花多久</small><b>7 天 6 晚</b><span>2/2–2/8 年廿六出发 · 初三返程</span></div>
-      <div class="fs-item"><small>花多少</small><b>约 ¥2.7万–4.3万</b><span>7 人全包（高铁＋租车 6 天＋3 间房×6 晚＋年夜饭）</span></div>
-      <div class="fs-item"><small>适合谁</small><b>想压节前错峰的家</b><span>3 位老人与 2 个孩子都没有硬门槛</span></div>
+      <div class="fs-item"><small>玩几天</small><b>7 天 6 晚</b><span>2/2–2/8 · 年廿六出发 · 初三返程</span></div>
+      <div class="fs-item"><small>怎么去</small><b>高铁直达 4 小时 36 分</b><span>广州站 ⇄ 厦门北 · 落地 7 座 MPV</span></div>
+      <div class="fs-item"><small>住哪里</small><b>岛内镇海路一带 6 晚</b><span>一处住到底 · 不挪窝</span></div>
+      <div class="fs-item"><small>花多少</small><b>约 ¥2.7万–4.3万</b><span>7 人全包估算 · 含年夜饭</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次与条目＝v4 景点总览节排列）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>厦门必玩榜</span>
     </h2>
-    <p class="section-desc">核实日期 2026-12-07；2027 年春节安排尚未公布，"春节"列按常识与 2026 年口径参照、出发前一周逐项复核。本节配图为免费图库真实照片（Unsplash，非 AI 生成），仅作场景示意、非厦门实拍，出行后以实拍替换；票价为量级参考，以官方当日公告为准。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="spot-gulangyu">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="鼓浪屿/鼓浪屿俯瞰厦门湾.jpg" alt="图库示意：鼓浪屿红屋顶建筑群俯瞰厦门湾（Unsplash）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="鼓浪屿/鼓浪屿俯瞰厦门湾.jpg" alt="图库示意：鼓浪屿俯瞰厦门湾" loading="lazy" decoding="async">
-            <img src="鼓浪屿/鹭江两岸城市海岸.jpg" alt="图库示意：鹭江两岸城市海岸" loading="lazy" decoding="async">
-            <img src="鼓浪屿/鹭江日落.jpg" alt="图库示意：鹭江日落" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">8 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="鼓浪屿/鼓浪屿俯瞰厦门湾.jpg" alt="图库示意：鼓浪屿红屋顶建筑群俯瞰厦门湾（Unsplash）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="鼓浪屿/鼓浪屿俯瞰厦门湾.jpg" alt="图库示意：鼓浪屿俯瞰厦门湾" loading="lazy" decoding="async">
+          <img src="鼓浪屿/鹭江两岸城市海岸.jpg" alt="图库示意：鹭江两岸城市海岸" loading="lazy" decoding="async">
+          <img src="鼓浪屿/鹭江日落.jpg" alt="图库示意：鹭江日落" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>鼓浪屿（世界遗产 · 万国建筑 · 琴岛）</h4><span class="spot-card-dist">东渡邮轮中心搭船约 20 分钟 · 住宿带车程 25–35 分钟</span></div>
-        <div class="spot-card-body"><p>这趟的人文核心：上千栋万国建筑（领事馆旧址、教堂、红砖拱廊）、日光岩俯瞰全岛、菽庄花园里的钢琴博物馆、风琴博物馆。岛上不通车、全靠步行——<b>老人走"三丘田—教堂—笔山路"平线即可，不必登日光岩顶</b>。春节是全年最高峰：船票实名、提前抢，只排节前首班船（见错峰策略）。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">顶流 · 严格错峰</span><span class="spot-tag">世界遗产</span><span class="spot-tag">船票实名</span></div>
-        <div class="spot-hours"><b>航线：</b>游客白天从东渡邮轮中心/第一码头搭船（往返约 35–50 元量级），17:50 后返程航班或停轮渡码头（近中山路）〔口径待核〕；日承载约 5 万人量级、轮渡官网逐日公示。<b>门票：</b>上岛船票实名购买；核心景点联票（日光岩+菽庄花园等）约 90–100 元量级。<b>预约：</b>"厦门轮渡有限公司"官方微信公众号/官网，春节预售期以公告为准（2026-10-31 曾调整航班时刻，出发前复核）。</div>
+        <a class="rt-text" href="#spot-gulangyu"><b>鼓浪屿</b><i>万国建筑＋琴岛，人文核心</i></a>
       </div>
-      <div class="spot-card" id="spot-nanputuo">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="南普陀与厦大/南普陀天王殿.jpg" alt="公开报道存档示意：南普陀寺天王殿与五老峰（Trip.com）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="南普陀与厦大/南普陀天王殿.jpg" alt="公开报道存档示意：南普陀寺天王殿" loading="lazy" decoding="async">
-            <img src="南普陀与厦大/南普陀庭院.jpg" alt="公开报道存档示意：南普陀寺庭院罗汉松（Trip.com）" loading="lazy" decoding="async">
-            <img src="南普陀与厦大/建南大会堂上弦场.jpg" alt="图库示意：厦门大学建南大会堂与上弦场" loading="lazy" decoding="async">
-            <img src="南普陀与厦大/闽南屋檐红灯笼.jpg" alt="图库示意：闽南屋檐红灯笼" loading="lazy" decoding="async">
-            <img src="南普陀与厦大/佛前插香.jpg" alt="图库示意：佛前插香" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="南普陀与厦大/南普陀天王殿.jpg" alt="公开报道存档示意：南普陀寺天王殿与五老峰（Trip.com）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="南普陀与厦大/南普陀天王殿.jpg" alt="公开报道存档示意：南普陀寺天王殿" loading="lazy" decoding="async">
+          <img src="南普陀与厦大/南普陀庭院.jpg" alt="公开报道存档示意：南普陀寺庭院罗汉松（Trip.com）" loading="lazy" decoding="async">
+          <img src="南普陀与厦大/建南大会堂上弦场.jpg" alt="图库示意：厦门大学建南大会堂与上弦场" loading="lazy" decoding="async">
+          <img src="南普陀与厦大/闽南屋檐红灯笼.jpg" alt="图库示意：闽南屋檐红灯笼" loading="lazy" decoding="async">
+          <img src="南普陀与厦大/佛前插香.jpg" alt="图库示意：佛前插香" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>南普陀寺 · 厦门大学（相邻一片）</h4><span class="spot-card-dist">住宿带车程 35–45 分钟 · 两点步行 10 分钟内串联</span></div>
-        <div class="spot-card-body"><p>闽南名刹背靠五老峰，紧邻厦大校园。寺内平缓适老，免费预约入寺；早上去，顺路白城沙滩。厦大是"中国最美校园"之一——<b>校外访客预约制</b>，寒假与春节的开放口径出发前在官方渠道核一遍：约得上就节前工作日去，约不上直接走"白城沙滩＋胡里山炮台外观"线，不伤行程。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">节前清晨去</span><span class="spot-tag free">免费</span><span class="spot-tag warn">初一香客顶流</span></div>
-        <div class="spot-hours"><b>开放：</b>约 07:30 前后开门〔待核〕；<b>初一为全年香客最高峰，本行程不排</b>。<b>门票：</b>免费（预约制）。厦大访客预约渠道与寒假时段待核——预约不成走替代线。</div>
+        <a class="rt-text" href="#spot-nanputuo"><b>南普陀寺 · 厦门大学</b><i>相邻一片，节前清晨去</i></a>
       </div>
-      <div class="spot-card" id="spot-huandao">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="环岛海滨/白城沙滩双子塔日落.jpg" alt="公开报道存档示意：白城沙滩与世茂双子塔日落（Trip.com）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="环岛海滨/白城沙滩双子塔日落.jpg" alt="公开报道存档示意：白城沙滩日落" loading="lazy" decoding="async">
-            <img src="环岛海滨/胡里山炮台古炮.jpg" alt="图库示意：胡里山炮台古炮陈列（Trip.com）" loading="lazy" decoding="async">
-            <img src="环岛海滨/城市海湾高层建筑.jpg" alt="图库示意：城市海湾" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="环岛海滨/白城沙滩双子塔日落.jpg" alt="公开报道存档示意：白城沙滩与世茂双子塔日落（Trip.com）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="环岛海滨/白城沙滩双子塔日落.jpg" alt="公开报道存档示意：白城沙滩日落" loading="lazy" decoding="async">
+          <img src="环岛海滨/胡里山炮台古炮.jpg" alt="图库示意：胡里山炮台古炮陈列（Trip.com）" loading="lazy" decoding="async">
+          <img src="环岛海滨/城市海湾高层建筑.jpg" alt="图库示意：城市海湾" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>环岛路 · 白城沙滩 · 胡里山炮台</h4><span class="spot-card-dist">住宿带车程 40–50 分钟 · 沿线可分段骑行</span></div>
-        <div class="spot-card-body"><p>厦门的滨海风景带：白城沙滩踩沙（冬季不下水）、环岛路租车骑行（哥弟的主场，老人可坐车观景）、书法广场—椰风寨沿线停车即拍。胡里山炮台的克虏伯大炮是"历史人文"的实物课——世界现存最大的 19 世纪海岸炮之一。初二车流大，排清晨或与节前串联。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">亲子友好</span><span class="spot-tag">骑行</span><span class="spot-tag">历史人文</span></div>
-        <div class="spot-hours"><b>开放：</b>沙滩与步道全天；炮台约 8:00–17:30〔口径待核〕。<b>门票：</b>沙滩免费；炮台约 23 元量级；骑行单车约 30–60 元/辆·2 小时量级〔估〕。</div>
+        <a class="rt-text" href="#spot-huandao"><b>环岛路 · 白城 · 胡里山</b><i>踩沙骑行，看克虏伯大炮</i></a>
       </div>
-      <div class="spot-card" id="spot-zhongshanlu">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="老城与夜市/夜市食摊人群.jpg" alt="图库示意：夜市食摊人群（Unsplash）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="老城与夜市/夜市食摊人群.jpg" alt="图库示意：夜市食摊人群" loading="lazy" decoding="async">
-            <img src="老城与夜市/中山路骑楼夜景.jpg" alt="公开报道存档示意：中山路骑楼夜景·来雅百货（Trip.com）" loading="lazy" decoding="async">
-            <img src="老城与夜市/沙坡尾避风坞.jpg" alt="图库示意：沙坡尾避风坞彩色街区（Trip.com）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="老城与夜市/夜市食摊人群.jpg" alt="图库示意：夜市食摊人群（Unsplash）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="老城与夜市/夜市食摊人群.jpg" alt="图库示意：夜市食摊人群" loading="lazy" decoding="async">
+          <img src="老城与夜市/中山路骑楼夜景.jpg" alt="公开报道存档示意：中山路骑楼夜景·来雅百货（Trip.com）" loading="lazy" decoding="async">
+          <img src="老城与夜市/沙坡尾避风坞.jpg" alt="图库示意：沙坡尾避风坞彩色街区（Trip.com）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>中山路 · 八市 · 沙坡尾（老城一片）</h4><span class="spot-card-dist">住镇海路一带则步行可达</span></div>
-        <div class="spot-card-body"><p>骑楼老街中山路是厦门的城市客厅；<b>八市（第八市场）是老厦门生活史</b>——早市 06:30–10:00 最有味道，海鲜、面线糊、花生汤；沙坡尾是渔港转型的避风坞，艺术西区适合哥弟拍照。节前晚市热闹但可控；除夕夜只走鹭江道观灯，不进商圈人流。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">市井人文</span><span class="spot-tag free">街区免费</span><span class="spot-tag">节前去</span></div>
-        <div class="spot-hours"><b>开放：</b>街区全天；八市早市约 06:30–10:00（午市转淡）〔口径待核〕。<b>门票：</b>免费。</div>
+        <a class="rt-text" href="#spot-zhongshanlu"><b>中山路 · 八市 · 沙坡尾</b><i>老厦门生活史的市井一片</i></a>
       </div>
-      <div class="spot-card" id="spot-jimei">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="集美学村/南薰楼嘉庚建筑.jpg" alt="图库示意：集美学村南薰楼·穿西装戴斗笠的嘉庚建筑（鹭风报）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="集美学村/南薰楼嘉庚建筑.jpg" alt="图库示意：南薰楼嘉庚建筑" loading="lazy" decoding="async">
-            <img src="集美学村/陈嘉庚纪念馆.jpg" alt="公开报道存档示意：陈嘉庚纪念馆（华人头条）" loading="lazy" decoding="async">
-            <img src="集美学村/鳌园纪念碑.jpg" alt="公开报道存档示意：鳌园石屋与解放纪念碑（厦大校友总会）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="集美学村/南薰楼嘉庚建筑.jpg" alt="图库示意：集美学村南薰楼·穿西装戴斗笠的嘉庚建筑（鹭风报）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="集美学村/南薰楼嘉庚建筑.jpg" alt="图库示意：南薰楼嘉庚建筑" loading="lazy" decoding="async">
+          <img src="集美学村/陈嘉庚纪念馆.jpg" alt="公开报道存档示意：陈嘉庚纪念馆（华人头条）" loading="lazy" decoding="async">
+          <img src="集美学村/鳌园纪念碑.jpg" alt="公开报道存档示意：鳌园石屋与解放纪念碑（厦大校友总会）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>集美学村 · 鳌园 · 陈嘉庚纪念馆（嘉庚文化）</h4><span class="spot-card-dist">住宿带车程 15–25 分钟 · 停车宽松</span></div>
-        <div class="spot-card-body"><p>陈嘉庚 1913 年起倾资兴学建成的学村——龙舟池、道南楼、南薰楼，"嘉庚建筑"穿西装戴斗笠（西式楼身＋闽南屋顶），是这片独有的风景；鳌园石雕与嘉庚纪念馆（免费为主）把"华侨旗帜"的一生讲全。<b>初一来这里正合适</b>——岛内拜香、这边看人文，全程平坦、停车宽松；它也是离厦门北最近的人文片区，可与到发日顺路串联。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">初一首选</span><span class="spot-tag free">免费为主</span><span class="spot-tag">历史人文</span></div>
-        <div class="spot-hours"><b>开放：</b>学村街区全天；纪念馆与鳌园免费开放为主、<b>周一闭馆口径待核</b>（初一为周六序位，正常开放概率高，出发前电话确认）。<b>门票：</b>街区与鳌园园区免费，纪念馆免费〔口径待核〕。</div>
+        <a class="rt-text" href="#spot-jimei"><b>集美学村 · 鳌园 · 纪念馆</b><i>初一进集美，看嘉庚人文</i></a>
       </div>
-      <div class="spot-card" id="spot-zhiwuyuan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="园林湾区/铁路文化公园入口.jpg" alt="图库示意：铁路文化公园入口石碑（百度百科）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="园林湾区/铁路文化公园入口.jpg" alt="图库示意：铁路文化公园入口" loading="lazy" decoding="async">
-            <img src="园林湾区/植物园雨林世界喷雾_Trip.jpg" alt="图库示意：园林植物园雨林世界喷雾绿谷（Trip.com）" loading="lazy" decoding="async">
-            <img src="园林湾区/铁路公园铁轨步道_Tripadvisor.jpg" alt="图库示意：铁路文化公园绿荫铁轨步道（Tripadvisor）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">6</span>
+        <div class="media-cover"><img src="园林湾区/铁路文化公园入口.jpg" alt="图库示意：铁路文化公园入口石碑（百度百科）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="园林湾区/铁路文化公园入口.jpg" alt="图库示意：铁路文化公园入口" loading="lazy" decoding="async">
+          <img src="园林湾区/植物园雨林世界喷雾_Trip.jpg" alt="图库示意：园林植物园雨林世界喷雾绿谷（Trip.com）" loading="lazy" decoding="async">
+          <img src="园林湾区/铁路公园铁轨步道_Tripadvisor.jpg" alt="图库示意：铁路文化公园绿荫铁轨步道（Tripadvisor）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>厦门园林植物园 · 铁路文化公园</h4><span class="spot-card-dist">住宿带车程 35–45 分钟 · 观光车代步</span></div>
-        <div class="spot-card-body"><p>万石山里的植物园：多肉植物区"网红沙漠"、雨林世界喷雾、万石湖——有坡，但<b>园区观光车直接代步</b>，老人只走平段。紧邻的铁路文化公园是老鹰厦铁路改的带状公园，平坦免费，散步遛弯最舒服。初二游客峰值日，这两个"容量大、疏散快"的点位正好承接。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">初二容量点</span><span class="spot-tag">观光车代步</span><span class="spot-tag free">铁路公园免费</span></div>
-        <div class="spot-hours"><b>开放：</b>植物园约 6:30–18:00〔口径待核〕，春节照常开放概率高、出发前复核。<b>门票：</b>植物园约 30 元量级（观光车另付）；铁路文化公园免费。</div>
+        <a class="rt-text" href="#spot-zhiwuyuan"><b>植物园 · 铁路文化公园</b><i>观光车代步的容量大点</i></a>
       </div>
-      <div class="spot-card" id="spot-wuyuanwan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="园林湾区/游艇码头日落.jpg" alt="图库示意：游艇码头日落（Unsplash）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="园林湾区/游艇码头日落.jpg" alt="图库示意：游艇码头日落" loading="lazy" decoding="async">
-            <img src="园林湾区/五缘湾帆船出海_央视网.jpg" alt="公开报道存档示意：五缘湾帆船出海体验（央视网）" loading="lazy" decoding="async">
-            <img src="园林湾区/五缘湾帆船码头_厦门国旅.jpg" alt="图库示意：五缘湾帆船码头群帆停泊（厦门国旅）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">7</span>
+        <div class="media-cover"><img src="园林湾区/游艇码头日落.jpg" alt="图库示意：游艇码头日落（Unsplash）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="园林湾区/游艇码头日落.jpg" alt="图库示意：游艇码头日落" loading="lazy" decoding="async">
+          <img src="园林湾区/五缘湾帆船出海_央视网.jpg" alt="公开报道存档示意：五缘湾帆船出海体验（央视网）" loading="lazy" decoding="async">
+          <img src="园林湾区/五缘湾帆船码头_厦门国旅.jpg" alt="图库示意：五缘湾帆船码头群帆停泊（厦门国旅）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>五缘湾湿地公园 · 帆船体验</h4><span class="spot-card-dist">住宿带车程 25–30 分钟 · 停车宽松</span></div>
-        <div class="spot-card-body"><p>湾区湿地木栈道＋迷宫式水系，平缓好走；哥弟可以在湾内玩一次帆船出海（约百元/人量级〔估〕，春节营业情况出发前电话确认）。初二午后到这里，日落时分是湾区最好看的时段。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">舒缓午后</span><span class="spot-tag kid">帆船亲子</span><span class="spot-tag free">湿地免费</span></div>
-        <div class="spot-hours"><b>开放：</b>公园全天；帆船体验约 9:00–17:00〔春节营业待核〕。<b>门票：</b>公园免费；帆船约百元/人量级〔估〕。</div>
+        <a class="rt-text" href="#spot-wuyuanwan"><b>五缘湾湿地 · 帆船</b><i>木栈道平缓，哥弟玩帆船</i></a>
       </div>
-      <div class="spot-card" id="spot-tulou">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="南靖土楼/土楼群航拍.jpg" alt="图库示意：福建土楼群航拍（Unsplash）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="南靖土楼/土楼群航拍.jpg" alt="图库示意：土楼群航拍" loading="lazy" decoding="async">
-            <img src="南靖土楼/圆楼内院红灯笼.jpg" alt="图库示意：圆楼内院" loading="lazy" decoding="async">
-            <img src="南靖土楼/云水谣水车古榕.jpg" alt="图库示意：云水谣古镇水车与千年古榕（Trip.com）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">8</span>
+        <div class="media-cover"><img src="南靖土楼/土楼群航拍.jpg" alt="图库示意：福建土楼群航拍（Unsplash）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="南靖土楼/土楼群航拍.jpg" alt="图库示意：土楼群航拍" loading="lazy" decoding="async">
+          <img src="南靖土楼/圆楼内院红灯笼.jpg" alt="图库示意：圆楼内院" loading="lazy" decoding="async">
+          <img src="南靖土楼/云水谣水车古榕.jpg" alt="图库示意：云水谣古镇水车与千年古榕（Trip.com）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>南靖土楼 · 云水谣古镇（方案 B 专程）</h4><span class="spot-card-dist">住宿带单程 100–120 分钟 · 山路弯多</span></div>
-        <div class="spot-card-body"><p>世界遗产客家土楼：云水谣古道千年榕树、和贵楼，田螺坑"四菜一汤"观景台——与鼓浪屿并称福建两大世界遗产，一次看全只在方案 B。<b>只排节前 2/4</b>（初一初二升温）；石板路＋缓坡对老人是全天最大的体力项，节奏放慢、能坐摆渡就坐摆渡。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">世界遗产</span><span class="spot-tag warn">单日车程约 4 小时</span><span class="spot-tag">仅方案 B</span></div>
-        <div class="spot-hours"><b>开放：</b>景区全天开放，摆渡接驳〔时刻待核〕。<b>门票：</b>联票约百元量级/人〔待核〕；60/65 岁以上与儿童优待按景区现场口径。</div>
+        <a class="rt-text" href="#spot-tulou"><b>南靖土楼 · 云水谣</b><i>仅方案 B 的世遗一日</i></a>
       </div>
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">核实日期 2026-12-07；2027 年春节安排尚未公布，"春节"列按常识与 2026 年口径参照、出发前一周逐项复核。本节配图为免费图库真实照片与公开报道存档（非 AI 生成），仅作场景示意、非厦门实拍，出行后以实拍替换；票价为量级参考，以官方当日公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-gulangyu">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>鼓浪屿（世界遗产 · 万国建筑 · 琴岛）</b><i>这趟的人文核心，首班船的岛是另一个岛</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag recommended">老人好走（平线）</span><span class="spot-tag">年廿七首班船去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="鼓浪屿/鼓浪屿俯瞰厦门湾.jpg" alt="图库示意：鼓浪屿红屋顶建筑群俯瞰厦门湾（Unsplash）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="鼓浪屿/鼓浪屿俯瞰厦门湾.jpg" alt="图库示意：鼓浪屿俯瞰厦门湾" loading="lazy" decoding="async">
+              <img src="鼓浪屿/鹭江两岸城市海岸.jpg" alt="图库示意：鹭江两岸城市海岸" loading="lazy" decoding="async">
+              <img src="鼓浪屿/鹭江日落.jpg" alt="图库示意：鹭江日落" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>上千栋万国建筑，日光岩可俯瞰全岛</li>
+            <li>岛上不通车全靠步行，老人走平线不必登顶</li>
+            <li>春节全年最高峰——船票实名提前抢，只排节前首班船</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：航线 · 门票 · 预约（v4 原文）</summary>
+            <div class="org-body"><p><b>车程：</b>东渡邮轮中心搭船约 20 分钟 · 住宿带车程 25–35 分钟</p><p><b>航线 · 门票 · 预约：</b>游客白天从东渡邮轮中心/第一码头搭船（往返约 35–50 元量级），17:50 后返程航班或停轮渡码头（近中山路）〔口径待核〕；日承载约 5 万人量级、轮渡官网逐日公示。门票：上岛船票实名购买；核心景点联票（日光岩+菽庄花园等）约 90–100 元量级。预约："厦门轮渡有限公司"官方微信公众号/官网，春节预售期以公告为准（2026-10-31 曾调整航班时刻，出发前复核）。</p><p>原文出处：本站 v4「景点总览」节（2026-12-13 平移）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-nanputuo">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>南普陀寺 · 厦门大学（相邻一片）</b><i>闽南名刹背靠五老峰，紧邻厦大校园</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag">清晨去</span><span class="spot-tag warn">初一不去（香客顶流）</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="南普陀与厦大/南普陀天王殿.jpg" alt="公开报道存档示意：南普陀寺天王殿与五老峰（Trip.com）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="南普陀与厦大/南普陀天王殿.jpg" alt="公开报道存档示意：南普陀寺天王殿" loading="lazy" decoding="async">
+              <img src="南普陀与厦大/南普陀庭院.jpg" alt="公开报道存档示意：南普陀寺庭院罗汉松（Trip.com）" loading="lazy" decoding="async">
+              <img src="南普陀与厦大/建南大会堂上弦场.jpg" alt="图库示意：厦门大学建南大会堂与上弦场" loading="lazy" decoding="async">
+              <img src="南普陀与厦大/闽南屋檐红灯笼.jpg" alt="图库示意：闽南屋檐红灯笼" loading="lazy" decoding="async">
+              <img src="南普陀与厦大/佛前插香.jpg" alt="图库示意：佛前插香" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>寺内平缓适老，免费预约入寺</li>
+            <li>厦大是"中国最美校园"之一——校外访客预约制</li>
+            <li>约不上直接走"白城沙滩＋胡里山炮台外观"线，不伤行程</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 预约（v4 原文）</summary>
+            <div class="org-body"><p><b>车程：</b>住宿带车程 35–45 分钟 · 两点步行 10 分钟内串联</p><p><b>开放 · 门票：</b>约 07:30 前后开门〔待核〕；初一为全年香客最高峰，本行程不排。门票：免费（预约制）。厦大访客预约渠道与寒假时段待核——预约不成走替代线。</p><p>原文出处：本站 v4「景点总览」节（2026-12-13 平移）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-huandao">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>环岛路 · 白城沙滩 · 胡里山炮台</b><i>厦门的滨海风景带，可分段骑行</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">年廿八去</span><span class="spot-tag free">沙滩免费</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="环岛海滨/白城沙滩双子塔日落.jpg" alt="公开报道存档示意：白城沙滩与世茂双子塔日落（Trip.com）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="环岛海滨/白城沙滩双子塔日落.jpg" alt="公开报道存档示意：白城沙滩日落" loading="lazy" decoding="async">
+              <img src="环岛海滨/胡里山炮台古炮.jpg" alt="图库示意：胡里山炮台古炮陈列（Trip.com）" loading="lazy" decoding="async">
+              <img src="环岛海滨/城市海湾高层建筑.jpg" alt="图库示意：城市海湾" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>白城沙滩踩沙（冬季不下水），环岛路租车骑行</li>
+            <li>胡里山克虏伯大炮＝世界现存最大的 19 世纪海岸炮之一</li>
+            <li>初二车流大，排清晨或与节前串联</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票（v4 原文）</summary>
+            <div class="org-body"><p><b>车程：</b>住宿带车程 40–50 分钟 · 沿线可分段骑行</p><p><b>开放 · 门票：</b>沙滩与步道全天；炮台约 8:00–17:30〔口径待核〕。门票：沙滩免费；炮台约 23 元量级；骑行单车约 30–60 元/辆·2 小时量级〔估〕。</p><p>原文出处：本站 v4「景点总览」节（2026-12-13 平移）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-zhongshanlu">
+        <summary>
+          <span class="rc-rank">4</span>
+          <span class="rc-t"><b>中山路 · 八市 · 沙坡尾（老城一片）</b><i>骑楼老街是厦门的城市客厅</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">街区免费</span><span class="spot-tag kid">孩子最爱（拍照）</span><span class="spot-tag">节前去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="老城与夜市/中山路骑楼夜景.jpg" alt="公开报道存档示意：中山路骑楼夜景·来雅百货（Trip.com）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="老城与夜市/中山路骑楼夜景.jpg" alt="公开报道存档示意：中山路骑楼夜景" loading="lazy" decoding="async">
+              <img src="老城与夜市/夜市食摊人群.jpg" alt="图库示意：夜市食摊人群" loading="lazy" decoding="async">
+              <img src="老城与夜市/沙坡尾避风坞.jpg" alt="图库示意：沙坡尾避风坞彩色街区" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>八市（第八市场）是老厦门生活史，早市最有味道</li>
+            <li>沙坡尾艺术西区适合哥弟拍照</li>
+            <li>除夕夜只走鹭江道观灯，不进商圈人流</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票（v4 原文）</summary>
+            <div class="org-body"><p><b>位置：</b>住镇海路一带则步行可达</p><p><b>开放 · 门票：</b>街区全天；八市早市约 06:30–10:00（午市转淡）〔口径待核〕。门票：免费。</p><p>原文出处：本站 v4「景点总览」节（2026-12-13 平移）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-jimei">
+        <summary>
+          <span class="rc-rank">5</span>
+          <span class="rc-t"><b>集美学村 · 鳌园 · 陈嘉庚纪念馆</b><i>嘉庚文化一片，初一来正合适</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">初一首选</span><span class="spot-tag free">免费为主</span><span class="spot-tag">老人好走（平坦）</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="集美学村/南薰楼嘉庚建筑.jpg" alt="图库示意：集美学村南薰楼·穿西装戴斗笠的嘉庚建筑（鹭风报）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="集美学村/南薰楼嘉庚建筑.jpg" alt="图库示意：南薰楼嘉庚建筑" loading="lazy" decoding="async">
+              <img src="集美学村/陈嘉庚纪念馆.jpg" alt="公开报道存档示意：陈嘉庚纪念馆（华人头条）" loading="lazy" decoding="async">
+              <img src="集美学村/鳌园纪念碑.jpg" alt="公开报道存档示意：鳌园石屋与解放纪念碑" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>嘉庚建筑"穿西装戴斗笠"是这片独有的风景</li>
+            <li>鳌园石雕与纪念馆把"华侨旗帜"的一生讲全</li>
+            <li>岛内拜香、这边看人文，全程平坦、停车宽松</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票（v4 原文）</summary>
+            <div class="org-body"><p><b>车程：</b>住宿带车程 15–25 分钟 · 停车宽松；离厦门北最近，可与到发日顺路串联</p><p><b>开放 · 门票：</b>学村街区全天；纪念馆与鳌园免费开放为主、周一闭馆口径待核（初一为周六序位，正常开放概率高，出发前电话确认）。门票：街区与鳌园园区免费，纪念馆免费〔口径待核〕。</p><p>原文出处：本站 v4「景点总览」节（2026-12-13 平移）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-zhiwuyuan">
+        <summary>
+          <span class="rc-rank">6</span>
+          <span class="rc-t"><b>厦门园林植物园 · 铁路文化公园</b><i>万石山里的绿谷，观光车代步</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">初二容量点</span><span class="spot-tag">老人好走（观光车）</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="园林湾区/植物园雨林世界喷雾_Trip.jpg" alt="图库示意：园林植物园雨林世界喷雾绿谷（Trip.com）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="园林湾区/植物园雨林世界喷雾_Trip.jpg" alt="图库示意：园林植物园雨林世界喷雾绿谷" loading="lazy" decoding="async">
+              <img src="园林湾区/铁路文化公园入口.jpg" alt="图库示意：铁路文化公园入口" loading="lazy" decoding="async">
+              <img src="园林湾区/铁路公园铁轨步道_Tripadvisor.jpg" alt="图库示意：铁路文化公园绿荫铁轨步道" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>多肉植物区"网红沙漠"、雨林世界喷雾、万石湖</li>
+            <li>有坡但观光车直接代步，老人只走平段</li>
+            <li>铁路公园平坦免费，散步遛弯最舒服</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票（v4 原文）</summary>
+            <div class="org-body"><p><b>车程：</b>住宿带车程 35–45 分钟 · 观光车代步；植物园东门有停车场（见交通节）</p><p><b>开放 · 门票：</b>植物园约 6:30–18:00〔口径待核〕，春节照常开放概率高、出发前复核。门票：植物园约 30 元量级（观光车另付）；铁路文化公园免费。</p><p>原文出处：本站 v4「景点总览」节（2026-12-13 平移）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-wuyuanwan">
+        <summary>
+          <span class="rc-rank">7</span>
+          <span class="rc-t"><b>五缘湾湿地公园 · 帆船体验</b><i>湾区湿地木栈道，平缓好走</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱（帆船）</span><span class="spot-tag free">湿地免费</span><span class="spot-tag">初二午后去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="园林湾区/五缘湾帆船码头_厦门国旅.jpg" alt="图库示意：五缘湾帆船码头群帆停泊（厦门国旅）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="园林湾区/五缘湾帆船码头_厦门国旅.jpg" alt="图库示意：五缘湾帆船码头群帆停泊" loading="lazy" decoding="async">
+              <img src="园林湾区/五缘湾帆船出海_央视网.jpg" alt="公开报道存档示意：五缘湾帆船出海体验（央视网）" loading="lazy" decoding="async">
+              <img src="园林湾区/游艇码头日落.jpg" alt="图库示意：游艇码头日落" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>湿地木栈道＋迷宫式水系，平缓好走</li>
+            <li>哥弟可在湾内玩一次帆船出海（约百元/人量级〔估〕）</li>
+            <li>初二午后到这里，日落时分是湾区最好看的时段</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票（v4 原文）</summary>
+            <div class="org-body"><p><b>车程：</b>住宿带车程 25–30 分钟 · 停车宽松</p><p><b>开放 · 门票：</b>公园全天；帆船体验约 9:00–17:00〔春节营业待核——出发前电话确认〕。门票：公园免费；帆船约百元/人量级〔估〕。</p><p>原文出处：本站 v4「景点总览」节（2026-12-13 平移）。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-tulou">
+        <summary>
+          <span class="rc-rank">8</span>
+          <span class="rc-t"><b>南靖土楼 · 云水谣古镇（方案 B 专程）</b><i>与鼓浪屿并称的福建两大世遗</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">年廿八去 · 仅方案 B</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="南靖土楼/土楼群航拍.jpg" alt="图库示意：福建土楼群航拍（Unsplash）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="南靖土楼/土楼群航拍.jpg" alt="图库示意：土楼群航拍" loading="lazy" decoding="async">
+              <img src="南靖土楼/云水谣水车古榕.jpg" alt="图库示意：云水谣古镇水车与千年古榕" loading="lazy" decoding="async">
+              <img src="南靖土楼/圆楼内院红灯笼.jpg" alt="图库示意：圆楼内院" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>云水谣古道千年榕树、和贵楼，田螺坑"四菜一汤"</li>
+            <li>单程 100–120 分钟山路弯多，一日看全两大世遗</li>
+            <li>石板路＋缓坡是全天最大体力项——能坐摆渡就坐摆渡</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票（v4 原文）</summary>
+            <div class="org-body"><p><b>车程：</b>住宿带单程 100–120 分钟 · 山路弯多；只排节前 2/4（初一初二升温）</p><p><b>开放 · 门票：</b>景区全天开放，摆渡接驳〔时刻待核〕。门票：联票约百元量级/人〔待核〕；60/65 岁以上与儿童优待按景区现场口径。</p><p>原文出处：本站 v4「景点总览」节（2026-12-13 平移）。</p></div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5 七天一览：推荐方案 A；D1／D7 取三方案共同骨架）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      七天怎么玩（推荐方案 · 方案 A 岛内经典舒缓线骨架）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>7 天怎么玩</span>
     </h2>
-    <p class="section-desc">逐日首列看节奏。完整逐日表、方案 B（＋世遗土楼）与方案 C（环岛滨海慢住线）在下方「行程方案」区。</p>
-    <div class="day-label">DAY 2 · 2/3 周三（年廿七）· 鼓浪屿全天（节前首班船）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:00</div><h4>驱车 → 东渡邮轮中心</h4><p>驱车 → 东渡邮轮中心（车停码头停车场）</p></div>
-      <div class="fday-item"><div class="fday-t">07:30</div><h4>首班船 → 三丘田码头</h4><p>首班船 → 三丘田码头（船票提前实名购）</p></div>
-      <div class="fday-item"><div class="fday-t">08:00</div><h4>日光岩</h4><p>日光岩（开门即入；不上顶层可下望全岛）</p></div>
-    </div>
-    <div class="day-label">DAY 3 · 2/4 周四（年廿八）· 南普陀清晨＋滨海线</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:30</div><h4>南普陀寺</h4><p>南普陀寺（开门时段进；礼佛＋五老峰下平段）</p></div>
-      <div class="fday-item"><div class="fday-t">09:10</div><h4>厦大西村外观／白城沙滩踩沙</h4><p>厦大西村外观／白城沙滩踩沙（预约成功则入校）</p></div>
-      <div class="fday-item"><div class="fday-t">10:40</div><h4>胡里山炮台</h4><p>胡里山炮台（克虏伯大炮）</p></div>
-    </div>
-    <div class="day-label">DAY 5 · 2/6 周六（初一）· 集美人文日（香客错位）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">09:00</div><h4>驱车 → 集美学村</h4><p>驱车 → 集美学村（车程最短的一日）</p></div>
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>龙舟池 → 道南楼—南薰楼外观</h4><p>龙舟池 → 道南楼—南薰楼外观（嘉庚建筑群）</p></div>
-      <div class="fday-item"><div class="fday-t">11:30</div><h4>学村午餐 → 陈嘉庚纪念馆＋鳌园</h4><p>学村午餐 → 陈嘉庚纪念馆＋鳌园（周一闭馆口径出发前核）</p></div>
-    </div>
-    <div class="day-label">DAY 6 · 2/7 周日（初二）· 容量点＋留白</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:00</div><h4>厦门园林植物园</h4><p>厦门园林植物园（开门即入；观光车代步，多肉区＋万石湖）</p></div>
-      <div class="fday-item"><div class="fday-t">11:30</div><h4>回酒店午餐＋午休</h4><p>回酒店午餐＋午休（初二峰值日午后不外出）</p></div>
-      <div class="fday-item"><div class="fday-t">15:30</div><h4>五缘湾湿地公园木栈道</h4><p>五缘湾湿地公园木栈道（哥弟帆船体验选做）</p></div>
+    <p class="lead">推荐方案 A 的骨架；完整逐日表、方案 B（＋世遗土楼）与方案 C（环岛滨海慢住线）在下方「行程方案」。</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">2/2 周二 · 年廿六</span><b class="fd-theme">坐高铁去，晚上到厦门</b></div>
+        <div class="fd-steps"><span><b>15:27</b>广州站发车</span><span><b>20:03</b>到厦门北</span><span><b>21:00</b>取车跨海进岛</span><span><b>21:45</b>镇海路一带酒店入住</span></div>
+        <p class="fd-eat"><b>吃的：</b>车上晚餐（提前备好）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 2</span><span class="fd-date">2/3 周三 · 年廿七</span><b class="fd-theme">鼓浪屿全天（节前首班船）</b></div>
+        <div class="fd-steps"><span><b>07:30</b>东渡邮轮中心首班船</span><span><b>08:00</b>日光岩开门即入</span><span><b>13:00</b>内厝澳—笔山路居民区漫步</span><span><b>15:30</b>返航取车</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐龙头路侧巷（避主街）；晚餐中山路</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 3</span><span class="fd-date">2/4 周四 · 年廿八</span><b class="fd-theme">南普陀清晨＋滨海线</b></div>
+        <div class="fd-steps"><span><b>07:30</b>南普陀寺（开门时段进）</span><span><b>09:10</b>厦大西村外观／白城沙滩踩沙</span><span><b>10:40</b>胡里山炮台</span><span><b>15:00</b>环岛路书法广场—椰风寨</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐后回酒店午休；17:30 曾厝垵晚餐</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 4</span><span class="fd-date">2/5 周五 · 除夕</span><b class="fd-theme">轻量过年：年夜饭＋观灯</b></div>
+        <div class="fd-steps"><span><b>上午</b>沙坡尾避风坞＋艺术西区</span><span><b>12:00</b>回酒店午休 · 茶歇</span><span><b>18:00</b>酒店年夜饭（已预订）</span><span><b>20:30</b>鹭江道观灯看夜景</span></div>
+        <p class="fd-eat"><b>吃的：</b>年夜饭在酒店或闽菜馆（候选见<a class="in-doc-link" href="#dining">「餐饮安排」↓</a>）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 5</span><span class="fd-date">2/6 周六 · 初一</span><b class="fd-theme">集美人文日（香客错位）</b></div>
+        <div class="fd-steps"><span><b>09:00</b>驱车集美学村</span><span><b>09:30</b>龙舟池—道南楼·南薰楼</span><span><b>11:30</b>午餐＋纪念馆·鳌园</span><span><b>15:00</b>归来园·十里长堤日落</span></div>
+        <p class="fd-eat"><b>吃的：</b>学村午餐（候选见「餐饮安排」）；17:30 回岛内酒店</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 6</span><span class="fd-date">2/7 周日 · 初二</span><b class="fd-theme">容量点＋留白</b></div>
+        <div class="fd-steps"><span><b>08:00</b>园林植物园（观光车代步）</span><span><b>11:30</b>回酒店午餐＋午休</span><span><b>15:30</b>五缘湾湿地木栈道（帆船选做）</span><span><b>18:00</b>白鹭洲·筼筜湖夜色</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐回酒店（初二峰值日午后不外出）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 7</span><span class="fd-date">2/8 周一 · 初三</span><b class="fd-theme">八市早市后返程</b></div>
+        <div class="fd-steps"><span><b>07:30</b>八市早市（早餐＋买手信）</span><span><b>10:30</b>退房还车（厦门北门店）</span><span><b>12:37</b>高铁返广州</span><span><b>16:55</b>到家赶得上晚饭</span></div>
+        <p class="fd-eat"><b>吃的：</b>早餐八市（面线糊、花生汤——候选见「餐饮安排」）</p>
+      </div>
     </div>
     <p class="fday-note">⏱ 为什么把鼓浪屿压在节前？船票实名预约＋客流峰值是初二——三案对照与费用表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 住哪里（整节逐字平移） ===== -->
-  <section class="section" id="hotels">
+  <!-- ===== 吃什么与手信（V6 必吃榜：图墙；逐餐候选店在攻略层「餐饮安排」）===== -->
+  <section class="section" id="eat">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      住宿（每天 3 间房）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
     </h2>
-    <p class="section-desc">口径：春节房价为量级估算（中高档 600–1000 元/间·夜〔估〕），以预订平台实价为准。房型搭配 2 双床＋1 大床或 3 双床；老人间要<b>电梯＋近洗手间</b>；<b>酒店必须有停车场</b>——自驾岛内这条是硬条件。</p>
-    <div class="info-grid">
-      <div class="info-card"><h4>📍 首选区位：镇海路—中山路一带（6 晚不挪窝）</h4><p>步行达八市、中山路、鹭江道；距厦大附属第一医院约 2 公里（医疗半径）；带车位酒店可寻。选<b>高层背街房型</b>避开除夕夜商圈喧闹。3 间×6 晚约 <b>¥1.1万–1.8万</b>。</p></div>
-      <div class="info-card"><h4>📍 备选区位：筼筜湖/白鹭洲带</h4><p>更安静、停车更好找；代价是步行便利性降档（吃饭靠车）。房价略低一档。适合方案 C 的慢住气质。</p></div>
-      <div class="info-card"><h4>📍 不建议：中途换酒店</h4><p>环岛路海景房适合后两晚换住——但换房日（2/6）与集美日冲突，7 人行李搬动一次至少耗掉半天。本次<b>一处住到底</b>。</p></div>
+    <p class="lead">厦门口味清淡鲜甜，与广州家庭口味天然合拍</p>
+    <div class="ewall">
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="厦门美食/面线糊油条.jpg" alt="图库示意：闽南面线糊配油条" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="厦门美食/面线糊油条.jpg" alt="图库示意：闽南面线糊配油条" loading="lazy" decoding="async">
+          <img src="厦门美食/黄则和花生汤店.jpg" alt="公开报道存档示意：黄则和花生汤店·中华老字号（搜狐）" loading="lazy" decoding="async">
+          <img src="老城与夜市/沙茶面.jpg" alt="图库示意：厦门沙茶面（海鲜配料）" loading="lazy" decoding="async">
+          <img src="厦门美食/闽南烧肉粽.jpg" alt="公开报道存档示意：闽南烧肉粽" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>八市闽南早餐</b><span>现做的早餐在市场里</span><i>D3/D7 早餐 · 八市</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="住宿餐饮/圆桌家宴.jpg" alt="图库示意：圆桌家宴（Unsplash）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="住宿餐饮/圆桌家宴.jpg" alt="图库示意：圆桌家宴" loading="lazy" decoding="async">
+          <img src="住宿餐饮/团圆饭.jpg" alt="图库示意：一家人围桌吃饭" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>年夜饭围炉</b><span>酒店套餐，提前预订</span><i>D4 除夕 · 酒店/闽菜馆</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="厦门美食/闽南海鲜煲.jpg" alt="公开报道存档示意：闽南海鲜煲" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="厦门美食/闽南海鲜煲.jpg" alt="公开报道存档示意：闽南海鲜煲" loading="lazy" decoding="async">
+          <img src="厦门美食/海鲜市场摊位.jpg" alt="公开报道存档示意：海鲜市场摊位" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>酱油水海鲜</b><span>熟制做法，老人放心</span><i>D2/D3 正餐 · 排挡酒楼</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="厦门美食/姜母鸭砂锅.jpg" alt="公开报道存档示意：姜母鸭砂锅" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="厦门美食/姜母鸭砂锅.jpg" alt="公开报道存档示意：姜母鸭砂锅" loading="lazy" decoding="async">
+          <img src="厦门美食/蚵仔煎铁板.jpg" alt="公开报道存档示意：铁板现制蚵仔煎（搜狐）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>姜母鸭 · 海蛎煎</b><span>姜母鸭偏燥热，浅尝即可</span><i>正餐主打 · 曾厝垵等</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="厦门美食/茶桌煮茶.jpg" alt="公开报道存档示意：茶桌煮茶（华人头条）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="厦门美食/茶桌煮茶.jpg" alt="公开报道存档示意：茶桌煮茶" loading="lazy" decoding="async">
+          <img src="厦门美食/功夫茶茶盘.jpg" alt="图库示意：功夫茶茶盘（商品图风格示意）" loading="lazy" decoding="async">
+          <img src="厦门美食/海边露天咖啡座.jpg" alt="图库示意：海边露天咖啡座" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>咖啡与功夫茶歇</b><span>下午留白的茶歇就排这个</span><i>每天午后 · 沙坡尾等</i></figcaption>
+      </figure>
     </div>
-    <div class="tips-box" style="margin-top:1rem;">
+    <p class="fday-note">🎁 <b>手信带什么：</b>海鲜干货、馅饼、猪肉脯——初三早上八市早市顺手买，可真空包装。每顿饭吃哪家：<a class="in-doc-link" href="#dining">餐饮安排 · 逐餐候选一览 ↓</a></p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 住哪里（V7：一段住宿一张紧凑卡；备选区位与预订提示原文折叠收纳）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里</span>
+    </h2>
+    <p class="lead">一处住到底：镇海路—中山路一带，6 晚不挪窝</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>镇海路—中山路一带（首选区位）</h4>
+        <span class="stay-nights">6 晚 · 2/2–2/8 · 一处不挪窝</span>
+        <p>步行达八市、中山路、鹭江道；距厦大附属第一医院约 2 公里（医疗半径）；3 间×6 晚约 <b>¥1.1万–1.8万</b></p>
+        <div class="rc-tags"><span class="spot-tag recommended">酒店必须有停车场</span><span class="spot-tag">高层背街房型避喧闹</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>春节房价为量级估算（中高档 600–1000 元/间·夜〔估〕），以预订平台实价为准。房型搭配 2 双床＋1 大床或 3 双床；老人间要<b>电梯＋近洗手间</b>；<b>酒店必须有停车场</b>——自驾岛内这条是硬条件。选<b>高层背街房型</b>避开除夕夜商圈喧闹。3 间×6 晚约 <b>¥1.1万–1.8万</b>。</p></div></details>
+      </div>
+    </div>
+    <details class="fnote">
+      <summary>备选区位 · 换酒店取舍 · 预订提示（v4 原文）</summary>
+      <div class="fnote-body"><p>📍 备选区位：筼筜湖/白鹭洲带——更安静、停车更好找；代价是步行便利性降档（吃饭靠车）。房价略低一档。适合方案 C 的慢住气质。</p><p>📍 不建议：中途换酒店——环岛路海景房适合后两晚换住——但换房日（2/6）与集美日冲突，7 人行李搬动一次至少耗掉半天。本次<b>一处住到底</b>。</p><div class="tips-box" style="margin-top:1rem;">
       <div class="tips-box-title">预订提示</div>
       <ul>
         <li>春节房源开价高、取消政策严——锁定走法后尽快订<b>"可免费取消"档</b>，比价两平台。</li>
         <li><b>订房时同步问酒店年夜饭</b>（见餐饮节）——除夕当晚别指望下楼现找饭馆。</li>
         <li>厦门春节房价高点在初一至初四；我们 2/2–2/5 入住的几晚价位相对温和，越晚订越贵。</li>
       </ul>
-    </div>
+    </div></div>
+    </details>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
@@ -832,7 +1312,7 @@
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
     <span class="db-seal">给组织者</span>
@@ -1159,11 +1639,9 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
   <!-- ===== 攻略层折叠块 ===== -->
   <div class="section" style="padding-top:1.2rem; position:static;">
     <p class="section-desc" style="margin-bottom:1rem;">以下八块是完整攻略，默认折叠收纳——展开即完整原文。</p>
-
   <details class="fold" id="transport">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
@@ -1333,81 +1811,275 @@
   <details class="fold" id="dining">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      <span class="fd-t">餐饮与年夜饭</span>
-      <span class="fd-hint">年夜饭与在地味</span>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">8 个餐位 · 19 家候选店</span>
       <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
     </summary>
     <div class="fold-body">
 <p class="section-desc">厦门口味清淡鲜甜，与广州家庭口味天然合拍；海鲜以熟制的"酱油水"做法为主。<b>生腌不碰（家庭口径）</b>；辣度普遍友好。春节营业风险：初一至初三部分小店歇业——正餐尽量落在酒店周边与连锁店，小吃集中在节前与八市早市解决。</p>
-    <div class="media-block">
-      <div class="media-cover"><img src="住宿餐饮/圆桌家宴.jpg" alt="图库示意：圆桌家宴（Unsplash）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="住宿餐饮/圆桌家宴.jpg" alt="图库示意：圆桌家宴" loading="lazy" decoding="async">
-        <img src="住宿餐饮/团圆饭.jpg" alt="图库示意：一家人围桌吃饭" loading="lazy" decoding="async">
-        <img src="老城与夜市/沙茶面.jpg" alt="图库示意：厦门沙茶面（海鲜配料）" loading="lazy" decoding="async">
-      </div>
+    <p class="meal-note">图片口径：下列图片为门店／招牌菜示意，非实拍，出行后替换；站内没有对应图的店显示「实景图待补」占位（不以同一张图重复计数、不用无关图冒充）。</p>
+    <div class="meal-list">
+      <!-- D1 -->
+      <p class="meal-none"><b>D1 晚餐（2/2 · 高铁上）：</b>车上晚餐（提前备好，非馆餐）——本餐无馆餐候选。</p>
+      <!-- D2 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D2 午餐</span>
+          <span class="meal-loc">鼓浪屿龙头路</span>
+          <span class="meal-stores">张三疯奶茶店／叶氏麻糍／原巷口鱼丸店</span>
+          <span class="meal-n">3 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：龙头路以小吃为主，正餐按「小吃聚集区」连吃带逛——奶茶＋麻糍＋鱼丸组合成一顿。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>张三疯奶茶店</h4>
+              <p class="meal-addr">龙头路一店 · 街心花园前</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">龙头路奶茶名店；这一顿的「奶茶」担当。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>叶氏麻糍</h4>
+              <p class="meal-addr">龙头路三岔口 · 百年摊车</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">百年摊车麻糍，鼓浪屿名点。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>原巷口鱼丸店</h4>
+              <p class="meal-addr">鼓浪屿 · 龙头路片区</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">招牌鲨鱼丸；与奶茶、麻糍组成小吃三连。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D2 晚餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D2 晚餐</span>
+          <span class="meal-loc">中山路</span>
+          <span class="meal-stores">鹭江宾馆·观海餐厅／月华沙茶面；备选：吴再添小吃店</span>
+          <span class="meal-n">3 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：观海餐厅看鹭江夜景（闽粤经典风味）；想清淡吃一碗沙茶面就月华；都满则吴再添兜底。正餐人均约 ¥60–120（估）。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>鹭江宾馆·观海餐厅</h4>
+              <p class="meal-addr">鹭江道 54 号 7 楼</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">闽粤经典风味 · 观海大厅 102 位＋6 包厢；也是 D4 年夜饭候选（「食在鹭江」半世纪老牌）。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>月华沙茶面</h4>
+              <p class="meal-addr">民立小学对面 · 沙茶面名店</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="老城与夜市/沙茶面.jpg" alt="招牌菜·示意非实拍：厦门沙茶面（海鲜配料）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="老城与夜市/沙茶面.jpg" alt="招牌菜·示意非实拍：厦门沙茶面（海鲜配料）" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">沙茶面名店；沙茶面是这趟正餐的单点担当。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>吴再添小吃店（备选）</h4>
+              <p class="meal-addr">中山路片区 · 门牌待补（以预订平台为准）</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">老字号小吃店；本餐备选。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D3 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D3 午餐</span>
+          <span class="meal-loc">岛内</span>
+          <span class="meal-stores">小眼镜大排档／莲花公园煎蟹</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：滨海日午餐吃酱油水海鲜排挡——海鲜全点熟制、生腌不碰；家宴式替代选煎蟹老店。正餐人均约 ¥60–120（估）。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>小眼镜大排档</h4>
+              <p class="meal-addr">岛内 · 门牌待补（以预订平台为准）</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="厦门美食/闽南海鲜煲.jpg" alt="招牌菜系·示意非实拍：闽南海鲜煲（酱油水做法）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="厦门美食/闽南海鲜煲.jpg" alt="招牌菜系·示意非实拍：闽南海鲜煲（酱油水做法）" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">厦门最出名的海鲜排挡，酱油水做法代表。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>莲花公园煎蟹</h4>
+              <p class="meal-addr">莲花影剧院旁 · 煎蟹老店</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">大厅数十桌＋包厢，7 人围桌合适。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D3 晚餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D3 晚餐</span>
+          <span class="meal-loc">曾厝垵</span>
+          <span class="meal-stores">阿雄大排档／阿川大排档；备选：曾厝垵渔场</span>
+          <span class="meal-n">3 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：节前夜市尚可控（骨架排 17:30 早市）；大排档点熟制海鲜，备选海鲜超市现买现加工。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>阿雄大排档</h4>
+              <p class="meal-addr">曾厝垵西路 · 软件园一期对面 · 有包厢</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">有包厢，7 人围桌合适。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>阿川大排档</h4>
+              <p class="meal-addr">曾厝垵村</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">曾厝垵村里的大排档候选。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>曾厝垵渔场（备选）</h4>
+              <p class="meal-addr">曾厝垵 ·「集食渔乐」海鲜超市＋现加工餐厅</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="厦门美食/海鲜市场摊位.jpg" alt="品类·示意非实拍：海鲜市场摊位" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="厦门美食/海鲜市场摊位.jpg" alt="品类·示意非实拍：海鲜市场摊位" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">海鲜超市现买现加工；本餐备选。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D4 晚餐（除夕年夜饭） -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D4 晚餐</span>
+          <span class="meal-loc">除夕年夜饭（2/5）</span>
+          <span class="meal-stores">酒店年夜饭路径＋鹭江宾馆·观海餐厅／天天渔港大酒楼；备选：荣誉／亚珠</span>
+          <span class="meal-n">4 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选两条路径（推荐①）：①酒店年夜饭——订房时同步预订除夕套餐，7 人里有 3 位老人免去找车位与等位，<b>2027-01 上旬前定下来</b>（春节酒店年夜饭普遍需提前 2–4 周）；②本地闽菜老字号——2026-12 内先电话确认并订位，点菜备注清淡少油。两条路都订不到→改「年夜饭外送回酒店房间」（提前一天下单）。饭后鹭江道观灯即散，不加入商圈——除夕夜的中山路人流对老人不友好。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>鹭江宾馆·观海餐厅（老字号路径）</h4>
+              <p class="meal-addr">鹭江道 54 号 7 楼</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">「食在鹭江」半世纪老牌，可容数百人；与 D2 晚餐同一店——订位时两餐一并谈。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>天天渔港大酒楼</h4>
+              <p class="meal-addr">旗舰店 · 东渡路邮轮中心 2–3 层</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">大厅 800 位＋60 包间承接宴席——7 人年夜饭席位宽裕。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>荣誉海鲜大酒楼（备选）</h4>
+              <p class="meal-addr">湖滨西路海湾公园</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">年夜饭备选酒楼。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>亚珠海鲜大酒楼（备选）</h4>
+              <p class="meal-addr">门牌待补（以预订平台为准）</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">年夜饭备选酒楼。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D5 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D5 午餐</span>
+          <span class="meal-loc">集美学村</span>
+          <span class="meal-stores">味友／味无味新派食坊；备选：天地人酒店餐厅</span>
+          <span class="meal-n">3 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：学村午餐就近解决——鸭肉面线点味友，或新派食坊换口味；都在龙舟池片区步行圈。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>味友</h4>
+              <p class="meal-addr">同集路 90 号</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">招牌鸭肉面线；集美午餐首选。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>味无味新派食坊</h4>
+              <p class="meal-addr">印斗北路 188 号</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">新派食坊，学村午餐候选。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>天地人酒店餐厅（备选）</h4>
+              <p class="meal-addr">浔江路 199 号 · 龙舟池片区</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">龙舟池片区酒店餐厅；本餐备选。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D7 早餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D7 早餐</span>
+          <span class="meal-loc">八市</span>
+          <span class="meal-stores">黄则和花生汤店／佳味再添</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：现做的闽南早餐在市场里不在装修好的店里——07:30 前后进场，吃饱顺手买手信（海鲜干货、馅饼、猪肉脯，可真空包装）。人均早餐约 ¥15–30（估）。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>黄则和花生汤店</h4>
+              <p class="meal-addr">中山路 22–24 号 · 中华老字号（1950 年立店）</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="厦门美食/黄则和花生汤店.jpg" alt="门店存档·示意非实拍：黄则和花生汤店（搜狐）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="厦门美食/黄则和花生汤店.jpg" alt="门店存档·示意非实拍：黄则和花生汤店" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">花生汤老字号；八市早市段的早餐锚点。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>佳味再添</h4>
+              <p class="meal-addr">大同路 49 号 · 八市老城片区</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">老字号小吃；八市早餐搭配。</p>
+            </div>
+          </div>
+        </div>
+      </details>
     </div>
-    <h3 class="food-cat" id="dining-reunion">🧧 年夜饭 · 除夕 2/5</h3>
-    <div class="tips-box">
-      <div class="tips-box-title">两条路径（推荐①）</div>
+    <div class="tips-box" style="margin-top:.9rem;">
+      <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
       <ul>
-        <li><b>① 酒店年夜饭（推荐）</b>：订房时同步预订酒店除夕套餐——7 人里有 3 位老人，免去找车位与等位；<b>2027-01 上旬前定下来</b>（春节酒店年夜饭普遍需提前 2–4 周）。</li>
-        <li><b>② 本地闽菜老字号</b>：除夕营业与接位情况待核——若选此路，<b>2026-12 内先电话确认并订位</b>；点菜备注清淡少油，照顾老人与广州口味。</li>
-        <li><b>备选</b>：两条路都订不到，改"年夜饭外送回酒店房间"——提前一天下单，除夕傍晚送达。</li>
-        <li>饭后鹭江道观灯即散，不加入商圈——除夕夜的中山路人流对老人不友好。</li>
+        <li><b>☕ 歇脚：咖啡馆与茶桌</b>——厦门咖啡密度全国前列，沙坡尾、筼筜湖畔随手一家；老人不喝咖啡的，闽南功夫茶是更好的歇脚——下午留白时段"茶歇"就排这个。咖啡约 ¥25–40；茶位约 ¥30–80（估）。</li>
+        <li><b>🥣 八市小吃集中在节前与早市解决</b>——初一至初三部分小店歇业，正餐落酒店周边与连锁店（见上方总说明）。</li>
+        <li><b>🚄 车上晚餐（D1）</b>——提前备好，非馆餐。</li>
       </ul>
     </div>
-    <h3 class="food-cat" id="dining-daily">🥣 日常怎么吃</h3>
-    <div class="food-grid">
-      <div class="food-card">
-        <h4>🌊 八市早市（D7 与 D3 早餐）</h4>
-        <p>面线糊、花生汤、沙茶面、炸枣——现做的闽南早餐在市场里，不在装修好的店里。07:30 前后进场，吃饱顺手买手信：海鲜干货、馅饼、猪肉脯（可真空包装）。</p>
-        <div class="media-cover"><img src="厦门美食/黄则和花生汤店.jpg" alt="公开报道存档示意：黄则和花生汤店·中华老字号（搜狐）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="厦门美食/面线糊油条.jpg" alt="图库示意：闽南面线糊配油条" loading="lazy" decoding="async">
-          <img src="厦门美食/黄则和花生汤店.jpg" alt="公开报道存档示意：黄则和花生汤店" loading="lazy" decoding="async">
-          <img src="厦门美食/海鲜市场摊位.jpg" alt="公开报道存档示意：海鲜市场摊位" loading="lazy" decoding="async">
-          <img src="厦门美食/闽南烧肉粽.jpg" alt="公开报道存档示意：闽南烧肉粽" loading="lazy" decoding="async">
-        </div>
-        <div class="price">人均早餐约 ¥15–30（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🍤 正餐主打：闽菜＋粤味兼容</h4>
-        <p>酱油水海鲜（熟制）、同安封肉、海蛎煎、姜母鸭——做法清淡鲜甜，广州胃无障碍。老人餐注意：海鲜全点熟的，生腌不碰；姜母鸭偏燥热，浅尝即可。</p>
-        <div class="media-cover"><img src="厦门美食/蚵仔煎铁板.jpg" alt="公开报道存档示意：铁板现制蚵仔煎（搜狐）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="厦门美食/蚵仔煎铁板.jpg" alt="公开报道存档示意：铁板现制蚵仔煎" loading="lazy" decoding="async">
-          <img src="厦门美食/姜母鸭砂锅.jpg" alt="公开报道存档示意：姜母鸭砂锅" loading="lazy" decoding="async">
-          <img src="厦门美食/闽南海鲜煲.jpg" alt="公开报道存档示意：闽南海鲜煲" loading="lazy" decoding="async">
-        </div>
-        <div class="price">正餐人均约 ¥60–120（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>☕ 歇脚：咖啡馆与茶桌</h4>
-        <p>厦门咖啡密度全国前列，沙坡尾、筼筜湖畔随手一家；老人不喝咖啡的，闽南功夫茶是更好的歇脚——下午留白时段"茶歇"就排这个。</p>
-        <div class="media-cover"><img src="厦门美食/茶桌煮茶.jpg" alt="公开报道存档示意：茶桌煮茶（华人头条）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="厦门美食/茶桌煮茶.jpg" alt="公开报道存档示意：茶桌煮茶" loading="lazy" decoding="async">
-          <img src="厦门美食/功夫茶茶盘.jpg" alt="图库示意：功夫茶茶盘（商品图风格示意）" loading="lazy" decoding="async">
-          <img src="厦门美食/海边露天咖啡座.jpg" alt="图库示意：海边露天咖啡座" loading="lazy" decoding="async">
-        </div>
-        <div class="price">咖啡约 ¥25–40；茶位约 ¥30–80（估）</div>
-      </div>
-    </div>
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">🍽️ 逐餐候选一览（2026-12-12 调研核验）</div>
-      <ul>
-        <li><b>D1 晚餐：</b>车上晚餐（提前备好，非馆餐）。</li>
-        <li><b>D2 午餐｜鼓浪屿龙头路：</b>张三疯奶茶店（龙头路一店·街心花园前）／叶氏麻糍（龙头路三岔口·百年摊车）／原巷口鱼丸店（鲨鱼丸）——龙头路以小吃为主，正餐按「小吃聚集区」连吃带逛。</li>
-        <li><b>D2 晚餐｜中山路：</b>鹭江宾馆·观海餐厅（鹭江道 54 号 7 楼·闽粤经典风味·观海大厅 102 位＋6 包厢）／月华沙茶面（民立小学对面·沙茶面名店）；备选：吴再添小吃店（老字号）。</li>
-        <li><b>D3 午餐｜岛内：</b>小眼镜大排档（厦门最出名的海鲜排挡·酱油水做法）／莲花公园煎蟹（莲花影剧院旁·煎蟹老店·大厅数十桌＋包厢）。</li>
-        <li><b>D3 晚餐｜曾厝垵：</b>阿雄大排档（曾厝垵西路·软件园一期对面·有包厢）／阿川大排档（曾厝垵村）；备选：曾厝垵渔场（「集食渔乐」海鲜超市＋现加工餐厅）。</li>
-        <li><b>D4 晚餐｜除夕年夜饭（闽菜老字号路径）：</b>鹭江宾馆·观海餐厅（「食在鹭江」半世纪老牌·可容数百人）／天天渔港大酒楼（旗舰店·东渡路邮轮中心 2-3 层·大厅 800 位＋60 包间承接宴席）；备选：荣誉海鲜大酒楼（湖滨西路海湾公园）／亚珠海鲜大酒楼。</li>
-        <li><b>D5 午餐｜集美学村：</b>味友（同集路 90 号·招牌鸭肉面线）／味无味新派食坊（印斗北路 188 号）；备选：天地人酒店餐厅（浔江路 199 号·龙舟池片区）。</li>
-        <li><b>D7 早餐｜八市：</b>黄则和花生汤店（中山路 22-24 号·中华老字号·1950 年立店）／佳味再添（大同路 49 号·八市老城片区老字号小吃）。</li>
-      </ul>
-      <p style="font-size:.78rem;color:var(--text-hint);line-height:1.6;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；来源以厦门市文旅局官网与台海网为主、发布年代较早（约 2010–2018），均按「老字号/名店」口径采信——当前在营状态与春节档以预订时为准；「好清香」「厦门宾馆」两示例店名未获可证来源未采信。</p>
-    </div>
+    <p class="meal-note" style="margin-top:.8rem;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；来源以厦门市文旅局官网与台海网为主、发布年代较早（约 2010–2018），均按「老字号/名店」口径采信——当前在营状态与春节档以预订时为准；「好清香」「厦门宾馆」两示例店名未获可证来源未采信。</p>
     </div>
   </details>
   <details class="fold" id="weather">
@@ -1527,13 +2199,10 @@
     </div>
   </details>
   </div>
-
   <footer>
-    <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 厦门春节家庭游（候选方案规划页）</div>
-    <div class="footer-version">闽南春节 · 错峰窗口 2027-02-02 → 02-08 · v1.0 · 2026-12-07</div>
+    <p>厦门·岛内经典舒缓线 · 春节错峰七日候选</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-12-07 · 餐饮候选 2026-12-12（v5 版式 · SPEC-055）</p>
   </footer>
-
   <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
@@ -1543,10 +2212,7 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
     <div class="lb-cap" id="lbCap"></div>
   </div>
-
-  
-
-  <script>
+<script>
     (function () {
       // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
       function openFoldsFor(el) {
@@ -1769,7 +2435,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -1880,8 +2552,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
