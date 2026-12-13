@@ -2,23 +2,23 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 佛山西樵山石燕岩周末家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 佛山西樵山石燕岩周末家庭游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（西樵镇午餐 · 老字号推荐／人文背景 · 讲给孩子听／营业时间 & 行程复核／天气影响评估／实用贴士）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/佛山西樵山石燕岩周末家庭游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：玉绿系（:root 令牌自 index.v4.html 原样提取）；原 v4 版式存档于本目录
+        index.v4.html（2026-12-13 冻结快照，只读）
+  内容：已实现站（2026-09-19 已按方案 A 执行）——家人层按 v4 事实重写；
+        攻略层自 v4 逐字平移（决策结论／行程方案〔含「已完成」印章〕／人文背景／
+        营业时间／天气影响评估／实用贴士／酒店延展建议／游记实录 8 章＋美食记录）；
+        「西樵镇午餐」按 §14.16.6 重做为「餐饮安排」逐餐化（候选店不增不减）；
+        站内图片一律复用、零新增（§14.16.2：不足 3 张不同配图的实体不入必玩榜）
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>西樵山·石燕岩乘船 · XBrain</title>
-<style>
+  <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* ===== 主题令牌（换肤只需改这里）===== */
@@ -487,6 +487,7 @@
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
     
     /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+
     .log-chapter { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; padding: 1.4rem; margin-bottom: 1.4rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
     .log-chapter.visible { opacity: 1; transform: translateY(0); }
     .chapter-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; flex-wrap: wrap; }
@@ -509,10 +510,227 @@
     .sci-embed svg { display: block; width: 100%; max-width: 680px; height: auto; margin: 0 auto; }
     .sci-embed .sci-fig-cap { border-top: 1px dashed #e0d8c8; margin-top: .55rem; padding-top: .5rem; font-size: .78rem; color: #6f6a5e; text-align: center; line-height: 1.55; }
     .sci-embed .sci-fig-cap b { color: #2f6f6a; }
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 本页补充（潮汕家人版演示 · SPEC-054）：只加一条测试声明条；其余样式与第 5 代家人层组件一致 ===== */
+    .demo-banner { position: relative; z-index: 1; text-align: center; padding: .5rem 1rem; margin-top: 52px; background: var(--accent-glow); border-bottom: 1px solid var(--accent-border); font-size: .9rem; line-height: 1.55; color: var(--text); }
+    .demo-banner a { color: var(--accent2); font-weight: 700; }
+    @media (max-width: 640px) {
+      .demo-banner { margin-top: 48px; }
+      /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
+      .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与第 5 代模板同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
   <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
@@ -556,7 +774,9 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+    
+
+    <!-- ===== TOP NAV（游玩组＋决策组；完成页加「游记」组尾链接；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -564,15 +784,18 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
+      <a href="#eat">吃什么</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
-      <a href="#lunch">西樵镇午餐</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#weather">天气影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#weather">天气评估</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#hotels">延展建议</a>
+      <a href="#log">游记</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -581,23 +804,27 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
-      <a href="#kids">孩子</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案</a>
-      <a href="#lunch">西樵镇午餐</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
       <a href="#weather">天气影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#hotels">酒店 / 延展建议</a>
+      <a href="#log">游记实录</a>
     </div>
   </nav>
 
-  <!-- ===== 宣传 HERO ===== -->
+
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮；属地名承门户「西樵山·」§14.16.1）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="石燕岩/index.png" alt="石燕岩" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="石燕岩/index.png" alt="石燕岩 · 明代古采石场地下暗湖（站内实拍图组封面；出处见必玩榜图片说明）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
       <span class="fh-seal">西樵</span>
@@ -605,225 +832,243 @@
     </div>
     <div class="fhero-content">
       <span class="fh-kicker">一日往返 · 约 55 km · 已执行 2026-09-19</span>
-      <h1 class="fh-title">必乘船·<span>不爬山</span>版</h1>
-      <p class="fh-slogan">① 石燕岩乘船探洞看「水底牌坊」「水上汽车」（必玩）；② 61.9 m 南海观音远观大佛；③ 天湖公园平路游湖；④ 黄飞鸿狮艺馆坐看醒狮。</p>
+      <h1 class="fh-title">西樵山·石燕<span>岩</span></h1>
+      <p class="fh-slogan">乘船入洞看「水底牌坊」，全程车代步不爬山</p>
       <div class="fh-chips">
-        <span class="fh-chip">🚤 石燕岩乘船探洞——<b>「水底牌坊」「水上汽车」</b></span>
-        <span class="fh-chip">🙏 <b>61.9 m</b> 南海观音远观＋天湖平路游湖</span>
-        <span class="fh-chip">🦁 黄飞鸿狮艺馆<b>坐看醒狮</b></span>
-        <span class="fh-chip">✅ 已完成 <b>2026.09.19</b> · 南门进山全程车代步</span>
+        <span class="fh-chip">观光车通票 ¥40 随上随下</span>
+        <span class="fh-chip">船票 ¥35/人 现场购票</span>
+        <span class="fh-chip">洞内恒温约 18℃</span>
+        <span class="fh-chip">醒狮表演坐看约 45 分钟</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少；一日游站住哪里＝当日往返）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>佛山南海·西樵山（珠三角）</b><span>广州西村出发 · 约 55 km / 1 h</span></div>
-      <div class="fs-item"><small>玩什么</small><b>石燕岩乘船＋观音＋天湖＋狮艺馆</b><span>观光车全天通票随上随下</span></div>
-      <div class="fs-item"><small>花多久</small><b>一日往返</b><span>南门进山全程车代步</span></div>
-      <div class="fs-item"><small>花多少</small><b>观光车通票 ¥40</b><span>石燕岩乘船现场购票</span></div>
-      <div class="fs-item"><small>适合谁</small><b>想乘船探洞不爬山的家</b><span>已实地执行——游记实录在页尾</span></div>
+      <div class="fs-item"><small>玩多久</small><b>一日往返</b><span>07:15 出发 · 约 16:00 回到西村</span></div>
+      <div class="fs-item"><small>怎么去</small><b>自驾约 55 km / 1 h</b><span>导航「西樵山风景区南门停车楼」· 南门进山</span></div>
+      <div class="fs-item"><small>住哪里</small><b>当日往返 · 不住宿</b><span>想慢游可延住听音湖 / 西樵镇（见组织者区）</span></div>
+      <div class="fs-item"><small>花多少</small><b>观光车通票 ¥40</b><span>大门票免费（预约）· 船票 ¥35/人 现场另购</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次承 v4 景点节排列；不足 3 张不同配图的实体不入榜、口径留攻略层）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点 & 餐厅总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>西樵山必玩榜</span>
     </h2>
-    <p class="section-desc">按行程顺序排列；标「★ 主目标」为必玩，标「可加」为时间充裕时的山下免费补充。各卡含开放时间与门票（详见 <a class="in-doc-link" href="#hours">营业时间</a>）。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="spot-shiyan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="石燕岩/index.png" alt="石燕岩·水底牌坊奇观" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="石燕岩/index.png" alt="石燕岩·水底牌坊（首图）" loading="lazy" decoding="async">
-            <img src="石燕岩/image.png" alt="石燕岩实拍" loading="lazy" decoding="async">
-            <img src="石燕岩/image1.png" alt="石燕岩实拍" loading="lazy" decoding="async">
-            <img src="石燕岩/image copy 2.png" alt="石燕岩实拍" loading="lazy" decoding="async">
-            <img src="石燕岩/image copy 3.png" alt="石燕岩实拍" loading="lazy" decoding="async">
-            <img src="石燕岩/image copy 4.png" alt="石燕岩实拍" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">3 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="石燕岩/index.png" alt="石燕岩 · 水底牌坊奇观" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="石燕岩/index.png" alt="石燕岩·水底牌坊" loading="lazy" decoding="async">
+          <img src="石燕岩/image.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+          <img src="石燕岩/image1.png" alt="石燕岩实拍" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>石燕岩（★ 主目标）</h4><span class="spot-card-dist">西樵山狮脑峰东南 · 明代古采石场遗址</span></div>
-        <div class="spot-card-body"><p>数百年开采+常年渍水成湖，形成"水底牌坊""水上汽车"奇观，须乘船入洞近观。洞内恒温约 18℃，夏日最清凉。旅游车 B/D 线直达「石燕岩站」，下车步行约 600 m 平路到洞口（无台阶，老人可走）。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">主目标</span><span class="spot-tag kid">亲子</span><span class="spot-tag museum">文保</span></div>
-        <div class="spot-hours"><b>开放：</b>游船 9:00–17:00（每半小时一班）。<b>门票：</b>船票 ¥35/人（试运营优惠，门市 ¥68）；包船 ¥200/艘（9 人）。无身高限制、大小同价。</div>
+        <a class="rt-text" href="#spot-shiyan"><b>石燕岩乘船探洞</b><i>乘船入洞看「水底牌坊」</i></a>
       </div>
-      <div class="spot-card" id="spot-guanyin">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="南海观音寺/index.png" alt="南海观音文化苑" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="南海观音寺/index.png" alt="南海观音文化苑（首图）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="黄飞鸿狮艺馆/index.png" alt="黄飞鸿狮艺武术馆" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="黄飞鸿狮艺馆/index.png" alt="黄飞鸿狮艺武术馆" loading="lazy" decoding="async">
+          <img src="黄飞鸿狮艺馆/image.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
+          <img src="黄飞鸿狮艺馆/image copy.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>宝峰寺 / 南海观音文化苑</h4><span class="spot-card-dist">西樵山中部 · 旅游车直达</span></div>
-        <div class="spot-card-body"><p>寺内平坦，南海观音高 61.9 m，广场仰观已极壮观；登台阶非必需，适合全家祈福、拍照，遮荫好。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">车上即达</span><span class="spot-tag free">免票入园</span></div>
-        <div class="spot-hours"><b>开放：</b>随西樵山免大门票入园（约 8:00–17:30）。<b>门票：</b>免费（含在景区预约票内）。</div>
+        <a class="rt-text" href="#spot-huangfeihong"><b>黄飞鸿狮艺馆</b><i>坐定看醒狮约 45 分钟</i></a>
       </div>
-      <div class="spot-card" id="spot-tianhu">
-        <div class="spot-card-header"><h4>天湖公园</h4><span class="spot-card-dist">古火山口湖 · 旅游车 A 线直达</span></div>
-        <div class="spot-card-body"><p>三面环峰的火山口湖，九曲桥、待月亭均平路可达；可租船游湖（另购，约 ¥30–50/人）。娃最爱，全程平路。节假日有"黄飞鸿杯"狮王争霸。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag kid">亲子</span><span class="spot-tag">平路</span></div>
-        <div class="spot-hours"><b>开放：</b>约 8:00–17:30。<b>门票：</b>免费入园；游船另购 ¥30–50/人（可选）。</div>
-      </div>
-      <div class="spot-card" id="spot-huangfeihong">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="黄飞鸿狮艺馆/index.png" alt="黄飞鸿狮艺武术馆" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="黄飞鸿狮艺馆/index.png" alt="黄飞鸿狮艺武术馆（首图）" loading="lazy" decoding="async">
-            <img src="黄飞鸿狮艺馆/image.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
-            <img src="黄飞鸿狮艺馆/image copy.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="观光车/index.png" alt="西樵山观光旅游车" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="观光车/index.png" alt="观光车" loading="lazy" decoding="async">
+          <img src="观光车/image.png" alt="观光车实拍" loading="lazy" decoding="async">
+          <img src="游记/座旅游观光车上西樵山石燕岩-哥特写-20260919_085915.jpg" alt="观光车上的哥（游记实拍）" loading="lazy" decoding="async">
+          <img src="游记/座旅游观光车上西樵山石燕岩-20260919_090015.jpg" alt="观光车沿途（游记实拍）" loading="lazy" decoding="async">
+          <img src="游记/座旅游观光车上西樵山石燕岩-20260919_090115.jpg" alt="观光车沿途（游记实拍）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>黄飞鸿狮艺武术馆</h4><span class="spot-card-dist">山麓禄舟村（山下）· 黄飞鸿故居原址</span></div>
-        <div class="spot-card-body"><p>坐定观看醒狮表演约 45 分钟，零爬升，娃极兴奋。表演 9:30 / 10:30 / 14:30 / 15:30，本方案看 <b>14:30 场</b>。多含在免费预约景区票内，若另购约 ¥10/人。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag kid">亲子</span><span class="spot-tag museum">非遗</span></div>
-        <div class="spot-hours"><b>开放：</b>表演日 9:30 / 10:30 / 14:30 / 15:30。<b>门票：</b>多含免费票内，另购约 ¥10/人。</div>
+        <a class="rt-text" href="#spot-guangguanche"><b>观光车游山</b><i>四线通票 · 全程车代步</i></a>
       </div>
-      <div class="spot-card" id="spot-bowu">
-        <div class="spot-card-header"><h4>南海博物馆（可加 · 山下）</h4><span class="spot-card-dist">南门入口东侧 · 步行可达</span></div>
-        <div class="spot-card-body"><p>佛山市南海区博物馆，7 个常设展厅（南海记忆 / 群英 / 广府风情等），康有为真迹 + 多媒体互动，老人小孩都友好，空调室内避暑。正午最晒时顺路进馆最合适。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费预约</span><span class="spot-tag">室内</span></div>
-        <div class="spot-hours"><b>开放：</b>周二–周日 9:00–17:00（16:30 停入），<b>周一闭馆</b>。<b>门票：</b>免费（公众号预约，实名）。</div>
-      </div>
-      <div class="spot-card" id="spot-tingyin">
-
-        <div class="spot-card-header"><h4>听音湖（可加 · 山下免费）</h4><span class="spot-card-dist">西樵山脚 · 返程顺路</span></div>
-        <div class="spot-card-body"><p>人工湖广场，音乐喷泉、夜景灯光，平路漫步零爬升。若 14:30 看完醒狮还早，可散步 30–40 min 再回程。在景区外、不另购门票。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag">平路</span></div>
-        <div class="spot-hours"><b>开放：</b>全天开放（广场公共区域）。<b>门票：</b>免费。</div>
-      </div>
-
-      <div class="spot-card" id="spot-guangguanche">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="观光车/index.png" alt="西樵山观光旅游车" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="观光车/index.png" alt="观光车（首图）" loading="lazy" decoding="async">
-            <img src="观光车/image.png" alt="观光车实拍" loading="lazy" decoding="async">
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">本页配图为站内既有实拍（石燕岩／黄飞鸿狮艺馆／观光车图组，含 2026-09-19 游记实录照片）。南海观音、天湖公园、南海博物馆、听音湖暂无足量不同配图（不足 3 张不入榜、不冒充），其位置·开放·票价口径完整降级保留在攻略层「可加点位」。票价与营业状态核实日期 2026-08（多源核实口径承 v4），以出行当日官方公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-shiyan">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>石燕岩乘船探洞</b><i>地下暗湖的「水底牌坊」</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">老人好走</span><span class="spot-tag">上午去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="石燕岩/image.png" alt="石燕岩实拍" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="石燕岩/index.png" alt="石燕岩·水底牌坊" loading="lazy" decoding="async">
+              <img src="石燕岩/image.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+              <img src="石燕岩/image1.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+              <img src="石燕岩/image copy 2.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+              <img src="石燕岩/image copy 3.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+              <img src="石燕岩/image copy 4.png" alt="石燕岩实拍" loading="lazy" decoding="async">
+            </div>
           </div>
+          <ul class="rc-why">
+            <li>穿救生衣乘船约 15 分钟，看「水底牌坊」「水上汽车」</li>
+            <li>洞内恒温约 18℃ 夏日清凉；下车后 600 m 平路到洞口无台阶</li>
+            <li>遇雷雨大风停航——出行日务必看天</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：票价 · 开放 · 接驳口径</summary>
+            <div class="org-body">明代古采石场遗址（2002 年省保、2019 年全国重点文保）；旅游车 B/D 线直达「石燕岩站」，下车步行约 600 m 平路到洞口（无台阶，老人可走）。<b>开放：</b>游船 9:00–17:00（每半小时一班）。<b>门票：</b>船票 ¥35/人（试运营优惠，门市 ¥68）；包船 ¥200/艘（9 人）；无身高限制、大小同价，洞口现场另购、不在观光车通票内。原文出处：本站 v4「景点总览／营业时间」节，2026-12-13 平移。</div>
+          </details>
         </div>
-        <div class="spot-card-header"><h4>西樵山观光旅游车</h4><span class="spot-card-dist">南门 / 北门 · 全天通票随上随下</span></div>
-        <div class="spot-card-body"><p>山上唯一代步工具：A/B/C/D 四条线覆盖主要景点，凭 ¥40 通票随上随下。本方案南门进山坐 C 线到「亦有亭」→ 换 B/D 线到「石燕岩站」。老人小孩全程不爬山全靠它。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">行程参考</span><span class="spot-tag free">¥40 通票</span></div>
-        <div class="spot-hours"><b>运营：</b>8:00–17:30。<b>票价：</b>通票 ¥40（1.2 m 以下免，1.2–1.5 m 及 65 岁+ 半价 ¥20）。</div>
-      </div>
-
-      <div class="spot-card" id="spot-parking">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="西樵山南门停车楼/index.png" alt="西樵山南门停车楼" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="西樵山南门停车楼/index.png" alt="南门停车楼（首图）" loading="lazy" decoding="async">
-            <img src="西樵山南门停车楼/image.png" alt="南门停车楼实拍" loading="lazy" decoding="async">
+      </details>
+      <details class="rc" id="spot-huangfeihong">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>黄飞鸿狮艺馆看醒狮</b><i>坐定看 45 分钟零爬升</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">雨天也行</span><span class="spot-tag">下午去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="黄飞鸿狮艺馆/image.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="黄飞鸿狮艺馆/index.png" alt="黄飞鸿狮艺武术馆" loading="lazy" decoding="async">
+              <img src="黄飞鸿狮艺馆/image.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
+              <img src="黄飞鸿狮艺馆/image copy.png" alt="黄飞鸿狮艺武术馆实拍" loading="lazy" decoding="async">
+            </div>
           </div>
+          <ul class="rc-why">
+            <li>坐定观看醒狮约 45 分钟，零体力，娃极兴奋</li>
+            <li>山麓禄舟村黄飞鸿故居原址，自驾几分钟从南门过去</li>
+            <li>表演 9:30 / 10:30 / 14:30 / 15:30——本方案看 14:30 场</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：门票 · 场次口径</summary>
+            <div class="org-body">表演日 9:30 / 10:30 / 14:30 / 15:30（本方案看 14:30 场）。<b>门票：</b>多含在免费预约景区票内，若另购约 ¥10/人。馆在山麓禄舟村（山下，不在山上通票线）。原文出处：本站 v4「景点总览」节平移。</div>
+          </details>
         </div>
-        <div class="spot-card-header"><h4>西樵山南门停车楼</h4><span class="spot-card-dist">自驾入园第一站 · 导航终点</span></div>
-        <div class="spot-card-body"><p>自驾家庭的入园落点：导航「西樵山风景区南门停车楼」，停好车即刷证入园、购观光车通票进山。车位充足，早到（8 点前）最稳。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">行程参考</span><span class="spot-tag drive">自驾</span></div>
-        <div class="spot-hours"><b>提示：</b>南门为机动车入口（北门禁机动车）；停车免费，门票 / 观光车另计。</div>
-      </div>
+      </details>
+      <details class="rc" id="spot-guangguanche">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>观光车游山</b><i>¥40 通票随上随下</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">老人好走</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">全天有效</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="观光车/image.png" alt="观光车实拍" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="观光车/index.png" alt="观光车" loading="lazy" decoding="async">
+              <img src="观光车/image.png" alt="观光车实拍" loading="lazy" decoding="async">
+              <img src="游记/座旅游观光车上西樵山石燕岩-哥特写-20260919_085915.jpg" alt="观光车上的哥（游记实拍）" loading="lazy" decoding="async">
+              <img src="游记/座旅游观光车上西樵山石燕岩-20260919_090015.jpg" alt="观光车沿途（游记实拍）" loading="lazy" decoding="async">
+              <img src="游记/座旅游观光车上西樵山石燕岩-20260919_090115.jpg" alt="观光车沿途（游记实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>山上唯一代步：A/B/C/D 四线覆盖主要景点，¥40 通票随上随下</li>
+            <li>南门进山坐 C 线到「亦有亭」，换 B/D 线到「石燕岩站」</li>
+            <li>1.2 m 以下免费，1.2–1.5 m 及 65 岁+ 半价 ¥20</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：运营 · 线路 · 停车口径</summary>
+            <div class="org-body"><b>运营：</b>8:00–17:30。<b>线路：</b>A 线（北门—宝峰寺—天湖—亦有亭）、B 线（亦有亭—碧云—石燕岩—桃花园—四方竹）、C 线（南门—四方竹—桃花园—亦有亭—宝峰寺）、D 线（碧云—石燕岩支线）。自驾导航「西樵山风景区南门停车楼」，停车免费、早到（8 点前）最稳；南门为机动车入口（北门禁机动车）。原文出处：本站 v4「景点总览／实用贴士」节平移。</div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：一天一张行卡；到达与返程收进首尾胶囊）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      一天怎么玩（方案 A 必乘船·不爬山版骨架 · 已完成）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>一天怎么玩</span>
     </h2>
-    <p class="section-desc">逐段首列看节奏。单方案站——完整逐段表在下方「行程方案」区；执行实录见页尾「游记实录」。</p>
-    <div class="day-label">DAY 1 · 周六（以 2026-08-22 为例）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:15</div><h4>广州西村 → 西樵山南门停车楼</h4><p>广州西村 → 西樵山南门停车楼（入园）</p></div>
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>南门购观光车通票</h4><p>南门购观光车通票，坐南门线 → 亦有亭站</p></div>
-      <div class="fday-item"><div class="fday-t">08:45</div><h4>换 B/D 线 → 石燕岩站 → 步行 60</h4><p>换 B/D 线 → 石燕岩站 → 步行 600 m 平路到洞口</p></div>
+    <p class="lead">单方案一日线：上午乘船探洞，午后看醒狮</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <span class="fd-badge">DAY 1</span>
+        <div class="fd-main">
+          <h4>乘船探洞＋醒狮一日线<span class="fd-date">一日 · 已执行 2026-09-19</span></h4>
+          <div class="fd-steps"><span>07:15 广州西村出发 · 南门入园</span><span>09:30 石燕岩乘船探洞</span><span>10:30 宝峰寺观音 · 天湖公园</span><span>13:30 黄飞鸿馆 14:30 场醒狮 · 15:00 返程</span></div>
+          <p class="fd-eat"><b>吃的：</b>中午西樵镇午餐——老字号 6 家候选见下方<a class="in-doc-link" href="#dining">「餐饮安排」↓</a>；当日实录：尖沙咀大酒楼（西樵店）家庭围餐</p>
+        </div>
+      </div>
     </div>
-    <p class="fday-note">⏱ 石燕岩游船遇雷雨大风会停运——出行日务必看天；完整表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <p class="fday-note">⏱ 石燕岩游船遇雷雨大风会停运——出行日务必看天；完整逐段表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>；本方案已实际执行，实录见<a class="in-doc-link" href="#log">游记实录 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <section class="section" id="hotels">
+  <!-- ===== 吃什么与手信（V6 变体：站内无菜品图——信息卡式，硬规则 §14.16.5；手信零事实如实留痕）===== -->
+  <section class="section" id="eat">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      酒店 / 延展建议
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
     </h2>
-    <p class="section-desc">本行程为<b>一日往返、不住宿</b>。若想延展（避开 8 月正午高温、或遇雨改期），西樵镇 / 听音湖周边有充足住宿选择。</p>
-    <div class="tips-box">
-      <div class="tips-box-title">为什么本方案不住宿</div>
-      <ul>
-        <li>16:00 即回西村，小孩还能吃晚饭、不误第二天；符合"早出早回、不赶夜路"的亲子节奏。</li>
-        <li>若想慢游：可在听音湖畔酒店住一晚，次日补<b>南海博物馆</b>（周一闭馆须避开）或山上未走到的平路景点。</li>
-        <li>延展住宿建议优先选<b>听音湖 / 西樵镇</b>片区（山下、自驾几分钟到南门），避免住山上导致次日重购观光车票绕路。</li>
-      </ul>
+    <p class="lead">西樵镇两件事：一桌老字号粤菜，一块现做的西樵大饼</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🥘 午餐吃什么</h4><p>下山约 12:15 进镇就餐：<b>清远鸡、西樵大饼、山水豆腐</b>，或更地道的老字号粤菜——宏八酒楼、双溪公馆、旺阁渔村、君临点心专家、观山美厨、龙辉小食店共 6 家候选；想带娃扫街尝鲜，江浦西路 / 官山墟还有一排市井老字号小吃。逐家位置与人均见下方<a class="in-doc-link" href="#dining">「餐饮安排」↓</a>。当日实录：尖沙咀大酒楼（西樵店）家庭围餐（见游记）。</p></div>
+      <div class="info-card"><h4>🎁 手信带什么</h4><p>手信待补（轻量检索后续批次）——本站 v4 暂无特产手信事实，如实留痕、不强造；站内唯一相关吃食记录为午餐口径中的<b>西樵大饼</b>。</p></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 讲给孩子听（钩子卡；完整故事在攻略层「人文背景」折叠块）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
-      讲给孩子听（出发前 4 个小故事）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/><line x1="9" y1="21" x2="15" y2="21"/><line x1="10" y1="18" x2="14" y2="18"/></svg><span>讲给孩子听（出发前 4 个小故事）</span>
     </h2>
-    <p class="section-desc">读懂脚下这片土地，才能理解古采石场、观音与醒狮。每个故事都有现场小任务。</p>
+    <p class="lead">读懂脚下这片土地，才能理解古采石场、观音与醒狮</p>
     <div class="fkid-grid">
-      <div class="fkid-card"><div class="k-icon">🚤</div><h4>石燕岩 · 古采石场</h4><p>乘船探洞看「水底牌坊」「水上汽车」。</p><a href="#culture-shiyan">完整故事 ↓</a></div>
-      <div class="fkid-card"><div class="k-icon">🙏</div><h4>西樵山与南海观音</h4><p>61.9 m 南海观音远观大佛。</p><a href="#culture-guanyin">完整故事 ↓</a></div>
-      <div class="fkid-card"><div class="k-icon">🦁</div><h4>黄飞鸿与醒狮</h4><p>黄飞鸿狮艺馆坐看醒狮。</p><a href="#culture-huangfeihong">完整故事 ↓</a></div>
-      <div class="fkid-card"><div class="k-icon">🏛️</div><h4>南海博物馆 · 康有为与广府</h4><p>南海博物馆——康有为与广府的故事。</p><a href="#culture-bowu">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🚤</div><h4>石燕岩 · 古采石场</h4><p>乘船探洞看「水底牌坊」「水上汽车」。洞里曾盛产化石「石燕」，故名石燕岩。</p><a href="#culture-shiyan">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🙏</div><h4>西樵山与南海观音</h4><p>61.9 m 南海观音远观大佛，不必登台阶。远观即是敬畏——看风景不一定要爬到顶。</p><a href="#culture-guanyin">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🦁</div><h4>黄飞鸿与醒狮</h4><p>黄飞鸿狮艺馆坐看醒狮。醒狮会眨眼睛、会采青，是广东人过年最爱的吉祥表演。</p><a href="#culture-huangfeihong">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏛️</div><h4>南海博物馆 · 康有为与广府</h4><p>康有为真迹＋多媒体互动。馆内建筑灵感取自石燕岩等古采石遗址。</p><a href="#culture-bowu">完整故事 ↓</a></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么（轻量条） ===== -->
+  <!-- ===== 带什么（行装清单）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      出发带什么（一分钟点完）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>出发带什么（一分钟点完）</span>
     </h2>
     <div class="fbring">
       <span>🎫 <b>观光车全天通票</b>——¥40 随上随下（南门购）</span>
       <span>🚤 <b>石燕岩乘船</b>——遇雷雨大风停运，出行日看天</span>
-      <span>🌂 <b>雨具</b>——南海区 21–22 日中到大雨、局部暴雨过程口径</span>
+      <span>🧥 <b>薄外套</b>——石燕岩洞内约 18℃</span>
+      <span>🌂 <b>雨具</b>——出行前查暴雨 / 雷雨大风预警</span>
       <span>👟 <b>防滑鞋</b>——山上步道</span>
+      <span>🧴 <b>防晒 · 防蚊 · 饮水</b>——天湖近水给娃备换洗衣物</span>
     </div>
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
 
-  <section class="section" id="food">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      美食 & 随手发现
-    </h2>
-    <p class="section-desc">当日吃喝与小发现实录，与 <a class="in-doc-link" href="#lunch">行前餐厅攻略</a> 对照。</p>
-    <div class="food-grid">
-      <div class="food-card">
-        <h4>🥐 家楼下 KFC · 晨间携行早餐</h4>
-        <p>出发前在家楼下打包，南门停车场外一家四口分食。山下绿荫环抱、比城里凉快，「早餐在路上」是带娃早出发的好习惯。</p>
-        <div class="price">一家四口约 ¥60 · 推荐指数 ★★★★</div>
-      </div>
-      <div class="food-card">
-        <h4>🍽️ 尖沙咀大酒楼（西樵店）· 622 桌</h4>
-        <p>下山后的家庭围餐：粤菜家常、上菜快，离南门几分钟车程，饭足饭饱的兄弟在 14:05 被定格。想吃得从容的家庭可以放心选。</p>
-        <div class="price">家庭围餐 · 推荐指数 ★★★★☆</div>
-      </div>
-      <div class="food-card">
-        <h4>🎤 唱K房 · 《孤勇者》加时赛</h4>
-        <p>回城后的傍晚加场：大屏、麦克风、茶点一并上桌，弟独自握麦唱《孤勇者》是当日高光；20 点散场，地铁口月牙正挂。</p>
-        <div class="price">傍晚时段 · 推荐指数 ★★★★★</div>
-      </div>
-    </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
     <span class="db-seal">给组织者</span>
@@ -979,7 +1224,7 @@
           <div class="timeline-time">12:15 — 13:30</div>
           <div class="timeline-content">
             <h4>西樵镇午餐</h4>
-            <p>返回南门取车，进镇就餐：清远鸡、西樵大饼、山水豆腐，或更地道的老字号粤菜馆。<a class="in-doc-link" href="#lunch">查看西樵镇老字号餐厅推荐 →</a> 就近，老人可午休。约 ¥200–250/家。</p>
+            <p>返回南门取车，进镇就餐：清远鸡、西樵大饼、山水豆腐，或更地道的老字号粤菜馆。<a class="in-doc-link" href="#dining">查看西樵镇老字号餐厅推荐 →</a> 就近，老人可午休。约 ¥200–250/家。</p>
             <div class="timeline-tags"><span class="timeline-tag food">美食</span></div>
           </div>
         </div>
@@ -1014,63 +1259,94 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 攻略层折叠块 ===== -->
-  <div class="section" style="padding-top:1.2rem; position:static;">
-    <p class="section-desc" style="margin-bottom:1rem;">以下五块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+  <!-- ===== 可加点位（自 v4 景点节降级：站内无 ≥3 张不同配图，不冒充入必玩榜——§14.16.2；位置·开放·票价口径原样保留）===== -->
+  <section class="section" id="more">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      可加点位（时间充裕再看）
+    </h2>
+    <p class="section-desc">以下 4 处站内暂无足量不同配图（不足 3 张不入必玩榜、不冒充），口径自本站 v4 景点节降级保留；开放与票价总表见<a class="in-doc-link" href="#hours">「营业时间」↓</a>。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🙏 宝峰寺 / 南海观音文化苑</h4><p><b>西樵山中部 · 旅游车直达。</b>寺内平坦，南海观音高 61.9 m，广场仰观已极壮观；登台阶非必需，适合全家祈福、拍照，遮荫好。<b>开放：</b>随西樵山免大门票入园（约 8:00–17:30）。<b>门票：</b>免费（含在景区预约票内）。</p></div>
+      <div class="info-card"><h4>🏞️ 天湖公园</h4><p><b>古火山口湖 · 旅游车 A 线直达。</b>三面环峰的火山口湖，九曲桥、待月亭均平路可达；可租船游湖（另购，约 ¥30–50/人）。娃最爱，全程平路；节假日有"黄飞鸿杯"狮王争霸。<b>开放：</b>约 8:00–17:30。<b>门票：</b>免费入园；游船另购 ¥30–50/人（可选）。</p></div>
+      <div class="info-card"><h4>🏛️ 南海博物馆（山下 · 可加）</h4><p><b>南门入口东侧 · 步行可达。</b>佛山市南海区博物馆，7 个常设展厅（南海记忆 / 群英 / 广府风情等），康有为真迹＋多媒体互动，老人小孩都友好，空调室内避暑，正午最晒时顺路进馆最合适。<b>开放：</b>周二–周日 9:00–17:00（16:30 停入），<b>周一闭馆</b>。<b>门票：</b>免费（公众号预约，实名）。</p></div>
+      <div class="info-card"><h4>🌌 听音湖（山下免费）</h4><p><b>西樵山脚 · 返程顺路。</b>人工湖广场，音乐喷泉、夜景灯光，平路漫步零爬升；在景区外、不另购门票，若 14:30 看完醒狮还早可散步 30–40 min 再回程。<b>开放：</b>全天开放（广场公共区域）。<b>门票：</b>免费。</p></div>
+    </div>
+  </section>
 
-  <details class="fold" id="lunch">
+  <!-- ===== 餐饮安排（V10 逐餐化 · §14.16.6；候选店名与位置口径承 v4「西樵镇午餐」节逐条对应，不增不减）===== -->
+  <details class="fold" id="dining">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      <span class="fd-t">西樵镇午餐 · 老字号推荐</span>
-      <span class="fd-hint">午餐口径</span>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">1 个餐位 · 6 家候选</span>
       <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
     </summary>
     <div class="fold-body">
-<p class="section-desc">下山后约 12:15 进镇就餐。以下优先本地人吃了二三十年的<b>老字号</b>与百年粤菜馆，兼顾老人小孩口味与预算；小吃街另列于末尾尝鲜。多数馆子周末午市旺，建议 12:15 前到店或提前订位。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="lunch-hongba">
-        <div class="spot-card-header"><h4>宏八酒楼（西樵山景区店）</h4><span class="spot-card-dist">下山首选 · 本地粤菜</span></div>
-        <div class="spot-card-body"><p>老店二十多年、山下园林式酒楼，一出南门即到，最顺路。主打本地特色粤菜小炒：巨无霸冬瓜船、现做盆菜、活鱼刺身、四季火锅。分量扎实，老人小孩都吃得惯。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">老字号</span><span class="spot-tag drive">下山首选</span><span class="spot-tag">人均¥60–90</span></div>
-        <div class="spot-hours"><b>位置：</b>西樵山脚下（导航"宏八酒楼 西樵山景区店"）。<b>招牌：</b>巨无霸冬瓜船、脆皮烧鹅。</div>
+      <p class="section-desc">下山后约 12:15 进镇就餐，午餐锁定西樵镇。以下优先本地人吃了二三十年的<b>老字号</b>与百年粤菜馆，兼顾老人小孩口味与预算；多数馆子周末午市旺，建议 12:15 前到店或提前订位。当日执行实录：一家四口在<b>尖沙咀大酒楼（西樵店）</b>家庭围餐（见游记实录）。</p>
+      <p class="meal-note">图片口径：本站暂无候选店实景图入库，下列 6 家全部以「实景图待补（0/3）」占位——出行后以自摄实拍替换。</p>
+      <div class="meal-list">
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">午餐</span>
+            <span class="meal-loc">西樵镇</span>
+            <span class="meal-stores">宏八酒楼（西樵山景区店）／双溪公馆（西樵店）／旺阁渔村（西樵总店）／君临点心专家（新城广场店）／观山美厨（西樵店）／龙辉小食店</span>
+            <span class="meal-n">6 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：一出南门最顺路选宏八酒楼；讲究环境、想慢慢吃选双溪公馆；家庭正餐求稳选旺阁渔村；带老人饮茶选君临点心专家；吃河鲜选观山美厨；花小钱吃地道选龙辉小食店。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>宏八酒楼（西樵山景区店）</h4>
+                <p class="meal-addr">西樵山脚下（导航"宏八酒楼 西樵山景区店"）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">老店二十多年、山下园林式酒楼，一出南门即到、最顺路。主打本地特色粤菜小炒，招牌巨无霸冬瓜船、脆皮烧鹅，分量扎实，老人小孩都吃得惯。人均 ¥60–90。</p>
+              </div>
+              <div class="meal-card">
+                <h4>双溪公馆（西樵店）</h4>
+                <p class="meal-addr">西樵听音湖畔</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">源自 1893 年（清光绪）的佛山百年餐饮品牌，听音湖畔分号；古雅院落里吃传统粤菜，环境安静适合家庭围餐，下山顺路。人均 ¥100+。</p>
+              </div>
+              <div class="meal-card">
+                <h4>旺阁渔村（西樵总店）</h4>
+                <p class="meal-addr">西樵镇樵高路一带（导航"旺阁渔村"）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">西樵人摆酒聚餐的粤菜海鲜老字号，从大排档做到大湾区名店；清蒸西江鱼、招牌烧鹅、桑拿鸡分量足、口味稳。名气大、午市旺，建议提前订位。人均 ¥90–120。</p>
+              </div>
+              <div class="meal-card">
+                <h4>君临点心专家（新城广场店）</h4>
+                <p class="meal-addr">西樵新城广场</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">35 年历史的佛山老字号，全天茶市点心＋经典粤菜，点心纯手工现做、应节气选料；虾饺烧卖凤爪一桌齐，带老人饮茶最对路。人均 ¥50–80。</p>
+              </div>
+              <div class="meal-card">
+                <h4>观山美厨（西樵店）</h4>
+                <p class="meal-addr">西樵镇内（导航"观山美厨 西樵店"）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">精致粤菜馆，以河鲜见长，曾上央视；招牌无骨山泉鲩鱼鲜甜嫩滑、鲜而不腥，老人小孩都合适。人均 ¥80–120。</p>
+              </div>
+              <div class="meal-card">
+                <h4>龙辉小食店</h4>
+                <p class="meal-addr">西樵文明路 2 号</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">开了三十年的煲仔饭传奇，只有老街坊和懂吃的人才找得到；40 多款煲仔饭，田鸡煲仔饭 ¥28 分量超足、锅巴香脆。人均 ¥25–35。</p>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
-      <div class="spot-card" id="lunch-shuangxi">
-        <div class="spot-card-header"><h4>双溪公馆（西樵店）</h4><span class="spot-card-dist">百年品牌 · 听音湖畔</span></div>
-        <div class="spot-card-body"><p>源自 1893 年（清光绪）的佛山百年餐饮品牌，听音湖畔分号。古雅院落里吃传统粤菜，环境安静适合家庭围餐；下山顺路（听音湖就在南门侧）。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">百年老字号</span><span class="spot-tag">环境佳</span><span class="spot-tag">人均¥100+</span></div>
-        <div class="spot-hours"><b>位置：</b>西樵听音湖畔。<b>适合：</b>想坐下来慢慢吃、讲究环境的家庭。</div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
+        <ul>
+          <li><b>🍜 市井老字号小吃（江浦西路 / 官山墟）</b>：聚福堂（江浦西路 88 号，20 多年，茄汁蛋包饭 ¥15，西樵人童年回忆）、便群小食店（江浦西路 73 号，30 年，布拉肠/生滚粥，猪肉肠粉 ¥5，清晨 5 点开档）、阿凤小吃（海北东路 138 号，20 多年，炸鸡柳 ¥5）——人均十几元吃到扶墙走，适合带娃扫街尝鲜。</li>
+        </ul>
       </div>
-      <div class="spot-card" id="lunch-wangge">
-        <div class="spot-card-header"><h4>旺阁渔村（西樵总店）</h4><span class="spot-card-dist">1993 创 · 粤菜海鲜</span></div>
-        <div class="spot-card-body"><p>西樵人摆酒聚餐的粤菜海鲜老字号，从大排档做到大湾区名店。清蒸西江鱼、招牌烧鹅、桑拿鸡分量足、口味稳，是家庭正餐的稳妥之选。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">老字号</span><span class="spot-tag">家庭正餐</span><span class="spot-tag">人均¥90–120</span></div>
-        <div class="spot-hours"><b>位置：</b>西樵镇樵高路一带（导航"旺阁渔村"）。<b>提示：</b>名气大、午市旺，建议提前订位。</div>
-      </div>
-      <div class="spot-card" id="lunch-junlin">
-        <div class="spot-card-header"><h4>君临点心专家（新城广场店）</h4><span class="spot-card-dist">佛山老字号 · 全天茶市</span></div>
-        <div class="spot-card-body"><p>35 年历史的佛山老字号，主打全天茶市点心 + 经典粤菜，点心纯手工现做、应节气选料。带老人饮茶最对路，虾饺烧卖凤爪一桌齐。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">老字号</span><span class="spot-tag">饮茶</span><span class="spot-tag">人均¥50–80</span></div>
-        <div class="spot-hours"><b>位置：</b>西樵新城广场。<b>适合：</b>想"饮茶"而非正餐的家庭。</div>
-      </div>
-      <div class="spot-card" id="lunch-guanshan">
-        <div class="spot-card-header"><h4>观山美厨（西樵店）</h4><span class="spot-card-dist">河鲜 · 央视打卡</span></div>
-        <div class="spot-card-body"><p>精致粤菜馆，以河鲜见长，曾上央视。清蒸无骨山泉鲩鱼鲜甜嫩滑，配肠粉、无骨鲫鱼，鲜而不腥，老人小孩都合适。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">河鲜</span><span class="spot-tag">精致粤菜</span><span class="spot-tag">人均¥80–120</span></div>
-        <div class="spot-hours"><b>位置：</b>西樵镇内（导航"观山美厨 西樵店"）。<b>招牌：</b>无骨山泉鲩鱼。</div>
-      </div>
-      <div class="spot-card" id="lunch-longhui">
-        <div class="spot-card-header"><h4>龙辉小食店</h4><span class="spot-card-dist">1994 创 · 煲仔饭</span></div>
-        <div class="spot-card-body"><p>文明路 2 号开了三十年的煲仔饭传奇，只有老街坊和懂吃的人才找得到。40 多款煲仔饭，腊味/排骨/田鸡任选，田鸡煲仔饭 ¥28 分量超足，锅巴香脆。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">老字号</span><span class="spot-tag">市井小吃</span><span class="spot-tag">人均¥25–35</span></div>
-        <div class="spot-hours"><b>位置：</b>西樵文明路 2 号。<b>适合：</b>想花小钱吃地道、带娃体验市井烟火。</div>
-      </div>
-    </div>
-    <div class="info-card" style="margin-top:1.2rem;">
-      <h4>🍜 市井老字号补充（江浦西路 / 官山墟）</h4>
-      <p>西樵山下老字号最集中的是<b>江浦西路</b>与官山墟老街：<b>聚福堂</b>（江浦西路 88 号，20 多年，茄汁蛋包饭 ¥15，西樵人童年回忆）、<b>便群小食店</b>（江浦西路 73 号，30 年，布拉肠/生滚粥，猪肉肠粉 ¥5，清晨 5 点开档）、<b>阿凤小吃</b>（海北东路 138 号，20 多年，炸鸡柳 ¥5）。人均十几元吃到扶墙走，适合带娃扫街尝鲜。</p>
-    </div>
+      <p class="meal-note" style="margin-top:.8rem;">候选店名、位置与人均口径自本站 v4「西樵镇午餐 · 老字号推荐」节逐条平移（2026-08 多源核实）；营业状态以到店 / 电话为准。</p>
     </div>
   </details>
+
   <details class="fold" id="culture">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1100,6 +1376,7 @@
     </div>
     </div>
   </details>
+
   <details class="fold" id="hours">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -1135,6 +1412,7 @@
     </div>
     </div>
   </details>
+
   <details class="fold" id="weather">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
@@ -1172,6 +1450,7 @@
     </div>
     </div>
   </details>
+
   <details class="fold" id="tips">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
@@ -1196,7 +1475,53 @@
     </div>
     </div>
   </details>
-  </div>
+
+  <!-- ===== 酒店 / 延展建议（v4 同名节平移为攻略层折叠块；一日游站家人层不设住宿节——V7）===== -->
+  <details class="fold" id="hotels">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+      <span class="fd-t">酒店 / 延展建议</span>
+      <span class="fd-hint">一日往返 · 想慢游再看</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">本行程为<b>一日往返、不住宿</b>。若想延展（避开 8 月正午高温、或遇雨改期），西樵镇 / 听音湖周边有充足住宿选择。</p>
+      <div class="tips-box">
+        <div class="tips-box-title">为什么本方案不住宿</div>
+        <ul>
+          <li>16:00 即回西村，小孩还能吃晚饭、不误第二天；符合"早出早回、不赶夜路"的亲子节奏。</li>
+          <li>若想慢游：可在听音湖畔酒店住一晚，次日补<b>南海博物馆</b>（周一闭馆须避开）或山上未走到的平路景点。</li>
+          <li>延展住宿建议优先选<b>听音湖 / 西樵镇</b>片区（山下、自驾几分钟到南门），避免住山上导致次日重购观光车票绕路。</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <section class="section" id="food">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      美食 & 随手发现
+    </h2>
+    <p class="section-desc">当日吃喝与小发现实录，与 <a class="in-doc-link" href="#dining">行前餐厅攻略</a> 对照。</p>
+    <div class="food-grid">
+      <div class="food-card">
+        <h4>🥐 家楼下 KFC · 晨间携行早餐</h4>
+        <p>出发前在家楼下打包，南门停车场外一家四口分食。山下绿荫环抱、比城里凉快，「早餐在路上」是带娃早出发的好习惯。</p>
+        <div class="price">一家四口约 ¥60 · 推荐指数 ★★★★</div>
+      </div>
+      <div class="food-card">
+        <h4>🍽️ 尖沙咀大酒楼（西樵店）· 622 桌</h4>
+        <p>下山后的家庭围餐：粤菜家常、上菜快，离南门几分钟车程，饭足饭饱的兄弟在 14:05 被定格。想吃得从容的家庭可以放心选。</p>
+        <div class="price">家庭围餐 · 推荐指数 ★★★★☆</div>
+      </div>
+      <div class="food-card">
+        <h4>🎤 唱K房 · 《孤勇者》加时赛</h4>
+        <p>回城后的傍晚加场：大屏、麦克风、茶点一并上桌，弟独自握麦唱《孤勇者》是当日高光；20 点散场，地铁口月牙正挂。</p>
+        <div class="price">傍晚时段 · 推荐指数 ★★★★★</div>
+      </div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
 
   <!-- ===== 游记实录（整节逐字平移 · 完成页压轴不折叠） ===== -->
   <section class="section" id="log">
@@ -1704,13 +2029,14 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   
   </section>
+
   <footer>
-    <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 西樵山·石燕岩乘船</div>
-    <div class="footer-version">v20260920-172300</div>
+    <p>西樵山·石燕岩乘船 · 必乘船不爬山的一日（已执行 2026-09-19）</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-08 · v5 版式（SPEC-055 · 2026-12-13 重构）</p>
   </footer>
 
-  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+  <!-- ===== 全屏灯箱遮罩 ===== -->
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
@@ -1719,8 +2045,6 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
     <div class="lb-cap" id="lbCap"></div>
   </div>
-
-  
 
   <script>
     (function () {
@@ -1945,7 +2269,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -2056,8 +2386,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
