@@ -2,23 +2,21 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 惠东周末家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 惠东周末家庭游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（决策地图 · 两案对比／人文背景 · 讲给孩子听／营业时间 & 行程复核／天气预报与影响评估／实用贴士）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/惠东周末家庭游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：海洋青绿系（承 v4 令牌）；原 v4 版式存档于本目录 index.v4.html（2026-12-13 备份）
+  内容：家人层按 v4 事实重写（h1 属地名「惠东」取门户 SITES.region——门户 title「惠东海龟湾家庭游」
+        无「·」前缀，按 §14.16.1 取 region 并在此留痕）；
+        攻略层平移 v4 各节（方案区整体平移·含「已完成」印章；游记实录逐字平移）；
+        「餐饮安排」按 V10 逐餐化承 v4 方案 C 饮食安排与餐饮提示（候选口径与 v4 逐条对应，不增不减）
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>惠东周末家庭游 · XBrain</title>
-<style>
+  <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* ===== 主题令牌（换肤只需改这里）===== */
@@ -490,19 +488,237 @@
     .plan-btn .stamp { position: absolute; top: 4px; right: 4px; width: 42px; height: 42px; border: 2.5px solid #e74c3c; border-radius: 50%; color: #e74c3c; background: rgba(231, 76, 60, 0.06); font-size: 11px; font-weight: 900; font-family: 'Noto Serif SC', serif; display: flex; align-items: center; justify-content: center; transform: rotate(-15deg); opacity: .72; pointer-events: none; text-align: center; line-height: 1.15; letter-spacing: 1px; user-select: none; z-index: 2; }
     
     @media (min-width: 640px) { .plan-btn .stamp { width: 50px; height: 50px; font-size: 13px; top: 6px; right: 6px; } }
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 本页补充（潮汕家人版演示 · SPEC-054）：只加一条测试声明条；其余样式与第 5 代模板测试版一致 ===== */
+    .demo-banner { position: relative; z-index: 1; text-align: center; padding: .5rem 1rem; margin-top: 52px; background: var(--accent-glow); border-bottom: 1px solid var(--accent-border); font-size: .9rem; line-height: 1.55; color: var(--text); }
+    .demo-banner a { color: var(--accent2); font-weight: 700; }
+    @media (max-width: 640px) {
+      .demo-banner { margin-top: 48px; }
+      /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
+      .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与第 5 代模板测试版同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
-  <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 景点导航">
+<body>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#34d3c4" stop-opacity="1" />
-          <stop offset="60%" stop-color="#1f8a82" stop-opacity="0.6" />
-          <stop offset="100%" stop-color="#0a2a28" stop-opacity="0" />
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
         </radialGradient>
         <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#6fe3d8" /><stop offset="50%" stop-color="#2f9a90" /><stop offset="100%" stop-color="#6fe3d8" />
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
         </linearGradient>
         <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -517,27 +733,27 @@
       </g>
       <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
         <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
-        <rect class="xb-bar-glow" fill="#34d3c4" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
       </g>
       <g transform="matrix(0 -1 1 0 30 230)">
         <circle cx="50" cy="50" r="50" fill="#0d1636" />
         <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
-        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#34d3c4" stroke-width="2" opacity="0.7" filter="url(#glow)" />
-        <circle cx="50" cy="50" r="34" fill="none" stroke="#2f9a90" stroke-width="1.2" opacity="0.45" />
-        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#34d3c4" stroke-width="1.5" opacity="0.5" />
-        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#34d3c4" stroke-width="1.5" opacity="0.5" />
-        <circle class="xb-core" cx="50" cy="50" r="10" fill="#6fe3d8" filter="url(#glow)" opacity="0.9" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
         <circle cx="50" cy="50" r="4" fill="#ffffff" />
       </g>
       <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
-        <circle cx="42" cy="42" r="40" fill="none" stroke="#2f9a90" stroke-width="1" />
-        <circle cx="42" cy="42" r="32" fill="none" stroke="#34d3c4" stroke-width="0.6" stroke-dasharray="4 4" />
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
       </g>
     </svg>
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -545,15 +761,21 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
+      <a href="#stay">住哪里</a>
+      <a href="#eat">吃什么</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
       <a href="#maps">决策地图</a>
+      <a href="#hotels">住宿比价</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#fold-turtle">内部看点</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#weather">天气预报与影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#weather">天气</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#log">游记</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -562,135 +784,252 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
-      <a href="#kids">孩子</a>
+      <a href="#stay">住哪里</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
-      <a href="#plans">行程方案</a>
-      <a href="#maps">决策地图</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">营业时间</a>
+      <a href="#plans">行程方案（A/B/C）</a>
+      <a href="#maps">决策地图 · 两案对比</a>
+      <a href="#hotels">住宿 · 酒店比价</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#fold-turtle">海龟湾 · 内部看点与动线</a>
+      <a href="#culture">人文背景 · 讲给孩子听</a>
+      <a href="#hours">营业时间 & 行程复核</a>
       <a href="#weather">天气预报与影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#log">游记实录</a>
     </div>
   </nav>
 
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="海龟湾/科普馆/index.png" alt="海龟湾科普馆" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="海龟湾/科普馆/index.png" alt="海龟湾科普馆（站内实拍图库）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
-      <span class="fh-seal">海龟</span>
-      <span class="fh-vline">双月湾 · 平海古城 · 海龟湾保护区</span>
+      <span class="fh-seal">惠东</span>
+      <span class="fh-vline">海龟湾 · 双月湾 · 平海古城 · 黑排角</span>
     </div>
     <div class="fhero-content">
-      <span class="fh-kicker">2 天 1 夜 · 自驾 250km · 方案 C 已选定执行</span>
-      <h1 class="fh-title">自然<span>探索</span>线</h1>
-      <p class="fh-slogan">海龟湾＝保护区核心——<em>中国大陆唯一绿海龟按期成批洄游产卵地</em>、亚洲大陆架唯一国家级海龟保护区；串联双月湾、平海古城、港口滨海。</p>
+      <span class="fh-kicker">2 天 1 夜 · 自驾可达 · 已实地执行</span>
+      <h1 class="fh-title">惠东·海龟<span>湾</span></h1>
+      <p class="fh-slogan">看大陆唯一的绿海龟，守一场海上日落</p>
       <div class="fh-chips">
-        <span class="fh-chip">🐢 <b>中国大陆唯一</b>绿海龟按期成批洄游产卵地</span>
-        <span class="fh-chip">🚗 全程约 <b>250 km</b> · 自驾 2.5–3 h</span>
-        <span class="fh-chip">⛈️ 8 月<b>台风与高温高发</b>——行前核实预警</span>
-        <span class="fh-chip">✅ 方案 C 两案合一 · 住情人湾盐晶 H10</span>
+        <span class="fh-chip">🐢 大陆唯一绿海龟产卵地</span>
+        <span class="fh-chip">🚗 自驾约 250 km · 2.5–3 h</span>
+        <span class="fh-chip">🎫 海龟湾 ¥30 · 需预约</span>
+        <span class="fh-chip">✅ 已实地执行 · 游记在页尾</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>惠东港口滨海度假区（粤东）</b><span>君荟名轩出发 · 广佛肇/广惠高速 250km</span></div>
-      <div class="fs-item"><small>玩什么</small><b>海龟湾＋双月湾＋平海古城</b><span>赶海 · 沙滩 · 礁石酒吧 · 古城</span></div>
-      <div class="fs-item"><small>花多久</small><b>2 天 1 夜</b><span>2 大 2 小（六年级 + 高一）</span></div>
+      <div class="fs-item"><small>玩多久</small><b>2 天 1 夜</b><span>方案 C 已实地执行（2 大 2 小）</span></div>
+      <div class="fs-item"><small>怎么去</small><b>自驾约 250 km · 2.5–3 h</b><span>或高铁广州南 → 惠东站（约 1h）转打车</span></div>
+      <div class="fs-item"><small>住哪里</small><b>情人湾 · 日出东山海盐晶 H10</b><span>已实住 · 套餐含 4 口早晚+汤浴+旅拍</span></div>
       <div class="fs-item"><small>花多少</small><b>往返油费+过路费 ≈ ¥300</b><span>海龟湾门票+车位在「惠州海龟湾」小程序</span></div>
-      <div class="fs-item"><small>适合谁</small><b>想看海龟又想赶海的家</b><span>已实地执行——游记实录在页尾</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#stay">住哪里</a>
+    <a href="#eat">吃什么</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次＝v4 景点节排列）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点 & 餐厅总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>惠东必玩榜</span>
     </h2>
-    <p class="section-desc"><strong>海龟湾（即保护区核心）</strong>是本程绝对主角；以下另列 3 个<strong>保护区周边顺游可选项</strong>（双月湾 / 平海古城 / 盐洲岛黑排角），按方案 A/B 取舍。各卡含实拍图（点封面图下方缩略图可切换），开放时间与亲子提示。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="spot-turtle">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="海龟湾/科普馆/index.png" alt="海龟湾" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="海龟湾/科普馆/index.png" alt="海龟湾·科普馆" loading="lazy" decoding="async">
-            <img src="海龟湾/科普馆/image copy.png" alt="海龟湾·科普馆" loading="lazy" decoding="async">
-            <img src="海龟湾/科普馆/image4.png" alt="海龟湾·科普馆" loading="lazy" decoding="async">
-            <img src="海龟湾/观海栈道/index.png" alt="海龟湾·观海栈道" loading="lazy" decoding="async">
-            <img src="海龟湾/观海栈道/image copy.png" alt="海龟湾·观海栈道" loading="lazy" decoding="async">
-            <img src="海龟湾/观海栈道/image.png" alt="海龟湾·观海栈道" loading="lazy" decoding="async">
-            <img src="海龟湾/观海栈道/image3.png" alt="海龟湾·观海栈道" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">4 个地方，点图看大图，点名字看怎么玩——海龟湾（即保护区核心）是本程绝对主角</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="海龟湾/观海栈道/index.png" alt="会仙桥观海栈道（站内实拍图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="海龟湾/观海栈道/index.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
+          <img src="海龟湾/科普馆/index.png" alt="海龟湾科普馆" loading="lazy" decoding="async">
+          <img src="海龟湾/观海栈道/image.png" alt="观海栈道海景" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🐢 海龟湾（主）</h4><span class="spot-card-dist">港口镇</span></div>
-        <div class="spot-card-body"><p>即<strong>广东惠东海龟国家级自然保护区</strong>的核心区（月牙形产卵沙滩），中国大陆唯一国家级海龟保护区。内部含科普馆、会仙桥观海栈道（约 600m）、驯养中心（海龟馆）、观海亭瞭望台、灵龟广场、产卵场·观龟长廊。官方动线约 3 小时，内部看点见下方「海龟湾内部看点」，入园实操见本卡下方说明。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">必去</span><span class="spot-tag kid">亲子科普</span><span class="spot-tag">观光车省力</span></div>
-        <div class="spot-hours"><b>开放：</b>5.1–10.31 8:30–17:30（17:30 停入）；11.1–4.30 8:30–17:00。<b>门票：</b>成人 ¥30，学生/60–70 岁半价，1.2m 以下或 6 岁以下、70 岁以上、军官、导游、记者、残疾 免；需公众号「惠州海龟湾」提前预约+当天购票（不退）；观光车单程 ¥10（现金）；禁闪光灯、不投喂/不触碰海龟。</div>
+        <a class="rt-text" href="#spot-turtle"><b>海龟湾（主）</b><i>大陆唯一绿海龟保护区核心</i></a>
       </div>
-
-      <div class="spot-card" id="spot-shuangyue">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="双月湾/大星山观景台/index.png" alt="双月湾" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="双月湾/大星山观景台/index.png" alt="双月湾·大星山观景台" loading="lazy" decoding="async">
-            <img src="双月湾/大星山观景台/image copy.png" alt="双月湾·大星山观景台" loading="lazy" decoding="async">
-            <img src="双月湾/大星山观景台/image.png" alt="双月湾·大星山观景台" loading="lazy" decoding="async">
-            <img src="双月湾/情人堤/index.png" alt="双月湾·情人堤" loading="lazy" decoding="async">
-            <img src="双月湾/情人堤/image copy 2.png" alt="双月湾·情人堤" loading="lazy" decoding="async">
-            <img src="双月湾/情人堤/image copy 3.png" alt="双月湾·情人堤" loading="lazy" decoding="async">
-            <img src="双月湾/情人堤/image copy.png" alt="双月湾·情人堤" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="双月湾/大星山观景台/index.png" alt="大星山观景台俯瞰双月湾（站内实拍图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="双月湾/大星山观景台/index.png" alt="大星山观景台" loading="lazy" decoding="async">
+          <img src="双月湾/情人堤/index.png" alt="双月湾情人堤" loading="lazy" decoding="async">
+          <img src="双月湾/情人堤/image copy 2.png" alt="情人堤日落" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🌅 双月湾（观景台 + 情人堤）</h4><span class="spot-card-dist">港口镇</span></div>
-        <div class="spot-card-body"><p>大星山观景台俯瞰「一湾两景」双月牙海湾；情人堤 1.5km 延伸到海里，免费看日落出片。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag">日落</span></div>
-        <div class="spot-hours"><b>开放：</b>全天开放。<b>门票：</b>免费；观景台盘山路，底盘低车停山脚步行约 15min。</div>
+        <a class="rt-text" href="#spot-shuangyue"><b>双月湾 · 观景台＋情人堤</b><i>一湾两景 · 免费日落出片</i></a>
       </div>
-
-      <div class="spot-card" id="spot-pinghai">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="平海古城/index.png" alt="平海古城" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="平海古城/index.png" alt="平海古城" loading="lazy" decoding="async">
-            <img src="平海古城/image.png" alt="平海古城" loading="lazy" decoding="async">
-            <img src="平海古城/image2.png" alt="平海古城" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="平海古城/index.png" alt="平海古城（站内实拍图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="平海古城/index.png" alt="平海古城" loading="lazy" decoding="async">
+          <img src="平海古城/image.png" alt="平海古城街巷" loading="lazy" decoding="async">
+          <img src="平海古城/image2.png" alt="平海古城街巷" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🏯 平海古城</h4><span class="spot-card-dist">平海镇</span></div>
-        <div class="spot-card-body"><p>明代洪武年间卫所古城，600 年海防遗存，十字古街与庙宇。尝平海薄饼。方案 B 核心。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag">历史</span></div>
-        <div class="spot-hours"><b>开放：</b>全天（街巷），无闭馆日；雨天亦可逛。<b>门票：</b>免费。</div>
+        <a class="rt-text" href="#spot-pinghai"><b>平海古城</b><i>600 年明代海防古城</i></a>
       </div>
-
-      <div class="spot-card" id="spot-yanzhou">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="黑排角-情人岛/index.jpg" alt="情人岛实拍（退潮可徒步上岛）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="黑排角-情人岛/index.jpg" alt="情人岛实拍" loading="lazy" decoding="async">
-            <img src="黑排角-情人岛/image1.jpg" alt="黑排角礁石海岸" loading="lazy" decoding="async">
-            <img src="黑排角-情人岛/image2.jpg" alt="礁石与夕阳渔船" loading="lazy" decoding="async">
-            <img src="黑排角-情人岛/image3.jpg" alt="礁石海岸俯瞰" loading="lazy" decoding="async">
-            <img src="黑排角-情人岛/image4.jpg" alt="夕阳海滩" loading="lazy" decoding="async">
-            <img src="盐洲岛-黑排角/index.png" alt="盐洲岛黑排角（实地实拍）" loading="lazy" decoding="async">
-            <img src="盐洲岛-黑排角/image copy 2.png" alt="盐洲岛黑排角（实地实拍）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="黑排角-情人岛/index.jpg" alt="情人岛实拍·退潮可徒步上岛（B 站 UP 主视频封面）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="黑排角-情人岛/index.jpg" alt="情人岛实拍" loading="lazy" decoding="async">
+          <img src="盐洲岛-黑排角/index.png" alt="盐洲岛黑排角实拍" loading="lazy" decoding="async">
+          <img src="黑排角-情人岛/image2.jpg" alt="黑排角礁石与夕阳渔船" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🪨 盐洲岛黑排角（含情人岛）</h4><span class="spot-card-dist">黄埠镇杨屋海岸带</span></div>
-        <div class="spot-card-body"><p>黑排角是绵延约 8km 的黑色玄武岩海岸带（黄埠杨屋沿线），分两段：<strong>北段＝杨屋</strong>，经典赶海 / 观礁段，方案 A 核心点；<strong>西南段＝「黑排角情人岛休闲摄影基地」</strong>，两段相距约 8km·15min 车程——基地近岸礁石岬角退潮可徒步探索、出片率高。方案 B 也可顺游，免费。注意：涉礁活动认准<strong>退潮窗口、涨潮前撤离</strong>，穿防滑鞋、不进深水。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费进岛</span><span class="spot-tag kid">赶海</span></div>
-        <div class="spot-hours"><b>开放：</b>全天开放（涉礁活动随潮汐：退潮可行、涨潮前撤离）。<b>门票：</b>免费（赶海/包船等活动付费）；查潮汐（可参照「惠东盐洲港」站）、穿防滑鞋、不进深水。<br><b>未来彩蛋：</b>黑排角为惠州「山海十二时辰」滨海驿站点位之一（2026-06 征集揭晓、<b>尚未开工</b>），建成后可作观景补给站，行前可再核实进度。</div>
-        <div class="spot-hours"><b>🌊 情人岛退潮上岛攻略：</b>
+        <a class="rt-text" href="#spot-yanzhou"><b>盐洲岛黑排角 · 情人岛</b><i>黑色礁石海岸 · 退潮赶海</i></a>
+      </div>
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">本页配图沿用站内既有实拍与检索图：情人岛等黑排角图片源自 B 站 UP 主「动物园大南门」视频封面及网络公开图库（悦逍游 / Trip.com，2026-11 检索），仅供参考、以实地为准；海龟湾／双月湾／平海古城为站内实拍图库。双月湾／平海古城／盐洲岛黑排角为保护区周边顺游可选项，按方案 A/B 取舍。票价与营业口径见各卡「组织者备注」，出行前以景区官方当日公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-turtle">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>海龟湾（主）</b><i>广东惠东海龟国家级自然保护区核心</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">孩子最爱</span><span class="spot-tag">DAY 1 上午</span><span class="spot-tag">约 3 小时</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="海龟湾/科普馆/index.png" alt="海龟湾科普馆（站内实拍图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="海龟湾/科普馆/index.png" alt="海龟湾科普馆" loading="lazy" decoding="async">
+              <img src="海龟湾/科普馆/image copy.png" alt="海龟湾科普馆" loading="lazy" decoding="async">
+              <img src="海龟湾/观海栈道/index.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
+              <img src="海龟湾/观海栈道/image copy.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
+              <img src="海龟湾/观海栈道/image.png" alt="观海栈道海景" loading="lazy" decoding="async">
+              <img src="海龟湾/观海栈道/image3.png" alt="观海栈道海景" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>大陆唯一国家级海龟保护区，海龟馆养护海龟 2000+ 只</li>
+            <li>会仙桥 600m 临海栈道＝「广东小垦丁」，晴天每帧壁纸</li>
+            <li>约 10:00 投食表演，先看科普馆与海龟馆再走栈道</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：门票 · 开放 · 预约口径（原文）</summary>
+            <div class="org-body">
+              <p><b>开放：</b>5.1–10.31 8:30–17:30（17:30 停入）；11.1–4.30 8:30–17:00。<b>门票：</b>成人 ¥30，学生/60–70 岁半价，1.2m 以下或 6 岁以下、70 岁以上、军官、导游、记者、残疾 免；需公众号「惠州海龟湾」提前预约+当天购票（不退）；观光车单程 ¥10（现金）；禁闪光灯、不投喂/不触碰海龟。</p>
+              <p>每日限流 1500 人，节假日车位也需预约；停车 ¥10/辆 不限时；最佳 6–9 月繁殖旺季。完整「入园实操」与六大内部看点见<a class="in-doc-link" href="#fold-turtle">组织者区「海龟湾 · 内部看点与动线」折叠 ↓</a>。原文出处：本站 v4「景点总览」海龟湾卡，2026-12-13 平移。</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-shuangyue">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>双月湾（观景台＋情人堤）</b><i>一湾两景 · 免费日落出片</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag">夜景</span><span class="spot-tag">DAY 1 傍晚</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="双月湾/大星山观景台/index.png" alt="大星山观景台（站内实拍图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="双月湾/大星山观景台/index.png" alt="大星山观景台" loading="lazy" decoding="async">
+              <img src="双月湾/大星山观景台/image.png" alt="大星山观景台" loading="lazy" decoding="async">
+              <img src="双月湾/情人堤/index.png" alt="情人堤" loading="lazy" decoding="async">
+              <img src="双月湾/情人堤/image copy.png" alt="情人堤" loading="lazy" decoding="async">
+              <img src="双月湾/情人堤/image copy 2.png" alt="情人堤日落" loading="lazy" decoding="async">
+              <img src="双月湾/情人堤/image copy 3.png" alt="情人堤日落" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>大星山观景台俯瞰「一湾两景」双月牙海湾</li>
+            <li>情人堤 1.5km 延伸到海里，免费守日落</li>
+            <li>冬 11–12 月日落 ≈17:40，夏 8 月 ≈19:05</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票口径（原文）</summary>
+            <div class="org-body">
+              <p><b>开放：</b>全天开放。<b>门票：</b>免费；观景台盘山路，底盘低车停山脚步行约 15min。</p>
+              <p>夜间不上大星山：盘山路无照明、夜间带娃不安全，且天黑后双湾景观尽失——日落是不可移动的锚点（v4 行程方案口径）。原文出处：本站 v4「景点总览」双月湾卡，2026-12-13 平移。</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-pinghai">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>平海古城</b><i>600 年明代海防古城</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag">雨天也行</span><span class="spot-tag">DAY 2</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="平海古城/index.png" alt="平海古城（站内实拍图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="平海古城/index.png" alt="平海古城" loading="lazy" decoding="async">
+              <img src="平海古城/image.png" alt="平海古城街巷" loading="lazy" decoding="async">
+              <img src="平海古城/image2.png" alt="平海古城街巷" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>明代洪武年间卫所古城，600 年海防遗存</li>
+            <li>十字古街与庙宇，尝一口平海薄饼</li>
+            <li>全天开放无闭馆日，雨天亦可逛</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票口径（原文）</summary>
+            <div class="org-body">
+              <p><b>开放：</b>全天（街巷），无闭馆日；雨天亦可逛。<b>门票：</b>免费。</p>
+              <p>古城与明代海防的故事见<a class="in-doc-link" href="#culture">组织者区「人文背景 · 讲给孩子听」折叠 ↓</a>。原文出处：本站 v4「景点总览」平海古城卡，2026-12-13 平移。</p>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-yanzhou">
+        <summary>
+          <span class="rc-rank">4</span>
+          <span class="rc-t"><b>盐洲岛黑排角（含情人岛）</b><i>黑色礁石海岸 · 退潮赶海</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">DAY 2 上午</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="黑排角-情人岛/index.jpg" alt="情人岛实拍（B 站 UP 主视频封面）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="黑排角-情人岛/index.jpg" alt="情人岛实拍" loading="lazy" decoding="async">
+              <img src="黑排角-情人岛/image1.jpg" alt="黑排角礁石海岸" loading="lazy" decoding="async">
+              <img src="黑排角-情人岛/image2.jpg" alt="礁石与夕阳渔船" loading="lazy" decoding="async">
+              <img src="黑排角-情人岛/image3.jpg" alt="礁石海岸俯瞰" loading="lazy" decoding="async">
+              <img src="黑排角-情人岛/image4.jpg" alt="夕阳海滩" loading="lazy" decoding="async">
+              <img src="盐洲岛-黑排角/index.png" alt="盐洲岛黑排角（实地实拍）" loading="lazy" decoding="async">
+              <img src="盐洲岛-黑排角/image copy 2.png" alt="盐洲岛黑排角（实地实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>约 8km 黑色玄武岩海岸带，退潮赶海捡贝捉蟹</li>
+            <li>情人岛退潮可徒步上岛，不用坐船</li>
+            <li>认准退潮窗口、涨潮前撤离，穿防滑鞋</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 潮汐 · 上岛攻略（原文）</summary>
+            <div class="org-body">
+              <p><b>开放：</b>全天开放（涉礁活动随潮汐：退潮可行、涨潮前撤离）。<b>门票：</b>免费（赶海/包船等活动付费）；查潮汐（可参照「惠东盐洲港」站）、穿防滑鞋、不进深水。<br><b>未来彩蛋：</b>黑排角为惠州「山海十二时辰」滨海驿站点位之一（2026-06 征集揭晓、<b>尚未开工</b>），建成后可作观景补给站，行前可再核实进度。</p>
+              <p><b>🌊 情人岛退潮上岛攻略：</b>
           <ul style="margin:.4rem 0 0;padding-left:1.2rem;">
             <li><b>查潮汐</b>：潮汐表 APP /「潮汐精灵」小程序选<b>「惠东盐洲港」</b>站；优先选<b>小潮日</b>，以<b>低潮点前后约 1.5 小时</b>为活动窗口。</li>
             <li><b>怎么去</b>：导航「<b>黑排角情人岛休闲摄影基地</b>」（海岸带西南段，距北段杨屋 8km·15min），停车后沿岸线走到礁石滩。</li>
@@ -699,281 +1038,110 @@
             <li><b>装备</b>：防滑鞋（必备）、赶海三件套（小铲+网兜+桶）、饮用水；礁石湿滑、不建议下水游泳。</li>
             <li><b>机位</b>：黑色礁石 + 湛蓝海水在岛西南侧；若排傍晚场，日落前 1.5h 抵达最佳。</li>
           </ul>
-          📷 图片来源：B 站 UP 主「动物园大南门」视频封面（情人岛实拍）及网络公开图库（悦逍游 / Trip.com，2026-11 检索），仅供参考、以实地为准。</div>
-      </div>
-    </div>
-
-    <div style="margin:1.4rem 0 .6rem;"><span class="day-label">海龟湾内部看点</span></div>
-    <div class="culture-grid">
-      <div class="culture-card" id="reserve-kepu">
-        <div class="media-cover"><img src="海龟湾/科普馆/index.png" alt="海龟湾科普馆" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="海龟湾/科普馆/index.png" alt="海龟湾科普馆" loading="lazy" decoding="async">
-          <img src="海龟湾/科普馆/image copy.png" alt="海龟湾科普馆" loading="lazy" decoding="async">
-          <img src="海龟湾/科普馆/image4.png" alt="海龟湾科普馆" loading="lazy" decoding="async">
+          📷 图片来源：B 站 UP 主「动物园大南门」视频封面（情人岛实拍）及网络公开图库（悦逍游 / Trip.com，2026-11 检索），仅供参考、以实地为准。</p>
+              <p>原文出处：本站 v4「景点总览」盐洲岛黑排角卡，2026-12-13 平移。</p>
+            </div>
+          </details>
         </div>
-        <div class="culture-card-head"><div class="c-icon">🔬</div><h4>科普馆</h4></div>
-        <p>沉浸式海洋科普馆：海龟标本 + 大型投影，仿佛置身海底与海龟零距离；两层结构，约 <b>10:00 有工作人员投食表演</b>，是亲子必看的第一站。</p>
-      </div>
-      <div class="culture-card" id="reserve-huixian">
-        <div class="media-cover"><img src="海龟湾/观海栈道/index.png" alt="会仙桥观海栈道" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="海龟湾/观海栈道/index.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
-          <img src="海龟湾/观海栈道/image copy.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
-          <img src="海龟湾/观海栈道/image.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
-          <img src="海龟湾/观海栈道/image3.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
-        </div>
-        <div class="culture-card-head"><div class="c-icon">🌉</div><h4>会仙桥 · 观海栈道</h4></div>
-        <p>全长 <b>600 余米</b>的临海木栈道，依山傍海、蜿蜒于峭壁礁石之上，是观海绝佳点，也被称为「广东小垦丁」。晴天每帧都是壁纸，注意穿防滑鞋。</p>
-      </div>
-      <div class="culture-card" id="reserve-xunyang">
-        <div class="culture-card-head"><div class="c-icon">🐢</div><h4>驯养中心 · 海龟馆</h4></div>
-        <p>集科研、救护、科普于一体，既是海龟救助中心也是仿生态驯养基地。两层水族箱里海龟悠游，可近距离观察庞然大物；约 10:00 投食时段最热闹。</p>
-      </div>
-      <div class="culture-card" id="reserve-guanhai">
-        <div class="culture-card-head"><div class="c-icon">🔭</div><h4>观海亭 · 瞭望台</h4></div>
-        <p>登亭远眺，大星山南麓半月形海湾与礁石尽收眼底，是官方动线上的观景点，也是俯拍海龟湾的机位。海风阵阵，听涛最佳。</p>
-      </div>
-      <div class="culture-card" id="reserve-linggui">
-        <div class="culture-card-head"><div class="c-icon">🪧</div><h4>灵龟广场 · 杜鹃登陆地</h4></div>
-        <p>入口处的灵龟广场与「杜鹃登陆地」标识，纪念绿海龟洄游上岸产卵的生命轨迹，是动线起点与科普打卡点。</p>
-      </div>
-      <div class="culture-card" id="reserve-chanchang">
-        <div class="culture-card-head"><div class="c-icon">🥚</div><h4>产卵场 · 观龟长廊</h4></div>
-        <p>核心区的月牙形沙滩即「海龟湾」本湾，属保护核心，<b>白天沙滩不对外开放</b>，可于观龟长廊远观；繁殖季（6–10 月）夜间母龟上岸产卵，<b>幼龟放流</b>为科普活动（非每日开放，关注公众号）。</p>
-      </div>
-    </div>
-
-    <div class="info-card" style="opacity:1;transform:none;margin-top:1.2rem;">
-      <h4>🗺️ 官方推荐内部动线（约 3 小时）</h4>
-      <p><strong>游客中心 → 灵龟广场 → 杜鹃登陆地 → 观海亭瞭望台 → 凉亭 → 会仙桥（观海栈道）→ 驯养中心（海龟馆）→ 出口</strong></p>
-      <p style="margin-top:.5rem;">建议 <strong>8:30 一开园即入</strong>，人少景净、光线柔；先逛科普馆与海龟馆（约 10:00 投食），再走会仙桥栈道，最后乘观光车回出口。全程有坡道与台阶，带娃可乘观光车省力。</p>
-    </div>
-
-    <div class="info-card" style="opacity:1;transform:none;">
-      <h4>🎫 入园实操（必看）</h4>
-      <ul>
-        <li><span class="hl">预约</span>：关注公众号「惠州海龟湾」提前预约登记，<strong>每日限流 1500 人</strong>；节假日车位也需预约。</li>
-        <li><span class="hl">购票</span>：门票<strong>仅限当天线上购买、不退不提前售</strong>；成人 ¥30。</li>
-        <li><span class="ok">优待</span>：学生 / 60–70 岁 <strong>半价</strong>；1.2m 以下或 6 岁以下、70 岁以上、军官、导游、记者、残疾人 <strong>免</strong>。</li>
-        <li><span class="ok">开放</span>：5/1–10/31 <strong>8:30–17:30</strong>；11/1–4/30 8:30–17:00（停入）。</li>
-        <li><span class="ok">观光车</span>：单程 <strong>¥10/人（现金）</strong>，回程约 2 分钟；步行至出口约 20 分钟。</li>
-        <li><span class="ok">停车</span>：¥10/辆，不限时。</li>
-        <li><span class="hl">最佳</span>：6–9 月繁殖旺季；海龟馆约 10:00 投食。</li>
-        <li><span class="hl">礼仪</span>：禁用闪光灯，不投喂、不触碰海龟；栈道穿防滑鞋。</li>
-      </ul>
-    </div>
-
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">🍽️ 餐饮提示</div>
-      <ul>
-        <li><strong>港口海鲜市场</strong>自选生猛 → 找店代加工（约 ¥10–15/道），既新鲜又划算；防路边拉客。</li>
-        <li>客家菜：酿豆腐 / 梅菜扣肉 / 窑鸡。</li>
-        <li>美食 TOP：清蒸石斑 / 椒盐皮皮虾 / 蒜蓉生蚝 / 海鲜粥 / 海胆炒饭；小吃：平海薄饼 / 紫菜饼 / 蚝仔烙 / 海石花冻。</li>
-      </ul>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：一天一张行卡；取已执行方案 C 骨架）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      两天怎么玩（方案 A 自然探索线骨架 · 已选定方案 C 两案合一）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>两天怎么玩</span>
     </h2>
-    <p class="section-desc">逐段首列看节奏。方案 B（文化休闲线）与方案 C（两案合一·已执行）在下方「行程方案」区切换；执行实录见页尾「游记实录」。</p>
-    <div class="day-label">DAY 2 · 周日（方案 A）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">06:00</div><h4></h4><p>（可选）大星山观景台看日出</p></div>
-      <div class="fday-item"><div class="fday-t">09:00</div><h4>黑排角海岸：北段杨屋赶海 ↔ 南段情人岛摄影</h4><p>黑排角海岸：北段杨屋赶海 ↔ 南段情人岛摄影基地（两段相距 8km·15min）</p></div>
-      <div class="fday-item"><div class="fday-t">12:00</div><h4>午餐</h4><p>午餐（渔家乐 / 海鲜）</p></div>
+    <p class="lead">按已执行的方案 C（两案合一）排；完整逐日表与 A/B 案切换在组织者区</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd">
+          <span class="fd-badge">DAY 1</span>
+          <span class="fd-date">周六 · 稔山线直达</span>
+          <span class="fd-theme">直插海龟湾，傍晚守日落</span>
+        </div>
+        <div class="fd-steps"><span><b>06:30</b>出发 · 泰美服务区早餐</span><span><b>09:25</b>海龟湾近 3 小时</span><span><b>13:15</b>港口海鲜午餐 · 入住盐晶</span><span><b>16:50</b>大星山观景台 → 17:33 情人堤日落</span></div>
+        <p class="fd-eat"><b>吃的：</b>早·泰美服务区｜午·港口海鲜｜晚·盐晶套餐自助</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd">
+          <span class="fd-badge">DAY 2</span>
+          <span class="fd-date">周日 · 湾区收官</span>
+          <span class="fd-theme">湾区慢晨光，赶海古城收官</span>
+        </div>
+        <div class="fd-steps"><span><b>06:00</b>情人湾日出（可选）</span><span><b>09:25</b>黑排角赶海 · 情人岛登岛窗口</span><span><b>12:35</b>平海古城＋午餐</span><span><b>14:20</b>磨子石收官 → 返穗</span></div>
+        <p class="fd-eat"><b>吃的：</b>早·酒店自助｜午·平海古城｜晚·到家</p>
+      </div>
     </div>
-    <p class="fday-note">⏱ 赶海查潮汐、海龟馆禁闪光灯——礼仪与预约口径见「实用贴士」；完整逐日表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <p class="fday-note">⏱ 本方案已实地执行——两日实拍实录与偏差如实记录见<a class="in-doc-link" href="#log">页尾「游记实录」↓</a>；赶海认准退潮窗口、涨潮前撤离，海龟馆禁闪光灯——礼仪与预约口径见<a class="in-doc-link" href="#tips">「实用贴士」↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <section class="section" id="hotels">
+  <!-- ===== 住哪里（V7：紧凑卡＋预订细则折叠；已实住口径）===== -->
+  <section class="section" id="stay">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      酒店推荐
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg><span>住哪里（已实住）</span>
     </h2>
-    <p class="section-desc">选店口径：<strong>近景点 · 方便活动 · 环境卫生 优先，档次不刻意追求</strong>。以下为 <strong>2026-11 联网核实</strong>（携程 / 美团 / 官方套餐渠道），按此口径排序；数据为错峰价，周六普遍 +¥100。</p>
-
-    <div class="hotel-grid">
-      <div class="hotel-card">
-        <h4>檀悦都喜天丽度假酒店 <span class="hotel-badge">5★</span><span class="hotel-badge">携程 4.5 · 1万+评价</span><span class="hotel-badge gold">综合首推 · 近景点</span></h4>
+    <p class="lead">本程 1 晚住在情人湾景区里的盐晶酒店，下楼即沙滩</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>日出东山海盐晶酒店（H10）</h4>
+        <span class="stay-nights">1 晚 · 2026-11-21 入住（已实住，实录见页尾游记）</span>
+        <p>住客免门票进情人湾景区，沙滩 / 泳池下楼即玩；离海龟湾约 6km 车程——Day 2 主打黑排角赶海时最顺；园内还有礁石酒吧与牛头岭观光塔。</p>
         <div class="hotel-photos">
-          <a href="hotel-imgs/dusit-1.jpg" target="_blank"><img src="hotel-imgs/dusit-1.jpg" alt="檀悦都喜天丽 酒店建筑群" loading="lazy"></a>
-          <a href="hotel-imgs/dusit-2.jpg" target="_blank"><img src="hotel-imgs/dusit-2.jpg" alt="无边际泳池日落" loading="lazy"></a>
-          <a href="hotel-imgs/dusit-3.jpg" target="_blank"><img src="hotel-imgs/dusit-3.jpg" alt="儿童水上乐园" loading="lazy"></a>
+          <a href="hotel-imgs/yanjing-1.jpg" target="_blank"><img src="hotel-imgs/yanjing-1.jpg" alt="盐晶酒店 双塔夜景外观" loading="lazy"></a>
+          <a href="hotel-imgs/yanjing-2.jpg" target="_blank"><img src="hotel-imgs/yanjing-2.jpg" alt="礁石酒吧航拍" loading="lazy"></a>
+          <a href="hotel-imgs/yanjing-3.jpg" target="_blank"><img src="hotel-imgs/yanjing-3.jpg" alt="牛头岭观光塔" loading="lazy"></a>
         </div>
-        <ul>
-          <li><b>私家白沙滩下楼即玩</b>，无边际泳池 + 31F 空中泳池 + 儿童水乐园——不出酒店就能玩半天。</li>
-          <li><b>天逸高级海景家庭套房 69㎡</b>（2m 大床 + 1.2m 沙发床 + 阳台观海泡池）——1 间住下 2 大 2 小。</li>
-        </ul>
-        <div class="hotel-price">套餐 ¥578–678：含 2 大 2 小自助早 + 水乐园 + 豪生海泉（周六 +¥100）</div>
-        <div class="hotel-note">港口镇双月湾度假区，<b>离海龟湾最近的大盘</b>；都喜集团托管卫生稳。虽是 5 星，套餐一价全包<b>已无溢价</b>。</div>
-      </div>
-
-      <div class="hotel-card">
-        <h4>檀悦豪生度假酒店 <span class="hotel-badge">5★</span><span class="hotel-badge">携程 4.3</span><span class="hotel-badge gold">同区 · 秋冬温泉</span></h4>
-        <div class="hotel-photos">
-          <a href="hotel-imgs/haosheng-1.jpg" target="_blank"><img src="hotel-imgs/haosheng-1.jpg" alt="檀悦豪生 夜景全景" loading="lazy"></a>
-          <a href="hotel-imgs/haosheng-2.jpg" target="_blank"><img src="hotel-imgs/haosheng-2.jpg" alt="泳池与水上乐园" loading="lazy"></a>
-          <a href="hotel-imgs/haosheng-3.jpg" target="_blank"><img src="hotel-imgs/haosheng-3.jpg" alt="巴厘园林泳池" loading="lazy"></a>
-        </div>
-        <ul>
-          <li>与都喜天丽<b>同度假区、共享配套</b>（沙滩 / 泳池 / 乐园全通）。</li>
-          <li><b>17 个园林海泉泡池</b>，11 月泡汤正当时；两房一厅亲子套房（上下铺）可住 4 人。</li>
-        </ul>
-        <div class="hotel-price">¥638 起</div>
-        <div class="hotel-note">想泡汤选它，活动配套与首推完全互通，位置相同。</div>
-      </div>
-
-      <div class="hotel-card">
-        <h4>双月湾华美达酒店 <span class="hotel-badge">4★</span><span class="hotel-badge">4.7 分</span><span class="hotel-badge gold">档次适中</span></h4>
-        <div class="hotel-photos">
-          <a href="hotel-imgs/ramada-1.jpg" target="_blank"><img src="hotel-imgs/ramada-1.jpg" alt="华美达酒店 夜景外观" loading="lazy"></a>
-          <a href="hotel-imgs/ramada-2.jpg" target="_blank"><img src="hotel-imgs/ramada-2.jpg" alt="无边际泳池" loading="lazy"></a>
-          <a href="hotel-imgs/ramada-3.jpg" target="_blank"><img src="hotel-imgs/ramada-3.jpg" alt="楼下沙滩日落" loading="lazy"></a>
-        </div>
-        <ul>
-          <li>温德姆旗下品牌管理，<b>卫生有保障</b>；180° 海景双床房，宜订 2 间。</li>
-          <li>距双月湾观景台 / 情人堤约 1.3km，出海看日落方便。</li>
-        </ul>
-        <div class="hotel-price">套餐 ¥299 起（精选海景房 + 双早，平日周末均不加收）</div>
-        <div class="hotel-note">位置近核心景点、不花哨，符合"档次适当即可"的口径；楼下即铂金沙滩，是双月湾看日落最佳位之一。</div>
-      </div>
-
-      <div class="hotel-card">
-        <h4>后海湾轻奢海景酒店 <span class="hotel-badge">经济型</span><span class="hotel-badge">4.7 分</span><span class="hotel-badge gold">经济高分</span></h4>
-        <div class="hotel-photos two">
-          <a href="hotel-imgs/houhaiwan-1.jpg" target="_blank"><img src="hotel-imgs/houhaiwan-1.jpg" alt="后海湾酒店 外观" loading="lazy"></a>
-          <a href="hotel-imgs/houhaiwan-2.jpg" target="_blank"><img src="hotel-imgs/houhaiwan-2.jpg" alt="海景客房落地窗" loading="lazy"></a>
-        </div>
-        <ul>
-          <li><b>海龟湾经济型热卖 No.1</b>；落地窗海景房，近沙滩看落日晚霞。</li>
-          <li>港口镇蔡家村，觅食、去海龟湾都方便。</li>
-        </ul>
-        <div class="hotel-price">¥167 起</div>
-        <div class="hotel-note">档次不高但整体干净口碑好，省钱路线首选；<b>少量评价提及设施偏旧</b>（订前多看近期带图评价）。同类还有金海假日（¥198 起，亲子房 + 热汤泡池）。</div>
+        <p class="img-credit">📷 图片来源：酒店官方宣传资料及携程图库（2026-11），示意仅供参考；套餐 ¥899–999 全包——含 2 大 2 小早晚 + 汤浴 + 旅拍 + 情人湾无限次入园。</p>
       </div>
     </div>
-
-    <div class="info-card" style="margin-top:1.2rem;">
-      <h4>🛏️ 其他备选（近景区 · 高分）</h4>
-      <ul>
-        <li><span class="hl">华海酒店·海龟湾景区店</span>：4.9 分，大澳村近观景台 / 情人堤，自带 3D 主题水上乐园，亲子双床房。</li>
-        <li><span class="hl">双月湾半岛酒店</span>：4★ 4.7 分，海景三床套房 / 两房一厅露台套房，<b>4 人一间</b>；近港口镇觅食方便。</li>
-        <li><span class="hl">迎光度假酒店</span>：4.7 分，新寮村近港口市场 + 海龟湾，觅食方便。</li>
-        <li><span class="hl">万科海景公寓</span>：¥160–300，一步沙滩、带厨房加工海鲜；<b>卫生参差，认准 4.9 分门店</b>（如"心悦"）。</li>
-      </ul>
-    </div>
-
-    <div class="info-card" style="margin-top:1rem;">
-      <h4>⚖️ 位置权衡（本次口径下降级）</h4>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; margin-top:.6rem;">
-        <div>
-          <div class="hotel-photos">
-            <a href="hotel-imgs/yanjing-1.jpg" target="_blank"><img src="hotel-imgs/yanjing-1.jpg" alt="盐晶酒店 双塔夜景外观" loading="lazy"></a>
-            <a href="hotel-imgs/yanjing-2.jpg" target="_blank"><img src="hotel-imgs/yanjing-2.jpg" alt="礁石酒吧航拍" loading="lazy"></a>
-            <a href="hotel-imgs/yanjing-3.jpg" target="_blank"><img src="hotel-imgs/yanjing-3.jpg" alt="牛头岭观光塔" loading="lazy"></a>
-          </div>
-          <p style="font-size:.82rem; color:var(--text-dim); line-height:1.6;"><b style="color:var(--accent2);">日出东山海盐晶</b>（5★ 4.6）：离海龟湾约 6km 车程，"近景点"逊于港口镇；但<b>住客免门票进情人湾景区（右上图为园内礁石酒吧）</b>、环境最出片——若 Day2 主打黑排角 / 情人湾可反选，套餐 ¥899–999 全包（含 2 大 2 小早晚 + 汤浴 + 旅拍）。</p>
-        </div>
-        <div>
-          <div class="hotel-photos">
-            <a href="hotel-imgs/yunding-1.jpg" target="_blank"><img src="hotel-imgs/yunding-1.jpg" alt="泰丽云顶 云顶海岸沙滩" loading="lazy"></a>
-            <a href="hotel-imgs/yunding-2.jpg" target="_blank"><img src="hotel-imgs/yunding-2.jpg" alt="海景双床房" loading="lazy"></a>
-            <a href="hotel-imgs/yunding-3.jpg" target="_blank"><img src="hotel-imgs/yunding-3.jpg" alt="海景大床房" loading="lazy"></a>
-          </div>
-          <p style="font-size:.82rem; color:var(--text-dim); line-height:1.6;"><b style="color:var(--accent2);">泰丽云顶</b>（5★ 4.4）：双月湾制高点（一滴水图书馆），但沙滩 / 觅食需电瓶车接驳，<b>活动便利性最弱</b>，仅适合纯观景住法；套餐 ¥499–599（含 2 大 2 小早 + 图书馆 + 泳池）。</p>
-        </div>
-      </div>
-      <p class="img-credit">📷 图片来源：酒店官方宣传资料及携程图库（2026-11），仅供参考，以实地为准；点击可放大。</p>
-    </div>
-
-    <div class="info-card" style="margin-top:1rem;">
-      <h4>📋 预订要点</h4>
-      <ul>
+    <details class="org">
+      <summary>组织者备注：预订要点（原文）</summary>
+      <div class="org-body">
+              <ul>
         <li><span class="hl">房型</span>：首选 1 间 69㎡+ 家庭套房（都喜天丽 / 豪生），或 2 间标间；订前确认大童政策——1.4m 以上多按成人价（自助早 ¥108–128/位、晚 ¥138–198/位）。</li>
         <li><span class="hl">渠道</span>：官方公众号 /「要出发」套餐需 <b>提前 ≥1 天预约、特价一经预约不退改</b>；OTA 起价 ¥534–789，可退改更灵活。</li>
         <li><span class="hl">时点</span>：11–12 月错峰周六 +¥100、元旦 +¥200；多数套票有效期至 2026-12-30 / 2027-01-31，可先囤后约（未预约可退）。</li>
       </ul>
-    </div>
-
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">💰 费用参考（2 大 2 小 · 两条路线）</div>
-      <ul>
-        <li><b>首推路线</b>（檀悦套餐 ¥578–678/晚）：总预算约 <span class="ok">¥2,300–2,900</span>——近景点 + 卫生稳，一价全包。</li>
-        <li><b>省钱路线</b>（经济高分 ¥167–300/晚）：总预算约 <span class="ok">¥1,800–2,300</span>；礁石酒吧如需另购门票约 ¥200–400（1.4m 以上成人票 ¥48/人）。</li>
-        <li>共同项：交通 ¥300 + 门票（海龟湾 ¥170）+ 餐饮 ¥1,000–1,300 + 其他 ¥200；不含浮潜。</li>
-      </ul>
-    </div>
-    <p class="section-desc">按全家口径（<strong>近景点 · 方便活动 · 环境卫生 &gt; 档次</strong>，2 大 2 小 / 六年级 + 高一 / 轻奢预算）横向对比 11 家候选；H1–H11 编号与「<a class="in-doc-link" href="#maps">决策地图</a>」一致，可直接对照位置。先看此页裁决，再看下方逐家卡片。</p>
-    <div class="table-scroll">
-      <table class="plan-summary-table">
-        <thead><tr><th>候选</th><th>一晚 · 4 口</th><th>离海龟湾</th><th>沙滩·玩水</th><th>卫生口碑</th><th>适配 A 案</th><th>适配 B 案</th></tr></thead>
-        <tbody>
-          <tr><td><b>① H1 都喜天丽</b> 5★</td><td>¥578–678 全包</td><td>≈15min</td><td>★★★★★</td><td>★★★★★ 4.5</td><td>★★★★☆</td><td>★★★★☆</td></tr>
-          <tr><td>H2 檀悦豪生 5★</td><td>¥638 起</td><td>≈16min</td><td>★★★★★</td><td>★★★★☆ 4.3</td><td>★★★★☆</td><td>★★★★☆</td></tr>
-          <tr><td><b>② H3 华美达</b> 4★</td><td>2 间 ≈¥600</td><td>≈15min</td><td>★★★★☆</td><td>★★★★★ 4.7</td><td>★★★☆☆</td><td>★★★★★</td></tr>
-          <tr><td>H4 双月湾半岛 4★</td><td>实时</td><td>≈15min</td><td>★★★☆☆</td><td>★★★★☆ 4.7</td><td>★★☆☆☆</td><td>★★★★☆</td></tr>
-          <tr><td>H5 后海湾 经济</td><td>¥167 起</td><td><b>≈8min</b></td><td>★★★☆☆</td><td>★★★☆☆ 4.7</td><td>★★★★☆</td><td>★★★★☆</td></tr>
-          <tr><td>H6 金海假日 经济</td><td>¥198 起</td><td>≈9min</td><td>★★★☆☆</td><td>★★★☆☆ 4.7</td><td>★★★★☆</td><td>★★★★☆</td></tr>
-          <tr><td>H7 华海·大澳村</td><td>实时</td><td><b>≈5min 最近</b></td><td>★★★★☆ 自带乐园</td><td>★★★★☆ 4.9</td><td>★★★★☆</td><td>★★★★☆</td></tr>
-          <tr><td>H8 迎光·新寮村</td><td>实时</td><td>≈6min</td><td>★★★☆☆</td><td>★★★☆☆ 4.7</td><td>★★★★☆</td><td>★★★★☆</td></tr>
-          <tr><td>H9 万科公寓</td><td>¥160–300</td><td>≈12min</td><td>★★★★☆ 带厨房</td><td>★★☆☆☆ 参差</td><td>★★★☆☆</td><td>★★★★☆</td></tr>
-          <tr><td><b>③ H10 盐晶</b> 5★</td><td>¥899–999 全包</td><td>≈18min</td><td>★★★★☆ 情人湾内</td><td>★★★★☆ 4.6</td><td>★★★★★</td><td>★★☆☆☆</td></tr>
-          <tr><td>H11 泰丽云顶 5★</td><td>¥499–599</td><td>16min+接驳</td><td>★★☆☆☆</td><td>★★★★☆ 4.4</td><td>★★☆☆☆</td><td>★★☆☆☆</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="hotel-grid" style="margin-top:1.2rem;">
-      <div class="hotel-card">
-        <h4>① 省心度假派 <span class="hotel-badge gold">A 案 + H1 都喜天丽</span></h4>
-        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.65;"><b>≈¥678/晚</b>（周六）· 69㎡ 家庭套房 1 间<br>适合：想玩满又不想累——一价全包、不出酒店玩半天（私家沙滩+双泳池+水乐园），两案动线最均衡。</p>
+        <p>原文出处：本站 v4「酒店推荐 · 预订要点」，2026-12-13 平移。</p>
       </div>
-      <div class="hotel-card">
-        <h4>② 性价比派 <span class="hotel-badge gold">B 案 + H3 华美达双间</span></h4>
-        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.65;"><b>≈¥600/晚</b> · 180° 海景双床 × 2 间<br>适合：预算敏感 / 节奏放松——古城 5min、情人堤 1.3km、楼下铂金沙滩看日落，周末不加收。</p>
-      </div>
-      <div class="hotel-card">
-        <h4>③ 出片体验派 <span class="hotel-badge gold">A 案 + H10 盐晶</span></h4>
-        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.65;"><b>≈¥999/晚</b> 全包 · 含 4 口早晚+汤浴+旅拍<br>适合：冲礁石酒吧 / 黑排角去——住客免票情人湾、离赶海最近（15min），代价是觅食远。<br><span style="color:var(--accent2);">升级版 = <a class="in-doc-link" href="#planC">方案 C</a>：A 线全部玩法 + 平海古城 + 磨子石西线收官一网打尽（含全程饮食安排）。</span></p>
-      </div>
-    </div>
-    <div class="tips-box" style="margin-top:1.2rem;">
-      <div class="tips-box-title">🗳️ 裁决提示</div>
-      <ul>
-        <li><span class="hl">秋冬出行</span>（11–12 月）：玩水降温、泡汤权重上调——选项① 可换 <b>H2 檀悦豪生</b>（与都喜共享全套配套 + 17 个海泉泡池，冬天更香）。</li>
-        <li><span class="hl">极简预算</span>：H5 后海湾（¥167）+ 任一案都成立，预算全留给吃喝玩；港口镇三剑客（H5/H6/H8）离海龟湾与海鲜市场最近、午休回酒店最省时。</li>
-        <li>H11 泰丽云顶与两案动线均不匹配，本轮建议出局。</li>
-      </ul>
-    </div>
-    <p class="img-credit" style="margin-top:.6rem;">口径：车程 = 核实坐标实测估算（见「决策地图」）；价格 = 2026-11 错峰套餐价（官方 /「要出发」渠道，提前 ≥1 天预约、周六普遍 +¥100）；H4 / H7 / H8 以实时查询为准。</p>
+    </details>
+    <p class="fday-note">全档 11 家候选横评（H1–H11 对比表与逐家卡片）在<a class="in-doc-link" href="#hotels">组织者区「住宿 · 酒店比价」折叠 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 吃什么与手信（V6 变体：站内无菜品图——信息卡式，硬规则 §14.16.5）===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
+    </h2>
+    <p class="lead">海边两件事：一桌现捞海鲜，一席客家风味</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🦞 吃什么</h4><p><b>海鲜</b>：清蒸石斑 / 椒盐皮皮虾 / 蒜蓉生蚝 / 海鲜粥 / 海胆炒饭——港口海鲜市场自选生猛、找店代加工（约 ¥10–15/道），防路边拉客；<b>客家菜</b>：酿豆腐 / 梅菜扣肉 / 窑鸡；<b>小吃</b>：平海薄饼 / 紫菜饼 / 蚝仔烙 / 海石花冻。哪顿在哪吃、逐家候选见<a class="in-doc-link" href="#dining">攻略层「餐饮安排」↓</a>。</p></div>
+      <div class="info-card"><h4>🎁 手信带什么</h4><p>站内暂无手信／特产事实——手信待补（轻量检索后续批次），如实留痕、不强造。</p></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
-      讲给孩子听（出发前 2 个小故事）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg><span>讲给孩子听（出发前 2 个小故事）</span>
     </h2>
-    <p class="section-desc">读懂脚下这片土地，才能理解绿海龟的洄游与明代海防。每个故事都有现场小任务。</p>
+    <p class="lead">读懂脚下这片土地，才能理解绿海龟的洄游与明代海防</p>
     <div class="fkid-grid">
-      <div class="fkid-card"><div class="k-icon">🐢</div><h4>海龟湾与绿海龟</h4><p>中国大陆唯一绿海龟按期成批洄游产卵地——海龟馆禁用闪光灯、不投喂不触碰。</p><a href="#culture-turtle">完整故事 ↓</a></div>
-      <div class="fkid-card"><div class="k-icon">🏰</div><h4>平海古城 · 明代海防</h4><p>平海古城——明代海防古城（文化休闲线的主角）。</p><a href="#culture-pinghai">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🐢</div><h4>海龟湾与绿海龟</h4><p>中国大陆唯一绿海龟按期成批洄游产卵地。海龟靠地球磁场导航，游几千公里回到出生的海滩——像装了导航的活化石。</p><a href="#culture-turtle">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏰</div><h4>平海古城 · 明代海防</h4><p>明洪武二十七年（1394 年）的卫所古城，城墙、十字古街与庙宇保留至今，当地还讲着独特的「军声」方言。</p><a href="#culture-pinghai">完整故事 ↓</a></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么（轻量条） ===== -->
+  <!-- ===== 带什么（轻量条）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      出发带什么（一分钟点完）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>出发带什么（一分钟点完）</span>
     </h2>
     <div class="fbring">
       <span>🧢 <b>防晒三件</b>——防晒霜、遮阳帽、墨镜（每 2 小时补涂）</span>
@@ -985,7 +1153,7 @@
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
     <span class="db-seal">给组织者</span>
@@ -995,7 +1163,6 @@
     </div>
     <a class="db-top" href="#top">↑ 回到游玩视角</a>
   </div>
-
   <!-- ===== 决策结论（旧「行程速览」逐字平移） ===== -->
   <section class="section" id="conclusion">
     <h2 class="section-title">
@@ -1050,7 +1217,6 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
   <!-- ===== 行程方案（整节逐字平移） ===== -->
   <section class="section" id="plans">
     <h2 class="section-title">
@@ -1609,11 +1775,6 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
-  <!-- ===== 攻略层折叠块 ===== -->
-  <div class="section" style="padding-top:1.2rem; position:static;">
-    <p class="section-desc" style="margin-bottom:1rem;">以下五块是完整攻略，默认折叠收纳——展开即完整原文。</p>
-
   <details class="fold" id="maps">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1642,6 +1803,413 @@
       </div>
     </div>
     <p class="img-credit" style="margin-top:.8rem;">🗺️ 图例见图片右栏面板。底图：高德地图瓦片（GCJ-02 坐标系）©AutoNavi；POI 坐标 2026-11 经 OSM / 高德 / 联网检索三源核实，<strong>虚线圈 ≈ = 村落锚定近似点位（±300m）</strong>；编制 SPEC-018（2026-11）。</p>
+    </div>
+  </details>
+  <details class="fold" id="hotels">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+      <span class="fd-t">住宿 · 酒店比价</span>
+      <span class="fd-hint">11 家候选 · 两案权衡 · 费用参考</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+    <p class="section-desc">选店口径：<strong>近景点 · 方便活动 · 环境卫生 优先，档次不刻意追求</strong>。以下为 <strong>2026-11 联网核实</strong>（携程 / 美团 / 官方套餐渠道），按此口径排序；数据为错峰价，周六普遍 +¥100。</p>
+
+    <div class="hotel-grid">
+      <div class="hotel-card">
+        <h4>檀悦都喜天丽度假酒店 <span class="hotel-badge">5★</span><span class="hotel-badge">携程 4.5 · 1万+评价</span><span class="hotel-badge gold">综合首推 · 近景点</span></h4>
+        <div class="hotel-photos">
+          <a href="hotel-imgs/dusit-1.jpg" target="_blank"><img src="hotel-imgs/dusit-1.jpg" alt="檀悦都喜天丽 酒店建筑群" loading="lazy"></a>
+          <a href="hotel-imgs/dusit-2.jpg" target="_blank"><img src="hotel-imgs/dusit-2.jpg" alt="无边际泳池日落" loading="lazy"></a>
+          <a href="hotel-imgs/dusit-3.jpg" target="_blank"><img src="hotel-imgs/dusit-3.jpg" alt="儿童水上乐园" loading="lazy"></a>
+        </div>
+        <ul>
+          <li><b>私家白沙滩下楼即玩</b>，无边际泳池 + 31F 空中泳池 + 儿童水乐园——不出酒店就能玩半天。</li>
+          <li><b>天逸高级海景家庭套房 69㎡</b>（2m 大床 + 1.2m 沙发床 + 阳台观海泡池）——1 间住下 2 大 2 小。</li>
+        </ul>
+        <div class="hotel-price">套餐 ¥578–678：含 2 大 2 小自助早 + 水乐园 + 豪生海泉（周六 +¥100）</div>
+        <div class="hotel-note">港口镇双月湾度假区，<b>离海龟湾最近的大盘</b>；都喜集团托管卫生稳。虽是 5 星，套餐一价全包<b>已无溢价</b>。</div>
+      </div>
+
+      <div class="hotel-card">
+        <h4>檀悦豪生度假酒店 <span class="hotel-badge">5★</span><span class="hotel-badge">携程 4.3</span><span class="hotel-badge gold">同区 · 秋冬温泉</span></h4>
+        <div class="hotel-photos">
+          <a href="hotel-imgs/haosheng-1.jpg" target="_blank"><img src="hotel-imgs/haosheng-1.jpg" alt="檀悦豪生 夜景全景" loading="lazy"></a>
+          <a href="hotel-imgs/haosheng-2.jpg" target="_blank"><img src="hotel-imgs/haosheng-2.jpg" alt="泳池与水上乐园" loading="lazy"></a>
+          <a href="hotel-imgs/haosheng-3.jpg" target="_blank"><img src="hotel-imgs/haosheng-3.jpg" alt="巴厘园林泳池" loading="lazy"></a>
+        </div>
+        <ul>
+          <li>与都喜天丽<b>同度假区、共享配套</b>（沙滩 / 泳池 / 乐园全通）。</li>
+          <li><b>17 个园林海泉泡池</b>，11 月泡汤正当时；两房一厅亲子套房（上下铺）可住 4 人。</li>
+        </ul>
+        <div class="hotel-price">¥638 起</div>
+        <div class="hotel-note">想泡汤选它，活动配套与首推完全互通，位置相同。</div>
+      </div>
+
+      <div class="hotel-card">
+        <h4>双月湾华美达酒店 <span class="hotel-badge">4★</span><span class="hotel-badge">4.7 分</span><span class="hotel-badge gold">档次适中</span></h4>
+        <div class="hotel-photos">
+          <a href="hotel-imgs/ramada-1.jpg" target="_blank"><img src="hotel-imgs/ramada-1.jpg" alt="华美达酒店 夜景外观" loading="lazy"></a>
+          <a href="hotel-imgs/ramada-2.jpg" target="_blank"><img src="hotel-imgs/ramada-2.jpg" alt="无边际泳池" loading="lazy"></a>
+          <a href="hotel-imgs/ramada-3.jpg" target="_blank"><img src="hotel-imgs/ramada-3.jpg" alt="楼下沙滩日落" loading="lazy"></a>
+        </div>
+        <ul>
+          <li>温德姆旗下品牌管理，<b>卫生有保障</b>；180° 海景双床房，宜订 2 间。</li>
+          <li>距双月湾观景台 / 情人堤约 1.3km，出海看日落方便。</li>
+        </ul>
+        <div class="hotel-price">套餐 ¥299 起（精选海景房 + 双早，平日周末均不加收）</div>
+        <div class="hotel-note">位置近核心景点、不花哨，符合"档次适当即可"的口径；楼下即铂金沙滩，是双月湾看日落最佳位之一。</div>
+      </div>
+
+      <div class="hotel-card">
+        <h4>后海湾轻奢海景酒店 <span class="hotel-badge">经济型</span><span class="hotel-badge">4.7 分</span><span class="hotel-badge gold">经济高分</span></h4>
+        <div class="hotel-photos two">
+          <a href="hotel-imgs/houhaiwan-1.jpg" target="_blank"><img src="hotel-imgs/houhaiwan-1.jpg" alt="后海湾酒店 外观" loading="lazy"></a>
+          <a href="hotel-imgs/houhaiwan-2.jpg" target="_blank"><img src="hotel-imgs/houhaiwan-2.jpg" alt="海景客房落地窗" loading="lazy"></a>
+        </div>
+        <ul>
+          <li><b>海龟湾经济型热卖 No.1</b>；落地窗海景房，近沙滩看落日晚霞。</li>
+          <li>港口镇蔡家村，觅食、去海龟湾都方便。</li>
+        </ul>
+        <div class="hotel-price">¥167 起</div>
+        <div class="hotel-note">档次不高但整体干净口碑好，省钱路线首选；<b>少量评价提及设施偏旧</b>（订前多看近期带图评价）。同类还有金海假日（¥198 起，亲子房 + 热汤泡池）。</div>
+      </div>
+    </div>
+
+    <div class="info-card" style="margin-top:1.2rem;">
+      <h4>🛏️ 其他备选（近景区 · 高分）</h4>
+      <ul>
+        <li><span class="hl">华海酒店·海龟湾景区店</span>：4.9 分，大澳村近观景台 / 情人堤，自带 3D 主题水上乐园，亲子双床房。</li>
+        <li><span class="hl">双月湾半岛酒店</span>：4★ 4.7 分，海景三床套房 / 两房一厅露台套房，<b>4 人一间</b>；近港口镇觅食方便。</li>
+        <li><span class="hl">迎光度假酒店</span>：4.7 分，新寮村近港口市场 + 海龟湾，觅食方便。</li>
+        <li><span class="hl">万科海景公寓</span>：¥160–300，一步沙滩、带厨房加工海鲜；<b>卫生参差，认准 4.9 分门店</b>（如"心悦"）。</li>
+      </ul>
+    </div>
+
+    <div class="info-card" style="margin-top:1rem;">
+      <h4>⚖️ 位置权衡（本次口径下降级）</h4>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; margin-top:.6rem;">
+        <div>
+          <div class="hotel-photos">
+            <a href="hotel-imgs/yanjing-1.jpg" target="_blank"><img src="hotel-imgs/yanjing-1.jpg" alt="盐晶酒店 双塔夜景外观" loading="lazy"></a>
+            <a href="hotel-imgs/yanjing-2.jpg" target="_blank"><img src="hotel-imgs/yanjing-2.jpg" alt="礁石酒吧航拍" loading="lazy"></a>
+            <a href="hotel-imgs/yanjing-3.jpg" target="_blank"><img src="hotel-imgs/yanjing-3.jpg" alt="牛头岭观光塔" loading="lazy"></a>
+          </div>
+          <p style="font-size:.82rem; color:var(--text-dim); line-height:1.6;"><b style="color:var(--accent2);">日出东山海盐晶</b>（5★ 4.6）：离海龟湾约 6km 车程，"近景点"逊于港口镇；但<b>住客免门票进情人湾景区（右上图为园内礁石酒吧）</b>、环境最出片——若 Day2 主打黑排角 / 情人湾可反选，套餐 ¥899–999 全包（含 2 大 2 小早晚 + 汤浴 + 旅拍）。</p>
+        </div>
+        <div>
+          <div class="hotel-photos">
+            <a href="hotel-imgs/yunding-1.jpg" target="_blank"><img src="hotel-imgs/yunding-1.jpg" alt="泰丽云顶 云顶海岸沙滩" loading="lazy"></a>
+            <a href="hotel-imgs/yunding-2.jpg" target="_blank"><img src="hotel-imgs/yunding-2.jpg" alt="海景双床房" loading="lazy"></a>
+            <a href="hotel-imgs/yunding-3.jpg" target="_blank"><img src="hotel-imgs/yunding-3.jpg" alt="海景大床房" loading="lazy"></a>
+          </div>
+          <p style="font-size:.82rem; color:var(--text-dim); line-height:1.6;"><b style="color:var(--accent2);">泰丽云顶</b>（5★ 4.4）：双月湾制高点（一滴水图书馆），但沙滩 / 觅食需电瓶车接驳，<b>活动便利性最弱</b>，仅适合纯观景住法；套餐 ¥499–599（含 2 大 2 小早 + 图书馆 + 泳池）。</p>
+        </div>
+      </div>
+      <p class="img-credit">📷 图片来源：酒店官方宣传资料及携程图库（2026-11），仅供参考，以实地为准；点击可放大。</p>
+    </div>
+
+    <div class="info-card" style="margin-top:1rem;">
+      <h4>📋 预订要点</h4>
+      <ul>
+        <li><span class="hl">房型</span>：首选 1 间 69㎡+ 家庭套房（都喜天丽 / 豪生），或 2 间标间；订前确认大童政策——1.4m 以上多按成人价（自助早 ¥108–128/位、晚 ¥138–198/位）。</li>
+        <li><span class="hl">渠道</span>：官方公众号 /「要出发」套餐需 <b>提前 ≥1 天预约、特价一经预约不退改</b>；OTA 起价 ¥534–789，可退改更灵活。</li>
+        <li><span class="hl">时点</span>：11–12 月错峰周六 +¥100、元旦 +¥200；多数套票有效期至 2026-12-30 / 2027-01-31，可先囤后约（未预约可退）。</li>
+      </ul>
+    </div>
+
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">💰 费用参考（2 大 2 小 · 两条路线）</div>
+      <ul>
+        <li><b>首推路线</b>（檀悦套餐 ¥578–678/晚）：总预算约 <span class="ok">¥2,300–2,900</span>——近景点 + 卫生稳，一价全包。</li>
+        <li><b>省钱路线</b>（经济高分 ¥167–300/晚）：总预算约 <span class="ok">¥1,800–2,300</span>；礁石酒吧如需另购门票约 ¥200–400（1.4m 以上成人票 ¥48/人）。</li>
+        <li>共同项：交通 ¥300 + 门票（海龟湾 ¥170）+ 餐饮 ¥1,000–1,300 + 其他 ¥200；不含浮潜。</li>
+      </ul>
+    </div>
+    <p class="section-desc">按全家口径（<strong>近景点 · 方便活动 · 环境卫生 &gt; 档次</strong>，2 大 2 小 / 六年级 + 高一 / 轻奢预算）横向对比 11 家候选；H1–H11 编号与「<a class="in-doc-link" href="#maps">决策地图</a>」一致，可直接对照位置。先看此页裁决，再看下方逐家卡片。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>候选</th><th>一晚 · 4 口</th><th>离海龟湾</th><th>沙滩·玩水</th><th>卫生口碑</th><th>适配 A 案</th><th>适配 B 案</th></tr></thead>
+        <tbody>
+          <tr><td><b>① H1 都喜天丽</b> 5★</td><td>¥578–678 全包</td><td>≈15min</td><td>★★★★★</td><td>★★★★★ 4.5</td><td>★★★★☆</td><td>★★★★☆</td></tr>
+          <tr><td>H2 檀悦豪生 5★</td><td>¥638 起</td><td>≈16min</td><td>★★★★★</td><td>★★★★☆ 4.3</td><td>★★★★☆</td><td>★★★★☆</td></tr>
+          <tr><td><b>② H3 华美达</b> 4★</td><td>2 间 ≈¥600</td><td>≈15min</td><td>★★★★☆</td><td>★★★★★ 4.7</td><td>★★★☆☆</td><td>★★★★★</td></tr>
+          <tr><td>H4 双月湾半岛 4★</td><td>实时</td><td>≈15min</td><td>★★★☆☆</td><td>★★★★☆ 4.7</td><td>★★☆☆☆</td><td>★★★★☆</td></tr>
+          <tr><td>H5 后海湾 经济</td><td>¥167 起</td><td><b>≈8min</b></td><td>★★★☆☆</td><td>★★★☆☆ 4.7</td><td>★★★★☆</td><td>★★★★☆</td></tr>
+          <tr><td>H6 金海假日 经济</td><td>¥198 起</td><td>≈9min</td><td>★★★☆☆</td><td>★★★☆☆ 4.7</td><td>★★★★☆</td><td>★★★★☆</td></tr>
+          <tr><td>H7 华海·大澳村</td><td>实时</td><td><b>≈5min 最近</b></td><td>★★★★☆ 自带乐园</td><td>★★★★☆ 4.9</td><td>★★★★☆</td><td>★★★★☆</td></tr>
+          <tr><td>H8 迎光·新寮村</td><td>实时</td><td>≈6min</td><td>★★★☆☆</td><td>★★★☆☆ 4.7</td><td>★★★★☆</td><td>★★★★☆</td></tr>
+          <tr><td>H9 万科公寓</td><td>¥160–300</td><td>≈12min</td><td>★★★★☆ 带厨房</td><td>★★☆☆☆ 参差</td><td>★★★☆☆</td><td>★★★★☆</td></tr>
+          <tr><td><b>③ H10 盐晶</b> 5★</td><td>¥899–999 全包</td><td>≈18min</td><td>★★★★☆ 情人湾内</td><td>★★★★☆ 4.6</td><td>★★★★★</td><td>★★☆☆☆</td></tr>
+          <tr><td>H11 泰丽云顶 5★</td><td>¥499–599</td><td>16min+接驳</td><td>★★☆☆☆</td><td>★★★★☆ 4.4</td><td>★★☆☆☆</td><td>★★☆☆☆</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hotel-grid" style="margin-top:1.2rem;">
+      <div class="hotel-card">
+        <h4>① 省心度假派 <span class="hotel-badge gold">A 案 + H1 都喜天丽</span></h4>
+        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.65;"><b>≈¥678/晚</b>（周六）· 69㎡ 家庭套房 1 间<br>适合：想玩满又不想累——一价全包、不出酒店玩半天（私家沙滩+双泳池+水乐园），两案动线最均衡。</p>
+      </div>
+      <div class="hotel-card">
+        <h4>② 性价比派 <span class="hotel-badge gold">B 案 + H3 华美达双间</span></h4>
+        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.65;"><b>≈¥600/晚</b> · 180° 海景双床 × 2 间<br>适合：预算敏感 / 节奏放松——古城 5min、情人堤 1.3km、楼下铂金沙滩看日落，周末不加收。</p>
+      </div>
+      <div class="hotel-card">
+        <h4>③ 出片体验派 <span class="hotel-badge gold">A 案 + H10 盐晶</span></h4>
+        <p style="font-size:.85rem;color:var(--text-dim);line-height:1.65;"><b>≈¥999/晚</b> 全包 · 含 4 口早晚+汤浴+旅拍<br>适合：冲礁石酒吧 / 黑排角去——住客免票情人湾、离赶海最近（15min），代价是觅食远。<br><span style="color:var(--accent2);">升级版 = <a class="in-doc-link" href="#planC">方案 C</a>：A 线全部玩法 + 平海古城 + 磨子石西线收官一网打尽（含全程饮食安排）。</span></p>
+      </div>
+    </div>
+    <div class="tips-box" style="margin-top:1.2rem;">
+      <div class="tips-box-title">🗳️ 裁决提示</div>
+      <ul>
+        <li><span class="hl">秋冬出行</span>（11–12 月）：玩水降温、泡汤权重上调——选项① 可换 <b>H2 檀悦豪生</b>（与都喜共享全套配套 + 17 个海泉泡池，冬天更香）。</li>
+        <li><span class="hl">极简预算</span>：H5 后海湾（¥167）+ 任一案都成立，预算全留给吃喝玩；港口镇三剑客（H5/H6/H8）离海龟湾与海鲜市场最近、午休回酒店最省时。</li>
+        <li>H11 泰丽云顶与两案动线均不匹配，本轮建议出局。</li>
+      </ul>
+    </div>
+    <p class="img-credit" style="margin-top:.6rem;">口径：车程 = 核实坐标实测估算（见「决策地图」）；价格 = 2026-11 错峰套餐价（官方 /「要出发」渠道，提前 ≥1 天预约、周六普遍 +¥100）；H4 / H7 / H8 以实时查询为准。</p>
+    </div>
+  </details>
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">7 个餐位 · 9 家候选</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">餐饮按已执行的方案 C 逐餐落实：D1 泰美服务区早餐 → 港口镇海鲜午餐 → 盐晶套餐自助晚；D2 酒店自助早 → 平海古城午餐 → 到家晚餐。4 口餐饮预算约 <span class="ok">¥780–920</span>（D1 晚、D2 早两餐已含在 ¥899–999 套餐内，不另计）。</p>
+      <p class="meal-note">图片口径：标注「实拍」的图来自 2026-11-21/22 本程游记素材；未实拍门店显示「实景图待补」占位（示意非实拍，出行后替换）。</p>
+      <div class="meal-list">
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1 早 07:45</span>
+            <span class="meal-loc">泰美服务区（广惠高速）</span>
+            <span class="meal-stores">泰美服务区热食／沙埔服务区（备选）</span>
+            <span class="meal-n">2 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：泰美是广惠中点的热食早餐（粉面/包子豆浆，4 口约 ¥80–120）；孩子睡醒急了提前在沙埔服务区（增城段）停。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>泰美服务区（主选）</h4>
+                <p class="meal-addr">广惠高速博罗段 · 广惠中点（第一段导航目标）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">热食粉面／包子豆浆，4 口约 ¥80–120；不下高速、稔山线直插半岛，比绕县城方案早到约 35 分钟。</p>
+              </div>
+              <div class="meal-card">
+                <h4>沙埔服务区（备选）</h4>
+                <p class="meal-addr">广惠高速增城段</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">孩子急了提前停靠的备用点；不停县城、稔山线直插半岛。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1 午 13:15</span>
+            <span class="meal-loc">港口镇（海龟湾出门 4km 顺路进港）</span>
+            <span class="meal-stores">汕味小渔船／井珠阁／市场自选+代加工</span>
+            <span class="meal-n">3 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：推荐度——① 汕味小渔船（码头当日直采·明码透明）＞ ② 井珠阁（高德 4.3·必吃榜）＞ ③ 市场自选+代加工（最省钱，约 ¥15/斤）。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>汕味小渔船海鲜餐厅（双月湾店）</h4>
+                <p class="meal-addr">港口镇 · 双月湾店</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">码头当日直采、明码透明、潮汕味适合家庭——家庭不踩坑攻略推荐。</p>
+              </div>
+              <div class="meal-card">
+                <h4>井珠阁海鲜饭店</h4>
+                <p class="meal-addr">港口镇</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">高德 4.3、2025 必吃榜；现捞现煮＋三杯鸭／生蚝煎蛋。</p>
+              </div>
+              <div class="meal-card">
+                <h4>港口海鲜市场 · 自选+代加工</h4>
+                <p class="meal-addr">港口海鲜市场（金汇海景／指景／一线海景任一代加工）</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="游记/d1-港口市场与午餐/港口市场-IMG_20261121_141830.jpg" alt="港口海鲜市场实拍（2026-11-21 游记素材）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="游记/d1-港口市场与午餐/港口市场-IMG_20261121_141830.jpg" alt="港口市场（14:18 实拍）" loading="lazy" decoding="async">
+                    <img src="游记/d1-港口市场与午餐/港口市场-IMG_20261121_142033.jpg" alt="港口市场（14:20 实拍）" loading="lazy" decoding="async">
+                    <img src="游记/d1-港口市场与午餐/港口市场.jpg" alt="港口市场实拍" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">自选生猛 → 找店代加工（约 ¥10–15/道、人均 ¥80–100），既新鲜又划算；防路边拉客。图：港口市场实拍（2026-11-21 游记素材）。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1 晚 18:15</span>
+            <span class="meal-loc">盐晶酒店（H10）自助餐厅</span>
+            <span class="meal-stores">酒店套餐自助（含 2 大 2 小）</span>
+            <span class="meal-n">1 家候选 · 套餐固定</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：套餐已含 2 大 2 小自助晚——固定用餐、无备选（如实留痕：v4 方案即此一家，不强造候选）；吃完楼下情人湾礁石夜景免票散步。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>日出东山海盐晶酒店 · 自助晚餐</h4>
+                <p class="meal-addr">情人湾景区内 · 酒店自助餐厅（无需导航）</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="游记/d1-盐晶酒店-自助晚餐/惠州双月湾日出·盐晶酒店-自助餐.jpg" alt="盐晶酒店自助晚餐实拍（2026-11-21 游记素材）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="游记/d1-盐晶酒店-自助晚餐/惠州双月湾日出·盐晶酒店-自助餐.jpg" alt="盐晶酒店·自助餐实拍" loading="lazy" decoding="async">
+                    <img src="游记/d1-盐晶酒店-自助晚餐/惠州双月湾日出·盐晶酒店-妈菜.jpg" alt="盐晶酒店·自助餐·妈菜实拍" loading="lazy" decoding="async">
+                    <img src="游记/d1-盐晶酒店-自助晚餐/惠州双月湾日出·盐晶酒店-自助餐-蟹爸.jpg" alt="盐晶酒店·自助餐·蟹爸实拍" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">套餐含 2 大 2 小；图为本程实拍（2026-11-21 游记素材）。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D2 早 08:00</span>
+            <span class="meal-loc">盐晶酒店自助餐厅</span>
+            <span class="meal-stores">酒店自助早（套餐含）</span>
+            <span class="meal-n">1 家候选 · 套餐固定</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：套餐含自助早；06:00 看日出的看完日出再回来吃——固定用餐、无备选（如实留痕：v4 方案即此一家）。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>日出东山海盐晶酒店 · 自助早餐</h4>
+                <p class="meal-addr">酒店自助餐厅（无需导航）</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="游记/d2-早餐与餐厅/惠州双月湾日出·盐晶酒店-餐厅范围-IMG_20261122_072233.jpg" alt="盐晶酒店自助早餐餐厅实拍（2026-11-22 游记素材）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="游记/d2-早餐与餐厅/惠州双月湾日出·盐晶酒店-餐厅范围-IMG_20261122_072233.jpg" alt="盐晶酒店·餐厅范围实拍（07:22）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+                <p class="meal-desc">套餐含；图为本程实拍（2026-11-22 游记素材）。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D2 午 12:35</span>
+            <span class="meal-loc">平海古城</span>
+            <span class="meal-stores">金源湾海鲜大酒楼／老市场小吃+古城客家菜馆</span>
+            <span class="meal-n">2 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：正点海餐选① 金源湾（海胆炒饭必点）；要古城味道选② 老市场小吃当前菜＋客家菜馆正餐。出发前大众点评核实营业与排队。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>金源湾海鲜大酒楼（双月湾店）</h4>
+                <p class="meal-addr">平海 · 双月湾店</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">明码实价、海胆炒饭必点招牌（携程美食在册）。</p>
+              </div>
+              <div class="meal-card">
+                <h4>老市场小吃＋古城客家菜馆</h4>
+                <p class="meal-addr">平海古城老市场一带</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">平海薄饼／老鼠仔／马鲛鱼饼当前菜；酿豆腐／沙姜鸡／窑鸡正餐。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <div class="meal-none"><b>D2 下午茶 · 磨子石 / 车上</b>：礁石酒吧座位预约取消、饮品 ¥250–400 省下；车上备水果零食当下午茶——无馆餐，不可展开。</div>
+        <div class="meal-none"><b>D2 晚 · 到家</b>：家中晚餐或广州宵夜档；途中 17:50 泰美服务区热食／小吃垫肚（孩子 3 小时车程的洗手间刚需站）——无馆餐，不可展开。</div>
+      </div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
+        <ul>
+                <ul>
+        <li><strong>港口海鲜市场</strong>自选生猛 → 找店代加工（约 ¥10–15/道），既新鲜又划算；防路边拉客。</li>
+        <li>客家菜：酿豆腐 / 梅菜扣肉 / 窑鸡。</li>
+        <li>美食 TOP：清蒸石斑 / 椒盐皮皮虾 / 蒜蓉生蚝 / 海鲜粥 / 海胆炒饭；小吃：平海薄饼 / 紫菜饼 / 蚝仔烙 / 海石花冻。</li>
+      </ul>
+        </ul>
+      </div>
+      <p class="meal-note" style="margin-top:.8rem;">候选店名与位置口径与 v4「全程饮食安排／餐饮提示」逐条对应（2026-12-13 平移，不增不减）；出发前大众点评核实营业；营业状态以到店为准。实际执行偏差：D2 午餐实落傅记海鲜饭店（Plan C 正文写金源湾），以实际为准——见<a class="in-doc-link" href="#log">游记实录</a>。</p>
+    </div>
+  </details>
+  <details class="fold" id="fold-turtle">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span class="fd-t">海龟湾 · 内部看点与动线</span>
+      <span class="fd-hint">6 大看点 · 官方动线 · 入园实操</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+    <div style="margin:1.4rem 0 .6rem;"><span class="day-label">海龟湾内部看点</span></div>
+    <div class="culture-grid">
+      <div class="culture-card" id="reserve-kepu">
+        <div class="media-cover"><img src="海龟湾/科普馆/index.png" alt="海龟湾科普馆" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="海龟湾/科普馆/index.png" alt="海龟湾科普馆" loading="lazy" decoding="async">
+          <img src="海龟湾/科普馆/image copy.png" alt="海龟湾科普馆" loading="lazy" decoding="async">
+          <img src="海龟湾/科普馆/image4.png" alt="海龟湾科普馆" loading="lazy" decoding="async">
+        </div>
+        <div class="culture-card-head"><div class="c-icon">🔬</div><h4>科普馆</h4></div>
+        <p>沉浸式海洋科普馆：海龟标本 + 大型投影，仿佛置身海底与海龟零距离；两层结构，约 <b>10:00 有工作人员投食表演</b>，是亲子必看的第一站。</p>
+      </div>
+      <div class="culture-card" id="reserve-huixian">
+        <div class="media-cover"><img src="海龟湾/观海栈道/index.png" alt="会仙桥观海栈道" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="海龟湾/观海栈道/index.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
+          <img src="海龟湾/观海栈道/image copy.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
+          <img src="海龟湾/观海栈道/image.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
+          <img src="海龟湾/观海栈道/image3.png" alt="会仙桥观海栈道" loading="lazy" decoding="async">
+        </div>
+        <div class="culture-card-head"><div class="c-icon">🌉</div><h4>会仙桥 · 观海栈道</h4></div>
+        <p>全长 <b>600 余米</b>的临海木栈道，依山傍海、蜿蜒于峭壁礁石之上，是观海绝佳点，也被称为「广东小垦丁」。晴天每帧都是壁纸，注意穿防滑鞋。</p>
+      </div>
+      <div class="culture-card" id="reserve-xunyang">
+        <div class="culture-card-head"><div class="c-icon">🐢</div><h4>驯养中心 · 海龟馆</h4></div>
+        <p>集科研、救护、科普于一体，既是海龟救助中心也是仿生态驯养基地。两层水族箱里海龟悠游，可近距离观察庞然大物；约 10:00 投食时段最热闹。</p>
+      </div>
+      <div class="culture-card" id="reserve-guanhai">
+        <div class="culture-card-head"><div class="c-icon">🔭</div><h4>观海亭 · 瞭望台</h4></div>
+        <p>登亭远眺，大星山南麓半月形海湾与礁石尽收眼底，是官方动线上的观景点，也是俯拍海龟湾的机位。海风阵阵，听涛最佳。</p>
+      </div>
+      <div class="culture-card" id="reserve-linggui">
+        <div class="culture-card-head"><div class="c-icon">🪧</div><h4>灵龟广场 · 杜鹃登陆地</h4></div>
+        <p>入口处的灵龟广场与「杜鹃登陆地」标识，纪念绿海龟洄游上岸产卵的生命轨迹，是动线起点与科普打卡点。</p>
+      </div>
+      <div class="culture-card" id="reserve-chanchang">
+        <div class="culture-card-head"><div class="c-icon">🥚</div><h4>产卵场 · 观龟长廊</h4></div>
+        <p>核心区的月牙形沙滩即「海龟湾」本湾，属保护核心，<b>白天沙滩不对外开放</b>，可于观龟长廊远观；繁殖季（6–10 月）夜间母龟上岸产卵，<b>幼龟放流</b>为科普活动（非每日开放，关注公众号）。</p>
+      </div>
+    </div>
+
+    <div class="info-card" style="opacity:1;transform:none;margin-top:1.2rem;">
+      <h4>🗺️ 官方推荐内部动线（约 3 小时）</h4>
+      <p><strong>游客中心 → 灵龟广场 → 杜鹃登陆地 → 观海亭瞭望台 → 凉亭 → 会仙桥（观海栈道）→ 驯养中心（海龟馆）→ 出口</strong></p>
+      <p style="margin-top:.5rem;">建议 <strong>8:30 一开园即入</strong>，人少景净、光线柔；先逛科普馆与海龟馆（约 10:00 投食），再走会仙桥栈道，最后乘观光车回出口。全程有坡道与台阶，带娃可乘观光车省力。</p>
+    </div>
+
+    <div class="info-card" style="opacity:1;transform:none;">
+      <h4>🎫 入园实操（必看）</h4>
+      <ul>
+        <li><span class="hl">预约</span>：关注公众号「惠州海龟湾」提前预约登记，<strong>每日限流 1500 人</strong>；节假日车位也需预约。</li>
+        <li><span class="hl">购票</span>：门票<strong>仅限当天线上购买、不退不提前售</strong>；成人 ¥30。</li>
+        <li><span class="ok">优待</span>：学生 / 60–70 岁 <strong>半价</strong>；1.2m 以下或 6 岁以下、70 岁以上、军官、导游、记者、残疾人 <strong>免</strong>。</li>
+        <li><span class="ok">开放</span>：5/1–10/31 <strong>8:30–17:30</strong>；11/1–4/30 8:30–17:00（停入）。</li>
+        <li><span class="ok">观光车</span>：单程 <strong>¥10/人（现金）</strong>，回程约 2 分钟；步行至出口约 20 分钟。</li>
+        <li><span class="ok">停车</span>：¥10/辆，不限时。</li>
+        <li><span class="hl">最佳</span>：6–9 月繁殖旺季；海龟馆约 10:00 投食。</li>
+        <li><span class="hl">礼仪</span>：禁用闪光灯，不投喂、不触碰海龟；栈道穿防滑鞋。</li>
+      </ul>
+    </div>
+      <p class="section-desc" style="margin-top:1rem;">以上自本站 v4「景点总览」海龟湾内部看点／官方动线／入园实操各节逐字平移（2026-12-13）；开放与票价以官方当日公告为准。</p>
     </div>
   </details>
   <details class="fold" id="culture">
@@ -1818,8 +2386,6 @@
     </div>
     </div>
   </details>
-  </div>
-
   <!-- ===== 游记实录（整节逐字平移 · 完成页压轴不折叠） ===== -->
   <section class="section" id="log">
     <h2 class="section-title">
@@ -2311,11 +2877,9 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
   <footer>
-    <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 惠东周末家庭游</div>
-    <div class="footer-version">template/official · v20261124-164023</div>
+    <p>惠东·海龟湾 · 中国大陆唯一的绿海龟按期成批洄游产卵地</p>
+    <p>四季景点 · XBrain 家庭出行站 · 酒店与票价口径 2026-11 核实、以官方当日为准（v5 版式 · SPEC-055）</p>
   </footer>
-
   <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
@@ -2326,9 +2890,7 @@
     <div class="lb-cap" id="lbCap"></div>
   </div>
 
-  
-
-  <script>
+<script>
     (function () {
       // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
       function openFoldsFor(el) {
@@ -2551,7 +3113,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -2662,8 +3230,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
