@@ -2,22 +2,20 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 清远佛冈周末家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 清远佛冈周末家庭游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（人文背景 · 讲给孩子听／营业时间 & 行程复核／天气影响评估／实用贴士）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/清远佛冈周末家庭游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：暖金系（承 v4 令牌）；原 v4 版式存档于本目录 index.v4.html（2026-12-13 备份）
+  内容：已实现站——家人层按 v4 事实重写；攻略层平移 v4 各节；新增「餐饮安排」逐餐化
+        （候选店口径与 v4 逐条对应）；游记实录层逐字平移（2026-10-31 方案 A 已执行，
+        已完成印章与 has-stamp 保留）；站内图片零新增、全部复用（游记实拍入库引用）。
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>清远佛冈周末家庭游 · 上岳古村×观音山王山寺 · XBrain</title>
+<style>
 <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -487,6 +485,7 @@
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
     
     /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
     .media-credit { padding: .35rem 1.1rem .6rem; font-size: .68rem; color: var(--text-hint); border-top: 1px dashed rgba(255,255,255,.06); }
     .route-flow { display: flex; align-items: stretch; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: .9rem .2rem .5rem; scrollbar-width: none; margin-top: .6rem; }
     .route-flow::-webkit-scrollbar { display: none; }
@@ -523,19 +522,229 @@
     .risk.mid { border: 1px solid var(--warn); color: var(--warn); }
     .risk.high { border: 1px solid var(--danger); color: var(--danger); }
     footer .footer-credit { margin-top: .5rem; font-size: .68rem; color: var(--text-hint); }
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
-  <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+<body>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#d4a853" stop-opacity="1" />
-          <stop offset="60%" stop-color="#a07a35" stop-opacity="0.6" />
-          <stop offset="100%" stop-color="#5e451a" stop-opacity="0" />
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
         </radialGradient>
         <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#e8c987" /><stop offset="50%" stop-color="#c9963f" /><stop offset="100%" stop-color="#e8c987" />
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
         </linearGradient>
         <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -544,33 +753,33 @@
       <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
       <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
       <g transform="matrix(0 -1 1 0 30 300)">
-        <rect class="xb-ttai" fill="#4a3d20" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
         <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
         <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
       </g>
       <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
-        <rect class="xb-bar" fill="#5e4c26" width="40" height="280" rx="3" ry="3" />
-        <rect class="xb-bar-glow" fill="#d4a853" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
       </g>
       <g transform="matrix(0 -1 1 0 30 230)">
-        <circle cx="50" cy="50" r="50" fill="#241c0e" />
-        <circle cx="50" cy="50" r="46" fill="#332812" opacity="0.8" />
-        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#d4a853" stroke-width="2" opacity="0.7" filter="url(#glow)" />
-        <circle cx="50" cy="50" r="34" fill="none" stroke="#a07a35" stroke-width="1.2" opacity="0.45" />
-        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#d4a853" stroke-width="1.5" opacity="0.5" />
-        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#d4a853" stroke-width="1.5" opacity="0.5" />
-        <circle class="xb-core" cx="50" cy="50" r="10" fill="#e8c987" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
         <circle cx="50" cy="50" r="4" fill="#ffffff" />
       </g>
       <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
-        <circle cx="42" cy="42" r="40" fill="none" stroke="#a07a35" stroke-width="1" />
-        <circle cx="42" cy="42" r="32" fill="none" stroke="#d4a853" stroke-width="0.6" stroke-dasharray="4 4" />
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
       </g>
     </svg>
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -578,14 +787,18 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
+      <a href="#eat">吃什么</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
+      <a href="#conclusion">结论</a>
       <a href="#plans">行程方案</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#weather">天气影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">天气评估</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#log">游记</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -594,133 +807,255 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
-      <a href="#kids">孩子</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
+      <a href="#conclusion">决策结论</a>
       <a href="#plans">行程方案</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#weather">天气影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#log">游记实录</a>
     </div>
   </nav>
 
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="观音山王山寺/index.jpg" alt="观音山王山寺" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="观音山王山寺/index.jpg" alt="观音山王山寺·瀑布水坝（来源见必玩榜「图片与信息说明」）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
       <span class="fh-seal">佛冈</span>
       <span class="fh-vline">观音山王山寺 · 上岳古村</span>
     </div>
     <div class="fhero-content">
-      <span class="fh-kicker">一日往返 · 计划 206km · 已实地执行 247.1km</span>
-      <h1 class="fh-title">经典<span>避晒</span>环线</h1>
-      <p class="fh-slogan">王山寺<em>免票</em>＋天然仰卧观音山形＋千年菩提树；上岳 720 年南宋古村、28 座镬耳楼、朱熹后裔家风——上午在寺、正午在村、下午在路。</p>
+      <span class="fh-kicker">一日往返 · 206km 环线 · 已实地执行</span>
+      <h1 class="fh-title">清远佛冈·古村禅山<span>一日</span></h1>
+      <p class="fh-slogan">上午在寺、正午在村、下午在路</p>
       <div class="fh-chips">
-        <span class="fh-chip">⛰️ 王山寺<b>免票</b>（2026-05-01 起）</span>
-        <span class="fh-chip">🏘️ 上岳 <b>720 年</b>南宋古村 · 28 座镬耳楼</span>
-        <span class="fh-chip">☀️ <b>森林火险橙色预警</b>——火种不入山</span>
-        <span class="fh-chip">✅ 已执行 <b>2026-10-31</b> · 全天 247.1 km</span>
+        <span class="fh-chip">⛰️ 王山寺免票 · 上岳免费</span>
+        <span class="fh-chip">🏘️ 720 年镬耳楼古村</span>
+        <span class="fh-chip">🔥 森林火险期 · 火种不入山</span>
+        <span class="fh-chip">✅ 已执行 · 游记在页尾</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩多久／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>清远佛冈（粤中）</b><span>广州西村出发 · 京港澳 G4 佛冈出口</span></div>
-      <div class="fs-item"><small>玩什么</small><b>王山寺＋上岳古村</b><span>天然仰卧观音 · 千年菩提 · 镬耳楼群</span></div>
-      <div class="fs-item"><small>花多久</small><b>一日往返</b><span>07:00 出发 17:00 到家</span></div>
-      <div class="fs-item"><small>花多少</small><b>王山寺免票</b><span>午餐古村岳农庄（民安白切鸡）</span></div>
-      <div class="fs-item"><small>适合谁</small><b>想一日看山又看古村的家</b><span>已实地执行——游记实录在页尾</span></div>
+      <div class="fs-item"><small>玩多久</small><b>一日往返</b><span>07:00 出发 · 17:00 到家</span></div>
+      <div class="fs-item"><small>怎么去</small><b>自驾 · 京港澳 G4 佛冈出口</b><span>广州西村出发 · 单程约 80km</span></div>
+      <div class="fs-item"><small>住哪里</small><b>当日往返 · 不住宿</b><span>傍晚返回广州 · 无住宿安排</span></div>
+      <div class="fs-item"><small>花多少</small><b>王山寺＋上岳 0 门票</b><span>午餐岳农庄人均约 ¥56 · 过路费单程约 ¥35–50</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <!-- ===== 家人层容器（.fam）：吸顶页签装在首位，滚到决策分界即随容器滚走 ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次＝v4 景点节排列——两景点＋一饭庄）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点 & 餐厅总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>佛冈必玩榜（两景一庄一日环线）</span>
     </h2>
-    <p class="section-desc">按行程顺序排列；实景图均为网络采集参考图（来源见图注），以实地为准。</p>
-    <div class="spots-grid">
-      <!-- 景点卡 1：观音山王山寺 -->
-      <div class="spot-card" id="spot-wangshan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="观音山王山寺/index.jpg" alt="观音山王山寺·瀑布水坝" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="观音山王山寺/index.jpg" alt="瀑布水坝（小红书采集）" loading="lazy" decoding="async">
-            <img src="观音山王山寺/景区简介牌_实拍.jpg" alt="观音山王山寺简介牌（实拍）" loading="lazy" decoding="async">
-            <img src="观音山王山寺/千年菩提树_小红书视频截图.jpg" alt="千年菩提树（小红书视频截图）" loading="lazy" decoding="async">
-          </div>
-          <div class="media-credit">图源：网络采集（小红书/实拍），仅作参考</div>
+    <p class="lead">3 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="观音山王山寺/index.jpg" alt="观音山王山寺·瀑布水坝（小红书采集）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="观音山王山寺/index.jpg" alt="瀑布水坝（小红书采集）" loading="lazy" decoding="async">
+          <img src="观音山王山寺/景区简介牌_实拍.jpg" alt="观音山王山寺简介牌（实拍）" loading="lazy" decoding="async">
+          <img src="观音山王山寺/千年菩提树_小红书视频截图.jpg" alt="千年菩提树（小红书视频截图）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>观音山王山寺</h4><span class="spot-card-dist">佛冈县石角镇英佛公路（S292）· 距广州约 80km</span></div>
-        <div class="spot-card-body"><p>整座山体天然形似仰卧观音；王山寺供明代三面十二臂观音、汉白玉观音等古造像，寺内植有佛陀成道地菩提树母树后代的千年菩提。森林氧吧、瀑布龙潭。亲子走"寺+朝圣广场+湖边栈道"平缓段，<a class="in-doc-link" href="#culture-wangshan">人文背景·讲给孩子听</a>。⚠️ 导航须搜全名「观音山王山寺风景区」——对面另有「佛冈观音山风景区」，没有王山寺。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">上午主目标</span><span class="spot-tag free">免票</span><span class="spot-tag kid">亲子平缓段</span></div>
-        <div class="spot-hours"><b>开放：</b>约 08:30–17:00（有源称 08:00 开，宜早到）。<b>门票：</b>2026-05-01 起免票（以现场公告为准，兜底 ¥35–50/人）。电话 0763-4882088。</div>
+        <a class="rt-text" href="#spot-wangshan"><b>观音山王山寺</b><i>仰卧观音山下 · 千年菩提</i></a>
       </div>
-      <!-- 景点卡 2：上岳古村 -->
-      <div class="spot-card" id="spot-shangyue">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="上岳古村/index.jpg" alt="上岳古村·镬耳楼群" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="上岳古村/index.jpg" alt="镬耳楼群晨光（©白鳥 Whitebird studio）" loading="lazy" decoding="async">
-            <img src="上岳古村/屋脊鳌鱼灰塑_白鳥Whitebird.jpg" alt="屋脊鳌鱼灰塑（©白鳥 Whitebird studio）" loading="lazy" decoding="async">
-            <img src="上岳古村/镬耳楼群雨后_采集.jpg" alt="镬耳楼群雨后（网络采集）" loading="lazy" decoding="async">
-            <img src="上岳古村/门楼彩绘与巷道_采集.jpg" alt="门楼彩绘与巷道（网络采集）" loading="lazy" decoding="async">
-            <img src="上岳古村/镬耳墙老窗_采集.jpg" alt="镬耳墙老窗（网络采集）" loading="lazy" decoding="async">
-          </div>
-          <div class="media-credit">图源：网络采集（部分 ©2021 白鳥 Whitebird studio），仅作参考</div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="上岳古村/index.jpg" alt="上岳古村·镬耳楼群晨光（©白鳥 Whitebird studio）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="上岳古村/index.jpg" alt="镬耳楼群晨光（©白鳥 Whitebird studio）" loading="lazy" decoding="async">
+          <img src="游记/上岳古村-稻田-IMG_20261031_105404.jpg" alt="村前稻田与镬耳楼群天际线（2026-10-31 实拍）" loading="lazy" decoding="async">
+          <img src="游记/上岳古村-IMG_20261031_110404.jpg" alt="归仁里门楼（2026-10-31 实拍）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>上岳古村</h4><span class="spot-card-dist">佛冈县龙山镇上岳村 · 距王山寺约 33km</span></div>
-        <div class="spot-card-body"><p>720 余年南宋古村，朱熹后裔（朱文焕一脉）聚居地；明清民居 37 幢 108 座、28 座镬耳楼完好；归仁里三组、朴山/朝瑞朱公祠（民俗馆）、五龙过脊、古井、风水塘，"象棋之乡"。0 商业化原生态，<a class="in-doc-link" href="#culture-shangyue">人文背景·讲给孩子听</a>。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">下午主目标</span><span class="spot-tag free">免费</span><span class="spot-tag warn">老宅勿入</span></div>
-        <div class="spot-hours"><b>开放：</b>全天开放；民俗馆 8:30–17:30。<b>门票：</b>免费（村口观景台自愿付费 8 元/人，豆腐花 2 元/碗备小额现金）。村口免费停车场，步行 3 分钟入村。</div>
+        <a class="rt-text" href="#spot-shangyue"><b>上岳古村</b><i>720 年南宋镬耳楼群</i></a>
       </div>
-      <!-- 餐厅卡 3：古村岳农庄 -->
-      <div class="spot-card" id="spot-nongzhuang">
-        <div class="spot-card-header" style="padding-top:1.4rem;"><h4>古村岳农庄（午餐主选）</h4><span class="spot-card-dist">龙山镇上岳横围新村东北（上岳古村入口）· 距村口停车场约 489m</span></div>
-        <div class="spot-card-body"><p>导航搜「<b>古村岳农庄</b>」直达（参考坐标 23.7996, 113.3461）。本地食材农家菜：民安白切鸡（清远走地鸡蘸沙姜/葱姜蓉酱油）、碌乌鬃鹅、客家酿三宝、时令山野菜。评分 4.3 / 人均约 ¥56；<b>佛冈县政府官网</b>《全域打卡佛冈六镇》钦点推介。<b>出行前一晚电话订位</b>，周末饭点走量。</p>
-        <p style="margin-top:.4rem;"><b>备用（均地道高分，导航搜名即达）：</b>聚贤农家煲（4.1/人均¥40，X376与新邨一巷口南150m，官网"晚餐推荐"乌鬃鹅煲/河鲜煲）｜民安农庄（4.3/¥70，民安从化围，最顺路）｜安记农庄（4.1/¥70，民安环镇路87号）｜千塘窑水上休闲餐厅（下岳村生产街64号，窑烤面包/披萨 DIY+竹筏，娃放电首选）。等位超 20 分钟即切「聚贤农家煲」。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">午餐</span><span class="spot-tag kid">适合全家</span></div>
-        <div class="spot-hours"><b>营业：</b>08:00–20:00。<b>订位：</b>13417274694（地图商户）/ 13922608502（官网口径），以接通为准。</div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="游记/上岳古村-古村岳农庄-清远鸡.jpg" alt="岳农庄·清远鸡（2026-10-31 实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/上岳古村-古村岳农庄-清远鸡.jpg" alt="岳农庄·清远鸡（2026-10-31 实拍）" loading="lazy" decoding="async">
+          <img src="游记/上岳古村-古村岳农庄-河虾炒韭菜.jpg" alt="岳农庄·河虾炒韭菜（2026-10-31 实拍）" loading="lazy" decoding="async">
+          <img src="游记/上岳古村-古村岳农庄-豆角干排骨煲.jpg" alt="岳农庄·豆角干排骨煲（2026-10-31 实拍）" loading="lazy" decoding="async">
+        </div>
+        <a class="rt-text" href="#spot-nongzhuang"><b>古村岳农庄</b><i>午餐主选 · 民安白切鸡</i></a>
       </div>
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">卡 1、卡 2 的风景图为网络采集参考图（小红书／©2021 白鳥 Whitebird studio 等，来源见图注），卡 3 菜品图为 2026-10-31 已执行实拍（游记入库）；票价与营业口径核实于 2026-10-30，以出行当日官方公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-wangshan">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>观音山王山寺</b><i>仰卧观音山下 · 千年菩提</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">上午主目标</span><span class="spot-tag free">免票</span><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="观音山王山寺/index.jpg" alt="观音山王山寺·瀑布水坝（小红书采集）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="观音山王山寺/index.jpg" alt="瀑布水坝（小红书采集）" loading="lazy" decoding="async">
+              <img src="观音山王山寺/景区简介牌_实拍.jpg" alt="观音山王山寺简介牌（实拍）" loading="lazy" decoding="async">
+              <img src="观音山王山寺/千年菩提树_小红书视频截图.jpg" alt="千年菩提树（小红书视频截图）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>整座山天然形似仰卧观音，寺藏明代观音古造像</li>
+            <li>千年菩提树＋瀑布龙潭，亲子走平缓段不登顶</li>
+            <li>全程森林荫蔽，免票入园，上午来正合适</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 导航口径</summary>
+            <div class="org-body"><p>开放约 08:30–17:00（有源称 08:00 开，宜早到）；2026-05-01 起免票（以现场公告为准，兜底 ¥35–50/人）；电话 0763-4882088。</p><p>导航须搜全名「观音山王山寺风景区」——对面另有「佛冈观音山风景区」，没有王山寺；石角镇英佛公路（S292），距广州约 80km。</p><p>原文出处：本站 v4「景点 &amp; 餐厅总览」卡 1 平移。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-shangyue">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>上岳古村</b><i>720 年南宋镬耳楼群</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">下午主目标</span><span class="spot-tag free">免费</span><span class="spot-tag">老人好走</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="上岳古村/index.jpg" alt="上岳古村·镬耳楼群晨光（©白鳥 Whitebird studio）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="上岳古村/index.jpg" alt="镬耳楼群晨光（©白鳥 Whitebird studio）" loading="lazy" decoding="async">
+              <img src="上岳古村/镬耳楼群雨后_采集.jpg" alt="镬耳楼群雨后（网络采集）" loading="lazy" decoding="async">
+              <img src="上岳古村/门楼彩绘与巷道_采集.jpg" alt="门楼彩绘与巷道（网络采集）" loading="lazy" decoding="async">
+              <img src="游记/上岳古村-稻田-IMG_20261031_105404.jpg" alt="村前稻田与镬耳楼群天际线（2026-10-31 实拍）" loading="lazy" decoding="async">
+              <img src="游记/上岳古村-IMG_20261031_110404.jpg" alt="归仁里门楼（2026-10-31 实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>720 余年南宋古村，28 座镬耳楼完好、0 商业化</li>
+            <li>归仁里门楼→民俗馆→古井→风水塘→观景台俯拍</li>
+            <li>巷弄有荫午后也舒服；村口豆腐花 2 元/碗</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 停车 · 安全口径</summary>
+            <div class="org-body"><p>全天开放；民俗馆 8:30–17:30；免费（村口观景台自愿付费 8 元/人，豆腐花 2 元/碗备小额现金）；村口免费停车场，步行 3 分钟入村。</p><p>部分无人居住老宅有局部坍塌，勿贸然进入；村内有原住民，轻声慢行不闯私宅。</p><p>原文出处：本站 v4「景点 &amp; 餐厅总览」卡 2 平移。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-nongzhuang">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>古村岳农庄</b><i>午餐主选 · 民安白切鸡</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">午餐主选</span><span class="spot-tag kid">适合全家</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="游记/上岳古村-古村岳农庄-清远鸡.jpg" alt="岳农庄·清远鸡（2026-10-31 实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="游记/上岳古村-古村岳农庄-清远鸡.jpg" alt="岳农庄·清远鸡（2026-10-31 实拍）" loading="lazy" decoding="async">
+              <img src="游记/上岳古村-古村岳农庄-河虾炒韭菜.jpg" alt="岳农庄·河虾炒韭菜（2026-10-31 实拍）" loading="lazy" decoding="async">
+              <img src="游记/上岳古村-古村岳农庄-豆角干排骨煲.jpg" alt="岳农庄·豆角干排骨煲（2026-10-31 实拍）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>民安白切鸡领衔：清远走地鸡蘸沙姜／葱姜蓉</li>
+            <li>就在上岳古村入口，逛村顺路正午开饭</li>
+            <li>佛冈县政府官网《全域打卡佛冈六镇》钦点推介</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：营业 · 订位 · 备用切换</summary>
+            <div class="org-body"><p>营业 08:00–20:00；评分 4.3／人均约 ¥56（地图商户口径）；订位 13417274694（地图商户）／13922608502（官网口径），以接通为准——出行前一晚电话订位，周末饭点走量。</p><p>导航搜「古村岳农庄」直达（参考坐标 23.7996, 113.3461），距村口停车场约 489m。备用：聚贤农家煲／民安农庄／安记农庄／千塘窑——逐家明细见<a class="in-doc-link" href="#dining">攻略层「餐饮安排」↓</a>。</p><p>原文出处：本站 v4「景点 &amp; 餐厅总览」卡 3 平移。</p></div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：一日一行卡）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      一天怎么玩（方案 A 经典避晒环线骨架 · 已执行）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>一天怎么玩（避晒环线）</span>
     </h2>
-    <p class="section-desc">逐段首列看节奏。单方案站——完整逐段表在下方「行程方案」区；执行实录见页尾「游记实录」。</p>
-    <div class="day-label">DAY 1 · 2026-10-31 周六（晴 21–30℃）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:00</div><h4>广州西村 → 观音山王山寺</h4><p>广州西村 → 观音山王山寺（京港澳G4 → 佛冈出口 → S292）</p></div>
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>观音山王山寺</h4><p>观音山王山寺（寺 + 朝圣广场 + 湖边栈道，平缓段不登顶）</p></div>
-      <div class="fday-item"><div class="fday-t">11:00</div><h4>S292 → S252 南下赴上岳古村</h4><p>S292 → S252 南下赴上岳古村（33km）</p></div>
+    <p class="lead">07:00 出发、17:00 到家——四个落点一条环线</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">2026-10-31 周六 · 晴 21–30℃（已执行）</span><b class="fd-theme">经典避晒环线</b></div>
+        <div class="fd-steps"><span><b>08:30</b>观音山王山寺</span><span><b>11:45</b>古村岳农庄午餐</span><span><b>13:15</b>上岳古村</span><span><b>15:30</b>返程广州（17:00 到家）</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐古村岳农庄——民安白切鸡（候选见<a class="in-doc-link" href="#dining">餐饮安排 ↓</a>）</p>
+      </div>
     </div>
-    <p class="fday-note">⏱ 为什么户外段全压在上午？避晒环线＝观音山上午 → 农家午餐 → 上岳古村下午——完整表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <p class="fday-note">⏱ 为什么户外段全压在上午？避晒环线＝观音山上午 → 农家午餐 → 上岳古村下午——完整逐段表与时间线见<a class="in-doc-link" href="#plans">行程方案 ↓</a>；执行实录见页尾<a class="in-doc-link" href="#log">游记实录</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
+  <!-- ===== 吃什么与手信（V6 图墙：菜品图为 2026-10-31 已执行实拍；§14.16.5 节名完整）===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
+    </h2>
+    <p class="lead">古村岳农庄的农家菜正席，加一碗村口豆腐花</p>
+    <div class="ewall">
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="游记/上岳古村-古村岳农庄-清远鸡.jpg" alt="岳农庄·清远鸡（2026-10-31 实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="游记/上岳古村-古村岳农庄-清远鸡.jpg" alt="岳农庄·清远鸡（2026-10-31 实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>清远鸡（白切）</b><span>蘸沙姜／葱姜蓉酱油</span><i>已执行午餐 · 古村岳农庄</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="游记/上岳古村-古村岳农庄-河虾炒韭菜.jpg" alt="岳农庄·河虾炒韭菜（2026-10-31 实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="游记/上岳古村-古村岳农庄-河虾炒韭菜.jpg" alt="岳农庄·河虾炒韭菜（2026-10-31 实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>河虾炒韭菜</b><span>农家河鲜小炒</span><i>已执行午餐 · 古村岳农庄</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="游记/上岳古村-古村岳农庄-豆角干排骨煲.jpg" alt="岳农庄·豆角干排骨煲（2026-10-31 实拍）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="游记/上岳古村-古村岳农庄-豆角干排骨煲.jpg" alt="岳农庄·豆角干排骨煲（2026-10-31 实拍）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>豆角干排骨煲</b><span>客家风味炖煲</span><i>已执行午餐 · 古村岳农庄</i></figcaption>
+      </figure>
+    </div>
+    <p class="fday-note">逐家候选店、位置与订位电话在<a class="in-doc-link" href="#dining">攻略层「餐饮安排」↓</a>；上岳村内无餐馆和商店，午餐锁定村口农家菜带。</p>
+    <div class="info-grid" style="margin-top:.9rem;">
+      <div class="info-card"><h4>🥣 还可以吃</h4><p>上岳村口<b>豆腐花 2 元/碗</b>（备小额现金）；方案 A 的早餐在车上解决——07:00 早走避出城高峰。</p></div>
+      <div class="info-card"><h4>🎁 手信带什么</h4><p>手信待补（轻量检索后续批次）——本站暂无特产事实，如实留痕不强造。</p></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
 
-
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 讲给孩子听（钩子卡）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
-      讲给孩子听（出发前 2 个小故事）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg><span>讲给孩子听（出发前 2 个小故事）</span>
     </h2>
     <p class="section-desc">读懂脚下这片土地，才能理解镬耳楼与仰卧观音。每个故事都有现场小任务。</p>
     <div class="fkid-grid">
@@ -730,11 +1065,10 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么（轻量条） ===== -->
+  <!-- ===== 带什么（轻量条）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      出发带什么（一分钟点完）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>出发带什么（一分钟点完）</span>
     </h2>
     <div class="fbring">
       <span>👟 <b>全员平底运动鞋</b>——古村石板路凹凸</span>
@@ -743,9 +1077,10 @@
       <span>🔋 <b>充电宝、纸巾湿巾、垃圾袋</b>——满油出发</span>
       <span>📱 <b>导航收藏</b>——观音山王山寺／古村岳农庄／家（返程直设）</span>
     </div>
-    <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
+    <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气影响评估」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
 
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
@@ -973,6 +1308,81 @@
     </div>
     </div>
   </details>
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">1 个餐位 · 5 家候选</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">午餐锁定上岳古村入口的农家菜带（上岳村内无餐馆和商店）；主选古村岳农庄，等位超 20 分钟即切备用——候选店名与位置口径与 v4 逐条对应、不增不减。</p>
+      <p class="meal-note">图片口径：古村岳农庄的菜品图为 2026-10-31 已执行实拍（游记入库）；其余候选店暂无站内图，以「实景图待补」占位，出行后替换。</p>
+      <div class="meal-list">
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">午餐</span>
+            <span class="meal-loc">上岳古村入口 · 龙山镇</span>
+            <span class="meal-stores">古村岳农庄／聚贤农家煲／民安农庄／安记农庄／千塘窑水上休闲餐厅</span>
+            <span class="meal-n">5 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：出行前一晚电话订位吃古村岳农庄（民安白切鸡）；等位超 20 分钟即切「聚贤农家煲」；求顺路选民安农庄；带娃放电选千塘窑（窑烤 DIY＋竹筏）。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>古村岳农庄（主选）</h4>
+                <p class="meal-addr">龙山镇上岳横围新村东北（上岳古村入口）· 距村口停车场约 489m</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="游记/上岳古村-古村岳农庄-清远鸡.jpg" alt="岳农庄·清远鸡（2026-10-31 实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="游记/上岳古村-古村岳农庄-清远鸡.jpg" alt="岳农庄·清远鸡（2026-10-31 实拍）" loading="lazy" decoding="async">
+                    <img src="游记/上岳古村-古村岳农庄-河虾炒韭菜.jpg" alt="岳农庄·河虾炒韭菜（2026-10-31 实拍）" loading="lazy" decoding="async">
+                    <img src="游记/上岳古村-古村岳农庄-豆角干排骨煲.jpg" alt="岳农庄·豆角干排骨煲（2026-10-31 实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <p class="meal-desc">本地食材农家菜：民安白切鸡（清远走地鸡蘸沙姜/葱姜蓉酱油）、碌乌鬃鹅、客家酿三宝、时令山野菜；评分 4.3 / 人均约 ¥56；佛冈县政府官网《全域打卡佛冈六镇》钦点推介；营业 08:00–20:00；订位 13417274694（地图商户）/ 13922608502（官网口径），以接通为准。</p>
+              </div>
+              <div class="meal-card">
+                <h4>聚贤农家煲（备用①）</h4>
+                <p class="meal-addr">X376 与新邨一巷口南 150m</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">评分 4.1 / 人均约 ¥40；官网「晚餐推荐」乌鬃鹅煲 / 河鲜煲；等位超 20 分钟的首选切换，导航搜名即达。</p>
+              </div>
+              <div class="meal-card">
+                <h4>民安农庄（备用②）</h4>
+                <p class="meal-addr">民安从化围</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">评分 4.3 / 人均约 ¥70；最顺路的一家。</p>
+              </div>
+              <div class="meal-card">
+                <h4>安记农庄（备用③）</h4>
+                <p class="meal-addr">民安环镇路 87 号</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">评分 4.1 / 人均约 ¥70。</p>
+              </div>
+              <div class="meal-card">
+                <h4>千塘窑水上休闲餐厅（备用④ · 娃放电首选）</h4>
+                <p class="meal-addr">下岳村生产街 64 号</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">窑烤面包 / 披萨 DIY＋竹筏，娃放电首选。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
+        <ul>
+          <li><b>车内早餐：</b>07:00 早走避出城高峰，早餐在车上解决（方案 A 口径）。</li>
+          <li><b>村口豆腐花：</b>上岳村口 2 元/碗，备小额现金。</li>
+          <li><b>加项「渔游下岳」：</b>上岳邻村竹筏＋窑烤（+1.5–2h），时间富余可选，默认不加。</li>
+        </ul>
+      </div>
+      <p class="meal-note" style="margin-top:.8rem;">候选店名、位置、评分与订位电话均自本站 v4「景点 &amp; 餐厅总览／营业时间 &amp; 行程复核」节平移；评分与人均为地图商户口径；营业与接通状态以预订当日为准。</p>
+    </div>
+  </details>
+
   <details class="fold" id="weather">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
@@ -1028,7 +1438,6 @@
     </div>
   </details>
   </div>
-
   <!-- ===== 游记实录（整节逐字平移 · 完成页压轴不折叠） ===== -->
   <section class="section" id="log">
     <h2 class="section-title">
@@ -1137,14 +1546,15 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
+
   <footer>
     <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 收录 · 清远佛冈周末家庭游</div>
-    <div class="footer-credit">实景图均为网络采集（部分 ©2021 白鳥 Whitebird studio / 小红书），仅作出行参考，以实地为准</div>
-    <div class="footer-version">v20261101-085555</div>
+    <p>清远佛冈·古村禅山一日 · 2026-10-31 已实地执行</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-10-30（v5 版式 · SPEC-055 重构 · 原 v4 存档于本目录 index.v4.html）</p>
+    <p class="footer-credit">实景图均为网络采集（部分 ©2021 白鳥 Whitebird studio / 小红书），游记与菜品图为 2026-10-31 实拍；仅作出行参考，以实地为准</p>
   </footer>
 
-  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
@@ -1154,9 +1564,8 @@
     <div class="lb-cap" id="lbCap"></div>
   </div>
 
-  
 
-  <script>
+<script>
     (function () {
       // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
       function openFoldsFor(el) {
@@ -1379,7 +1788,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -1490,8 +1905,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
