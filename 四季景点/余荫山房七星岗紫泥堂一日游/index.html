@@ -2,18 +2,18 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 余荫山房七星岗紫泥堂一日游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 余荫山房七星岗紫泥堂一日游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（人文背景 · 讲给孩子听／营业时间 & 行程复核／天气影响评估／实用贴士）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/余荫山房七星岗紫泥堂一日游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：青瓷绿系（承 v4 令牌）；原 v4 版式存档于本目录 index.v4.html（冻结快照，逐字节保真）
+  内容：家人层按 v4 事实重写；攻略层（决策结论／行程方案〔含「已完成」印章〕／人文背景／
+        营业时间／天气／贴士／游记实录）自 v4 逐字平移；「餐饮安排」按 V10 逐餐化新组
+        （候选店名与位置口径与 v4 逐条对应，不增不减）。
+  一日游口径：V2「住哪里」＝当日往返·不住宿；V7 住哪里节不设（导航/页签无条目，无死锚）；
+        里仁洞本地肠粉仅 2 张实拍图，按手册 V4 口径不入必玩榜，落「吃什么与手信」与「餐饮安排」。
   ============================================================================
 -->
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
@@ -512,6 +512,213 @@
     .plan-btn .plan-stamp .stamp-sub { font-size: 8px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 2px; }
         /* ===== 触控适配（模板 §6.9 44px 标准；内容不动）===== */
     .btn-tolog { min-height: 44px; display: inline-flex; align-items: center; }
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与第 5 代模板同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
   <body>
@@ -559,7 +766,7 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目；一日游站无住宿条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -567,14 +774,17 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
+      <a href="#eat">吃什么</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
       <a href="#culture">人文背景</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#hours">营业时间</a>
-      <a href="#weather">天气影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#weather">天气影响</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#log">游记</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -583,22 +793,26 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
-      <a href="#kids">孩子</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">营业时间</a>
+      <a href="#culture">人文背景 · 讲给孩子听</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#hours">营业时间 & 行程复核</a>
       <a href="#weather">天气影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#log">游记</a>
     </div>
   </nav>
 
-  <!-- ===== 宣传 HERO ===== -->
+
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="七星岗古海岸遗址/index.jpg" alt="七星岗古海岸遗址" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="七星岗古海岸遗址/index.jpg" alt="七星岗古海岸遗址：海蚀崖、海蚀平台与海蚀洞同框（花城〔广州日报全媒体〕2020-06-02 报道图；出处见必玩榜图片说明）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
       <span class="fh-seal">余荫</span>
@@ -607,101 +821,235 @@
     <div class="fhero-content">
       <span class="fh-kicker">一日往返 · 三点一线 · 已实地执行</span>
       <h1 class="fh-title">余荫山房<span>·</span>七星岗 · 紫泥堂</h1>
-      <p class="fh-slogan">余荫山房的「四季窗」与孔雀亭旁的簕杜鹃；七星岗<em>同在一处</em>的海蚀崖、海蚀平台、海蚀洞；紫泥堂的苏式文化街与临江的万吨仓。</p>
+      <p class="fh-slogan">一条线串起名园、海蚀遗址与老糖厂</p>
       <div class="fh-chips">
-        <span class="fh-chip">🏛️ 余荫山房「四季窗」· 公众号预约周六上午场</span>
-        <span class="fh-chip">🌊 七星岗<b>海蚀崖·海蚀平台·海蚀洞</b>同在一处</span>
-        <span class="fh-chip">🏭 紫泥堂苏式文化街＋临江<b>万吨仓</b></span>
-        <span class="fh-chip">✅ 原定 2026-11-28 · 实际 <b>2026-12-05</b> 出行</span>
+        <span class="fh-chip">🏛️ 余荫山房 · 公众号预约</span>
+        <span class="fh-chip">🌊 七星岗三景同在一处</span>
+        <span class="fh-chip">🏭 紫泥堂苏式文化街＋万吨仓</span>
+        <span class="fh-chip">✅ 已执行 · 2026-12-05</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩多久／怎么去／住哪里／花多少；一日游站「住哪里」＝当日往返·不住宿）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>广州番禺（荔湾出发）</b><span>荔湾 → 里仁洞早餐 → 园·岗·堂 → 约 15:00 到家</span></div>
-      <div class="fs-item"><small>玩什么</small><b>名园＋海蚀遗址＋糖厂文创</b><span>四季窗 · 孔雀亭簕杜鹃 · 三方手迹碑</span></div>
-      <div class="fs-item"><small>花多久</small><b>一日往返</b><span>约 15:00 到家</span></div>
-      <div class="fs-item"><small>花多少</small><b>余荫山房预约入园</b><span>午餐紫泥堂（为食蒸·报 12:40 到）</span></div>
-      <div class="fs-item"><small>适合谁</small><b>园林＋地质＋老厂区的家</b><span>已实地执行——游记实录在页尾</span></div>
+      <div class="fs-item"><small>玩多久</small><b>一日往返</b><span>三点一线 · 原定约 15:00 到家</span></div>
+      <div class="fs-item"><small>怎么去</small><b>自驾 · 全程约 118 公里</b><span>荔湾出发 · 里仁洞早餐起步 · 东新高速返程</span></div>
+      <div class="fs-item"><small>住哪里</small><b>当日往返 · 不住宿</b><span>当天回到荔湾家</span></div>
+      <div class="fs-item"><small>花多少</small><b>两站免费 · 余荫山房 18 元</b><span>四人全程约 ¥460–530（静态估算）</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；条目取 v4 景点节主实体，里仁洞早餐仅 2 图不入榜——落「吃什么与手信」）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点 & 餐厅总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>一日游必玩榜</span>
     </h2>
-    <p class="section-desc">按行程顺序排列。只有七星岗配了实景图（花城〔广州日报全媒体〕2020-06-02 报道中的照片，仅作出行参考，以实地为准）；其余三处 2026-12-05 出行的实拍收在文末<a class="in-doc-link" href="#log">游记</a>，七星岗当日未去、暂无实拍。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="spot-breakfast">
-        <div class="spot-card-header"><h4>① 里仁洞本地肠粉</h4><span class="spot-card-dist">番禺 · 金山大道西与新光快速出口交叉口北 140 米</span></div>
-        <div class="spot-card-body"><p>清早第一站。店在新光快速金山大道西出口边上，下高速即到。地图上没有登记营业时间和电话，到店才知道开没开；没开就走 500 米外的丰江源拉肠（兴业大道西 993 号，07:00–20:30，电话 185-0209-96063）。最近的停车场是里仁洞新村-地上停车场（约 130 米）。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">早餐</span><span class="spot-tag">肠粉</span></div>
-        <div class="spot-hours"><b>开放：</b>营业时间未登记，到店确认。<b>花费：</b>四人约 ¥60–70（估算）。</div>
-      </div>
-
-      <div class="spot-card" id="spot-yuyin">
-        <div class="spot-card-header"><h4>② 余荫山房</h4><span class="spot-card-dist">番禺 · 南村镇北大街</span></div>
-        <div class="spot-card-body"><p>岭南四大名园之一，也是其中唯一基本保存原貌的一座。园地只有三亩，却把亭、堂、楼、榭和山、石、池、桥全装了进去。眼下孔雀亭旁的簕杜鹃开成一片，文昌苑瑞景楼一楼有「丹青寄岁」画展（至 2027-01-10）。咨询 020-34822187。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">主目标</span><span class="spot-tag">名园</span><span class="spot-tag warn">需预约</span></div>
-        <div class="spot-hours"><b>开放：</b>8:00–18:00（17:00 停止售票、入园）。<b>门票：</b>18 元；半票 9 元（6–18 周岁未成年人、1.3–1.5 米儿童、全日制本科及以下学生）；6 周岁及以下或 1.3 米及以下儿童免票。需在「余荫山房」公众号预约。<b>停车：</b>园区配停车场（第三方平台口径 5 元/小时、12 小时内封顶 10 元，以现场公示为准）。</div>
-      </div>
-
-      <div class="spot-card" id="spot-qixingang">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-        <div class="media-cover"><img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖与海蚀平台" loading="lazy" decoding="async"></div>
+    <p class="lead">3 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="游记/03-余荫山房-门楼与灯笼/余荫山房-正门与撑伞的妈-IMG_20261205_093906.jpg" alt="妈撑伞走向余荫山房正门（2026-12-05 实拍）" loading="lazy" decoding="async"></div>
         <div class="media-gallery">
-            <img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖、海蚀平台与海蚀洞同框" loading="lazy" decoding="async">
-            <img src="七星岗古海岸遗址/海蚀地貌近景.jpg" alt="海蚀地貌近景" loading="lazy" decoding="async">
-            <img src="七星岗古海岸遗址/纪念亭内部.jpg" alt="纪念亭内部的三方碑" loading="lazy" decoding="async">
-            <img src="七星岗古海岸遗址/登山径与纪念亭.jpg" alt="登山径与纪念亭" loading="lazy" decoding="async">
-            <img src="七星岗古海岸遗址/入口广场与红色凉亭.jpg" alt="入口广场与红色凉亭" loading="lazy" decoding="async">
-            <img src="七星岗古海岸遗址/航拍全景.jpg" alt="园区航拍全景" loading="lazy" decoding="async">
+          <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-正门与撑伞的妈-IMG_20261205_093906.jpg" alt="妈撑伞走向余荫山房正门" loading="lazy" decoding="async">
+          <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-门楼屋脊-IMG_20261205_093717.jpg" alt="余荫山房门楼屋脊" loading="lazy" decoding="async">
+          <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-小桥流水-IMG_20261205_112253.jpg" alt="浣红跨绿桥廊的拱桥与壁画" loading="lazy" decoding="async">
         </div>
+        <a class="rt-text" href="#spot-yuyin"><b>余荫山房</b><i>三亩地里装下一座名园</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖、海蚀平台与海蚀洞同框（花城 2020-06-02 报道图）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖、海蚀平台与海蚀洞同框" loading="lazy" decoding="async">
+          <img src="七星岗古海岸遗址/海蚀地貌近景.jpg" alt="海蚀地貌近景" loading="lazy" decoding="async">
+          <img src="七星岗古海岸遗址/纪念亭内部.jpg" alt="纪念亭内部的三方碑" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>③ 七星岗古海岸遗址科学公园</h4><span class="spot-card-dist">海珠 · 石榴岗路 67 号</span></div>
-        <div class="spot-card-body"><p>约六千年前的海岸线就在这里：海蚀崖、海蚀平台、海蚀洞同在一处：崖高约 2 米，平台宽约 6 米、高出今海平面约 1.93 米。这里是世界公认最深入内陆的古海岸遗址。园区只有 1.12 公顷，四周是城市街区，观感像个小公园，价值在「看得懂」。停车在约 40 米外的智通创意工业园-地上停车场（24 小时，收费以现场公示为准）。咨询 020-89440241。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">必看</span><span class="spot-tag free">免费</span><span class="spot-tag">户外</span></div>
-        <div class="spot-hours"><b>开放：</b>9:00–17:00，周二闭园（周六正常开放）。<b>门票：</b>免费，无需预约。</div>
+        <a class="rt-text" href="#spot-qixingang"><b>七星岗古海岸遗址</b><i>脚底下原来是六千年前的海</i></a>
       </div>
-
-      <div class="spot-card" id="spot-zinitang">
-        <div class="spot-card-header"><h4>④ 紫泥堂 & 午餐</h4><span class="spot-card-dist">番禺 · 沙湾街紫坭村西安路 7 号</span></div>
-        <div class="spot-card-body"><p>1953 年建成的国营紫坭糖厂改造的文创园，保留着 88 栋旧工业建筑、4 根老烟囱和临江的万吨仓。午餐在园内解决：为食蒸顺德料理（86 栋），人均约 70 元，订位电话 136-3145-3360（地图公示）；饭后沿苏式文化街走到万吨仓看江景。园内有多个停车场，按指示牌停到想去的片区旁。咨询 020-23889900。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag free">免费</span><span class="spot-tag">文创园</span><span class="spot-tag">午餐</span></div>
-        <div class="spot-hours"><b>开放：</b>园区全天开放、免费，无需预约。<b>午餐：</b>为食蒸 11:30–14:00、17:30–21:00（14:00 停业）。</div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-红砖烟囱与老厂房-IMG_20261205_145416.jpg" alt="红砖烟囱与老厂房（2026-12-05 实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-红砖烟囱与老厂房-IMG_20261205_145416.jpg" alt="红砖烟囱与老厂房" loading="lazy" decoding="async">
+          <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-烟囱涂鸦日进斗金-IMG_20261205_162510.jpg" alt="烟囱底部的涂鸦「日进斗金」" loading="lazy" decoding="async">
+          <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-乌云下的输送廊桥-IMG_20261205_153314.jpg" alt="乌云下的蔗渣输送廊与黄色螺旋滑梯" loading="lazy" decoding="async">
+        </div>
+        <a class="rt-text" href="#spot-zinitang"><b>紫泥堂</b><i>老糖厂变文创园 · 江边万吨仓</i></a>
       </div>
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">本页配图口径：七星岗 6 张来自花城（广州日报全媒体）2020-06-02 报道，仅作出行参考、以实地为准；余荫山房、紫泥堂与餐饮图为 2026-12-05 出行实拍；里仁洞早餐店暂无门店实拍。开放时间与票价核实于 2026-11-25，以官方当日公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-yuyin">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>余荫山房</b><i>「四季窗」必找 · 需公众号预约</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">主目标</span><span class="spot-tag">名园</span><span class="spot-tag warn">需预约</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="游记/03-余荫山房-门楼与灯笼/余荫山房-灯笼氛围-IMG_20261205_094411.jpg" alt="红灯笼与灰砖墙（2026-12-05 实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="游记/03-余荫山房-门楼与灯笼/余荫山房-灯笼氛围-IMG_20261205_094411.jpg" alt="红灯笼与灰砖墙" loading="lazy" decoding="async">
+              <img src="游记/04-余荫山房-文昌苑与瑜园/余荫山房-文昌阁-约IMG_20261205_0950.jpg" alt="池对岸的文昌阁" loading="lazy" decoding="async">
+              <img src="游记/05-余荫山房-古宅咖啡与善言邬公祠/余荫山房-气场-IMG_20261205_105545.jpg" alt="善言邬公祠厅堂，匾额「均安堂」" loading="lazy" decoding="async">
+              <img src="游记/06-余荫山房-听雨轩与深柳堂琴棋书画/余荫山房-围棋-IMG_20261205_113249.jpg" alt="深柳堂窗边，哥与弟下围棋" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>岭南四大名园之一，三亩地「缩龙成寸」</li>
+            <li>卧瓢庐找「四季窗」：蓝、白玻璃看园子各不同</li>
+            <li>孔雀亭旁簕杜鹃开成一片，文昌苑有画展</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：预约 · 门票 · 停车</summary>
+            <div class="org-body">开放 8:00–18:00（17:00 停止售票、入园）；门票 18 元，半票 9 元（6–18 周岁未成年人、1.3–1.5 米儿童、全日制本科及以下学生），6 周岁及以下或 1.3 米及以下儿童免票；需在「余荫山房」公众号预约；园区配停车场（第三方平台口径 5 元/小时、12 小时内封顶 10 元，以现场公示为准）；咨询 020-34822187。文昌苑瑞景楼一楼「丹青寄岁」画展至 2027-01-10。原文出处：本站 v4「景点 & 餐厅总览」②节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-qixingang">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>七星岗古海岸遗址科学公园</b><i>免费户外 · 45 分钟走核心</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">必看</span><span class="spot-tag free">免费</span><span class="spot-tag">户外</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖与海蚀平台（花城 2020-06-02 报道图）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="七星岗古海岸遗址/index.jpg" alt="海蚀崖、海蚀平台与海蚀洞同框" loading="lazy" decoding="async">
+              <img src="七星岗古海岸遗址/海蚀地貌近景.jpg" alt="海蚀地貌近景" loading="lazy" decoding="async">
+              <img src="七星岗古海岸遗址/登山径与纪念亭.jpg" alt="登山径与纪念亭" loading="lazy" decoding="async">
+              <img src="七星岗古海岸遗址/入口广场与红色凉亭.jpg" alt="入口广场与红色凉亭" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>海蚀崖、海蚀平台、海蚀洞同在一处</li>
+            <li>约六千年前海岸线，世界公认最深入内陆</li>
+            <li>园区仅 1.12 公顷，45 分钟走完核心</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 停车 · 口径</summary>
+            <div class="org-body">开放 9:00–17:00，周二闭园（周六正常开放）；免费，无需预约；停车在约 40 米外的智通创意工业园-地上停车场（24 小时，收费以现场公示为准）；咨询 020-89440241。崖高约 2 米，平台宽约 6 米、高出今海平面约 1.93 米；个别旧资料把年代写成「几万年前」，以园区碑刻和说明牌为准。原文出处：本站 v4「景点 & 餐厅总览」③节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-zinitang">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>紫泥堂 & 午餐</b><i>老糖厂文创园 · 午餐在园内</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag">文创园</span><span class="spot-tag">午餐</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-一家合影-IMG_20261205_162535.jpg" alt="烟囱涂鸦下的一家合影（2026-12-05 实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="游记/14-紫泥堂-烟囱涂鸦与一家合影/紫泥堂糖厂-一家合影-IMG_20261205_162535.jpg" alt="烟囱涂鸦下的一家合影" loading="lazy" decoding="async">
+              <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-兄弟与红砖烟囱-约IMG_20261205_1455.jpg" alt="哥与弟站在红砖烟囱前" loading="lazy" decoding="async">
+              <img src="游记/10-紫泥堂-老厂房与塔楼车间/紫泥堂糖厂-涂鸦楼与街景-约IMG_20261205_1459.jpg" alt="涂鸦楼与街景" loading="lazy" decoding="async">
+              <img src="游记/12-紫泥堂-布景墙与叮当式水管/紫泥堂糖厂-厂门-IMG_20261205_155707.jpg" alt="紫泥堂厂门「紫泥堂」门柱" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>88 栋旧工业建筑、4 根老烟囱与临江万吨仓</li>
+            <li>苏式文化街黄墙拱券走廊，散步走到江边</li>
+            <li>园区全天免费开放，午餐在园内为食蒸</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 午餐 · 停车</summary>
+            <div class="org-body">园区全天开放、免费，无需预约；1953 年建成的国营紫坭糖厂改造的文创园；午餐为食蒸·顺德料理（86 栋）11:30–14:00、17:30–21:00（14:00 停业），人均约 70 元，订位电话 136-3145-3360（地图公示）；园内有多个停车场，按指示牌停到想去的片区旁；咨询 020-23889900。原文出处：本站 v4「景点 & 餐厅总览」④节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：一天一张行卡；多方案站取推荐方案，其余方案留在攻略层）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      一天怎么玩（方案 A 七星岗居中骨架 · 已执行）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>一天怎么玩</span>
     </h2>
-    <p class="section-desc">逐段首列看节奏。方案 B（七星岗收尾）在下方「行程方案」区切换；执行实录见页尾「游记实录」。</p>
-    <div class="day-label">DAY 1 · 周六 11-28（原定）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:30</div><h4>荔湾出发 → 里仁洞</h4><p>荔湾出发 → 里仁洞（自驾约 30 公里）</p></div>
-      <div class="fday-item"><div class="fday-t">08:10</div><h4>里仁洞本地肠粉 · 早餐</h4><p>里仁洞本地肠粉 · 早餐</p></div>
-      <div class="fday-item"><div class="fday-t">09:00</div><h4>→ 余荫山房</h4><p>→ 余荫山房（约 7 公里）</p></div>
+    <p class="lead">方案 A「七星岗居中」骨架（推荐 · 已执行）</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <span class="fd-badge">DAY 1</span>
+        <div class="fd-main">
+          <h4>园 · 岗 · 堂 一日线<span class="fd-date">周六 11-28（原定）</span></h4>
+          <div class="fd-steps"><span>07:30 荔湾出发</span><span>09:15 余荫山房</span><span>11:15 七星岗</span><span>12:40 紫泥堂午餐</span></div>
+          <p class="fd-eat"><b>吃的：</b>早上里仁洞肠粉（08:10）· 午餐紫泥堂为食蒸——候选见下方「餐饮安排」</p>
+        </div>
+      </div>
     </div>
-    <p class="fday-note">⏱ 两个走法只差七星岗的位置——居中（推荐·已执行）或收尾——完整表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <p class="fday-note">⏱ 完整逐段表与方案 B（七星岗收尾）见<a class="in-doc-link" href="#plans">行程方案 ↓</a>；实际执行 12:07 才出余荫山房、触发止损线舍七星岗，实录见<a class="in-doc-link" href="#log">游记</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
+  <!-- ===== 吃什么与手信（V6：站内有实拍菜品图——图墙形态；手信待补如实留痕，硬规则 §14.16.5）===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
+    </h2>
+    <p class="lead">早肠粉、午顺德菜——都是 2026-12-05 当天实拍</p>
+    <div class="ewall">
+      <figure class="media-block et" id="spot-breakfast">
+        <div class="media-cover"><img src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约IMG_20261205_0845.jpg" alt="早餐桌上，爸、弟、哥与满桌肠粉（约 08:45 实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-约IMG_20261205_0845.jpg" alt="早餐桌上，爸、弟、哥与满桌肠粉（约 08:45）" loading="lazy" decoding="async">
+          <img src="游记/02-里仁洞本地肠粉早餐/番禺里仁洞肠粉-兄弟-约IMG_20261205_0820.jpg" alt="早餐桌上，哥与弟，蒸笼与调味瓶（约 08:20）" loading="lazy" decoding="async">
+        </div>
+        <figcaption><b>本地肠粉</b><span>清早第一站 · 里仁洞街坊店</span><i>早餐 08:10 · 下高速即到</i></figcaption>
+      </figure>
+      <figure class="media-block et">
+        <div class="media-cover"><img src="游记/08-紫泥堂-为食蒸顺德料理午餐/紫泥堂糖厂-午饭-约IMG_20261205_1310.jpg" alt="为食蒸的圆桌旁，哥与爸（约 13:10 实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/08-紫泥堂-为食蒸顺德料理午餐/紫泥堂糖厂-午饭-约IMG_20261205_1310.jpg" alt="为食蒸的圆桌旁，哥与爸（约 13:10）" loading="lazy" decoding="async">
+        </div>
+        <figcaption><b>顺德菜 · 为食蒸</b><span>紫泥堂 86 栋 · 人均约 70 元</span><i>午餐 12:40 前到 · 建议前一天订位</i></figcaption>
+      </figure>
+      <figure class="media-block et">
+        <div class="media-cover"><img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-门前广西酸嘢-IMG_20261205_120114.jpg" alt="余荫山房门外的广西酸嘢摊，摊主面部已打码（12:01 实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/07-余荫山房-象棋残局与门前酸嘢/余荫山房-门前广西酸嘢-IMG_20261205_120114.jpg" alt="余荫山房门外的广西酸嘢摊（摊主面部已打码）（12:01）" loading="lazy" decoding="async">
+        </div>
+        <figcaption><b>广西酸嘢</b><span>园门外卖摊 · 即买即吃</span><i>加餐 12:01 实拍</i></figcaption>
+      </figure>
+      <figure class="media-block et">
+        <div class="media-cover"><img src="游记/15-晚餐-悦汇城遇见小面/晚餐-悦汇城-遇见小面-约IMG_20261205_1810.jpg" alt="弟举着饮料，哥在吃小面（约 18:10 实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/15-晚餐-悦汇城遇见小面/晚餐-悦汇城-遇见小面-约IMG_20261205_1810.jpg" alt="弟举着饮料，哥在吃小面（约 18:10）" loading="lazy" decoding="async">
+          <img src="游记/15-晚餐-悦汇城遇见小面/晚餐-悦汇城-遇见小面-约IMG_20261205_1800.jpg" alt="哥在吃面（约 18:00）" loading="lazy" decoding="async">
+        </div>
+        <figcaption><b>遇见小面</b><span>方案外新增的晚饭 · 悦汇城</span><i>晚餐约 18:00 实拍</i></figcaption>
+      </figure>
+    </div>
+    <p class="fday-note">🎁 手信待补（轻量检索后续批次）——本站暂无手信信息，如实留痕。逐餐候选与备选店见攻略层<a class="in-doc-link" href="#dining">「餐饮安排」↓</a>。</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
 
-
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 讲给孩子听（钩子卡）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
@@ -716,7 +1064,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么（轻量条） ===== -->
+  <!-- ===== 带什么（轻量条）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -732,6 +1080,7 @@
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
 
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
@@ -998,7 +1347,7 @@
 
   <!-- ===== 攻略层折叠块 ===== -->
   <div class="section" style="padding-top:1.2rem; position:static;">
-    <p class="section-desc" style="margin-bottom:1rem;">以下四块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+    <p class="section-desc" style="margin-bottom:1rem;">以下五块是完整攻略，默认折叠收纳——展开即完整原文。</p>
 
   <details class="fold" id="culture">
     <summary>
@@ -1159,6 +1508,105 @@
         <li>七星岗实景图 6 张来自花城（广州日报全媒体）2020-06-02 的报道专题页，仅作出行参考，以实地为准。</li>
       </ul>
     </div>
+    </div>
+  </details>
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">2 个餐位 · 7 家候选</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">一日两顿有安排的饭：清早里仁洞肠粉、中午紫泥堂为食蒸；实际执行日另在悦汇城加了方案外的晚饭（见页尾<a class="in-doc-link" href="#log">游记</a>）。开放与营业口径核实于 2026-11-25，以预订／到店当日为准。</p>
+      <p class="meal-note">图片口径：为食蒸一图为 2026-12-05 出行实拍，其余门店暂无可靠图源，以「实景图待补」占位；图注口径「门店／招牌菜·示意非实拍，出行后替换」。</p>
+      <div class="meal-list">
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">早餐</span>
+            <span class="meal-loc">里仁洞</span>
+            <span class="meal-stores">里仁洞本地肠粉／丰江源拉肠／石磨肠粉（长隆店）</span>
+            <span class="meal-n">3 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：主选里仁洞本地肠粉——新光快速金山大道西出口边上，下高速即到，建议 08:15 前到；营业时间地图未登记，到店没开就走 500 米外的丰江源拉肠，再不行去石磨肠粉（长隆店）。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>里仁洞本地肠粉</h4>
+                <p class="meal-addr">番禺 · 金山大道西与新光快速出口交叉口北 140 米</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">清早第一站；四人约 ¥60–70（估算）；最近停车场为里仁洞新村-地上停车场（约 130 米）。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>丰江源拉肠</h4>
+                <p class="meal-addr">兴业大道西 993 号（距主选约 500 米）</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">备胎一：07:00–20:30，电话 185-0209-96063。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>石磨肠粉（长隆店）</h4>
+                <p class="meal-addr">距里仁洞约 3.3 公里</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">备胎二：06:00 开门。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">午餐</span>
+            <span class="meal-loc">紫泥堂</span>
+            <span class="meal-stores">为食蒸·顺德料理／茶食坊／紫泥十二门／一招酒楼</span>
+            <span class="meal-n">4 家候选</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：主选为食蒸·顺德料理——11:30 开市、14:00 停业，报「约 12:40 到」；过 13:30 才到或等位超 20 分钟就换茶食坊（101 栋）最省事；紫泥十二门、一招酒楼营业时间未核，先电话问。</p>
+            <div class="meal-grid">
+              <div class="meal-card">
+                <h4>为食蒸·顺德料理</h4>
+                <p class="meal-addr">紫泥堂 86 栋</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="游记/08-紫泥堂-为食蒸顺德料理午餐/紫泥堂糖厂-午饭-约IMG_20261205_1310.jpg" alt="为食蒸店内圆桌用餐（门店·2026-12-05 实拍）" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="游记/08-紫泥堂-为食蒸顺德料理午餐/紫泥堂糖厂-午饭-约IMG_20261205_1310.jpg" alt="为食蒸店内圆桌用餐（门店·2026-12-05 实拍）" loading="lazy" decoding="async">
+                  </div>
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+                <p class="meal-desc">人均约 70 元；11:30–14:00、17:30–21:00（14:00 停业）；订位电话 136-3145-3360（地图公示）。图：门店·2026-12-05 实拍。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>茶食坊</h4>
+                <p class="meal-addr">紫泥堂 101 栋</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">备选：营业到 21:00，人均约 25 元；到点已过 13:30 或等位久时最省事。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>紫泥十二门</h4>
+                <p class="meal-addr">紫泥堂园内</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">园内备选；营业时间未核，先电话问。</p>
+              </div>
+              <div class="meal-card is-partial">
+                <h4>一招酒楼</h4>
+                <p class="meal-addr">紫泥堂园内</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">园内备选；营业时间未核，先电话问。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
+        <ul>
+          <li><b>广西酸嘢</b>：余荫山房门外卖摊，即买即吃（12:01 实拍）。</li>
+          <li><b>古宅咖啡</b>：余荫山房园内老宅子里的一杯咖啡（约 10:27 实拍，见页尾<a class="in-doc-link" href="#log">游记</a>）。</li>
+          <li><b>晚餐（方案外 · 实际执行）</b>：悦汇城·遇见小面——方案外新增的一顿，实录见<a class="in-doc-link" href="#log">游记</a>。</li>
+        </ul>
+      </div>
+      <p class="meal-note" style="margin-top:.8rem;">候选店名与位置口径与本站 v4 逐条对应（不增不减）；营业与订位信息核实于 2026-11-25（行程文稿与地图商户信息），以预订／到店当日为准。</p>
     </div>
   </details>
   </div>
@@ -1580,9 +2028,10 @@
   </section>
   <footer>
     <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 余荫山房七星岗紫泥堂一日游</div>
-    <div class="footer-version">v20261207-095746</div>
+    <p>余荫山房·七星岗·紫泥堂一日 · 广州番禺</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-11-25（v5 版式 · SPEC-055）</p>
   </footer>
+
 
   <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
@@ -1596,7 +2045,7 @@
 
   
 
-  <script>
+<script>
     (function () {
       // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
       function openFoldsFor(el) {
@@ -1819,7 +2268,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -1930,8 +2385,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
