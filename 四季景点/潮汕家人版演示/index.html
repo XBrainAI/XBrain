@@ -665,6 +665,48 @@
       /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
       .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
     }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与 src/site-template-v5-test.html 同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
   <body>
@@ -733,7 +775,7 @@
       <a href="#peak">错峰策略</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮年夜饭</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#weather">气候适老</a>
       <a href="#budget">费用估算</a>
       <a href="#tips">贴士装备</a>
@@ -757,7 +799,7 @@
       <a href="#peak">错峰策略</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮与年夜饭</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#weather">气候与适老评估</a>
       <a href="#budget">费用估算</a>
       <a href="#tips">实用贴士与装备</a>
@@ -1176,7 +1218,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 吃什么（V6 必吃榜：图墙；每顿饭的候选饭店在攻略层「餐饮与年夜饭」）===== -->
+  <!-- ===== 吃什么（V6 必吃榜：图墙；每顿饭的候选店在攻略层「餐饮安排」逐餐候选一览）===== -->
   <section class="section" id="eat">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>这趟必吃 6 样</span>
@@ -1228,7 +1270,7 @@
         <figcaption><b>工夫茶＋潮剧</b><span>工夫茶＋一台潮剧</span><i>Day 2 · 载阳茶馆</i></figcaption>
       </figure>
     </div>
-    <p class="fday-note">每顿饭吃哪家：<a class="in-doc-link" href="#dining">候选饭店与一览表 ↓</a></p>
+    <p class="fday-note">每顿饭吃哪家：<a class="in-doc-link" href="#dining">餐饮安排 · 逐餐候选一览 ↓</a></p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
@@ -1837,93 +1879,389 @@
   <details class="fold" id="dining">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      <span class="fd-t">餐饮与年夜饭（这趟的重头戏）</span>
-      <span class="fd-hint">牛肉火锅与年夜饭</span>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">11 个餐位 · 22 家候选</span>
       <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
     </summary>
     <div class="fold-body">
 <p class="section-desc">潮菜清淡鲜甜，与广州家庭口味天然合拍；<b>生腌不碰（家庭口径）</b>、打冷浅尝、海鲜点熟制。春节营业风险：初一到初二部分街巷小店歇业——正餐尽量落在包间酒楼、酒店餐厅与连市大店，小吃集中在节前与初三清晨场解决；出发前逐店核对营业状态。</p>
-    <div class="media-block">
-      <div class="media-cover"><img src="../潮州汕头春节家庭游/住宿餐饮/团圆饭.jpg" alt="图库示意：围炉团圆饭（Unsplash）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="../潮州汕头春节家庭游/住宿餐饮/团圆饭.jpg" alt="图库示意：一家人围桌吃饭" loading="lazy" decoding="async">
-        <img src="../潮州汕头春节家庭游/住宿餐饮/圆桌家宴.jpg" alt="图库示意：圆桌家宴" loading="lazy" decoding="async">
-      </div>
+    <p class="meal-note">图片口径：下列图片为门店／招牌菜示意，非实拍，出行后替换；检索不到可靠图源的店显示「实景图待补」占位（不以同一张图重复计数、不用无关图冒充）。</p>
+    <div class="meal-list">
+      <!-- D1 -->
+      <p class="meal-none"><b>D1 晚餐：</b>车上晚餐（提前备好，非馆餐）——本餐无馆餐候选。</p>
+      <!-- D2 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D2 午餐</span>
+          <span class="meal-loc">潮州西马路／古城</span>
+          <span class="meal-stores">兴记粿汁店／双生肠粉／老四麦粿／胡荣泉</span>
+          <span class="meal-n">4 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：四家任选二，粿汁／肠粉／麦粿／甜汤各配一。西马路是本地早餐主场，西马路头的粿品段有红桃粿、鼠壳粿；人均早餐约 ¥10–30、小吃约 ¥15–40（估）。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>兴记粿汁店</h4>
+              <p class="meal-addr">西马路片区 · 约 30 年老店</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="餐饮/粿汁浇卤配卤味-凤凰网报道配图.jpg" alt="招牌菜·示意非实拍：粿汁浇卤配卤味（凤凰网报道配图；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="餐饮/粿汁浇卤配卤味-凤凰网报道配图.jpg" alt="招牌菜·示意非实拍：粿汁浇卤配卤味" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">西马路片区的粿汁老店（约 30 年）；粿汁是这一餐的「粿汁」担当。</p>
+            </div>
+            <div class="meal-card">
+              <h4>双生肠粉</h4>
+              <p class="meal-addr">牌坊街总店</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="餐饮/潮式肠粉刮刀现切-澎湃新闻.jpg" alt="招牌菜·示意非实拍：潮式肠粉刮刀现切（澎湃新闻；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="餐饮/潮式肠粉刮刀现切-澎湃新闻.jpg" alt="招牌菜·示意非实拍：潮式肠粉刮刀现切" loading="lazy" decoding="async">
+                  <img src="餐饮/潮式肠粉淋酱两盘-澎湃新闻.jpg" alt="招牌菜·示意非实拍：潮式肠粉淋酱" loading="lazy" decoding="async">
+                  <img src="餐饮/虾仁鸡蛋肠粉-美食专栏配图.jpg" alt="招牌菜·示意非实拍：虾仁鸡蛋肠粉（美食专栏配图）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">牌坊街总店；与牌坊街、开元寺的清晨场顺路，是西马路早餐主场的一员。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>老四麦粿</h4>
+              <p class="meal-addr">西马路真君宫巷一带</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="餐饮/街头现煎麦粿-探店视频画面.jpg" alt="门店·示意非实拍：街头现煎麦粿场景（探店视频画面；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="餐饮/街头现煎麦粿-探店视频画面.jpg" alt="门店·示意非实拍：街头现煎麦粿场景" loading="lazy" decoding="async">
+                  <img src="餐饮/金黄煎粿切块-知乎专栏配图.jpg" alt="招牌菜·示意非实拍：金黄煎粿切块（知乎专栏配图）" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（2/3）</div>
+              </div>
+              <p class="meal-desc">西马路真君宫巷一带的麦粿档；这一餐的「麦粿」担当。</p>
+            </div>
+            <div class="meal-card">
+              <h4>胡荣泉</h4>
+              <p class="meal-addr">太平路 · 1911 年百年老字号</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="餐饮/胡荣泉牌匾门店实景-博客园.jpg" alt="门店实景·示意非实拍：胡荣泉牌匾与书法（博客园；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="餐饮/胡荣泉牌匾门店实景-博客园.jpg" alt="门店实景·示意非实拍：胡荣泉牌匾与书法" loading="lazy" decoding="async">
+                  <img src="餐饮/甜汤三碗-三联生活周刊配图.jpg" alt="招牌菜·示意非实拍：甜汤三碗（三联生活周刊配图）" loading="lazy" decoding="async">
+                  <img src="餐饮/汤圆甜汤木勺舀起-搜狐报道配图.jpg" alt="招牌菜·示意非实拍：汤圆甜汤（搜狐报道配图）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">1911 年创立的百年老字号；太平路胡荣泉的鸭母捻（潮汕汤圆糖水）是甜品锚点。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D2 晚餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D2 晚餐</span>
+          <span class="meal-loc">潮州</span>
+          <span class="meal-stores">韩上楼／潮膳楼</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：古城内正餐两候选；家庭口径生腌不碰——点砂锅粥等熟制菜。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>韩上楼</h4>
+              <p class="meal-addr">凤洲西路凤凰洲公园内 · 近韩江大桥</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">韩江桥畔江景、20+ 包间、停车位充足，人均约 150–250 元〔口径出自年夜饭路径调研，亦为方案 C 年夜饭路径〕；同样 12 月内订。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>潮膳楼</h4>
+              <p class="meal-addr">古城店 · 东门街 22、24 号</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">生腌砂锅粥是招牌口径——家庭口径生腌不碰，点砂锅粥熟制。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D3 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D3 午餐</span>
+          <span class="meal-loc">古城内</span>
+          <span class="meal-stores">莲华素食府／府城小食馆</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：祠堂人文日在古城内吃午餐——素食斋菜清淡适老，或潮州风味小食换口味。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>莲华素食府</h4>
+              <p class="meal-addr">牌坊街店 · 素食斋菜</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">素食斋菜；牌坊街店，与当日古城步行圈顺路。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>府城小食馆</h4>
+              <p class="meal-addr">金龙宾馆店 · 潮州风味小食</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">潮州风味小食；金龙宾馆店。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D4 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D4 午餐</span>
+          <span class="meal-loc">移师日 · 官塘段</span>
+          <span class="meal-stores">官塘鲜味鱼生／官塘生记鱼生</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：官塘鱼生聚集区双候选；鱼生为生食——老人孩子点熟制菜（家庭口径）。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>官塘鲜味鱼生</h4>
+              <p class="meal-addr">潮州总店</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">官塘鱼生聚集区候选之一；鱼生为生食，老人孩子点熟制菜。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>官塘生记鱼生</h4>
+              <p class="meal-addr">官塘</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">官塘鱼生聚集区候选之二；同上——生食店铺，老人孩子点熟制菜。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D4 晚餐 · 年夜饭 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D4 晚餐</span>
+          <span class="meal-loc">除夕年夜饭 · 汕头</span>
+          <span class="meal-stores">龙湖宾馆／建业酒家／南香渔港</span>
+          <span class="meal-n">3 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：包间型酒楼／宾馆中餐厅（推荐）——汕头选择面更宽，三路径年夜饭均需预订确认；除夕普遍<b>两轮制（17:30／19:30）</b>、历史口径"需提前半年预订"，叠加 2026 年年夜饭线上预订量 +305% 的行情——<b>2026-12 内电话/公众号锁定</b>。备选：两条路都订不到，改"酒店餐厅套餐 → 潮菜馆散台 → 年夜饭外送回酒店"（提前一天下单）。年俗彩蛋：潮汕年夜饭桌中置暖炉全家"围炉"；必备寓意菜——血蚶（壳似铜钱＝"财"）、鱼（年年有余）、姜薯团圆汤——让孩子在桌上找齐这三样。</p>
+          <div class="meal-grid">
+            <div class="meal-card">
+              <h4>龙湖宾馆</h4>
+              <p class="meal-addr">汕头 · 本地家庭年夜饭传统目的地</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="../潮州汕头春节家庭游/住宿餐饮/团圆饭.jpg" alt="图库示意：围炉团圆饭（Unsplash；示意非实拍，出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="../潮州汕头春节家庭游/住宿餐饮/团圆饭.jpg" alt="图库示意：围炉团圆饭" loading="lazy" decoding="async">
+                  <img src="../潮州汕头春节家庭游/住宿餐饮/圆桌家宴.jpg" alt="图库示意：圆桌家宴" loading="lazy" decoding="async">
+                  <img src="餐饮/年夜饭宴席蒸鱼虾蹄-LIFE生活网.jpg" alt="招牌菜·示意非实拍：年夜饭宴席（LIFE生活网配图；出行后替换）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">宾馆中餐厅路径的代表——本地家庭年夜饭传统目的地；除夕两轮制（17:30／19:30），需预订确认。</p>
+            </div>
+            <div class="meal-card">
+              <h4>建业酒家</h4>
+              <p class="meal-addr">凤凰山路 10 号</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="餐饮/潮式卤水拼盘-红餐网配图.jpg" alt="招牌菜·示意非实拍：潮式卤水拼盘（红餐网配图；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="餐饮/潮式卤水拼盘-红餐网配图.jpg" alt="招牌菜·示意非实拍：潮式卤水拼盘（红餐网配图）" loading="lazy" decoding="async">
+                  <img src="../潮州汕头春节家庭游/潮汕美食/潮汕卤味拼盘.jpg" alt="图库示意：潮汕卤味拼盘" loading="lazy" decoding="async">
+                  <img src="餐饮/中式宴席鱼虾卤味-凤凰网配图.jpg" alt="招牌菜·示意非实拍：中式宴席鱼虾卤味（凤凰网配图）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">卤水鹅肝、白果芋泥是招牌口径；凤凰山路 10 号。年夜饭需预订确认。</p>
+            </div>
+            <div class="meal-card">
+              <h4>南香渔港</h4>
+              <p class="meal-addr">南香餐饮集团 · 海鲜潮菜</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="餐饮/海鲜盛宴竹编大盘-凤凰网海南.jpg" alt="招牌菜·示意非实拍：海鲜盛宴大盘（凤凰网海南；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="餐饮/海鲜盛宴竹编大盘-凤凰网海南.jpg" alt="招牌菜·示意非实拍：海鲜盛宴大盘" loading="lazy" decoding="async">
+                  <img src="餐饮/海鲜盛宴龙虾蟹-凤凰网海南.jpg" alt="招牌菜·示意非实拍：海鲜盛宴龙虾蟹" loading="lazy" decoding="async">
+                  <img src="餐饮/蛏子蒸鱼白灼虾-凤凰网配图.jpg" alt="招牌菜·示意非实拍：蛏子蒸鱼白灼虾（凤凰网配图）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">海鲜潮菜口径；家庭口径海鲜点熟制。年夜饭需预订确认。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D5 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D5 午餐</span>
+          <span class="meal-loc">海滨路一带</span>
+          <span class="meal-stores">爱西干面／北国饭店</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：错位日午餐落海滨路——潮式干面老字号，或直营连锁饭店换口味。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>爱西干面</h4>
+              <p class="meal-addr">海滨路店 · 潮式干面老字号</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">潮式干面老字号；海滨路店，与石炮台、海滨长廊的下午动线顺路。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>北国饭店</h4>
+              <p class="meal-addr">跃进路店 · 1999 年创立直营连锁</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">1999 年创立的直营连锁饭店；跃进路店。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D5 晚餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D5 晚餐</span>
+          <span class="meal-loc">海滨路—人民广场—长平/金新路一带</span>
+          <span class="meal-stores">东海酒家／金新牛肉丸店</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：潮菜海鲜或牛肉丸两路径；加甜品项——广场老牌豆花甜汤（人民广场旁）。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>东海酒家</h4>
+              <p class="meal-addr">长平东路店 · 潮菜海鲜</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">潮菜海鲜口径；长平东路店。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>金新牛肉丸店</h4>
+              <p class="meal-addr">牛肉丸食府</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="../潮州汕头春节家庭游/潮汕美食/牛肉丸粿条汤.jpg" alt="图库示意：牛肉丸粿条汤（示意非实拍，出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="../潮州汕头春节家庭游/潮汕美食/牛肉丸粿条汤.jpg" alt="图库示意：牛肉丸粿条汤" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">牛肉丸食府口径；丸子汤与牛肉丸火锅。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D6 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D6 午餐</span>
+          <span class="meal-loc">汕头</span>
+          <span class="meal-stores">八合里海记牛肉店／福合埕牛肉丸</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：潮汕牛肉火锅以官塘镇为发源聚集区——"现宰现切、屠宰到上桌不超 4 小时"：代表店官塘兄弟（1969 年创办，人均约 75–85 元，距古城约 10 公里）、古城内连锁阿彬牛肉火锅；本餐落汕头——主打八合里海记（必吃榜常客，人均 60–100）与福合埕牛肉丸老字号。清汤锅底＋现切吊龙匙柄，<b>广州胃与老人都零门槛</b>。人均约 ¥60–120（估）。</p>
+          <div class="meal-grid">
+            <div class="meal-card">
+              <h4>八合里海记牛肉店</h4>
+              <p class="meal-addr">总店 · 潮汕牛肉火锅品牌发源</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="../潮州汕头春节家庭游/潮汕美食/牛肉火锅拼盘.jpg" alt="图库示意：牛肉火锅拼盘（示意非实拍，出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="../潮州汕头春节家庭游/潮汕美食/牛肉火锅拼盘.jpg" alt="图库示意：牛肉火锅拼盘" loading="lazy" decoding="async">
+                  <img src="../潮州汕头春节家庭游/潮汕美食/涮牛肉.jpg" alt="图库示意：涮牛肉" loading="lazy" decoding="async">
+                  <img src="餐饮/鲜切牛肉拼盘-华人头条配图.jpg" alt="招牌菜·示意非实拍：鲜切牛肉拼盘（华人头条配图；出行后替换）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">必吃榜常客，人均 60–100；清汤锅底＋现切吊龙匙柄。</p>
+            </div>
+            <div class="meal-card">
+              <h4>福合埕牛肉丸</h4>
+              <p class="meal-addr">福平路 93 号 · 老字号</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="餐饮/手打牛肉丸浇汤特写-凤凰网配图.jpg" alt="招牌菜·示意非实拍：手打牛肉丸浇汤（凤凰网配图；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="餐饮/手打牛肉丸浇汤特写-凤凰网配图.jpg" alt="招牌菜·示意非实拍：手打牛肉丸浇汤" loading="lazy" decoding="async">
+                  <img src="餐饮/盘中牛肉丸夹起-搜狐报道配图.jpg" alt="招牌菜·示意非实拍：盘中牛肉丸（搜狐报道配图）" loading="lazy" decoding="async">
+                  <img src="餐饮/牛肉丸剖开垫生菜-腾讯新闻配图.jpg" alt="招牌菜·示意非实拍：牛肉丸剖开（腾讯新闻配图）" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <p class="meal-desc">牛肉丸老字号（福平路 93 号）；丸子汤与牛肉丸火锅，人均约 ¥60–120（估）。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D6 晚餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D6 晚餐</span>
+          <span class="meal-loc">镇邦路美食街</span>
+          <span class="meal-stores">银屏蚝烙／达濠李老二</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：镇邦路美食街一条街吃遍——老妈宫粽球、蚝烙、砂锅粥、粿品；26 家老字号街上自由组合。小吃约 ¥15–40（估）。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>银屏蚝烙</h4>
+              <p class="meal-addr">镇邦美食街新店 · 百年品牌四代传承</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="../潮州汕头春节家庭游/潮汕美食/蚝烙.jpg" alt="图库示意：潮汕蚝烙（示意非实拍，出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="../潮州汕头春节家庭游/潮汕美食/蚝烙.jpg" alt="图库示意：潮汕蚝烙" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">百年品牌四代传承；蚝烙是镇邦路的招牌小食之一。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>达濠李老二</h4>
+              <p class="meal-addr">镇邦美食街店 · 中餐特色美食授牌商户</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="../潮州汕头春节家庭游/潮汕美食/鱼丸汤.jpg" alt="图库示意：鱼丸汤（示意非实拍，出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="../潮州汕头春节家庭游/潮汕美食/鱼丸汤.jpg" alt="图库示意：鱼丸汤" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">达濠鱼丸（那哥鱼手打，省级非遗＋国家地理标志）——Q 弹孩子友好，也是顺手手信；鱼丸汤约 ¥20–40（估）。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D7 早餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D7 早餐</span>
+          <span class="meal-loc">小公园清晨场</span>
+          <span class="meal-stores">老妈宫粽球＋镇邦路叠加（银屏蚝烙/达濠李老二步行可达）</span>
+          <span class="meal-n">1 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：清晨场（07:30–10:30）先吃老妈宫粽球，再顺镇邦路叠加——银屏蚝烙／达濠李老二步行可达。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>老妈宫粽球</h4>
+              <p class="meal-addr">升平路妈祖宫对面 · 双烹粽球</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">1920 年创、甜咸"双烹"、1998 年"中华名小吃"；升平路妈祖宫对面。</p>
+            </div>
+          </div>
+        </div>
+      </details>
     </div>
-    <h3 class="food-cat" id="dining-reunion">🧧 年夜饭 · 除夕 2/5（潮汕人叫"围炉"）</h3>
-    <div class="tips-box">
-      <div class="tips-box-title">两条路径（推荐①）＋年俗一句话</div>
+    <div class="tips-box" style="margin-top:.9rem;">
+      <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
       <ul>
-        <li><b>① 包间型酒楼／宾馆中餐厅（推荐）</b>：汕头选择面更宽——龙湖宾馆（本地家庭年夜饭传统目的地）、建业酒家、南香渔港口径；除夕普遍<b>两轮制（17:30／19:30）</b>、历史口径"需提前半年预订"，叠加 2026 年年夜饭线上预订量 +305% 的行情——<b>2026-12 内电话/公众号锁定</b>。</li>
-        <li><b>② 潮州韩上楼（方案 C 路径）</b>：韩江桥畔江景、20+ 包间、停车位充足，人均约 150–250 元——同样 12 月内订。</li>
-        <li><b>备选</b>：两条路都订不到，改"酒店餐厅套餐 → 潮菜馆散台 → 年夜饭外送回酒店"（提前一天下单）。</li>
-        <li><b>年俗彩蛋</b>：潮汕年夜饭桌中置暖炉全家"围炉"；必备寓意菜——血蚶（壳似铜钱＝"财"）、鱼（年年有余）、姜薯团圆汤。让孩子在桌上找齐这三样。</li>
+        <li><b>🦢 春节卤鹅（年夜饭硬菜）</b>：澄海是"世界鹅王之乡"（狮头鹅，国家级畜禽遗传资源保护品种）——春节卤鹅是潮汕年夜饭硬菜，澄海名店苏南勤记 2025 春节"一天排队上千桌"；市区锚点春梅里卤鹅馆（约 50 年老字号）。卤鹅拼盘约 ¥50–100（估）。</li>
+        <li><b>🐟 达濠鱼丸</b>：那哥鱼手打，省级非遗＋国家地理标志——蒂蒂香、李老二（李老二见 D6 晚餐）；Q 弹孩子友好，也是顺手手信。</li>
+        <li><b>🍵 工夫茶歇</b>：载阳茶馆（义安路百年骑楼＋戏台）：潮剧/潮乐演出带字幕，凤凰单丛工夫茶＋茶点，约 80 元/人——7 人正好一组大台，老人听戏、孩子看民俗（Day 2 下午行程，见「怎么玩」）。</li>
+        <li><b>🥣 夜粥</b>：长平路夜粥聚集段（长平老姿娘 24 小时），鱼饭打冷配热粥——打冷偏生凉，老人点热粥熟食。茶位约 ¥80/人；夜粥人均约 ¥35–60（估）。</li>
       </ul>
     </div>
-    <h3 class="food-cat" id="dining-daily">🥣 日常怎么吃（"吃"就是这趟的人文课）</h3>
-    <div class="food-grid">
-      <div class="food-card">
-        <h4>🥩 牛肉火锅：官塘聚集区（潮州）＋ 八合里（汕头）</h4>
-        <p>潮汕牛肉火锅以官塘镇为发源聚集区——"现宰现切、屠宰到上桌不超 4 小时"：代表店官塘兄弟（1969 年创办，人均约 75–85 元，距古城约 10 公里）、古城内连锁阿彬牛肉火锅；汕头主打八合里海记（必吃榜常客，人均 60–100）与福合埕牛肉丸老字号。清汤锅底＋现切吊龙匙柄，<b>广州胃与老人都零门槛</b>。</p>
-        <div class="media-cover"><img src="../潮州汕头春节家庭游/潮汕美食/牛肉火锅拼盘.jpg" alt="图库示意：牛肉火锅拼盘（图库）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="../潮州汕头春节家庭游/潮汕美食/牛肉火锅拼盘.jpg" alt="图库示意：牛肉火锅拼盘" loading="lazy" decoding="async">
-          <img src="../潮州汕头春节家庭游/潮汕美食/涮牛肉.jpg" alt="图库示意：涮牛肉" loading="lazy" decoding="async">
-          <img src="../潮州汕头春节家庭游/潮汕美食/蚝烙.jpg" alt="图库示意：潮汕蚝烙（图库）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">人均约 ¥60–120（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🥟 老城小吃带：西马路（潮州）＋ 镇邦路（汕头）</h4>
-        <p>潮州段：西马路是本地早餐主场——兴记粿汁（30 年老店）、双生肠粉、老四麦粿，西马路头的粿品段有红桃粿、鼠壳粿；太平路胡荣泉的鸭母捻（潮汕汤圆糖水）是甜品锚点。汕头段：镇邦路美食街一条街吃遍——老妈宫粽球（1920 年创、甜咸"双烹"、1998 年"中华名小吃"）、蚝烙、砂锅粥、粿品。</p>
-        <div class="media-cover"><img src="../潮州汕头春节家庭游/潮汕美食/咸水粿.jpg" alt="图库示意：潮汕咸水粿浇菜脯（图库）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="../潮州汕头春节家庭游/潮汕美食/咸水粿.jpg" alt="图库示意：咸水粿" loading="lazy" decoding="async">
-          <img src="../潮州汕头春节家庭游/潮汕美食/粿品拼盘.jpg" alt="图库示意：粿品拼盘" loading="lazy" decoding="async">
-          <img src="../潮州汕头春节家庭游/潮汕美食/牛肉丸粿条汤.jpg" alt="图库示意：牛肉丸粿条汤" loading="lazy" decoding="async">
-        </div>
-        <div class="price">人均早餐约 ¥10–30；小吃约 ¥15–40（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🦢 卤鹅＋达濠鱼丸：春节饭桌的硬菜</h4>
-        <p>澄海是"世界鹅王之乡"（狮头鹅，国家级畜禽遗传资源保护品种）——春节卤鹅是潮汕年夜饭硬菜，澄海名店苏南勤记 2025 春节"一天排队上千桌"；市区锚点春梅里卤鹅馆（约 50 年老字号）。达濠鱼丸（那哥鱼手打，省级非遗＋国家地理标志）蒂蒂香、李老二—— Q 弹孩子友好，也是顺手手信。</p>
-        <div class="media-cover"><img src="../潮州汕头春节家庭游/潮汕美食/卤鹅老店柜台.jpg" alt="公开报道存档示意：卤鹅老字号柜台挂鹅（36氪）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="../潮州汕头春节家庭游/潮汕美食/卤鹅老店柜台.jpg" alt="公开报道存档示意：卤鹅老字号柜台" loading="lazy" decoding="async">
-          <img src="../潮州汕头春节家庭游/潮汕美食/潮汕卤味拼盘.jpg" alt="图库示意：潮汕卤鹅切片" loading="lazy" decoding="async">
-          <img src="../潮州汕头春节家庭游/潮汕美食/鱼丸汤.jpg" alt="图库示意：鱼丸汤" loading="lazy" decoding="async">
-        </div>
-        <div class="price">卤鹅拼盘约 ¥50–100；鱼丸汤约 ¥20–40（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🍵 工夫茶歇＋夜粥：节奏的锚点</h4>
-        <p>载阳茶馆（义安路百年骑楼＋戏台）：潮剧/潮乐演出带字幕，凤凰单丛工夫茶＋茶点，约 80 元/人——7 人正好一组大台，老人听戏、孩子看民俗。夜粥：长平路夜粥聚集段（长平老姿娘 24 小时），鱼饭打冷配热粥——打冷偏生凉，老人点热粥熟食。</p>
-        <div class="media-cover"><img src="../潮州汕头春节家庭游/潮汕人文/工夫茶斟茶.jpg" alt="图库示意：工夫茶斟茶（图库）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="../潮州汕头春节家庭游/潮汕人文/工夫茶斟茶.jpg" alt="图库示意：工夫茶三杯斟茶" loading="lazy" decoding="async">
-          <img src="../潮州汕头春节家庭游/潮汕人文/煮茶炭炉.jpg" alt="图库示意：红泥小火炉煮茶" loading="lazy" decoding="async">
-          <img src="../潮州汕头春节家庭游/潮汕人文/载阳茶馆天井.jpg" alt="公开报道存档示意：载阳茶馆骑楼天井（博客园）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">茶位约 ¥80/人；夜粥人均约 ¥35–60（估）</div>
-      </div>
-    </div>
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">🍽️ 逐餐候选一览（2026-12-12 调研核验）</div>
-      <ul>
-        <li><b>D1 晚餐：</b>车上晚餐（提前备好，非馆餐）。</li>
-        <li><b>D2 午餐｜潮州西马路/古城：</b>兴记粿汁店（西马路片区）／双生肠粉（牌坊街总店）／老四麦粿（西马路真君宫巷一带）／胡荣泉（1911 年百年老字号·鸭母捻）——四家任选二，粿汁/肠粉/麦粿/甜汤各配一。</li>
-        <li><b>D2 晚餐｜潮州：</b>韩上楼（凤洲西路凤凰洲公园内·近韩江大桥）／潮膳楼（古城店·东门街 22、24 号·生腌砂锅粥）。</li>
-        <li><b>D3 午餐｜古城内：</b>莲华素食府（牌坊街店·素食斋菜）／府城小食馆（金龙宾馆店·潮州风味小食）。</li>
-        <li><b>D4 午餐｜移师日·官塘段：</b>官塘鲜味鱼生（潮州总店）／官塘生记鱼生——官塘鱼生聚集区双候选（鱼生为生食，老人孩子点熟制菜）。</li>
-        <li><b>D4 晚餐｜除夕年夜饭（汕头）：</b>龙湖宾馆／建业酒家（凤凰山路 10 号·卤水鹅肝白果芋泥）／南香渔港（南香餐饮集团·海鲜潮菜）——三路径，年夜饭均需预订确认。</li>
-        <li><b>D5 午餐｜海滨路一带：</b>爱西干面（海滨路店·潮式干面老字号）／北国饭店（跃进路店·1999 年创立直营连锁）。</li>
-        <li><b>D5 晚餐｜海滨路—人民广场—长平/金新路一带：</b>东海酒家（长平东路店·潮菜海鲜）／金新牛肉丸店（牛肉丸食府）——加甜品项：广场老牌豆花甜汤（人民广场旁）。</li>
-        <li><b>D6 午餐｜汕头：</b>八合里海记牛肉店（总店·潮汕牛肉火锅品牌发源）／福合埕牛肉丸（福平路 93 号·老字号）。</li>
-        <li><b>D6 晚餐｜镇邦路美食街：</b>银屏蚝烙（镇邦美食街新店·百年品牌四代传承）／达濠李老二（镇邦美食街店·中餐特色美食授牌商户）——26 家老字号街上自由组合。</li>
-        <li><b>D7 早餐：</b>老妈宫粽球（升平路妈祖宫对面·双烹粽球）＋镇邦路叠加（银屏蚝烙/达濠李老二步行可达）。</li>
-      </ul>
-      <p style="font-size:.78rem;color:var(--text-hint);line-height:1.6;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；门牌粒度以来源页可证口径表述；营业状态、春节档与年夜饭供给以预订时为准。</p>
-    </div>
+    <p class="meal-note" style="margin-top:.8rem;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕）；门牌粒度以来源页可证口径表述；营业状态、春节档与年夜饭供给以预订时为准。图片为图库／公开报道存档示意（来源见图片说明与 SPEC-054 5.2 登记表；第 4 版新增图片清单见该表）。</p>
     </div>
   </details>
   <details class="fold" id="weather">
