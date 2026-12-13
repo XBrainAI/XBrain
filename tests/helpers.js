@@ -15,6 +15,14 @@ const EXCLUDE_DIRS = new Set([
   '.migration-backup', // SPEC-049 改造备份区（.gitignore 登记、km 确认后删除；非仓库内容，副本相对链接必然失配）
 ]);
 
+/**
+ * 存档备份件识别（SPEC-055 T5：重构前逐字节快照 index.v4.html）。
+ * 存档件不是站点页面——冻结快照须保持原样（含历史写法），不参与链接/品牌/滚动锁等页面级扫描；
+ * 豁免范围仅限页面级断言，S2.3 编码等仍照常（与其内容无关）。
+ */
+const ARCHIVE_PAGE_RE = /(?:^|[\\/])index\.v4\.html$/;
+function isArchivedBackup(file) { return ARCHIVE_PAGE_RE.test(file); }
+
 /** 递归列出指定扩展名文件（返回绝对路径数组） */
 function listFiles(ext = '.html', base = ROOT) {
   const out = [];
@@ -149,7 +157,7 @@ function relToRoot(absFile) {
 
 module.exports = {
   ROOT, EXCLUDE_DIRS,
-  listFiles, readText, stripComments,
+  listFiles, readText, stripComments, isArchivedBackup,
   extractAttrs, extractCssUrls, extractScriptAssets, extractIds,
   classifyUrl, resolveLocal, decodeEntities,
   extractBrandHref, underDir, relToRoot,

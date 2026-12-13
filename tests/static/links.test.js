@@ -12,7 +12,7 @@ const path = require('node:path');
 const {
   ROOT, listFiles, readText, stripComments,
   extractAttrs, extractCssUrls, extractScriptAssets, extractIds,
-  classifyUrl, resolveLocal, relToRoot, underDir,
+  classifyUrl, resolveLocal, relToRoot, underDir, isArchivedBackup,
 } = require('../helpers');
 const { SCAN_EXCLUDE_DIRS, SCAN_EXCLUDE_FILES, isExempt } = require('../config');
 
@@ -23,6 +23,7 @@ const pages = listFiles('.html').filter((f) => {
   const rel = relToRoot(f);
   if (SCAN_EXCLUDE_DIRS.some((d) => rel === d || rel.startsWith(d + '/'))) return false;
   if (SCAN_EXCLUDE_FILES.includes(rel)) return false;
+  if (isArchivedBackup(f)) return false; // SPEC-055 存档快照（index.v4.html）不参与页面级扫描
   return true;
 });
 
