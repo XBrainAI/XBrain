@@ -2,23 +2,26 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 花都周末家庭游-new（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 花都周末家庭游-new · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（预算对比／您的疑问 · 解答／路线概览／人文背景 · 给孩子的解说／营业时间 &amp; 行程复核／实用贴士）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/花都周末家庭游-new-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：暖金橙（承 v4 :root 令牌原样，含旧站组件兼容令牌随迁）；原 v4 版式存档于
+        本目录 index.v4.html（2026-12-13 备份，逐字节未动）
+  内容：家人层按 v4 事实重写（必玩榜 3 实体卡各 ≥3 图〔v4 仅融创/石头记足图，圆玄＋资政
+        并卡；洪秀全故居/香草世界/七溪地/曼古园/宝桑园各仅 1 图，降级攻略层「景点库」〕／
+        天数行卡取已执行方案 E1／吃什么与手信信息卡变体〔站内无手信事实，留痕待补〕／
+        住哪里 4 店紧凑卡）；攻略层自 v4 逐字平移（决策结论／行程方案 A–E+E1 含方案切换
+        按钮与「已完成」印章／预算对比／疑问解答／路线概览／人文背景／营业时间／实用贴士／
+        游记实录），#spotlib 为 v4 景点节全量平移；#dining 按 V10 落「类型＋聚集区」口径
+        （v4 无具名候选店，不编造、留痕待补）；h1 属地名「花都」自站名／门户 regionTag
+        （门户 title 无「·」前缀，§14.16.1 例外，留痕 SPEC-055 5.2）。
   ============================================================================
 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>花都周末家庭游 · 7/25 当天往返游记 · XBrain</title>
-<style>
+  <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* ===== 主题令牌（换肤只需改这里）===== */
@@ -26,7 +29,7 @@
       --xb-deep: #0a0a1a;
       --xb-mid: #14101f;
       --xb-light: #241a30;
-      --accent: #ffc46b;
+      --accent: #ffc46b;            /* 暖金橙主强调色（承 v4 :root 令牌原样） */
       --accent2: #ffd9a0;
       --accent-glow: rgba(255, 180, 100, 0.16);
       --accent-border: rgba(255, 180, 100, 0.22);
@@ -40,7 +43,7 @@
       --success: #5ee4a0;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      /* 旧站组件兼容令牌 */
+      /* 旧站组件兼容令牌（v4 随迁） */
       --xb-accent: #ffc46b;
       --xb-text: #e8ecf4;
       --xb-border: rgba(255, 180, 100, 0.22);
@@ -583,10 +586,229 @@
     }
         /* ===== 触控适配（模板 §6.9 44px 标准；内容不动）===== */
     @media (max-width: 1024px) { .spot-card-dist { font-size: 1rem; } .plan-summary-table tbody td, .plan-summary-table, .hours-table td { font-size: 1rem !important; } }
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 本页补充（潮汕家人版演示 · SPEC-054）：只加一条测试声明条；其余样式与 src/site-template-v5-test.html 一致 ===== */
+    .demo-banner { position: relative; z-index: 1; text-align: center; padding: .5rem 1rem; margin-top: 52px; background: var(--accent-glow); border-bottom: 1px solid var(--accent-border); font-size: .9rem; line-height: 1.55; color: var(--text); }
+    .demo-banner a { color: var(--accent2); font-weight: 700; }
+    @media (max-width: 640px) {
+      .demo-banner { margin-top: 48px; }
+      /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
+      .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与 src/site-template-v5-test.html 同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
-  <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 景点导航">
+<body>
+
+<!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
@@ -630,7 +852,10 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+    
+
+    
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -638,16 +863,21 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
-      <a href="#budget">预算对比</a>
-      <a href="#qa">您的疑问</a>
-      <a href="#route">路线概览</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">营业时间</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#budget">预算</a>
+      <a href="#qa">疑问</a>
+      <a href="#route">路线</a>
+      <a href="#spotlib">景点库</a>
+      <a href="#culture">人文</a>
+      <a href="#hours">营业</a>
+      <a href="#tips">贴士</a>
+      <a href="#dining">餐饮</a>
+      <a href="#log">游记</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -656,24 +886,28 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
-      <a href="#kids">孩子</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案</a>
       <a href="#budget">预算对比</a>
-      <a href="#qa">您的疑问</a>
+      <a href="#qa">您的疑问 · 解答</a>
       <a href="#route">路线概览</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">营业时间</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#spotlib">景点库 · 全量卡片</a>
+      <a href="#culture">人文背景 · 给孩子的解说</a>
+      <a href="#hours">营业时间 &amp; 行程复核</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#log">游记实录</a>
     </div>
   </nav>
-
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮；属地名「花都」自站名/门户 regionTag，门户 title 无「·」前缀——§14.16.1 例外留痕 SPEC-055 5.2）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="融创文旅城/index.png" alt="融创文旅城" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="融创文旅城/index.png" alt="融创文旅城（资料图·示意）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
       <span class="fh-seal">花都</span>
@@ -681,247 +915,253 @@
     </div>
     <div class="fhero-content">
       <span class="fh-kicker">当天往返 · 自驾约 50km · 已执行 2026-07-25</span>
-      <h1 class="fh-title">雪世界＋<span>矿物</span>（当天往返）</h1>
-      <p class="fh-slogan">卡在台风外围「<em>最安全窗口</em>」——石头记矿物园（室内馆）＋融创茂室内项目零风雨影响，15:50 前离花都赶在风雨前。</p>
+      <h1 class="fh-title">花都·周末<span>家庭游</span></h1>
+      <p class="fh-slogan">室内玩雪看宝石，<em>台风天也照玩</em></p>
       <div class="fh-chips">
-        <span class="fh-chip">❄️ 融创雪世界——台风天里的<b>室内主场</b></span>
-        <span class="fh-chip">🦴 石头记<b>矿物园（室内馆）</b>顺路</span>
-        <span class="fh-chip">⛈️ 卡在台风「红霞」外围<b>最安全窗口</b></span>
-        <span class="fh-chip">✅ 方案 E1 已完成 <b>2026.07.25</b></span>
+        <span class="fh-chip">❄️ 融创雪世界 · 室内-4℃</span>
+        <span class="fh-chip">🦴 石头记矿物园科普</span>
+        <span class="fh-chip">🚗 自驾约 50km · 1 小时</span>
+        <span class="fh-chip">✅ 方案 E1 已完成 7/25</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>广州花都（珠三角）</b><span>君荟名轩出发 · 自驾约 50km</span></div>
-      <div class="fs-item"><small>玩什么</small><b>融创四大馆＋石头记矿物园</b><span>雪/水/体育/乐园 · 圆玄道观 · 资政大夫祠</span></div>
-      <div class="fs-item"><small>花多久</small><b>当天往返</b><span>约 10.5 小时</span></div>
-      <div class="fs-item"><small>花多少</small><b>各案预算见「费用估算」折叠</b><span>budget 节口径逐案对照</span></div>
-      <div class="fs-item"><small>适合谁</small><b>台风季想全室内玩的家</b><span>已实地执行——游记实录在页尾</span></div>
+      <div class="fs-item"><small>玩几天</small><b>当天往返（已执行）</b><span>约 10.5 小时；另有 2 天 1 夜方案 4 套</span></div>
+      <div class="fs-item"><small>怎么去</small><b>自驾约 50km · 1 小时</b><span>广清高速或机场高速 · 周六 07:00 前出发避堵</span></div>
+      <div class="fs-item"><small>住哪里</small><b>当天往返 · 不住宿</b><span>两日方案住融创文旅城内或周边酒店</span></div>
+      <div class="fs-item"><small>花多少</small><b>实花约 ¥1,440（无酒店）</b><span>六案预算对照见「预算对比」</span></div>
     </div>
   </div>
+  <!-- ===== 家人层容器（.fam）：吸顶页签装在首位，滚到决策分界即随容器滚走 ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次沿用 v4 景点节顺序；仅 3 实体足 3 图——
+        洪秀全故居/香草世界/七溪地/曼古园/宝桑园 站内各仅 1 图，降级攻略层「景点库」，不冒充）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点推荐
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>花都必玩榜</span>
     </h2>
-    <p class="section-desc">融创为核心，周边顺道景点一览（已排除九龙湖/塱头/红山/花都湖/清远长隆/古龙峡/碧水湾）。</p>
-
-    <div class="spots-grid">
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="融创文旅城/index.png" alt="融创文旅城" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="融创文旅城/index.png" alt="融创文旅城" loading="lazy" decoding="async">
-            <img src="融创文旅城/02_hot_snow.jpg" alt="热雪奇迹" loading="lazy" decoding="async">
-            <img src="融创文旅城/03_water_world.jpg" alt="水世界" loading="lazy" decoding="async">
-            <img src="融创文旅城/04_sports_world.png" alt="体育世界" loading="lazy" decoding="async">
-            <img src="融创文旅城/05_sunac_mall.jpg" alt="融创茂" loading="lazy" decoding="async">
-            <img src="融创文旅城/06_hotels.jpg" alt="酒店群" loading="lazy" decoding="async">
-            <img src="融创文旅城/07_bar_street.jpg" alt="酒吧街" loading="lazy" decoding="async">
-            <img src="融创文旅城/08_theater.jpg" alt="大剧院" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">3 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="融创文旅城/index.png" alt="融创文旅城全景（资料图·示意）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="融创文旅城/index.png" alt="融创文旅城全景" loading="lazy" decoding="async">
+          <img src="融创文旅城/02_hot_snow.jpg" alt="热雪奇迹" loading="lazy" decoding="async">
+          <img src="融创文旅城/03_water_world.jpg" alt="水世界" loading="lazy" decoding="async">
+          <img src="融创文旅城/04_sports_world.png" alt="体育世界" loading="lazy" decoding="async">
+          <img src="融创文旅城/05_sunac_mall.jpg" alt="融创茂" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>融创文旅城（核心）</h4><span class="spot-card-dist">凤凰北路78号</span></div>
-        <div class="spot-card-body">粤港澳大湾区首个「商文体旅」综合体，占地约 220 万㎡。八大业态：乐园、雪世界、水世界、体育世界、融创茂、酒店群、酒吧街、大剧院。所有方案的核心目的地。</div>
-        <div class="spot-hours">🕘 <b>开放时间</b>：各馆约 10:00 开园（乐园/雪/体育），水世界约 10:30；夜至 21:00 后。乐园免费入园。</div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">核心</span><span class="spot-tag">雪/水/体育/乐园</span><span class="spot-tag free">全龄亲子</span></div>
+        <a class="rt-text" href="#spot-sunac"><b>融创文旅城</b><i>雪/水/体育/乐园四大馆</i></a>
       </div>
-
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="石头记矿物园/index.png" alt="石头记矿物园" loading="lazy" decoding="async"></div>
-          <div class="media-gallery"><img src="石头记矿物园/index.png" alt="石头记矿物园" loading="lazy" decoding="async"></div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="游记/石头记矿物园/01-1000_矿物园入口_AAAA大门.jpeg" alt="石头记矿物园 AAAA 大门（2026-07-25 执行实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/石头记矿物园/01-1000_矿物园入口_AAAA大门.jpeg" alt="矿物园入口 AAAA 大门（执行实拍）" loading="lazy" decoding="async">
+          <img src="石头记矿物园/index.png" alt="石头记矿物园（资料图·示意）" loading="lazy" decoding="async">
+          <img src="游记/石头记矿物园/05-1010_大型石笋矿物晶体.png" alt="大型石笋矿物晶体（执行实拍）" loading="lazy" decoding="async">
+          <img src="游记/石头记矿物园/09-1040_蓝宝石瀑布假山.jpeg" alt="蓝宝石瀑布假山（执行实拍）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>石头记矿物园</h4><span class="spot-card-dist">AAAA · 约20min</span></div>
-        <div class="spot-card-body">地上奇石公园 + 地下宝藏宫殿，夜明珠、满汉全席奇石宴，亲子矿物科普 DIY。方案 A 顺路收尾；当天往返版玩室内馆避风雨。</div>
-        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–18:00（地下宝藏）；地上奇石公园至 21:00。成人 ¥55。</div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">方案 A</span><span class="spot-tag free">科普</span><span class="spot-tag">亲子友好</span></div>
+        <a class="rt-text" href="#spot-stone"><b>石头记矿物园</b><i>地下宝藏宫 · 夜明珠奇石宴</i></a>
       </div>
-
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="洪秀全故居/index.png" alt="洪秀全故居" loading="lazy" decoding="async"></div>
-          <div class="media-gallery"><img src="洪秀全故居/index.png" alt="洪秀全故居" loading="lazy" decoding="async"></div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="游记/圆玄道观/01-0800_圆玄道观牌坊_左哥右爸.png" alt="圆玄道观牌坊（2026-07-25 执行实拍）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="游记/圆玄道观/01-0800_圆玄道观牌坊_左哥右爸.png" alt="圆玄道观牌坊（执行实拍）" loading="lazy" decoding="async">
+          <img src="圆玄道观/index.png" alt="圆玄道观（资料图·示意）" loading="lazy" decoding="async">
+          <img src="资政大夫祠/index.png" alt="资政大夫祠（资料图·示意）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>洪秀全故居</h4><span class="spot-card-dist">AAA · 约20min</span></div>
-        <div class="spot-card-body">太平天国领袖成长地，全国重点文保单位 + 纪念馆，客家民居与历史陈列。方案 B 研学主线。</div>
-        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–17:00（16:30 停入），<b>周一闭馆</b>。免费。</div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">方案 B</span><span class="spot-tag free">研学</span><span class="spot-tag">人文</span></div>
-      </div>
-
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="资政大夫祠/index.png" alt="资政大夫祠" loading="lazy" decoding="async"></div>
-          <div class="media-gallery"><img src="资政大夫祠/index.png" alt="资政大夫祠" loading="lazy" decoding="async"></div>
-        </div>
-        <div class="spot-card-header"><h4>资政大夫祠</h4><span class="spot-card-dist">约20min</span></div>
-        <div class="spot-card-body">岭南民间艺术建筑典型，灰塑、砖雕、木雕三雕荟萃，花都非遗文化。与洪秀全故居同方向可串联（当天往返版晨游一站）。</div>
-        <div class="spot-hours">🕘 <b>开放时间</b>：约 9:00–17:00，<b>周一闭馆</b>。免费（区博物馆同址）。</div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">方案 B</span><span class="spot-tag free">古建</span><span class="spot-tag">非遗</span></div>
-      </div>
-
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="圆玄道观/index.png" alt="圆玄道观" loading="lazy" decoding="async"></div>
-          <div class="media-gallery"><img src="圆玄道观/index.png" alt="圆玄道观" loading="lazy" decoding="async"></div>
-        </div>
-        <div class="spot-card-header"><h4>圆玄道观</h4><span class="spot-card-dist">约20min</span></div>
-        <div class="spot-card-body">广东较大道教宫观，仿北京天坛的「三清殿」（人称广州小天坛）、18.8 米老子青铜像、元辰宝殿（六十甲子）。花都景点里最早 8:00 开园，可晨游。</div>
-        <div class="spot-hours">🕘 <b>开放时间</b>：8:00–17:00（16:30 停入）。门票 ¥15–20，1.3m 以下免票。</div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">方案 B/E</span><span class="spot-tag free">道教文化</span><span class="spot-tag">古建</span></div>
-      </div>
-
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="香草世界/index.png" alt="花都香草世界" loading="lazy" decoding="async"></div>
-          <div class="media-gallery"><img src="香草世界/index.png" alt="花都香草世界" loading="lazy" decoding="async"></div>
-        </div>
-        <div class="spot-card-header"><h4>花都香草世界</h4><span class="spot-card-dist">约20min</span></div>
-        <div class="spot-card-body">普罗旺斯风情香草主题园，可驾车入园，花海打卡 + 亲子约会。方案 C 自然亲子收尾。</div>
-        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–18:00。低价/免费，可驾车入园。</div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">方案 C</span><span class="spot-tag free">亲子</span><span class="spot-tag">花海</span></div>
-      </div>
-
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="七溪地/index.png" alt="世间香境·七溪地" loading="lazy" decoding="async"></div>
-          <div class="media-gallery"><img src="七溪地/index.png" alt="世间香境·七溪地" loading="lazy" decoding="async"></div>
-        </div>
-        <div class="spot-card-header"><h4>世间香境·七溪地</h4><span class="spot-card-dist">AAA · 约30min</span></div>
-        <div class="spot-card-body">8 平方公里芳香秘境，500+ 种野生芳香植物，非遗制香、汉服市集。方案 D 治愈收尾。</div>
-        <div class="spot-hours">🕘 <b>开放时间</b>：8:00–18:00。门票约 ¥40–70。</div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">方案 D</span><span class="spot-tag free">芳香</span><span class="spot-tag">治愈</span></div>
-      </div>
-
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="曼古园/index.png" alt="广州曼古园" loading="lazy" decoding="async"></div>
-          <div class="media-gallery"><img src="曼古园/index.png" alt="广州曼古园" loading="lazy" decoding="async"></div>
-        </div>
-        <div class="spot-card-header"><h4>广州曼古园</h4><span class="spot-card-dist">约20min</span></div>
-        <div class="spot-card-body">泰式风情园区，金色佛塔 + 夜市芒果糯米饭，一秒穿越清迈，免费入园夜拍。可作任一方案的弹性备选（当天往返版因台风取消夜景段）。</div>
-        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–22:00。免费，夜景最美。</div>
-        <div class="spot-card-footer"><span class="spot-tag new">弹性备选</span><span class="spot-tag free">泰式</span><span class="spot-tag">免费</span></div>
-      </div>
-
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="宝桑园/index.png" alt="宝桑园" loading="lazy" decoding="async"></div>
-          <div class="media-gallery"><img src="宝桑园/index.png" alt="宝桑园" loading="lazy" decoding="async"></div>
-        </div>
-        <div class="spot-card-header"><h4>宝桑园</h4><span class="spot-card-dist">AAA · 约40min</span></div>
-        <div class="spot-card-body">以蚕桑文化为核心的生态农业园，数十万棵桑树、桑田氧吧，摘桑养蚕亲子研学。稍远，灵活备选。</div>
-        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–17:30。低价，蚕桑研学。</div>
-        <div class="spot-card-footer"><span class="spot-tag new">弹性备选</span><span class="spot-tag free">蚕桑研学</span><span class="spot-tag">生态</span></div>
+        <a class="rt-text" href="#spot-ancient"><b>圆玄道观·资政大夫祠</b><i>广州小天坛＋岭南三雕古建</i></a>
       </div>
     </div>
-
-    <div class="tips-box" style="margin-top:1.5rem;">
-      <div class="tips-box-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        已去过 / 本次不考虑（不安排）
-      </div>
-      <ul>
-        <li>✅ 已去过：中旅·阿那亚·九龙湖（欧式小镇）、塱头古村（AAA，800+ 年古村）、梯面镇红山村（AAA，油菜花海）、花都湖国家湿地公园、清远长隆森林王国</li>
-        <li>🚫 本次不考虑：清远古龙峡（漂流+大峡谷）、碧水湾温泉度假村（从化）</li>
-        <li>💡 以上景点本次五个方案一律不安排，避免重复；若想替换为曼古园/宝桑园，可自由替换对应方案的周边段。</li>
-      </ul>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">配图为站内既有素材：融创文旅城与各景点资料图（示意非实拍，出行后替换）；石头记矿物园与圆玄道观牌坊为 2026-07-25 方案 E1 执行实拍。洪秀全故居、香草世界、七溪地、曼古园、宝桑园站内各仅 1 图、未达实体卡 3 图口径，按纪律降级至攻略层「景点库」与「行程方案」，不冒充。核实日期 2026-12-13，票价与营业状态以官方当日公告为准。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-sunac">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>融创文旅城</b><i>雪/水/体育/乐园四大馆全覆盖</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">雨天也行</span><span class="spot-tag free">乐园免费入园</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="融创文旅城/02_hot_snow.jpg" alt="热雪奇迹（资料图·示意）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="融创文旅城/02_hot_snow.jpg" alt="热雪奇迹" loading="lazy" decoding="async">
+              <img src="融创文旅城/index.png" alt="融创文旅城全景" loading="lazy" decoding="async">
+              <img src="融创文旅城/03_water_world.jpg" alt="水世界" loading="lazy" decoding="async">
+              <img src="融创文旅城/04_sports_world.png" alt="体育世界" loading="lazy" decoding="async">
+              <img src="融创文旅城/05_sunac_mall.jpg" alt="融创茂" loading="lazy" decoding="async">
+              <img src="融创文旅城/08_theater.jpg" alt="大剧院" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>华南最大室内滑雪场，四季 -4 至 -6℃，3 岁+ 玩娱雪</li>
+            <li>乐园免费入园，飞越广东、双龙飞舞等六大主题区</li>
+            <li>融创茂 60+ 餐饮＋酒店群步行直达，雨天全室内</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：位置 · 开放 · 票务口径</summary>
+            <div class="org-body">凤凰北路 78 号，粤港澳大湾区首个「商文体旅」综合体（约 220 万㎡），八大业态：乐园、雪世界、水世界、体育世界、融创茂、酒店群、酒吧街、大剧院。各馆约 10:00 开园（乐园/雪/体育），水世界约 10:30；夜至 21:00 后。乐园免费入园、单项或套票收费；雪/水/体育三大馆需单独购票。原文出处：本站 v4「景点推荐」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-stone">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>石头记矿物园</b><i>地下宝藏宫 · 夜明珠奇石宴</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">雨天也行</span><span class="spot-tag">上午去</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="游记/石头记矿物园/04-1008_地下博物馆入口_神秘宝藏.jpeg" alt="地下博物馆入口「神秘宝藏」（执行实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="游记/石头记矿物园/04-1008_地下博物馆入口_神秘宝藏.jpeg" alt="地下博物馆入口（执行实拍）" loading="lazy" decoding="async">
+              <img src="游记/石头记矿物园/01-1000_矿物园入口_AAAA大门.jpeg" alt="AAAA 大门（执行实拍）" loading="lazy" decoding="async">
+              <img src="游记/石头记矿物园/05-1010_大型石笋矿物晶体.png" alt="大型石笋矿物晶体（执行实拍）" loading="lazy" decoding="async">
+              <img src="游记/石头记矿物园/09-1040_蓝宝石瀑布假山.jpeg" alt="蓝宝石瀑布假山（执行实拍）" loading="lazy" decoding="async">
+              <img src="游记/石头记矿物园/15-1135_彩虹投影_兄弟.jpeg" alt="彩虹投影（执行实拍）" loading="lazy" decoding="async">
+              <img src="石头记矿物园/index.png" alt="石头记矿物园（资料图·示意）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>地下「神秘宝藏」宫殿：夜明珠、满汉全席奇石宴</li>
+            <li>亲子矿物科普 DIY，「会发光的石头」小孩最着迷</li>
+            <li>地上奇石公园＋地下馆，玩 1.5–2.5 小时足够</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：位置 · 开放 · 票务口径</summary>
+            <div class="org-body">石头记矿物园（AAAA）· 花都珠宝城大观园路 1 号。开放：9:00–18:00（地下宝藏）；地上奇石公园至 21:00。成人 ¥55，仅地上公园免票；🅿️ 园区停车场约 ¥5–10/次。原文出处：本站 v4「景点推荐／营业时间」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-ancient">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>圆玄道观 · 资政大夫祠</b><i>广州小天坛＋岭南三雕古建（并卡）</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">老人好走</span><span class="spot-tag">早晨去</span><span class="spot-tag">顺路双站</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="游记/圆玄道观/01-0800_圆玄道观牌坊_左哥右爸.png" alt="圆玄道观牌坊（执行实拍）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="游记/圆玄道观/01-0800_圆玄道观牌坊_左哥右爸.png" alt="圆玄道观牌坊（执行实拍）" loading="lazy" decoding="async">
+              <img src="圆玄道观/index.png" alt="圆玄道观（资料图·示意）" loading="lazy" decoding="async">
+              <img src="资政大夫祠/index.png" alt="资政大夫祠（资料图·示意）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>圆玄道观：仿天坛「三清殿」广州小天坛＋18.8 米老子像</li>
+            <li>资政大夫祠：灰塑、砖雕、木雕三雕荟萃，免费参观</li>
+            <li>两站相距约 2km 顺路，8:00/9:00 早开门晨凉一并游</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：位置 · 开放 · 票务口径</summary>
+            <div class="org-body">圆玄道观：8:00–17:00（16:30 停入），¥15–20，1.3m 以下免票；🅿️ 道观东停车场约 ¥5/次（约 200 位），导航「花都圆玄道观」。资政大夫祠（区博物馆同址）：约 9:00–17:00，免费，⚠️ 周一闭馆；🅿️ 祠内北侧／新街大道 9 号停车场，导航「广州民俗博物馆」或「资政大夫祠」。原文出处：本站 v4「景点推荐／营业时间」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：天数行卡；多方案站取推荐方案＝已执行 E1，其余方案留在攻略层）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      一天怎么玩（方案 E1 雪世界+矿物·当天往返骨架 · 已完成）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>一天怎么玩</span>
     </h2>
-    <p class="section-desc">逐段首列看节奏。六个方案在下方「行程方案」区切换；执行实录见页尾「游记实录」。</p>
-    <div class="day-label">DAY 1 · 周六</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:00</div><h4>君荟名轩出发</h4><p>君荟名轩出发（自驾）</p></div>
-      <div class="fday-item"><div class="fday-t">08:00</div><h4>融创茂早餐 + 行李寄存</h4><p>融创茂早餐 + 行李寄存（各馆约 10:00 开园）</p></div>
-      <div class="fday-item"><div class="fday-t">10:00</div><h4>融创乐园</h4><p>融创乐园（室外六大主题区）</p></div>
-    </div>
-    <div class="day-label">DAY 2 · 周日</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>酒店早餐</h4><p>酒店早餐</p></div>
-      <div class="fday-item"><div class="fday-t">09:00</div><h4>退房 + 融创茂闲逛</h4><p>退房 + 融创茂闲逛</p></div>
-      <div class="fday-item"><div class="fday-t">10:00</div><h4>水世界 + 体育世界</h4><p>水世界 + 体育世界（室内）</p></div>
-    </div>
-    <p class="fday-note">⏱ 为什么选 E1？雪世界＋石头记全室内，当天往返避台风——完整逐段表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-
-  <section class="section" id="hotels">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      酒店推荐
-    </h2>
-    <p class="section-desc">融创周边步行/车程15分钟内高品质住宿，各方案入住首选</p>
-
-      <div class="spots-grid">
-        <div class="hotel-card">
-          <div class="media-block">
-            <div class="media-cover"><img src="酒店/施柏阁大观.png" alt="施柏阁大观酒店" loading="lazy" decoding="async"></div>
-            <div class="media-gallery"><img src="酒店/施柏阁大观.png" alt="施柏阁大观酒店" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="hotel-card-content">
-            <div class="hotel-card-header"><h4>广州施柏阁大观酒店</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
-            <p>豪华型·民国官邸风·评分4.8·广东滑雪酒店榜No.2。凤凰北路75号，中心湖畔，步行5分钟至融创茂。167间客房，最小50㎡带阳台，全湖景。</p>
-            <div class="tips">参考起价 ¥735/晚 · 方案A/D 推荐（步行直达各馆）</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <div class="media-block">
-            <div class="media-cover"><img src="酒店/堇山.png" alt="融创堇山酒店" loading="lazy" decoding="async"></div>
-            <div class="media-gallery"><img src="酒店/堇山.png" alt="融创堇山酒店" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="hotel-card-content">
-            <div class="hotel-card-header"><h4>广州融创堇山酒店</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
-            <p>豪华度假型·评分4.6+·文旅城内。凤凰北路69号，步行直达各业态。岭南西关大屋风情，348间客房，湖景/乐园景可选。</p>
-            <div class="tips">参考价 ¥600–900/晚 · 各方案通用（最省步行）</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <div class="media-block">
-            <div class="media-cover"><img src="酒店/花间堂悦雪.png" alt="融创花间堂悦雪" loading="lazy" decoding="async"></div>
-            <div class="media-gallery"><img src="酒店/花间堂悦雪.png" alt="融创花间堂悦雪" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="hotel-card-content">
-            <div class="hotel-card-header"><h4>广州融创花间堂·悦雪</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
-            <p>亲子度假酒店（华住·花间堂）·评分4.6·广东滑雪酒店榜No.3。距文旅城核心驾车约5.7km，亲子家庭首选，亲子设施齐全。</p>
-            <div class="tips">参考价 ¥700–1000/晚 · 方案D 轻奢亲子首选</div>
-          </div>
-        </div>
-
-        <div class="hotel-card">
-          <div class="media-block">
-            <div class="media-cover"><img src="酒店/皇冠假日.png" alt="花都皇冠假日酒店" loading="lazy" decoding="async"></div>
-            <div class="media-gallery"><img src="酒店/皇冠假日.png" alt="花都皇冠假日酒店" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="hotel-card-content">
-            <div class="hotel-card-header"><h4>广州花都皇冠假日酒店</h4><span class="hotel-stars" style="color:var(--accent);font-size:.82rem;align-self:center;">★★★★★</span></div>
-            <p>国际五星（洲际集团）·评分4.7·迎宾大道189号。距融创直线约6.5km，驾车约15分钟；距白云机场约15分钟。园林式户外泳池。</p>
-            <div class="tips">参考价 ¥600–800/晚 · 想远离乐园喧闹可选</div>
-          </div>
-        </div>
+    <p class="lead">推荐方案 E1 骨架（2026-07-25 已执行）；其余 5 套方案在下方「行程方案」切换</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">当天往返</span><span class="fd-date">7/25 周六 · 不订酒店</span><b class="fd-theme">雪世界＋矿物，全室内避台风</b></div>
+        <div class="fd-steps"><span><b>07:00</b>君荟名轩出发</span><span><b>08:00</b>圆玄道观晨游</span><span><b>09:55</b>石头记室内馆</span><span><b>12:20</b>热雪奇迹 3.5h</span></div>
+        <p class="fd-eat"><b>吃的：</b>11:15 融创茂午餐＋午休合并（60+ 餐饮，室内）</p>
       </div>
+    </div>
+    <p class="fday-note">⏱ 为什么选 E1？雪世界＋石头记全室内，当天往返避台风，15:50 离花都赶在风雨前——完整逐段表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 吃什么与手信（V6 变体：站内无菜品图——信息卡式，硬规则 §14.16.5）===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
+    </h2>
+    <p class="lead">当天往返以室内用餐为主，融创茂餐饮选择最多</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🍽️ 吃什么</h4><p><b>融创茂餐饮</b>——约 34 万㎡ 商业、60+ 餐饮（粤式、火锅、亲子餐厅），人均 ¥40–80，室内空调舒适，午餐＋午休合并，顺便逛「海上丝路」主题街区；<b>酒店自助晚餐</b>——热食、海鲜、甜品、小孩爱的水果档一应俱全（两日方案体验），约 ¥150–200/人；<b>花都本地菜</b>——花都烧骨、山水豆腐等本地风味，人均 ¥50–90，返程前就近补给。逐餐落位见<a class="in-doc-link" href="#dining">「餐饮安排」↓</a>。</p></div>
+      <div class="info-card"><h4>🎁 手信带什么</h4><p>站内暂无手信事实——<b>手信待补（轻量检索后续批次）</b>，如实留痕、不强造；曼古园夜市的芒果糯米饭属当场小吃，见下方<a class="in-doc-link" href="#dining">「餐饮安排 · 其他吃法」↓</a>。</p></div>
+    </div>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+  <!-- ===== 住哪里（V7：紧凑卡＋预订细则折叠；v4「酒店推荐」4 家事实平移；
+        站内每店仅 1 图、未达实体卡 3 图口径——按第 5 代紧凑卡形态呈现（无图位），补图登记 TD）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里</span>
+    </h2>
+    <p class="lead">当天往返不住宿；两日方案住融创周边步行／车程 15 分钟内高品质酒店</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>广州施柏阁大观酒店（文旅城内）</h4>
+        <span class="stay-nights">参考起价 ¥735/晚</span>
+        <p>民国官邸风，中心湖畔步行 5 分钟至融创茂；167 间客房最小 50㎡ 带阳台，全湖景</p>
+        <div class="rc-tags"><span class="spot-tag recommended">方案A/D 推荐</span><span class="spot-tag">步行直达各馆</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>豪华型 · 民国官邸风 · 评分 4.8 · 广东滑雪酒店榜 No.2。凤凰北路 75 号，中心湖畔，步行 5 分钟至融创茂。167 间客房，最小 50㎡ 带阳台，全湖景。参考起价 ¥735/晚 · 方案 A/D 推荐（步行直达各馆）。原文出处：本站 v4「酒店推荐」节，2026-12-13 平移。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>广州融创堇山酒店（文旅城内）</h4>
+        <span class="stay-nights">参考价 ¥600–900/晚</span>
+        <p>岭南西关大屋风情，348 间客房湖景/乐园景可选，步行直达各业态</p>
+        <div class="rc-tags"><span class="spot-tag recommended">各方案通用</span><span class="spot-tag">最省步行</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>豪华度假型 · 评分 4.6+ · 文旅城内。凤凰北路 69 号，步行直达各业态。岭南西关大屋风情，348 间客房，湖景/乐园景可选。参考价 ¥600–900/晚 · 各方案通用（最省步行）。原文出处：本站 v4「酒店推荐」节，2026-12-13 平移。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>广州融创花间堂·悦雪</h4>
+        <span class="stay-nights">参考价 ¥700–1000/晚</span>
+        <p>亲子度假酒店（华住·花间堂），亲子设施齐全，距文旅城核心驾车约 5.7km</p>
+        <div class="rc-tags"><span class="spot-tag recommended">方案D 首选</span><span class="spot-tag">亲子设施全</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>亲子度假酒店（华住·花间堂）· 评分 4.6 · 广东滑雪酒店榜 No.3。距文旅城核心驾车约 5.7km，亲子家庭首选，亲子设施齐全。参考价 ¥700–1000/晚 · 方案 D 轻奢亲子首选。原文出处：本站 v4「酒店推荐」节，2026-12-13 平移。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>广州花都皇冠假日酒店</h4>
+        <span class="stay-nights">参考价 ¥600–800/晚</span>
+        <p>国际五星（洲际集团），园林式户外泳池；距融创驾车约 15 分钟、距白云机场约 15 分钟</p>
+        <div class="rc-tags"><span class="spot-tag">远离乐园喧闹</span><span class="spot-tag">近机场</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>国际五星（洲际集团）· 评分 4.7 · 迎宾大道 189 号。距融创直线约 6.5km，驾车约 15 分钟；距白云机场约 15 分钟。园林式户外泳池。参考价 ¥600–800/晚 · 想远离乐园喧闹可选。原文出处：本站 v4「酒店推荐」节，2026-12-13 平移。</p></div></details>
+      </div>
+    </div>
+    <details class="fnote">
+      <summary>住哪里口径与说明</summary>
+      <div class="fnote-body"><p>4 家候选自 v4「酒店推荐」节平移；参考价为 v4 估算口径，以预订平台当日为准。当天往返方案 E1 不订酒店（行李全程放车上）。站内每店仅 1 图、未达实体卡 3 图口径（§14.16.2），按第 5 代紧凑卡形态呈现、不冒充，补图登记 TD。</p></div>
+    </details>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+  <!-- ===== 讲给孩子听（钩子卡；完整故事在攻略层「人文背景」对应锚点）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
@@ -938,7 +1178,7 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么（轻量条） ===== -->
+  <!-- ===== 带什么（v4 原文平移）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -954,47 +1194,17 @@
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
 
-  <section class="section" id="food">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      美食 & 随手发现
-    </h2>
-    <p class="section-desc">当天往返以室内用餐为主，融创茂餐饮选择最多；顺路尝了花都本地风味。</p>
-    <div class="food-grid">
-      <div class="food-card">
-        <h4>🍽️ 融创茂餐饮</h4>
-        <p>约 34 万㎡ 商业、60+ 餐饮（粤式、火锅、亲子餐厅），室内空调舒适，避开正午暴晒，顺便逛「海上丝路」主题街区。当天往返版午餐 + 午休合并于此。</p>
-        <div class="price">人均 ¥40–80 · 室内首选</div>
-      </div>
-      <div class="food-card">
-        <h4>🍱 酒店自助晚餐</h4>
-        <p>热食、海鲜、甜品、小孩爱的水果档一应俱全（两日方案体验）。省去再找餐厅的麻烦，吃饱喝足再去看夜景。</p>
-        <div class="price">参考 ¥150–200/人 · 方案 A/D/E</div>
-      </div>
-      <div class="food-card">
-        <h4>🥘 花都本地菜</h4>
-        <p>花都烧骨、山水豆腐等本地风味，返程前就近补给，小孩吃饱再上路。</p>
-        <div class="price">人均 ¥50–90 · 本地风味</div>
-      </div>
-      <div class="food-card">
-        <h4>🥭 曼古园芒果糯米饭</h4>
-        <p>泰式风情夜市小吃（弹性备选 / 方案 E 夜景段）。一秒穿越清迈的街头味道。</p>
-        <div class="price">小吃价 · 免费入园夜拍</div>
-      </div>
-    </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
-  <!-- ===== 决策分界 ===== -->
+  <!-- ===== 决策分界（db-seal/db-text/db-top 形态，与骨架 CSS 配套）===== -->
   <div class="decide-band" id="decide">
     <span class="db-seal">给组织者</span>
     <div class="db-text">
       <h2>到这里是给组织者的决策信息</h2>
-      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、交通核证、错峰策略、费用量级、天气预案、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+      <p>上方是给家人的游玩页；以下是完整攻略——六套行程方案、预算对比、疑问解答、路线概览、景点库、人文解说、营业时间、实用贴士与餐饮安排，细节默认折叠收纳，按需展开。</p>
     </div>
     <a class="db-top" href="#top">↑ 回到游玩视角</a>
   </div>
-
   <!-- ===== 决策结论（旧「行程速览」逐字平移） ===== -->
   <section class="section" id="conclusion">
     <h2 class="section-title">
@@ -1058,7 +1268,6 @@
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
-
   <!-- ===== 行程方案（整节逐字平移） ===== -->
   <section class="section" id="plans">
     <h2 class="section-title">
@@ -1099,7 +1308,7 @@
     <div class="plan-content" id="planA">
       <div class="plan-summary">
         <div class="day-label">DAY 1 · 周六</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>07:00</td><td>08:00</td><td>君荟名轩出发（自驾）</td><td>1h</td></tr>
@@ -1110,9 +1319,9 @@
             <tr><td>17:30</td><td>18:00</td><td>酒店入住</td><td>0.5h</td></tr>
             <tr><td>18:00</td><td>20:00</td><td>滨湖酒吧街晚餐 + 融创夜景</td><td>2h</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="day-label">DAY 2 · 周日</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>08:30</td><td>09:00</td><td>酒店早餐</td><td>0.5h</td></tr>
@@ -1122,7 +1331,7 @@
             <tr><td>13:30</td><td>15:00</td><td>石头记矿物园（AAAA，顺路）</td><td>1.5h</td></tr>
             <tr><td>15:00</td><td>16:00</td><td>返程君荟名轩（自驾）</td><td>1h</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六</div><div class="line"></div></div>
       <div class="timeline">
@@ -1197,7 +1406,7 @@
     <div class="plan-content" id="planB">
       <div class="plan-summary">
         <div class="day-label">DAY 1 · 周六</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>07:00</td><td>08:00</td><td>君荟名轩出发（自驾）</td><td>1h</td></tr>
@@ -1208,9 +1417,9 @@
             <tr><td>17:30</td><td>18:00</td><td>酒店入住</td><td>0.5h</td></tr>
             <tr><td>18:00</td><td>20:00</td><td>融创大剧院《奇幻秘境》大马戏</td><td>2h</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="day-label">DAY 2 · 周日</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>09:00</td><td>09:30</td><td>酒店早餐 + 退房</td><td>0.5h</td></tr>
@@ -1219,7 +1428,7 @@
             <tr><td>13:00</td><td>14:00</td><td>花都午餐</td><td>1h</td></tr>
             <tr><td>14:00</td><td>15:00</td><td>返程君荟名轩（自驾）</td><td>1h</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六</div><div class="line"></div></div>
       <div class="timeline">
@@ -1276,7 +1485,7 @@
     <div class="plan-content" id="planC">
       <div class="plan-summary">
         <div class="day-label">DAY 1 · 周六</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>07:00</td><td>08:00</td><td>君荟名轩出发（自驾）</td><td>1h</td></tr>
@@ -1287,9 +1496,9 @@
             <tr><td>17:30</td><td>18:00</td><td>酒店入住</td><td>0.5h</td></tr>
             <tr><td>18:00</td><td>20:00</td><td>滨湖酒吧街晚餐</td><td>2h</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="day-label">DAY 2 · 周日</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>09:00</td><td>09:30</td><td>酒店早餐 + 退房</td><td>0.5h</td></tr>
@@ -1297,7 +1506,7 @@
             <tr><td>11:30</td><td>12:30</td><td>午餐</td><td>1h</td></tr>
             <tr><td>12:30</td><td>13:30</td><td>返程君荟名轩（自驾）</td><td>1h</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六</div><div class="line"></div></div>
       <div class="timeline">
@@ -1347,7 +1556,7 @@
     <div class="plan-content" id="planD">
       <div class="plan-summary">
         <div class="day-label">DAY 1 · 周六</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>07:30</td><td>08:30</td><td>君荟名轩出发（自驾）</td><td>1h</td></tr>
@@ -1358,9 +1567,9 @@
             <tr><td>17:30</td><td>18:00</td><td>酒店入住</td><td>0.5h</td></tr>
             <tr><td>19:30</td><td>21:30</td><td>大剧院大马戏 + 酒吧街夜景</td><td>2h</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="day-label">DAY 2 · 周日</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>09:30</td><td>10:00</td><td>酒店早餐 + 退房</td><td>0.5h</td></tr>
@@ -1368,7 +1577,7 @@
             <tr><td>12:00</td><td>13:00</td><td>午餐</td><td>1h</td></tr>
             <tr><td>13:00</td><td>14:00</td><td>返程君荟名轩（自驾）</td><td>1h</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六</div><div class="line"></div></div>
       <div class="timeline">
@@ -1421,7 +1630,7 @@
     <div class="plan-content" id="planE">
       <div class="plan-summary">
         <div class="day-label">DAY 1 · 周六</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>07:00</td><td>08:00</td><td>君荟名轩出发（自驾，早出发趁凉快顺畅）</td><td>1h</td></tr>
@@ -1434,9 +1643,9 @@
             <tr><td>18:30</td><td>20:00</td><td>酒店自助晚餐</td><td>1.5h</td></tr>
             <tr><td>20:00</td><td>21:30</td><td>曼古园夜景（免费，泰式佛塔灯光）</td><td>1.5h</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="day-label">DAY 2 · 周日</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>08:30</td><td>09:30</td><td>酒店自助早餐</td><td>1h</td></tr>
@@ -1445,7 +1654,7 @@
             <tr><td>13:00</td><td>15:30</td><td>石头记矿物园（地下宝藏 + 奇石宴）</td><td>2.5h</td></tr>
             <tr><td>15:30</td><td>16:30</td><td>返程君荟名轩（自驾）</td><td>1h</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       <div class="day-divider"><div class="line"></div><div class="day-badge">DAY 1 · 周六</div><div class="line"></div></div>
@@ -1547,7 +1756,7 @@
             <div class="tf-win-seg tf-win-red">7/26全天 雷雨大风·高</div>
           </div>
         </div>
-        <table class="tf-table">
+        <div class="table-scroll"><table class="tf-table">
           <thead><tr><th>时段</th><th>活动</th><th>地点</th><th>风险</th><th>说明</th></tr></thead>
           <tbody>
             <tr><td>D1 07:00</td><td>自驾出发</td><td>荔湾→花都</td><td><span class="tf-badge tf-mid">注意</span></td><td>25日白天风雨未到，路上正常，早出发好</td></tr>
@@ -1559,7 +1768,7 @@
             <tr><td>D2 11:30–15:30</td><td>石头记矿物园</td><td>户外+室内</td><td><span class="tf-badge tf-high">高风险</span></td><td>26 日为主要影响日，雷雨大风，户外段最危险</td></tr>
             <tr><td>D2 15:30–16:30</td><td>自驾返程</td><td>雨中</td><td><span class="tf-badge tf-mid">注意</span></td><td>雨中高速驾驶，风险中等</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <h5>三、建议怎么调（核心取舍）</h5>
         <ul class="tf-ul">
           <li><b>必保：</b>雪世界（室内重头戏）+ 酒店食宿——照原计划。</li>
@@ -1576,7 +1785,7 @@
     <div class="plan-content active" id="planE1">
       <div class="plan-summary">
         <div class="day-label">当天往返 · 周六（7/25，不订酒店）</div>
-        <table class="plan-summary-table">
+        <div class="table-scroll"><table class="plan-summary-table">
           <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
           <tbody>
             <tr><td>07:00</td><td>07:37</td><td>君荟名轩出发（自驾，实测约37min；早出发路更畅）</td><td>37min</td></tr>
@@ -1590,7 +1799,7 @@
             <tr><td>12:20</td><td>15:50</td><td>热雪奇迹（雪世界，室内核心 3.5h，不受台风影响）</td><td>3.5h</td></tr>
             <tr><td>15:50</td><td>16:50</td><td>返程君荟名轩（15:50 离花都，避开 17:30 晚高峰）</td><td>1h</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       <div class="day-divider"><div class="line"></div><div class="day-badge">当天往返 · 周六</div><div class="line"></div></div>
@@ -1682,7 +1891,7 @@
             <div class="tf-win-seg tf-win-red">7/26全天 雷雨大风·高</div>
           </div>
         </div>
-        <table class="tf-table">
+        <div class="table-scroll"><table class="tf-table">
           <thead><tr><th>时段</th><th>活动</th><th>地点</th><th>风险</th><th>说明</th></tr></thead>
           <tbody>
             <tr><td>07:00–07:37</td><td>自驾出发</td><td>荔湾→花都</td><td><span class="tf-badge tf-low">低风险</span></td><td>实测约37min，25日白天风雨未到，路上正常，早出发好</td></tr>
@@ -1696,7 +1905,7 @@
             <tr><td>12:20–15:50</td><td>雪世界</td><td>室内-6℃</td><td><span class="tf-badge tf-low">低风险</span></td><td>完全不受台风影响</td></tr>
             <tr><td>15:50–16:50</td><td>自驾返程</td><td>荔湾</td><td><span class="tf-badge tf-mid">注意</span></td><td>15:50离花都，比17:30晚高峰早约1.5h，赶在风雨抵穗前回家</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <h5>三、方案E1 为什么稳（核心取舍）</h5>
         <ul class="tf-ul">
           <li><b>必保室内：</b>雪世界（室内 -6℃）+ 石头记地下宝藏馆 + 融创茂餐饮，全程零台风风险。</li>
@@ -1711,11 +1920,9 @@
       </div>
     </div>
   </section>
-
   <!-- ===== 攻略层折叠块 ===== -->
   <div class="section" style="padding-top:1.2rem; position:static;">
-    <p class="section-desc" style="margin-bottom:1rem;">以下六块是完整攻略，默认折叠收纳——展开即完整原文。</p>
-
+    <p class="section-desc" style="margin-bottom:1rem;">以下各块是完整攻略，默认折叠收纳——展开即完整原文。</p>
   <details class="fold" id="budget">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -1905,7 +2112,7 @@
     <div class="fold-body">
 <p class="section-desc">基于 2026-07 各平台在售信息核对；各馆分时段开放，具体以出行当日景区官方公告为准。下表为各景点/场馆真实营业（开放）时间与门票参考。</p>
 
-      <table class="plan-summary-table hours-table">
+      <div class="table-scroll"><table class="plan-summary-table hours-table">
         <thead><tr><th>景点 / 场馆</th><th>营业 / 开放时间</th><th>门票参考</th><th>备注</th></tr></thead>
         <tbody>
           <tr><td>融创乐园</td><td>约 10:00–21:00</td><td>免费入园；套票/单项另购</td><td>夜场灯光演艺另计；个别平台显示11:00开园</td></tr>
@@ -1921,7 +2128,7 @@
           <tr><td>宝桑园</td><td>9:00–17:30</td><td>低价</td><td>蚕桑文化；弹性备选</td></tr>
           <tr><td>广州曼古园</td><td>9:00–22:00</td><td>免费</td><td>泰式风情；夜景美；弹性备选</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <div class="tips-box" style="margin-top:1.5rem;">
         <div class="tips-box-title">
@@ -1977,8 +2184,167 @@
       </div>
     </div>
   </details>
-  </div>
+  <details class="fold" id="spotlib">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="fd-t">景点库 · 全量卡片</span>
+      <span class="fd-hint">9 景点 · v4「景点推荐」逐字平移</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+    <p class="section-desc">融创为核心，周边顺道景点一览（已排除九龙湖/塱头/红山/花都湖/清远长隆/古龙峡/碧水湾）。</p>
 
+    <div class="spots-grid">
+      <div class="spot-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="融创文旅城/index.png" alt="融创文旅城" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="融创文旅城/index.png" alt="融创文旅城" loading="lazy" decoding="async">
+            <img src="融创文旅城/02_hot_snow.jpg" alt="热雪奇迹" loading="lazy" decoding="async">
+            <img src="融创文旅城/03_water_world.jpg" alt="水世界" loading="lazy" decoding="async">
+            <img src="融创文旅城/04_sports_world.png" alt="体育世界" loading="lazy" decoding="async">
+            <img src="融创文旅城/05_sunac_mall.jpg" alt="融创茂" loading="lazy" decoding="async">
+            <img src="融创文旅城/06_hotels.jpg" alt="酒店群" loading="lazy" decoding="async">
+            <img src="融创文旅城/07_bar_street.jpg" alt="酒吧街" loading="lazy" decoding="async">
+            <img src="融创文旅城/08_theater.jpg" alt="大剧院" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="spot-card-header"><h4>融创文旅城（核心）</h4><span class="spot-card-dist">凤凰北路78号</span></div>
+        <div class="spot-card-body">粤港澳大湾区首个「商文体旅」综合体，占地约 220 万㎡。八大业态：乐园、雪世界、水世界、体育世界、融创茂、酒店群、酒吧街、大剧院。所有方案的核心目的地。</div>
+        <div class="spot-hours">🕘 <b>开放时间</b>：各馆约 10:00 开园（乐园/雪/体育），水世界约 10:30；夜至 21:00 后。乐园免费入园。</div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">核心</span><span class="spot-tag">雪/水/体育/乐园</span><span class="spot-tag free">全龄亲子</span></div>
+      </div>
+
+      <div class="spot-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="石头记矿物园/index.png" alt="石头记矿物园" loading="lazy" decoding="async"></div>
+          <div class="media-gallery"><img src="石头记矿物园/index.png" alt="石头记矿物园" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="spot-card-header"><h4>石头记矿物园</h4><span class="spot-card-dist">AAAA · 约20min</span></div>
+        <div class="spot-card-body">地上奇石公园 + 地下宝藏宫殿，夜明珠、满汉全席奇石宴，亲子矿物科普 DIY。方案 A 顺路收尾；当天往返版玩室内馆避风雨。</div>
+        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–18:00（地下宝藏）；地上奇石公园至 21:00。成人 ¥55。</div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">方案 A</span><span class="spot-tag free">科普</span><span class="spot-tag">亲子友好</span></div>
+      </div>
+
+      <div class="spot-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="洪秀全故居/index.png" alt="洪秀全故居" loading="lazy" decoding="async"></div>
+          <div class="media-gallery"><img src="洪秀全故居/index.png" alt="洪秀全故居" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="spot-card-header"><h4>洪秀全故居</h4><span class="spot-card-dist">AAA · 约20min</span></div>
+        <div class="spot-card-body">太平天国领袖成长地，全国重点文保单位 + 纪念馆，客家民居与历史陈列。方案 B 研学主线。</div>
+        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–17:00（16:30 停入），<b>周一闭馆</b>。免费。</div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">方案 B</span><span class="spot-tag free">研学</span><span class="spot-tag">人文</span></div>
+      </div>
+
+      <div class="spot-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="资政大夫祠/index.png" alt="资政大夫祠" loading="lazy" decoding="async"></div>
+          <div class="media-gallery"><img src="资政大夫祠/index.png" alt="资政大夫祠" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="spot-card-header"><h4>资政大夫祠</h4><span class="spot-card-dist">约20min</span></div>
+        <div class="spot-card-body">岭南民间艺术建筑典型，灰塑、砖雕、木雕三雕荟萃，花都非遗文化。与洪秀全故居同方向可串联（当天往返版晨游一站）。</div>
+        <div class="spot-hours">🕘 <b>开放时间</b>：约 9:00–17:00，<b>周一闭馆</b>。免费（区博物馆同址）。</div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">方案 B</span><span class="spot-tag free">古建</span><span class="spot-tag">非遗</span></div>
+      </div>
+
+      <div class="spot-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="圆玄道观/index.png" alt="圆玄道观" loading="lazy" decoding="async"></div>
+          <div class="media-gallery"><img src="圆玄道观/index.png" alt="圆玄道观" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="spot-card-header"><h4>圆玄道观</h4><span class="spot-card-dist">约20min</span></div>
+        <div class="spot-card-body">广东较大道教宫观，仿北京天坛的「三清殿」（人称广州小天坛）、18.8 米老子青铜像、元辰宝殿（六十甲子）。花都景点里最早 8:00 开园，可晨游。</div>
+        <div class="spot-hours">🕘 <b>开放时间</b>：8:00–17:00（16:30 停入）。门票 ¥15–20，1.3m 以下免票。</div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">方案 B/E</span><span class="spot-tag free">道教文化</span><span class="spot-tag">古建</span></div>
+      </div>
+
+      <div class="spot-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="香草世界/index.png" alt="花都香草世界" loading="lazy" decoding="async"></div>
+          <div class="media-gallery"><img src="香草世界/index.png" alt="花都香草世界" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="spot-card-header"><h4>花都香草世界</h4><span class="spot-card-dist">约20min</span></div>
+        <div class="spot-card-body">普罗旺斯风情香草主题园，可驾车入园，花海打卡 + 亲子约会。方案 C 自然亲子收尾。</div>
+        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–18:00。低价/免费，可驾车入园。</div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">方案 C</span><span class="spot-tag free">亲子</span><span class="spot-tag">花海</span></div>
+      </div>
+
+      <div class="spot-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="七溪地/index.png" alt="世间香境·七溪地" loading="lazy" decoding="async"></div>
+          <div class="media-gallery"><img src="七溪地/index.png" alt="世间香境·七溪地" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="spot-card-header"><h4>世间香境·七溪地</h4><span class="spot-card-dist">AAA · 约30min</span></div>
+        <div class="spot-card-body">8 平方公里芳香秘境，500+ 种野生芳香植物，非遗制香、汉服市集。方案 D 治愈收尾。</div>
+        <div class="spot-hours">🕘 <b>开放时间</b>：8:00–18:00。门票约 ¥40–70。</div>
+        <div class="spot-card-footer"><span class="spot-tag recommended">方案 D</span><span class="spot-tag free">芳香</span><span class="spot-tag">治愈</span></div>
+      </div>
+
+      <div class="spot-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="曼古园/index.png" alt="广州曼古园" loading="lazy" decoding="async"></div>
+          <div class="media-gallery"><img src="曼古园/index.png" alt="广州曼古园" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="spot-card-header"><h4>广州曼古园</h4><span class="spot-card-dist">约20min</span></div>
+        <div class="spot-card-body">泰式风情园区，金色佛塔 + 夜市芒果糯米饭，一秒穿越清迈，免费入园夜拍。可作任一方案的弹性备选（当天往返版因台风取消夜景段）。</div>
+        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–22:00。免费，夜景最美。</div>
+        <div class="spot-card-footer"><span class="spot-tag new">弹性备选</span><span class="spot-tag free">泰式</span><span class="spot-tag">免费</span></div>
+      </div>
+
+      <div class="spot-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="宝桑园/index.png" alt="宝桑园" loading="lazy" decoding="async"></div>
+          <div class="media-gallery"><img src="宝桑园/index.png" alt="宝桑园" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="spot-card-header"><h4>宝桑园</h4><span class="spot-card-dist">AAA · 约40min</span></div>
+        <div class="spot-card-body">以蚕桑文化为核心的生态农业园，数十万棵桑树、桑田氧吧，摘桑养蚕亲子研学。稍远，灵活备选。</div>
+        <div class="spot-hours">🕘 <b>开放时间</b>：9:00–17:30。低价，蚕桑研学。</div>
+        <div class="spot-card-footer"><span class="spot-tag new">弹性备选</span><span class="spot-tag free">蚕桑研学</span><span class="spot-tag">生态</span></div>
+      </div>
+    </div>
+
+    <div class="tips-box" style="margin-top:1.5rem;">
+      <div class="tips-box-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        已去过 / 本次不考虑（不安排）
+      </div>
+      <ul>
+        <li>✅ 已去过：中旅·阿那亚·九龙湖（欧式小镇）、塱头古村（AAA，800+ 年古村）、梯面镇红山村（AAA，油菜花海）、花都湖国家湿地公园、清远长隆森林王国</li>
+        <li>🚫 本次不考虑：清远古龙峡（漂流+大峡谷）、碧水湾温泉度假村（从化）</li>
+        <li>💡 以上景点本次五个方案一律不安排，避免重复；若想替换为曼古园/宝桑园，可自由替换对应方案的周边段。</li>
+      </ul>
+    </div>
+      <p class="meal-note" style="margin-top:.8rem;">口径留痕：本块自 v4「景点推荐」节逐字平移（2026-12-13）；各景点图片为站内既有资料图（示意非实拍，出行后替换）。未达 3 图口径的实体在家人层按纪律降级到本块呈现。</p>
+    </div>
+  </details>
+
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">4 类用餐 · 具名候选 0 家（类型口径）</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">本站餐饮均为「类型＋聚集区」口径（融创茂餐饮区、酒店自助、滨湖酒吧街、花都本地菜）——v4 未载具名候选店，按纪律不编造店名（§14.16.3，类型口径计入候选并如实标注）；逐餐落位随「行程方案」走。</p>
+      <p class="meal-note">图片口径：站内暂无菜品／门店图；具名候选店与实景图待后续批次调研补库（登记 TD），补齐后按 V10 扩展为可展开餐位。</p>
+      <div class="meal-list">
+        <div class="meal-none"><b>午餐 · 融创茂（当天往返主餐位）</b>：约 34 万㎡ 商业、60+ 餐饮可选（粤式／火锅／亲子餐厅多类型，人均 ¥40–80），室内空调舒适；当天往返版午餐＋午休合并于此，顺便逛「海上丝路」主题街区。🅿️ 融创茂地下停车场（约 ¥10/次，餐饮消费常可抵扣）。</div>
+        <div class="meal-none"><b>晚餐 · 酒店自助（两日方案 A/D/E）</b>：酒店内自助，热食、海鲜、甜品、水果档多档口可选，参考 ¥150–200/人；省去找餐厅的麻烦，吃饱再去看夜景。</div>
+        <div class="meal-none"><b>晚餐 · 滨湖酒吧街（两日方案 A/C/D）</b>：环湖夜生活街区餐饮＋夜景，与乐园烟花秀/夜场演艺动线相连，湖边散步收尾。</div>
+        <div class="meal-none"><b>返程前 · 花都本地菜</b>：花都烧骨、山水豆腐等本地风味（人均 ¥50–90），返程前就近补给，小孩吃饱再上路。</div>
+      </div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
+        <ul>
+          <li><b>🥭 曼古园芒果糯米饭</b>：泰式风情夜市小吃（弹性备选／方案 E 夜景段），免费入园夜拍，「一秒穿越清迈」的街头味道。</li>
+        </ul>
+      </div>
+      <p class="meal-note" style="margin-top:.8rem;">口径留痕：页面无具名餐饮候选（「无具名店可审」如实留痕），餐位事实自 v4「美食 &amp; 随手发现」节与各方案时间表平移，2026-12-13；具名候选补库后按 V10 扩展。</p>
+    </div>
+  </details>
+  </div>
   <!-- ===== 游记实录（整节逐字平移 · 完成页压轴不折叠） ===== -->
   <section class="section" id="log">
     <h2 class="section-title">
@@ -2086,11 +2452,10 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   
   </section>
-  <footer style="position:relative;z-index:1;text-align:center;padding:2.5rem 1.25rem 4rem;color:var(--text-hint);font-size:13px;letter-spacing:1px;">
-    <div style="width:30px;height:1px;background:var(--accent-border);margin:0 auto .8rem;"></div>
-    <p style="margin-top:.4rem;font-size:11px;color:rgba(255,255,255,.25);font-family:monospace;letter-spacing:.5px;">v20260812-huadu-new</p>
+  <footer>
+    <p>花都·周末家庭游 · 雪世界＋矿物科普的亲子周末</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-12-13（v5 版式 · SPEC-055）</p>
   </footer>
-
   <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
@@ -2100,10 +2465,7 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
     <div class="lb-cap" id="lbCap"></div>
   </div>
-
-  
-
-  <script>
+<script>
     (function () {
       // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
       function openFoldsFor(el) {
@@ -2326,7 +2688,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -2437,8 +2805,32 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
+    
     </script>
+</body>
+</html>

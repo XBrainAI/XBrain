@@ -2,16 +2,15 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 深圳周末家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 深圳周末家庭游 · 第 5 代版式（SPEC-055 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（人文背景 · 讲给孩子听／营业时间 & 行程复核／天气影响评估／实用贴士）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/深圳周末家庭游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：海洋蓝系（承 v4 令牌）；原 v4 版式存档于本目录 index.v4.html（2026-12-13 备份，逐字节保真）
+  内容：家人层按 v4 事实重写（必玩 8 条目——小梅沙海滨乐园并入海洋世界条目〔两者一体、凭其门票
+        免费进入〕，大梅沙海滨公园与盐田海滨栈道因无独立实拍并入灯塔条目组织者备注，不冒充）；
+        攻略层平移 v4 各节；方案区（A/B1/B2/C/D · D 已执行印章）与游记实录逐字平移；
+        「餐饮安排」按方案 D 实录餐位重排（V10）；h1 属地名取门户 region「深圳」
+        （门户 title 无「·」前缀——§14.16.1 例外，已在 SPEC-055 留痕）。
   ============================================================================
 -->
 <head>
@@ -19,6 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>深圳周末家庭游 · XBrain</title>
 <style>
+
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* ===== 主题令牌（换肤只需改这里）===== */
@@ -26,7 +26,7 @@
       --xb-deep: #070d1c;
       --xb-mid: #0e1830;
       --xb-light: #16264a;
-      --accent: #4ea8ff;            /* 海洋蓝主强调色 */
+      --accent: #4ea8ff;            /* 海洋蓝主强调色（承 v4 令牌） */
       --accent2: #7fd0ff;
       --accent-glow: rgba(78, 168, 255, 0.16);
       --accent-border: rgba(78, 168, 255, 0.22);
@@ -487,6 +487,7 @@
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
     
     /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+    /* ===== 本页补充（SPEC-055 v5 重构：旧站自有 CSS 小件逐字随迁）===== */
     .spot-tag.new { border-color: #f0a500; color: #ffc24d; background: rgba(240,165,0,.08); }
     .budget-table { width: 100%; border-collapse: collapse; font-size: .8rem; min-width: 640px; margin-bottom: .5rem; }
     .budget-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .55rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
@@ -507,19 +508,239 @@
     .chapter-tag.kid { border-color: #66cc66; color: #80ff80; }
     .chapter-tag.free { border-color: var(--success); color: var(--success); }
     .chapter-tag.park { border-color: #4fd6c8; color: #7fe6da; }
-    </style>
+
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 遗留死 CSS（样板 lineage 的测试声明条样式；无元素输出，接受保留）===== */
+    .demo-banner { position: relative; z-index: 1; text-align: center; padding: .5rem 1rem; margin-top: 52px; background: var(--accent-glow); border-bottom: 1px solid var(--accent-border); font-size: .9rem; line-height: 1.55; color: var(--text); }
+    .demo-banner a { color: var(--accent2); font-weight: 700; }
+    @media (max-width: 640px) {
+      .demo-banner { margin-top: 48px; }
+      /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
+      .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与第 5 代模板同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
+    
+</style>
 </head>
-  <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 景点导航">
+<body>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#4ea8ff" stop-opacity="1" />
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
           <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
           <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
         </radialGradient>
         <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#7fd0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#7fd0ff" />
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
         </linearGradient>
         <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -534,27 +755,26 @@
       </g>
       <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
         <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
-        <rect class="xb-bar-glow" fill="#4ea8ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
       </g>
       <g transform="matrix(0 -1 1 0 30 230)">
         <circle cx="50" cy="50" r="50" fill="#0d1636" />
         <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
-        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#4ea8ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
         <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
-        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#4ea8ff" stroke-width="1.5" opacity="0.5" />
-        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#4ea8ff" stroke-width="1.5" opacity="0.5" />
-        <circle class="xb-core" cx="50" cy="50" r="10" fill="#7fd0ff" filter="url(#glow)" opacity="0.9" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
         <circle cx="50" cy="50" r="4" fill="#ffffff" />
       </g>
       <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
         <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
-        <circle cx="42" cy="42" r="32" fill="none" stroke="#4ea8ff" stroke-width="0.6" stroke-dasharray="4 4" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
       </g>
     </svg>
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
-
-  <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -562,14 +782,18 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#culture">人文背景</a>
       <a href="#hours">营业时间</a>
-      <a href="#weather">天气影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#weather">天气评估</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#log">游记实录</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -578,36 +802,40 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-' + NAV_HOTELS + '
-      <a href="#kids">孩子</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案</a>
-      <a href="#culture">人文背景</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#culture">人文背景 · 讲给孩子听</a>
       <a href="#hours">营业时间</a>
       <a href="#weather">天气影响评估</a>
-      <a href="#tips">实用贴士</a>      <a href="#log">游记</a>
+      <a href="#tips">实用贴士</a>
+      <a href="#log">游记实录</a>
     </div>
   </nav>
 
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="小梅沙海洋世界/index.png" alt="小梅沙海洋世界" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="小梅沙海洋世界/index.png" alt="小梅沙海洋世界（站内既有图）" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
       <span class="fh-seal">鹏城</span>
       <span class="fh-vline">小梅沙 · 背仔角灯塔 · 大鹏半岛</span>
     </div>
     <div class="fhero-content">
-      <span class="fh-kicker">2 天 1 夜 · 自驾约 150km · 方案 D 实际执行</span>
-      <h1 class="fh-title">海洋世界＋<span>酒店慢游</span></h1>
-      <p class="fh-slogan">小梅沙海洋世界（亲子核心）、背仔角灯塔日落、大梅沙免费海滩、大鹏半岛自然人文——<em>酒店本身也是目的地</em>。</p>
+      <span class="fh-kicker">2 天 1 夜 · 自驾约 150km · 方案 D 已实地执行</span>
+      <h1 class="fh-title">深圳·海洋世界＋<span>酒店慢游</span></h1>
+      <p class="fh-slogan">看海洋世界，追灯塔日落，住进海景酒店</p>
       <div class="fh-chips">
-        <span class="fh-chip">🐠 小梅沙海洋世界——门票<b>免费含</b>小梅沙沙滩</span>
-        <span class="fh-chip">🌅 背仔角灯塔日落 · 大梅沙免费海滩</span>
-        <span class="fh-chip">🏥 实际执行遇家人发烧——<b>方案 D 酒店慢游</b>（2026.07.11）</span>
-        <span class="fh-chip">🏨 美高梅/洲际有「房+门票」套餐更省</span>
+        <span class="fh-chip">门票<b>免费含</b>小梅沙沙滩</span>
+        <span class="fh-chip">背仔角灯塔日落 · 免费海滩</span>
+        <span class="fh-chip">美高梅「房+门票」套餐更省</span>
+        <span class="fh-chip">方案 D 已实地执行 · 实录在页尾</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
@@ -616,321 +844,467 @@
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>深圳盐田/大鹏（珠三角东）</b><span>西村出发 · 广深沿江高速 约 150km / 2.5h</span></div>
-      <div class="fs-item"><small>玩什么</small><b>海洋世界＋大小梅沙＋大鹏半岛</b><span>人鱼洞 · 所城 · 天文台 · 桔钓沙</span></div>
-      <div class="fs-item"><small>花多久</small><b>2 天 1 夜</b><span>方案 B2 为 3 天 2 晚高铁版</span></div>
-      <div class="fs-item"><small>花多少</small><b>门票免费含沙滩</b><span>「房+门票」套餐更省（酒店口径）</span></div>
-      <div class="fs-item"><small>适合谁</small><b>想海洋世界又想海滩的家</b><span>已实地执行——游记实录在页尾</span></div>
+      <div class="fs-item"><small>玩几天</small><b>2 天 1 夜</b><span>高铁版 3 天 2 晚（方案 B2）</span></div>
+      <div class="fs-item"><small>怎么去</small><b>自驾约 150km / 2.5h</b><span>西村出发 · 广深沿江高速；也有高铁版</span></div>
+      <div class="fs-item"><small>住哪里</small><b>小梅沙 / 大梅沙海景酒店</b><span>本次入住美高梅 ·「房+门票」套餐更省</span></div>
+      <div class="fs-item"><small>花多少</small><b>海洋世界约 ¥220 · 多数景点免费</b><span>门票免费含小梅沙沙滩</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次＝v4 景点节排列）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点 & 餐厅总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>必玩榜（8 处）</span>
     </h2>
-    <p class="section-desc">按亲子友好度排序；带图的点开可切换同景点全部实拍。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="spot-oceanworld">
-        <div class="media-block">
-          <div class="media-cover"><img src="小梅沙海洋世界/index.png" alt="小梅沙海洋世界主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="小梅沙海洋世界/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="小梅沙海洋世界/image.png" alt="图" loading="lazy" decoding="async">
-            <img src="小梅沙海洋世界/image copy 2.png" alt="图" loading="lazy" decoding="async">
-            <img src="小梅沙海洋世界/image copy 3.png" alt="图" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">按亲子友好度排序——点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="小梅沙海洋世界/index.png" alt="小梅沙海洋世界白色海神雕塑与主馆" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="小梅沙海洋世界/index.png" alt="海洋世界主图" loading="lazy" decoding="async">
+          <img src="小梅沙海洋世界/image.png" alt="海洋世界" loading="lazy" decoding="async">
+          <img src="小梅沙海洋世界/image copy 2.png" alt="海洋世界" loading="lazy" decoding="async">
+          <img src="小梅沙海洋世界/image copy 3.png" alt="海洋世界" loading="lazy" decoding="async">
+          <img src="小梅沙海滨乐园(小梅沙沙滩)/index.png" alt="小梅沙沙滩" loading="lazy" decoding="async">
+          <img src="小梅沙海滨乐园(小梅沙沙滩)/image.png" alt="小梅沙沙滩" loading="lazy" decoding="async">
+          <img src="小梅沙海滨乐园(小梅沙沙滩)/image copy 2.png" alt="小梅沙沙滩" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🐬 小梅沙海洋世界</h4><span class="spot-card-dist">核心 · 盐田</span></div>
-        <div class="spot-card-body"><p>您最想去的景点！入口处巨大白色海神雕塑群极具视觉冲击。园内有海豚表演、海底隧道、极地动物馆（企鹅、北极熊）、水母宫、互动触摸池。前身为 1999 年开园的「小梅沙海洋世界」，2024 年全面焕新升级，是国内最早一批海洋主题公园之一。4 口之家必玩。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">强烈推荐</span><span class="spot-tag kid">亲子</span><span class="spot-tag">门票~220元</span><span class="spot-tag free">含沙滩</span></div>
-        <div class="spot-hours"><b>开放：</b>约 09:30–18:00（周末 09:00 开园）；<b>门票：</b>成人约 220 元，1.2m 以下免费、1.2–1.5m 半价。</div>
+        <a class="rt-text" href="#spot-oceanworld"><b>小梅沙海洋世界</b><i>海豚表演＋海底隧道，门票含沙滩</i></a>
       </div>
-
-      <div class="spot-card" id="spot-window">
-        <div class="media-block">
-          <div class="media-cover"><img src="深圳世界之窗/index.png" alt="世界之窗主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="深圳世界之窗/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="深圳世界之窗/image copy.png" alt="图" loading="lazy" decoding="async">
-            <img src="深圳世界之窗/image copy 2.png" alt="图" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="深圳世界之窗/index.png" alt="深圳世界之窗" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="深圳世界之窗/index.png" alt="世界之窗主图" loading="lazy" decoding="async">
+          <img src="深圳世界之窗/image copy.png" alt="世界之窗" loading="lazy" decoding="async">
+          <img src="深圳世界之窗/image copy 2.png" alt="世界之窗" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🌍 深圳世界之窗</h4><span class="spot-card-dist">南山</span></div>
-        <div class="spot-card-body"><p><b>小孩想去的地方！</b>大型微缩景观主题公园，展示全球 130 余处著名景点——埃菲尔铁塔、金字塔、科隆大教堂、万里长城、自由女神像。一天带小孩环游世界，动感游乐区有旋转木马、小火车等亲子项目。1994 年开园，国内最早微缩景观公园之一。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">小孩最爱</span><span class="spot-tag kid">亲子</span><span class="spot-tag">门票~220元</span></div>
-        <div class="spot-hours"><b>开放：</b>平日 10:00、周末 09:00 开园；<b>门票：</b>成人约 220 元。</div>
+        <a class="rt-text" href="#spot-window"><b>深圳世界之窗</b><i>一天环游世界的微缩景观公园</i></a>
       </div>
-
-      <div class="spot-card" id="spot-beach">
-        <div class="media-block">
-          <div class="media-cover"><img src="小梅沙海滨乐园(小梅沙沙滩)/index.png" alt="小梅沙海滨乐园主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="小梅沙海滨乐园(小梅沙沙滩)/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="小梅沙海滨乐园(小梅沙沙滩)/image.png" alt="图" loading="lazy" decoding="async">
-            <img src="小梅沙海滨乐园(小梅沙沙滩)/image copy 2.png" alt="图" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="背仔角灯塔/index.png" alt="背仔角灯塔" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="背仔角灯塔/index.png" alt="背仔角灯塔主图" loading="lazy" decoding="async">
+          <img src="背仔角灯塔/image copy.png" alt="背仔角灯塔" loading="lazy" decoding="async">
+          <img src="背仔角灯塔/image copy 2.png" alt="背仔角灯塔" loading="lazy" decoding="async">
+          <img src="背仔角灯塔/image copy 3.png" alt="背仔角灯塔" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🏖️ 小梅沙海滨乐园</h4><span class="spot-card-dist">紧邻海洋世界</span></div>
-        <div class="spot-card-body"><p>和海洋世界是一体的！沙滩入口有彩色「XIAOMEISHA」立体字母标识。沙质细腻洁白，海水清澈，配蓝色遮阳伞与休闲躺椅。<b>凭海洋世界门票免费进入</b>，不用额外花钱。傍晚踏浪不晒，亲子友好。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">推荐</span><span class="spot-tag free">海洋世界含</span><span class="spot-tag kid">亲子</span></div>
-        <div class="spot-hours"><b>开放：</b>与海洋世界同步；<b>门票：</b>含于海洋世界门票内。</div>
+        <a class="rt-text" href="#spot-lighthouse"><b>背仔角灯塔 · 海滨栈道</b><i>红白灯塔日落，深圳最出片海景</i></a>
       </div>
-
-      <div class="spot-card" id="spot-lighthouse">
-        <div class="media-block">
-          <div class="media-cover"><img src="背仔角灯塔/index.png" alt="背仔角灯塔主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="背仔角灯塔/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="背仔角灯塔/image copy.png" alt="图" loading="lazy" decoding="async">
-            <img src="背仔角灯塔/image copy 2.png" alt="图" loading="lazy" decoding="async">
-            <img src="背仔角灯塔/image copy 3.png" alt="图" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="深圳大鹏半岛/人鱼洞/index.png" alt="人鱼洞" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="深圳大鹏半岛/人鱼洞/index.png" alt="人鱼洞主图" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/人鱼洞/image copy.png" alt="人鱼洞" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/人鱼洞/image copy 2.png" alt="人鱼洞" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🗼 背仔角灯塔</h4><span class="spot-card-dist">距小梅沙 1.5km</span></div>
-        <div class="spot-card-body"><p>盐田海滨栈道东端尽头的网红灯塔，红白相间塔身矗立海边礁石上，白色栈道可达。<b>建于 20 世纪初</b>，曾是深圳东部重要航海导航标志。日落时分金色阳光洒在碧蓝海面，与灯塔交相辉映，是深圳最出片的海景打卡点。完全免费。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag new">新增</span><span class="spot-tag free">免费</span><span class="spot-tag recommended">日落绝美</span></div>
-        <div class="spot-hours"><b>开放：</b>全天（户外）；<b>门票：</b>免费，注意礁石安全。</div>
+        <a class="rt-text" href="#spot-mermaid"><b>人鱼洞（鹿嘴山庄）</b><i>《美人鱼》取景地，翡翠色玻璃海</i></a>
       </div>
-
-      <div class="spot-card" id="spot-dameisha">
-        <div class="spot-card-header"><h4>🌊 大梅沙海滨公园</h4><span class="spot-card-dist">距小梅沙 3km</span></div>
-        <div class="spot-card-body"><p>深圳最著名的免费海滩，<b>大小梅沙可以一起玩</b>！沙滩面积更大，设专门游泳区与儿童戏水区，还有摩托艇、帆板等水上项目。周边商业配套成熟（奥特莱斯），餐饮购物便利。海滩始建于 1999 年，承载几代深圳人的海滨记忆。周末需提前在「i深圳」APP 预约。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">推荐</span><span class="spot-tag free">免费</span><span class="spot-tag kid">亲子</span></div>
-        <div class="spot-hours"><b>开放：</b>全天；<b>门票：</b>免费，周末「i深圳」预约。</div>
-      </div>
-
-      <div class="spot-card" id="spot-stack">
-        <div class="spot-card-header"><h4>🌿 盐田海滨栈道</h4><span class="spot-card-dist">贯穿</span></div>
-        <div class="spot-card-body"><p>全长 19.5 公里海边步道，白色护栏沿海岸线延伸，串联大梅沙、小梅沙、背仔角灯塔。其中<b>大梅沙–背仔角段</b>风景最佳，夜晚灯光璀璨。栈道始建于 2008 年，是深圳「东部滨海旅游岸线」重要组成部分，曾获国际景观设计奖项。带小孩走短段即可，量力而行。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">推荐</span><span class="spot-tag free">免费</span><span class="spot-tag">夜景</span></div>
-        <div class="spot-hours"><b>开放：</b>全天；<b>门票：</b>免费，部分路段无护栏需看护。</div>
-      </div>
-
-      <div class="spot-card" id="spot-mermaid">
-        <div class="media-block">
-          <div class="media-cover"><img src="深圳大鹏半岛/人鱼洞/index.png" alt="人鱼洞主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="深圳大鹏半岛/人鱼洞/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/人鱼洞/image copy.png" alt="图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/人鱼洞/image copy 2.png" alt="图" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="深圳大鹏半岛/大鹏所城/index.png" alt="大鹏所城" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="深圳大鹏半岛/大鹏所城/index.png" alt="大鹏所城主图" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/大鹏所城/image.png" alt="大鹏所城" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/大鹏所城/image copy.png" alt="大鹏所城" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🧜 人鱼洞（鹿嘴山庄）</h4><span class="spot-card-dist">大鹏半岛</span></div>
-        <div class="spot-card-body"><p><b>周星驰《美人鱼》取景地！</b>位于杨梅坑鹿嘴山庄，海蚀崖下人鱼洞是电影中人鱼族家园。悬崖、碧海、蓝天，海水呈翡翠绿到宝石蓝渐变。可乘观光车或快艇到达，小孩会非常兴奋。深圳最出片的海岸之一。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag new">新增</span><span class="spot-tag free">免费</span><span class="spot-tag recommended">网红打卡</span></div>
-        <div class="spot-hours"><b>开放：</b>白天；<b>门票：</b>免费，观光车/快艇另计。</div>
+        <a class="rt-text" href="#spot-dapeng"><b>大鹏所城</b><i>「鹏城」之源，600 年海防古城</i></a>
       </div>
-
-      <div class="spot-card" id="spot-dapeng">
-        <div class="media-block">
-          <div class="media-cover"><img src="深圳大鹏半岛/大鹏所城/index.png" alt="大鹏所城主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="深圳大鹏半岛/大鹏所城/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/大鹏所城/image.png" alt="图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/大鹏所城/image copy.png" alt="图" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">6</span>
+        <div class="media-cover"><img src="深圳大鹏半岛/深圳天文台/index.png" alt="深圳天文台海边栈道" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="深圳大鹏半岛/深圳天文台/index.png" alt="天文台主图" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/深圳天文台/image.png" alt="天文台" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/深圳天文台/image copy 2.png" alt="天文台" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🏛️ 大鹏所城</h4><span class="spot-card-dist">大鹏半岛</span></div>
-        <div class="spot-card-body"><p><b>深圳历史之根！</b>始建于明洪武二十七年（1394 年），明清两代中国南部海防军事要塞，深圳别称「鹏城」即源于此。古城内保存完好城门、城墙、将军府第与古民居，带孩子了解深圳 600 年历史文化的最佳课堂。完全免费，国家级重点文物保护单位。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag new">新增</span><span class="spot-tag free">免费</span><span class="spot-tag">历史人文</span></div>
-        <div class="spot-hours"><b>开放：</b>全天；<b>门票：</b>免费。</div>
+        <a class="rt-text" href="#spot-observatory"><b>深圳天文台</b><i>悬崖栈道，国家地理最美海岸</i></a>
       </div>
-
-      <div class="spot-card" id="spot-observatory">
-        <div class="media-block">
-          <div class="media-cover"><img src="深圳大鹏半岛/深圳天文台/index.png" alt="天文台主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="深圳大鹏半岛/深圳天文台/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/深圳天文台/image.png" alt="图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/深圳天文台/image copy 2.png" alt="图" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">7</span>
+        <div class="media-cover"><img src="深圳大鹏半岛/桔钓沙/index.png" alt="桔钓沙" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="深圳大鹏半岛/桔钓沙/index.png" alt="桔钓沙主图" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/桔钓沙/image.png" alt="桔钓沙" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/桔钓沙/image copy 3.png" alt="桔钓沙" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🔭 深圳天文台</h4><span class="spot-card-dist">大鹏半岛</span></div>
-        <div class="spot-card-body"><p>位于西涌海岸，拥有<b>深圳最美的海边栈道</b>。蜿蜒栈道沿悬崖向海延伸，被《国家地理》评为中国最美海岸线之一。360° 无敌海景，海天一色。需提前在公众号预约，或仅走公共栈道（无需预约）。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag new">新增</span><span class="spot-tag free">免费</span><span class="spot-tag recommended">绝美海景</span></div>
-        <div class="spot-hours"><b>开放：</b>需预约入园时段；<b>门票：</b>免费。</div>
+        <a class="rt-text" href="#spot-jds"><b>桔钓沙</b><i>深圳版马尔代夫，人少沙细</i></a>
       </div>
-
-      <div class="spot-card" id="spot-jds">
-        <div class="media-block">
-          <div class="media-cover"><img src="深圳大鹏半岛/桔钓沙/index.png" alt="桔钓沙主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="深圳大鹏半岛/桔钓沙/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/桔钓沙/image.png" alt="图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/桔钓沙/image copy 3.png" alt="图" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">8</span>
+        <div class="media-cover"><img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/index.png" alt="地质公园博物馆" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/index.png" alt="地质博物馆主图" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/image copy.png" alt="地质博物馆" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/image copy 2.png" alt="地质博物馆" loading="lazy" decoding="async">
+          <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/image copy 10.png" alt="地质博物馆" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>🏖️ 桔钓沙</h4><span class="spot-card-dist">大鹏半岛</span></div>
-        <div class="spot-card-body"><p>深圳最美沙滩之一，<b>深圳版「马尔代夫」</b>！沙质洁白细腻如面粉，海水清澈见底，呈迷人玻璃海质感。人比大小梅沙少很多，适合带小孩安静玩水。大鹏半岛东北部天然海湾，三面青山环抱，水质极佳。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag new">新增</span><span class="spot-tag free">免费</span><span class="spot-tag">玻璃海</span></div>
-        <div class="spot-hours"><b>开放：</b>全天；<b>门票：</b>免费。</div>
+        <a class="rt-text" href="#spot-geopark"><b>地质公园博物馆</b><i>火山地质＋恐龙化石，室内科普</i></a>
       </div>
-
-      <div class="spot-card" id="spot-geopark">
-        <div class="media-block">
-          <div class="media-cover"><img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/index.png" alt="地质博物馆主图" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/image copy.png" alt="图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/image copy 2.png" alt="图" loading="lazy" decoding="async">
-            <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/image copy 10.png" alt="图" loading="lazy" decoding="async">
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">本页配图全部为站内既有图片（景点实拍与 2026-07 方案 D 游记实录），未新增图片资产。条目口径：小梅沙海滨乐园与海洋世界一体（凭其门票免费进入），并入条目 1；大梅沙海滨公园与盐田海滨栈道暂无独立实拍，相关事实并入条目 3 的组织者备注——不凑数、不冒充（§14.16.2）。票价与开放时间以各景区官方当日公告为准，总表见下方「营业时间 &amp; 行程复核」折叠块；核实日期 2026-12-13。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-oceanworld">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>小梅沙海洋世界（含小梅沙沙滩）</b><i>海豚表演＋海底隧道，门票含沙滩</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">雨天也行</span><span class="spot-tag free">免费含沙滩</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="小梅沙海洋世界/index.png" alt="小梅沙海洋世界" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="小梅沙海洋世界/index.png" alt="海洋世界主图" loading="lazy" decoding="async">
+              <img src="小梅沙海洋世界/image.png" alt="海洋世界" loading="lazy" decoding="async">
+              <img src="小梅沙海洋世界/image copy 2.png" alt="海洋世界" loading="lazy" decoding="async">
+              <img src="小梅沙海洋世界/image copy 3.png" alt="海洋世界" loading="lazy" decoding="async">
+              <img src="小梅沙海滨乐园(小梅沙沙滩)/index.png" alt="小梅沙沙滩" loading="lazy" decoding="async">
+              <img src="小梅沙海滨乐园(小梅沙沙滩)/image.png" alt="小梅沙沙滩" loading="lazy" decoding="async">
+              <img src="小梅沙海滨乐园(小梅沙沙滩)/image copy 2.png" alt="小梅沙沙滩" loading="lazy" decoding="async">
+            </div>
           </div>
+          <ul class="rc-why">
+            <li>海豚表演、海底隧道、极地馆企鹅北极熊</li>
+            <li>2024 年全面焕新，国内最早一批海洋主题公园</li>
+            <li>凭门票免费进小梅沙沙滩，傍晚踏浪不晒</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 沙滩口径</summary>
+            <div class="org-body">开放约 09:30–18:00（周末 09:00 开园）；门票成人约 220 元，1.2m 以下免费、1.2–1.5m 半价。小梅沙海滨乐园与海洋世界一体开放、<b>含于海洋世界门票内</b>（沙滩入口有彩色「XIAOMEISHA」立体字母标识）；园区步行量大，给孩子穿舒适运动鞋、可带轻便推车。原文出自本站 v4「景点 & 餐厅总览」节，2026-12-13 平移。</div>
+          </details>
         </div>
-        <div class="spot-card-header"><h4>🌋 大鹏半岛国家地质公园博物馆</h4><span class="spot-card-dist">大鹏半岛</span></div>
-        <div class="spot-card-body"><p>展示大鹏半岛独特<b>火山地质遗迹</b>与海岸地貌。1.45 亿年前古火山活动留下奇特火山岩、海蚀洞与奇石景观。馆内有恐龙化石、火山模型、珍稀矿石展示，是带小孩学习地球科学的绝佳场所。完全免费。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag new">新增</span><span class="spot-tag free">免费</span><span class="spot-tag kid">科普教育</span></div>
-        <div class="spot-hours"><b>开放：</b>周二–周日（周一闭馆）；<b>门票：</b>免费。</div>
-      </div>
+      </details>
+      <details class="rc" id="spot-window">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>深圳世界之窗</b><i>一天环游世界的微缩景观公园</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">早去不排队</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="深圳世界之窗/index.png" alt="深圳世界之窗" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="深圳世界之窗/index.png" alt="世界之窗主图" loading="lazy" decoding="async">
+              <img src="深圳世界之窗/image copy.png" alt="世界之窗" loading="lazy" decoding="async">
+              <img src="深圳世界之窗/image copy 2.png" alt="世界之窗" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>130 余处微缩景观，一天带小孩环游世界</li>
+            <li>动感游乐区：旋转木马、小火车等亲子项目</li>
+            <li>1994 年开园，国内最早微缩景观公园之一</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 位置</summary>
+            <div class="org-body">平日 10:00、周末 09:00 开园，早到不用排队；门票成人约 220 元。位于南山，距小梅沙约 40km——方案 A 把它排为首站（早出发、下午 3 点返程避堵）。原文出自本站 v4「景点 & 餐厅总览」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-lighthouse">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>背仔角灯塔 · 盐田海滨栈道</b><i>红白灯塔日落，深圳最出片海景</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag recommended">日落绝美</span><span class="spot-tag">夜景</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="背仔角灯塔/index.png" alt="背仔角灯塔" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="背仔角灯塔/index.png" alt="背仔角灯塔主图" loading="lazy" decoding="async">
+              <img src="背仔角灯塔/image copy.png" alt="背仔角灯塔" loading="lazy" decoding="async">
+              <img src="背仔角灯塔/image copy 2.png" alt="背仔角灯塔" loading="lazy" decoding="async">
+              <img src="背仔角灯塔/image copy 3.png" alt="背仔角灯塔" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>红白灯塔矗立海边礁石，白色栈道可达</li>
+            <li>盐田栈道 19.5km 串联大小梅沙，夜景璀璨</li>
+            <li>栈道部分路段无护栏，灯塔礁石勿攀爬</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 大梅沙顺游 · 安全</summary>
+            <div class="org-body">灯塔全天免费开放（户外；建于 20 世纪初，曾为深圳东部航海导航标志），沿栈道自小梅沙步行约 15 分钟即达；栈道 2008 年始建、全长 19.5 公里，曾获国际景观设计奖项，带小孩走短段量力而行。<b>大梅沙海滨公园同线顺游：</b>免费、沙滩更大、设儿童戏水区，周末需提前在「i深圳」APP 预约；大小梅沙相距 3km 可同玩。栈道部分路段无护栏需看护；两处暂无站内独立实拍，故并入本条目（如实留痕）。原文出自本站 v4「景点 & 餐厅总览」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-mermaid">
+        <summary>
+          <span class="rc-rank">4</span>
+          <span class="rc-t"><b>人鱼洞（鹿嘴山庄）</b><i>《美人鱼》取景地，翡翠色玻璃海</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag kid">孩子最爱</span><span class="spot-tag free">免费</span><span class="spot-tag">上午凉爽</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="深圳大鹏半岛/人鱼洞/index.png" alt="人鱼洞" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="深圳大鹏半岛/人鱼洞/index.png" alt="人鱼洞主图" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/人鱼洞/image copy.png" alt="人鱼洞" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/人鱼洞/image copy 2.png" alt="人鱼洞" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>周星驰《美人鱼》取景地，海蚀崖下人鱼洞</li>
+            <li>海水呈翡翠绿到宝石蓝渐变，最出片海岸</li>
+            <li>乘观光车或快艇到达，小孩当「探险」</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：交通 · 预约 · 时段</summary>
+            <div class="org-body">免费；观光车/快艇另计。位于杨梅坑鹿嘴山庄，上午 10–12 点海风大、温度未最高，是最佳时段。大鹏半岛周末及节假日车辆需提前在「深圳交警」公众号预约通行（方案 C 口径）。原文出自本站 v4「景点 & 餐厅总览」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-dapeng">
+        <summary>
+          <span class="rc-rank">5</span>
+          <span class="rc-t"><b>大鹏所城</b><i>「鹏城」之源，600 年海防古城</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag">老人好走</span><span class="spot-tag">午后遮阴</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="深圳大鹏半岛/大鹏所城/index.png" alt="大鹏所城" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="深圳大鹏半岛/大鹏所城/index.png" alt="大鹏所城主图" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/大鹏所城/image.png" alt="大鹏所城" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/大鹏所城/image copy.png" alt="大鹏所城" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>始建于 1394 年，深圳「鹏城」之名源于此</li>
+            <li>城门城墙将军第，600 年历史最佳课堂</li>
+            <li>三条古街慢慢逛，可体验非遗手作</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 文保口径</summary>
+            <div class="org-body">全天免费；国家级重点文物保护单位。明洪武二十七年（1394 年）建，明清两代中国南部海防军事要塞。南门街、北门街、东门街三条古街慢慢逛，下午最热时段进古城遮阴避暑。原文出自本站 v4「景点 & 餐厅总览」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-observatory">
+        <summary>
+          <span class="rc-rank">6</span>
+          <span class="rc-t"><b>深圳天文台</b><i>悬崖栈道，国家地理最美海岸</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag recommended">绝美海景</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="深圳大鹏半岛/深圳天文台/index.png" alt="深圳天文台" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="深圳大鹏半岛/深圳天文台/index.png" alt="天文台主图" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/深圳天文台/image.png" alt="天文台" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/深圳天文台/image copy 2.png" alt="天文台" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>西涌海边栈道沿悬崖向海延伸</li>
+            <li>被《国家地理》评为中国最美海岸线之一</li>
+            <li>360° 无敌海景，海天一色</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：预约口径</summary>
+            <div class="org-body">免费；需提前在公众号预约入园时段，或仅走公共栈道（无需预约）。原文出自本站 v4「景点 & 餐厅总览」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-jds">
+        <summary>
+          <span class="rc-rank">7</span>
+          <span class="rc-t"><b>桔钓沙</b><i>深圳版马尔代夫，人少沙细</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag">傍晚舒适</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="深圳大鹏半岛/桔钓沙/index.png" alt="桔钓沙" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="深圳大鹏半岛/桔钓沙/index.png" alt="桔钓沙主图" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/桔钓沙/image.png" alt="桔钓沙" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/桔钓沙/image copy 3.png" alt="桔钓沙" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>深圳版「马尔代夫」，沙白细腻如面粉</li>
+            <li>海水清澈见底，玻璃海质感</li>
+            <li>三面青山环抱，人少适合安静玩水</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：位置口径</summary>
+            <div class="org-body">全天免费；大鹏半岛东北部天然海湾，水质极佳。原文出自本站 v4「景点 & 餐厅总览」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-geopark">
+        <summary>
+          <span class="rc-rank">8</span>
+          <span class="rc-t"><b>大鹏半岛国家地质公园博物馆</b><i>火山地质＋恐龙化石，室内科普</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag kid">科普教育</span><span class="spot-tag">雨天也行</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/index.png" alt="地质公园博物馆" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/index.png" alt="地质博物馆主图" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/image copy.png" alt="地质博物馆" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/image copy 2.png" alt="地质博物馆" loading="lazy" decoding="async">
+              <img src="深圳大鹏半岛/深圳大鹏半岛国家地质公园博物馆/image copy 10.png" alt="地质博物馆" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>1.45 亿年前古火山遗迹与海岸地貌</li>
+            <li>恐龙化石、火山模型、珍稀矿石展示</li>
+            <li>室内馆雨天也适合，亲子科普课堂</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放口径</summary>
+            <div class="org-body">周二–周日开放（周一闭馆）；免费。1.45 亿年前古火山活动留下火山岩、海蚀洞与奇石景观。原文出自本站 v4「景点 & 餐厅总览」节，2026-12-13 平移。</div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：每天一张行卡；取推荐方案 D——实际执行骨架）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      两天怎么玩（方案 D 实际执行·美高梅慢游骨架）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>两天怎么玩（方案 D 实际执行骨架）</span>
     </h2>
-    <p class="section-desc">逐段首列看节奏。五个方案在下方「行程方案」区切换；实际执行实录见页尾「游记实录」。</p>
-    <div class="day-label">DAY 1 · 周六</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:00</div><h4>广州出发</h4><p>广州出发（自驾）</p></div>
-      <div class="fday-item"><div class="fday-t">09:00</div><h4>深圳世界之窗</h4><p>深圳世界之窗</p></div>
-      <div class="fday-item"><div class="fday-t">12:30</div><h4>午餐</h4><p>午餐</p></div>
+    <p class="lead">这是 2026-07 实际走过的路线；四个候选方案（A/B1/B2/C）在组织者区「行程方案」切换查看</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">2026-07-11 周六</span><b class="fd-theme">出发 · 海洋世界 · 酒店慢游</b></div>
+        <div class="fd-steps"><span><b>07:00</b> 广州出发（自驾）</span><span><b>10:30</b> 小梅沙海洋世界</span><span><b>15:00</b> 美高梅入住 · 沙滩</span><span><b>18:00</b> 海景餐厅晚餐 · M-show</span></div>
+        <p class="fd-eat"><b>吃的：</b>早·厚街服务区（约 ¥20–40）；晚·美高梅高端海景餐厅（约 ¥200–300）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 2</span><span class="fd-date">2026-07-12 周日</span><b class="fd-theme">清晨退潮海 · 慢回程</b></div>
+        <div class="fd-steps"><span><b>05:30</b> 清晨退潮沙滩漫步</span><span><b>07:00</b> 酒店早餐 · 退房</span><span><b>13:00</b> 福永服务区午餐</span><span><b>15:30</b> 回到荔湾西村</span></div>
+        <p class="fd-eat"><b>吃的：</b>早·酒店早餐；午·福永服务区（约 ¥30–60）</p>
+      </div>
     </div>
-    <div class="day-label">DAY 2 · 周日</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:30</div><h4>酒店早餐</h4><p>酒店早餐</p></div>
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>小梅沙海洋世界</h4><p>小梅沙海洋世界</p></div>
-      <div class="fday-item"><div class="fday-t">12:00</div><h4>午餐</h4><p>午餐</p></div>
-    </div>
-    <div class="day-label">DAY 1 · 周六</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:00</div><h4>🚗 广州出发</h4><p>🚗 广州出发（自驾）</p></div>
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>小梅沙海洋世界</h4><p>小梅沙海洋世界（开园即入）</p></div>
-      <div class="fday-item"><div class="fday-t">12:30</div><h4>午餐</h4><p>午餐</p></div>
-    </div>
-    <div class="day-label">DAY 2 · 周日</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:00</div><h4>悠闲早餐</h4><p>悠闲早餐</p></div>
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>酒店深度体验</h4><p>酒店深度体验</p></div>
-      <div class="fday-item"><div class="fday-t">12:00</div><h4>午餐</h4><p>午餐</p></div>
-    </div>
-    <div class="day-label">DAY 1 · 周三</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>高铁 广州南 → 深圳北</h4><p>高铁 广州南 → 深圳北</p></div>
-      <div class="fday-item"><div class="fday-t">10:00</div><h4>深圳北 → 小梅沙</h4><p>深圳北 → 小梅沙（地铁/打车）</p></div>
-      <div class="fday-item"><div class="fday-t">11:00</div><h4>酒店寄存行李</h4><p>酒店寄存行李</p></div>
-    </div>
-    <div class="day-label">DAY 2 · 周四</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>悠闲早餐</h4><p>悠闲早餐</p></div>
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>酒店深度体验</h4><p>酒店深度体验</p></div>
-      <div class="fday-item"><div class="fday-t">12:00</div><h4>午餐</h4><p>午餐</p></div>
-    </div>
-    <div class="day-label">DAY 3 · 周五</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>悠闲早餐</h4><p>悠闲早餐</p></div>
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>自由活动</h4><p>自由活动（补玩或休息）</p></div>
-      <div class="fday-item"><div class="fday-t">12:00</div><h4>午餐</h4><p>午餐</p></div>
-    </div>
-    <p class="fday-note">⏱ 为什么临时改酒店慢游？出行途中家人发烧——据真实游记反推补全的方案 D——完整表见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
+    <p class="fday-note">⏱ 为什么是酒店慢游？出行途中家人发烧，方案 D 据真实游记反推补全——完整逐日表与四个候选方案见<a class="in-doc-link" href="#plans">行程方案 ↓</a>；每顿饭吃哪家见<a class="in-doc-link" href="#dining">餐饮安排 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <section class="section" id="hotels">
+  <!-- ===== 吃什么与手信（V6 变体：站内无独立菜品图——信息卡式，硬规则 §14.16.5）===== -->
+  <section class="section" id="eat">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      酒店推荐
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
     </h2>
-    <p class="section-desc">针对 4 口之家的亲子酒店选择，含联票优惠说明。</p>
-    <div class="spots-grid">
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="酒店/深圳美高梅酒店/index.png" alt="美高梅酒店" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="酒店/深圳美高梅酒店/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="酒店/深圳美高梅酒店/image.png" alt="图" loading="lazy" decoding="async">
-            <img src="酒店/深圳美高梅酒店/image copy 2.png" alt="图" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>深圳美高梅酒店</h4><span class="spot-card-dist">小梅沙海滨</span></div>
-        <div class="spot-card-body"><p>位于小梅沙海滨，<b>步行 3 分钟</b>可达海洋世界和沙滩。高层弧形建筑，海景房视野开阔，无边泳池是网红打卡点。<b>含海洋世界门票的套餐</b>比单买更省，周末需提前预订。<b>本次实际入住，质素在线、海景在线，体验很好。</b></p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">本次入住</span><span class="spot-tag kid">亲子</span><span class="spot-tag">套餐省</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="media-block">
-          <div class="media-cover"><img src="酒店/深圳大梅沙京基洲际度假酒店/index.png" alt="京基洲际" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="酒店/深圳大梅沙京基洲际度假酒店/index.png" alt="主图" loading="lazy" decoding="async">
-            <img src="酒店/深圳大梅沙京基洲际度假酒店/image.png" alt="图" loading="lazy" decoding="async">
-            <img src="酒店/深圳大梅沙京基洲际度假酒店/image copy 2.png" alt="图" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="spot-card-header"><h4>深圳大梅沙京基洲际度假酒店</h4><span class="spot-card-dist">大梅沙</span></div>
-        <div class="spot-card-body"><p>大梅沙片区顶级亲子度假酒店，<b>私家海滩 + 棕榈园林</b> + 儿童俱乐部。穹顶大堂玻璃钢结构极为华丽，有专门儿童泳池与亲子活动。距小梅沙约 5 分钟车程。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">顶配</span><span class="spot-tag kid">亲子</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="spot-card-header"><h4>深圳大梅沙京基海湾大酒店</h4><span class="spot-card-dist">大梅沙</span></div>
-        <div class="spot-card-body"><p>与洲际同处大梅沙片区，<b>性价比更高</b>。依山面海，房间宽敞，部分带阳台海景，楼下即沙滩入口，餐饮丰富。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">性价比</span><span class="spot-tag">海景</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="spot-card-header"><h4>大梅沙 / 小梅沙民宿公寓</h4><span class="spot-card-dist">经济型</span></div>
-        <div class="spot-card-body"><p>片区大量民宿、公寓式酒店，价格亲民，部分高层可看海景，约 300–600 元/晚可住 4 人。建议筛高评分房源，确认床型适合 2 大 2 小。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">预算有限</span><span class="spot-tag">海景</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="spot-card-header"><h4>深圳佳兆业万豪酒店（大鹏）</h4><span class="spot-card-dist">大鹏 · 方案C</span></div>
-        <div class="spot-card-body"><p>大鹏半岛唯一国际五星级度假酒店，位于金沙湾，<b>私家海滩 + 大型园林</b> + 儿童俱乐部。距所城、较场尾约 10 分钟，是方案 C 的最佳住宿。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">五星</span><span class="spot-tag kid">亲子</span></div>
-      </div>
-      <div class="spot-card">
-        <div class="spot-card-header"><h4>大鹏所城 / 较场尾民宿</h4><span class="spot-card-dist">特色民宿</span></div>
-        <div class="spot-card-body"><p>所城内有古城客栈，较场尾有「深圳鼓浪屿」之称的海边民宿群，步行可达古城与海滩，氛围文艺。设施参差，需仔细筛选评分 4.5 以上、有亲子设施的房源。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">体验感</span><span class="spot-tag">文艺</span></div>
-      </div>
-    </div>
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">4 口之家酒店选购建议</div>
-      <ul>
-        <li><b>追求最佳体验：</b>京基洲际（私家海滩+儿童俱乐部）或美高梅（步行到海洋世界+无边泳池）。</li>
-        <li><b>追求性价比：</b>京基海湾大酒店，设施不错且价格更亲民。</li>
-        <li><b>预算有限：</b>大梅沙/小梅沙民宿公寓，400–600 元可住 4 人，确认床型与亲子设施。</li>
-        <li><b>方案 C 大鹏：</b>佳兆业万豪或较场尾/所城精品民宿。</li>
-        <li><b>省钱关键：</b>直接订含海洋世界门票的酒店套餐，4 口之家比单买省 200–400 元。</li>
-        <li><b>小孩政策：</b>预订前确认儿童早餐（1.2m 以下是否免费）、加床费用；周末提前 1 周、节假日提前 2 周。</li>
-      </ul>
+    <p class="lead">这趟没去成海鲜街，但酒店里外几顿饭，反倒记得清楚</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🍽️ 这趟吃过的三处实证</h4><p><b>厚街服务区早餐</b>——出发清晨的热粥粉面（人均约 ¥20–40）；<b>美高梅高端海景餐厅</b>——酒店内落地窗正对大海，出品稳定、带小孩也从容（人均约 ¥200–300）；<b>福永服务区午餐</b>——回程中途的热饭（人均约 ¥30–60）。住店客人另有酒店早餐。逐餐明细与实拍见<a class="in-doc-link" href="#dining">「餐饮安排」↓</a>。</p></div>
+      <div class="info-card"><h4>🎁 手信带什么</h4><p>手信待补——本站 v4 暂无特产手信事实，轻量检索后续批次补齐（如实留痕，不强造）。</p></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 住哪里（V7：每段住宿一张紧凑卡＋预订细则折叠）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里</span>
+    </h2>
+    <p class="lead">本次入住小梅沙美高梅；大梅沙与大鹏各有备选——「房+门票」套餐是省钱关键</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="酒店/深圳美高梅酒店/index.png" alt="深圳美高梅酒店（方案 D 实际入住）" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="酒店/深圳美高梅酒店/index.png" alt="美高梅主图" loading="lazy" decoding="async">
+            <img src="酒店/深圳美高梅酒店/image.png" alt="美高梅酒店" loading="lazy" decoding="async">
+            <img src="酒店/深圳美高梅酒店/image copy 2.png" alt="美高梅酒店" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <h4>小梅沙段 · 深圳美高梅酒店</h4>
+        <span class="stay-nights">1 晚 · 本次实际入住（方案 D）</span>
+        <p>步行 3 分钟到海洋世界和沙滩，无边泳池是网红打卡点——质素在线、海景在线</p>
+        <div class="rc-tags"><span class="spot-tag recommended">本次入住</span><span class="spot-tag kid">亲子</span><span class="spot-tag">套餐省</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>位于小梅沙海滨，高层弧形建筑、海景房视野开阔。<b>含海洋世界门票的套餐</b>比单买更省（4 口之家省 200–400 元），周末需提前预订。本次实际入住体验很好。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <div class="media-block">
+          <div class="media-cover"><img src="酒店/深圳大梅沙京基洲际度假酒店/index.png" alt="深圳大梅沙京基洲际度假酒店" loading="lazy" decoding="async"></div>
+          <div class="media-gallery">
+            <img src="酒店/深圳大梅沙京基洲际度假酒店/index.png" alt="洲际主图" loading="lazy" decoding="async">
+            <img src="酒店/深圳大梅沙京基洲际度假酒店/image.png" alt="京基洲际" loading="lazy" decoding="async">
+            <img src="酒店/深圳大梅沙京基洲际度假酒店/image copy 2.png" alt="京基洲际" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <h4>大梅沙段 · 京基洲际（顶配亲子）</h4>
+        <span class="stay-nights">大梅沙片区 · 顶配选项</span>
+        <p>私家海滩＋棕榈园林＋儿童俱乐部，穹顶大堂极为华丽；距小梅沙约 5 分钟车程</p>
+        <div class="rc-tags"><span class="spot-tag recommended">顶配</span><span class="spot-tag kid">亲子</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>大梅沙片区顶级亲子度假酒店，有专门儿童泳池与亲子活动。同片区<b>深圳大梅沙京基海湾大酒店</b>性价比更高（依山面海、部分带阳台海景、楼下即沙滩入口）；<b>大梅沙/小梅沙民宿公寓</b>约 300–600 元/晚可住 4 人（筛高评分房源、确认 2 大 2 小床型）。<b>小孩政策：</b>预订前确认儿童早餐（1.2m 以下是否免费）与加床费用；周末提前 1 周、节假日提前 2 周。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>大鹏段 · 方案 C 住宿（暂无实拍图）</h4>
+        <span class="stay-nights">大鹏半岛 · 金沙湾 / 所城</span>
+        <p>佳兆业万豪＝大鹏唯一国际五星；较场尾「深圳鼓浪屿」海边民宿群文艺体验</p>
+        <div class="rc-tags"><span class="spot-tag">五星</span><span class="spot-tag kid">亲子</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p><b>深圳佳兆业万豪酒店</b>：位于金沙湾，私家海滩＋大型园林＋儿童俱乐部，距所城、较场尾约 10 分钟，是方案 C 的最佳住宿。<b>大鹏所城 / 较场尾民宿</b>：所城内有古城客栈，较场尾海边民宿群步行可达古城与海滩；设施参差，需筛评分 4.5 以上、有亲子设施的房源。两处均暂无站内实拍图（如实留痕，不冒充）。原文出自本站 v4「酒店推荐」节，2026-12-13 平移。</p></div></details>
+      </div>
+    </div>
+    <details class="fnote">
+      <summary>4 口之家酒店选购建议（v4 口径）</summary>
+      <div class="fnote-body"><div class="tips-box">
+        <ul>
+          <li><b>追求最佳体验：</b>京基洲际（私家海滩+儿童俱乐部）或美高梅（步行到海洋世界+无边泳池）。</li>
+          <li><b>追求性价比：</b>京基海湾大酒店，设施不错且价格更亲民。</li>
+          <li><b>预算有限：</b>大梅沙/小梅沙民宿公寓，400–600 元可住 4 人，确认床型与亲子设施。</li>
+          <li><b>方案 C 大鹏：</b>佳兆业万豪或较场尾/所城精品民宿。</li>
+          <li><b>省钱关键：</b>直接订含海洋世界门票的酒店套餐，4 口之家比单买省 200–400 元。</li>
+          <li><b>小孩政策：</b>预订前确认儿童早餐（1.2m 以下是否免费）、加床费用；周末提前 1 周、节假日提前 2 周。</li>
+        </ul>
+      </div></div>
+    </details>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡，完整故事在攻略层 #culture 折叠块）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
-      讲给孩子听（出发前 3 个小故事）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg><span>讲给孩子听（出发前 3 个小故事）</span>
     </h2>
-    <p class="section-desc">读懂脚下这片土地，才能理解鹏城、客家人与滨海之城。每个故事都有现场小任务。</p>
+    <p class="lead">读懂脚下这片土地，才能理解鹏城、客家人与滨海之城</p>
     <div class="fkid-grid">
-      <div class="fkid-card"><div class="k-icon">🏙️</div><h4>「鹏城」这个名字从哪来</h4><p>「鹏城」这个名字从哪来。</p><a href="#culture-pengcheng">完整故事 ↓</a></div>
-      <div class="fkid-card"><div class="k-icon">⛵</div><h4>客家人怎样来到海边</h4><p>客家人怎样来到海边。</p><a href="#culture-kejia">完整故事 ↓</a></div>
-      <div class="fkid-card"><div class="k-icon">🌊</div><h4>从「小渔村」到滨海之城</h4><p>从「小渔村」到滨海之城。</p><a href="#culture-haiyang">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏛️</div><h4>「鹏城」这个名字从哪来</h4><p>六百多年前，明军在大鹏所城屯兵守海防——深圳「鹏城」的外号，就是从这座古城来的。</p><a href="#culture-pengcheng">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏮</div><h4>客家人怎样来到海边</h4><p>客家人从中原一路南迁，依山傍海重新安家——我们吃的客家菜、走的古街巷，都是他们扎根的痕迹。</p><a href="#culture-kejia">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🌊</div><h4>从「小渔村」到滨海之城</h4><p>背仔角灯塔一百多岁了，它替无数船只有记着回家的方向——就像家，永远在身后亮着灯。</p><a href="#culture-haiyang">完整故事 ↓</a></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么（轻量条） ===== -->
+  <!-- ===== 带什么（行装清单）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      出发带什么（一分钟点完）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>出发带什么（一分钟点完）</span>
     </h2>
     <div class="fbring">
       <span>🌞 <b>防晒</b>——夏季海边紫外线强</span>
@@ -942,32 +1316,8 @@
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
 
-  <section class="section" id="food">
-    <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      美食 & 随手发现
-    </h2>
-    <p class="section-desc">这趟没去成海鲜街，但酒店里外几顿饭，反倒记得清楚。</p>
-    <div class="food-grid">
-      <div class="food-card">
-        <h4>🍽️ 美高梅高端海景餐厅</h4>
-        <p>酒店内的高端餐厅，落地窗正对大海。出品稳定、服务到位，带小孩也从容。妈退烧后第一顿安稳饭就在这里，灯光温柔，一家人难得慢下来。</p>
-        <div class="price">人均约 ¥200–300 · 推荐指数 ★★★★☆</div>
-      </div>
-      <div class="food-card">
-        <h4>🍜 厚街服务区早餐</h4>
-        <p>出发第一天清晨的热粥粉面。长途自驾的仪式感往往从服务区第一口热食开始，俩小子吃得香，爸妈也醒了神。</p>
-        <div class="price">人均约 ¥20–40 · 推荐指数 ★★★☆☆</div>
-      </div>
-      <div class="food-card">
-        <h4>🚙 福永服务区午餐</h4>
-        <p>回程中途的补给站。两兄弟「津津有味」扒着饭的画面，是这趟旅行最朴实的团圆照。服务区热饭，长途里最踏实。</p>
-        <div class="price">人均约 ¥30–60 · 推荐指数 ★★★☆☆</div>
-      </div>
-    </div>
-    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
-  </section>
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
     <span class="db-seal">给组织者</span>
@@ -1276,8 +1626,8 @@
 
     <!-- ===== 方案 D · 实际执行（据真实游记反推补全）===== -->
     <div class="plan-content executed" id="planD">
-      <div class="recap-hero"><img src="酒店/深圳美高梅酒店/index.png" alt="深圳美高梅酒店" loading="lazy" decoding="async"></div>
-      <button class="btn-tolog" type="button" onclick="goToLog()">📖 看完整游记 ↓</button>
+      <div class="media-block" style="max-width:660px;"><div class="media-cover"><img src="酒店/深圳美高梅酒店/index.png" alt="深圳美高梅酒店（方案 D 实际入住）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="酒店/深圳美高梅酒店/index.png" alt="美高梅主图" loading="lazy" decoding="async"><img src="酒店/深圳美高梅酒店/image.png" alt="美高梅酒店" loading="lazy" decoding="async"><img src="酒店/深圳美高梅酒店/image copy 2.png" alt="美高梅酒店" loading="lazy" decoding="async"></div></div>
+      <p class="fday-note"><a class="fh-btn ghost" href="#log">📖 看完整游记 ↓</a></p>
       <div class="plan-summary">
         <div class="day-label">DAY 1 · 2026-07-11（周六）</div>
         <div class="table-scroll">
@@ -1329,9 +1679,8 @@
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 攻略层折叠块 ===== -->
   <div class="section" style="padding-top:1.2rem; position:static;">
-    <p class="section-desc" style="margin-bottom:1rem;">以下四块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+  <p class="section-desc" style="margin-bottom:1rem;">以下是完整攻略折叠块（人文背景 · 营业时间 · 天气 · 贴士 · 餐饮安排），默认折叠收纳——展开即完整原文。</p>
 
   <details class="fold" id="culture">
     <summary>
@@ -1471,7 +1820,105 @@
     </div>
     </div>
   </details>
-  </div>
+
+  <details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">5 个餐位 · 3 家实证吃处</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="fold-body">
+      <p class="section-desc">这趟没去成海鲜街，但酒店里外几顿饭，反倒记得清楚。本节按方案 D（2026-07-11~07-12 实际执行）的餐位排列；四个候选方案（A/B1/B2/C）的午晚餐为行程占位、无具名店，不强造候选。人均价格为 v4「美食 &amp; 随手发现」节记录口径，以到店为准。</p>
+      <p class="meal-note">图片口径：厚街早餐与美高梅晚餐为本站游记实拍（2026-07 方案 D 实录）；福永服务区午餐只有视频记录、无照片——显示「实景图待补」占位，不以无关图冒充。</p>
+      <div class="meal-list">
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1 早餐</span>
+            <span class="meal-loc">厚街服务区（自驾途中）</span>
+            <span class="meal-stores">厚街服务区早餐（热粥粉面）</span>
+            <span class="meal-n">1 家实录</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：长途自驾的第一口热食——服务区粥粉面档与连锁快餐，人均约 ¥20–40；回程同线途经皇岗加油站 → 万顷沙 → 潭州，仅万顷沙有餐饮（方案 B1 口径）。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>厚街服务区早餐</h4>
+                <p class="meal-addr">广深沿江高速 · 厚街服务区</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="游记/去程-厚街服务区-早餐-IMG_20260711_072810.jpg" alt="方案 D 实拍：厚街服务区早餐" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="游记/去程-厚街服务区-早餐-IMG_20260711_072810.jpg" alt="厚街服务区早餐实拍" loading="lazy" decoding="async">
+                  </div>
+                  <div class="meal-missing">实景图待补（1/3）</div>
+                </div>
+                <p class="meal-desc">出发第一天清晨的热粥粉面，俩小子吃得香，爸妈也醒了神——长途自驾的仪式感，从服务区第一口热食开始。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <p class="meal-none"><b>D1 午餐：</b>小梅沙片区——当日家人发烧临时调整，未留具名店记录（如实留痕）；周边餐饮以到店为准。</p>
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D1 晚餐</span>
+            <span class="meal-loc">美高梅酒店内</span>
+            <span class="meal-stores">美高梅高端海景餐厅</span>
+            <span class="meal-n">1 家实录</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：酒店内高端餐厅，出品稳定、服务到位，带小孩也从容——妈退烧后第一顿安稳饭就在这里。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>美高梅高端海景餐厅</h4>
+                <p class="meal-addr">深圳美高梅酒店内 · 小梅沙海滨（步行 3 分钟到沙滩）</p>
+                <div class="media-block">
+                  <div class="media-cover"><img src="游记/美高梅酒店-晚饭-高端海景餐厅-IMG_20260711_181449.jpg" alt="方案 D 实拍：美高梅海景餐厅晚餐" loading="lazy" decoding="async"></div>
+                  <div class="media-gallery">
+                    <img src="游记/美高梅酒店-晚饭-高端海景餐厅-IMG_20260711_181449.jpg" alt="海景餐厅晚餐实拍" loading="lazy" decoding="async">
+                  </div>
+                  <div class="meal-missing">实景图待补（1/3）</div>
+                </div>
+                <p class="meal-desc">人均约 ¥200–300（v4 记录口径）。落地窗正对大海，灯光温柔，一家人难得慢下来。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <p class="meal-none"><b>D2 早餐：</b>美高梅酒店住客早餐（是否含房费以预订时为准）——无独立候选店。</p>
+        <details class="meal">
+          <summary>
+            <span class="meal-slot">D2 午餐</span>
+            <span class="meal-loc">福永服务区（回程途中）</span>
+            <span class="meal-stores">福永服务区午餐</span>
+            <span class="meal-n">1 家实录</span>
+            <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="meal-body">
+            <p class="meal-how">怎么选：回程中途的补给站，服务区热饭，长途里最踏实；人均约 ¥30–60。</p>
+            <div class="meal-grid">
+              <div class="meal-card is-partial">
+                <h4>福永服务区午餐</h4>
+                <p class="meal-addr">广深高速 · 福永服务区</p>
+                <div class="meal-missing">实景图待补（0/3）</div>
+                <p class="meal-desc">两兄弟「津津有味」扒着饭的画面，是这趟旅行最朴实的团圆照（本站仅存视频记录，暂无照片）。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="tips-box" style="margin-top:.9rem;">
+        <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
+        <ul>
+          <li><b>🏨 酒店早餐与设施餐饮：</b>美高梅/洲际住客早餐；酒店儿童俱乐部、泳池边轻食以到店为准。</li>
+          <li><b>🌊 海鲜街：</b>原计划中的一站，这趟没去成（v4 原话）——留待下次出行补上。</li>
+        </ul>
+      </div>
+      <p class="meal-note" style="margin-top:.8rem;">核实声明：餐位与吃处口径出自本站 v4「美食 &amp; 随手发现」节与方案 D 行程表（2026-07-11~07-12 实际执行）；吃处名与位置与 v4 逐条对应、不增不减；人均价格为记录口径，以到店为准。</p>
+    </div>
+  </details>
+
+  </div><!-- /攻略层折叠块 wrapper -->
 
   <!-- ===== 游记实录（整节逐字平移 · 完成页压轴不折叠） ===== -->
   <section class="section" id="log">
@@ -1625,13 +2072,14 @@
     </div>    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   
   </section>
+
   <footer>
     <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 深圳周末家庭游</div>
-    <div class="footer-version">template/official · v1.1 · 含执行方案联动游记</div>
+    <p>深圳周末家庭游 · 海洋世界＋酒店慢游</p>
+    <p>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 数据核实日期 2026-12-13（v5 版式 · SPEC-055）</p>
   </footer>
 
-  <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
@@ -1641,9 +2089,8 @@
     <div class="lb-cap" id="lbCap"></div>
   </div>
 
-  
 
-  <script>
+<script>
     (function () {
       // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
       function openFoldsFor(el) {
@@ -1866,7 +2313,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -1977,8 +2430,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
