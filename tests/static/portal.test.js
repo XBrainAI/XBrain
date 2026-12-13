@@ -54,3 +54,12 @@ test('S1.3 七大子站均被门户卡片覆盖', () => {
     assert.match(html, re, `门户缺少子站 ${dir} 的入口卡片`);
   }
 });
+
+test('S1.4 四季景点门户 SITES 每个条目指向的子站 index.html 必须存在（TD-050 断言：卡片由 SITES 动态渲染，S1.2 静态锚点校验不到）', () => {
+  const portal = path.join(ROOT, '四季景点', 'index.html');
+  assert.equal(fs.existsSync(portal), true, '四季景点/index.html 缺失');
+  const names = [...readText(portal).matchAll(/\{\s*name:\s*'([^']+)',\s*title:/g)].map((m) => m[1]);
+  assert.ok(names.length > 0, '四季景点门户 SITES 清单为空');
+  const missing = names.filter((n) => !fs.existsSync(path.join(ROOT, '四季景点', n, 'index.html')));
+  assert.deepEqual(missing, [], `SITES 条目指向的子站 index.html 缺失: ${missing.join(', ')}`);
+});
