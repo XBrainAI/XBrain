@@ -2,16 +2,16 @@
 <html lang="zh-CN">
 <!--
   ============================================================================
-  XBrain · 四季景点 · 广西春节家庭游（第 4 代基础通用模板 · 存量改造件 · 2026-12-11）
+  XBrain · 四季景点 子站 · 广西春节家庭游 · 第 5 代版式（SPEC-055 T6 重构）
   ----------------------------------------------------------------------------
-  ⭐ SPEC-049 存量 22 子站第 4 代改造 · B2 批件：版面骨架（CSS/JS/头注）换为
-     src/site-template.html 第 4 代（规划页配置）；攻略层决策件（往返交通与当地用车／错峰策略／人文背景 · 讲给孩子听／营业时间 & 行程复核／餐饮与年夜饭／气候与适老评估／费用估算／实用贴士与装备）
-     自改造前 v1.0 页逐字提取收纳；行程速览＋景点图墙＋方案 A/B/C＋住宿区位整节逐字平移；
-     宣传层（hero/速览条/怎么玩时刻条〔方案 A 天表骨架〕/孩子钩子/带什么/方案对比卡）
-     自旧站既有文字提炼（零虚构）；媒体资产原位零改动（hero 复用站内既有图）；
-     皮肤 :root 整块照抄旧站；旧站自有 CSS 小件逐字随迁为本页补充；
-     旧站无灯箱，按模板标准补接线；旧版无待圈定节则不虚构补建（头注如实声明）。
-  改造前整站备份：.migration-backup/广西春节家庭游-261211/（删除仅经 km 显式确认）。
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  换肤：漓江翠色（承 v4 令牌）；原 v4 版式存档于本目录 index.v4.html（2026-12-13 备份，逐字节冻结）
+  内容：家人层按 v4 事实重写（走法 A/B/C、灵渠＋王城＋兴坪/遇龙河竹筏、错峰策略、
+        枯水期游船竹筏实况、象鼻山免费实名预约、喀斯特山水与灵渠 2200 年运河
+        「讲给孩子听」、费用估算）；攻略层平移 v4 各节（决策结论/行程方案/往返交通/
+        错峰/人文/营业时间/气候/费用/贴士逐字平移）；#dining 按 V10 重做
+        （v4 逐餐候选一览→逐餐 meal 行＋店卡，口径不增不减；椿记烧鹅等候选按 v4）；
+        手信：站内既有事实仅罗汉果（D6 打包口径），其余如实留痕待补，不编造。
   ============================================================================
 -->
 <head>
@@ -26,7 +26,7 @@
       --xb-deep: #0a0a1a;
       --xb-mid: #12201a;
       --xb-light: #1a2a22;
-      --accent: #7ddc96;            /* 漓江翠色（广西子站） */
+      --accent: #7ddc96;            /* 漓江翠色（广西子站，承 v4 令牌） */
       --accent2: #b2efc8;
       --accent-glow: rgba(125, 220, 150, 0.15);
       --accent-border: rgba(125, 220, 150, 0.22);
@@ -487,11 +487,227 @@
     details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
     
     /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
-    
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(240,179,90,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #22160a; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 广济桥 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+    /* ===== 第 5 代家人层组件附注（SPEC-054）：demo-banner 样式仅测试页使用，正式站不输出该元素 ===== */
+    .demo-banner { position: relative; z-index: 1; text-align: center; padding: .5rem 1rem; margin-top: 52px; background: var(--accent-glow); border-bottom: 1px solid var(--accent-border); font-size: .9rem; line-height: 1.55; color: var(--text); }
+    .demo-banner a { color: var(--accent2); font-weight: 700; }
+    @media (max-width: 640px) {
+      .demo-banner { margin-top: 48px; }
+      /* 声明条占掉首屏一行（约 40px）：页首相应减高——「先看玩什么」按钮仍在首屏内、底部露出速览栏，且文字块上方的大图面积仍过半屏 */
+      .fhero { min-height: calc(94vh - 50px); min-height: calc(94dvh - 50px); }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（第 5 代模板标准段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,196,178,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,196,178,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
     </style>
 </head>
-  <body>
-  <a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+<body>
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
     <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
@@ -535,7 +751,7 @@
     <div class="xbrain-text"><span>X</span>Brain</div>
   </a>
 
-  <!-- ===== TOP NAV ===== -->
+  <!-- ===== TOP NAV（游玩组＋决策组；按站点改条目）===== -->
   <nav class="top-nav" id="topNav">
     <div class="nav-inner" id="navInner">
       <a class="back" href="../index.html">← 返回</a>
@@ -543,18 +759,20 @@
       <a href="#strip">速览</a>
       <a href="#spots">必玩</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">住哪里</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
       <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区</a>
       <a href="#plans">行程方案</a>
-      <a href="#transport">往返交通与当地用车</a>
-      <a href="#peak">错峰策略</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮与年夜饭</a>
-      <a href="#weather">气候与适老评估</a>
-      <a href="#budget">费用估算</a>
-      <a href="#tips">实用贴士与装备</a>
+      <a href="#transport">交通</a>
+      <a href="#peak">错峰</a>
+      <a href="#culture">人文</a>
+      <a href="#hours">时间</a>
+      <a href="#dining">餐饮</a>
+      <a href="#weather">气候</a>
+      <a href="#budget">费用</a>
+      <a href="#tips">贴士</a>
     </div>
     <button class="nav-hamburger" id="navToggle" aria-label="菜单">
       <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -563,277 +781,569 @@
       <a class="back" href="../index.html">← 返回四季景点导航</a>
       <a href="#top">首页</a>
       <a href="#strip">速览</a>
-      <a href="#spots">必玩</a>
+      <a href="#spots">必玩榜</a>
       <a href="#day">怎么玩</a>
-      <a href="#hotels">住哪里</a>
-      <a href="#kids">孩子</a>
+      <a href="#eat">吃什么与手信</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
       <a href="#decide">决策区（给组织者）</a>
       <a href="#plans">行程方案</a>
       <a href="#transport">往返交通与当地用车</a>
       <a href="#peak">错峰策略</a>
-      <a href="#culture">人文背景</a>
-      <a href="#hours">营业时间</a>
-      <a href="#dining">餐饮与年夜饭</a>
+      <a href="#culture">人文背景 · 讲给孩子听</a>
+      <a href="#hours">营业时间 &amp; 行程复核</a>
+      <a href="#dining">餐饮安排</a>
       <a href="#weather">气候与适老评估</a>
       <a href="#budget">费用估算</a>
       <a href="#tips">实用贴士与装备</a>
     </div>
   </nav>
 
-  <!-- ===== 宣传 HERO ===== -->
+  <!-- ===== 页首（V1：大图＋一行标签＋h1 属地名前缀＋一句期待＋短胶囊＋双按钮）===== -->
   <section class="fhero" id="top">
-    <img class="fhero-bg" src="桂林山水/象鼻山江景.jpg" alt="象鼻山江景" loading="eager" fetchpriority="high" decoding="async">
+    <img class="fhero-bg" src="桂林山水/象鼻山江景.jpg" alt="图库示意：象鼻山与漓江江景" loading="eager" fetchpriority="high" decoding="async">
     <div class="fhero-shade"></div>
     <div class="fh-scroll" aria-hidden="true">
       <span class="fh-seal">桂林</span>
       <span class="fh-vline">象鼻山 · 灵渠 · 遇龙河</span>
     </div>
     <div class="fhero-content">
-      <span class="fh-kicker">7 天 6 晚 · 动车傍晚档 · 桂林 3 晚＋阳朔 2 晚</span>
+      <span class="fh-kicker">6 天 5 晚 · 2027 春节 2/3–2/8 · 7 人同行</span>
       <h1 class="fh-title">广西·桂林山水<span>人文</span>线</h1>
-      <p class="fh-slogan">年廿九是<em>唯一的完整节前低峰日</em>——灵渠＋王城＋竹筏，经典与人文密度最高；枯水期游船竹筏照常运营。</p>
+      <p class="fh-slogan">节前独享灵渠王城，清晨竹筏看漓江</p>
       <div class="fh-chips">
-        <span class="fh-chip">🚉 广州站集合 → 地铁 2 号线接驳<b>广州南</b></span>
-        <span class="fh-chip">💧 枯水期<b>照常运营</b>——影响景观不是成行</span>
-        <span class="fh-chip">🛶 两个竹筏<b>清晨场</b>——错峰的核心技术</span>
-        <span class="fh-chip">💰 7 人全程 A 约 <b>¥2.0万–3.7万</b> · 三线递减</span>
+        <span class="fh-chip">象鼻山免费 · 实名预约</span>
+        <span class="fh-chip">枯水期游船竹筏照常运营</span>
+        <span class="fh-chip">两个竹筏都排清晨首班</span>
+        <span class="fh-chip">北海线全程最暖 15–20℃</span>
       </div>
       <div class="fh-cta">
         <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
-        <a class="fh-btn ghost" href="#decide">我是组织者 · 看决策信息 →</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== 速览条 ===== -->
+  <!-- ===== 速览四格（V2：玩几天／怎么去／住哪里／花多少）===== -->
   <div class="fstrip-wrap" id="strip">
     <div class="fstrip">
-      <div class="fs-item"><small>在哪</small><b>桂林＋阳朔（桂北）</b><span>广州南 ⇄ 桂林西 · 动车直达（白天广州站无直达班次）</span></div>
-      <div class="fs-item"><small>玩什么</small><b>山水＋人文双主线</b><span>象鼻山 · 灵渠 · 王城 · 兴坪竹筏</span></div>
-      <div class="fs-item"><small>花多久</small><b>7 天 6 晚</b><span>2/3 年廿八出发 · 初三返程</span></div>
+      <div class="fs-item"><small>玩几天</small><b>6 天 5 晚</b><span>2/3 年廿八出发 · 初三 2/8 返程</span></div>
+      <div class="fs-item"><small>怎么去</small><b>动车直达 · 落地 7 座租车</b><span>广州站集合 · 地铁 2 号线接驳广州南</span></div>
+      <div class="fs-item"><small>住哪里</small><b>桂林 3 晚＋阳朔 2 晚</b><span>两段住宿 · 只搬一次行李（A 线）</span></div>
       <div class="fs-item"><small>花多少</small><b>A 约 ¥2.0万–3.7万</b><span>7 人全包（B 约 1.8–3.4 万／C 约 1.4–2.7 万）</span></div>
-      <div class="fs-item"><small>适合谁</small><b>想一次看全山水的家</b><span>无高原无严寒 · 无健康硬门槛</span></div>
     </div>
   </div>
 
-  <!-- ===== 必玩（整节逐字平移） ===== -->
+  <!-- ===== 家人层容器（.fam）：吸顶页签装在首位，滚到决策分界即随容器滚走 ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+  <!-- ===== 必玩榜（V4：图墙＋点开细看；名次沿用 v4 景点节排列）===== -->
   <section class="section" id="spots">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      景点总览
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>广西必玩榜</span>
     </h2>
-    <p class="section-desc">核实日期 2026-12-07；2027 年春节各点位安排尚未公布，"春节"列按常识与 2026 年口径参照、出发前一周逐项复核。本节配图为图库真实摄影与公开报道存档示意（非 AI 生成），仅作场景示意、非广西实拍，出行后以实拍替换；票价为量级参考，以官方当日公告为准。方案 C 的梧州卡片为无图文字卡（图库无合规骑楼城素材，如实留痕）。</p>
-    <div class="spots-grid">
-      <div class="spot-card" id="spot-xiangbishan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="桂林山水/象鼻山江景.jpg" alt="图库示意：象鼻山与漓江江景（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="桂林山水/象鼻山江景.jpg" alt="图库示意：象鼻山江景" loading="lazy" decoding="async">
-            <img src="桂林山水/象鼻山远景.jpg" alt="图库示意：象鼻山远景" loading="lazy" decoding="async">
-            <img src="桂林山水/日月双塔夜景.jpg" alt="图库示意：日月双塔夜景航拍（两江四湖）" loading="lazy" decoding="async">
-          </div>
+    <p class="lead">8 个地方，点图看大图，点名字看怎么玩</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="桂林山水/象鼻山江景.jpg" alt="图库示意：象鼻山与漓江江景（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="桂林山水/象鼻山江景.jpg" alt="图库示意：象鼻山江景" loading="lazy" decoding="async">
+          <img src="桂林山水/象鼻山远景.jpg" alt="图库示意：象鼻山远景" loading="lazy" decoding="async">
+          <img src="桂林山水/日月双塔夜景.jpg" alt="图库示意：日月双塔夜景航拍（两江四湖）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>象鼻山 · 两江四湖（桂林城徽）</h4><span class="spot-card-dist">桂林市区 · 到达日下午＋初一清晨场</span></div>
-        <div class="spot-card-body"><p>"大象饮水"是桂林城徽——<b>2022 年起免费开放</b>，"免费不免票"：<b>分时限量、提前 24 小时实名预约</b>、7:00 开园。傍晚的两江四湖夜游（60 元起）看日月双塔，或沿湖免费步行环线——夜景免费看也好看。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">到达日＋初清晨场</span><span class="spot-tag free">免费预约</span><span class="spot-tag kid">城徽打卡</span></div>
-        <div class="spot-hours"><b>开放：</b>7:00–21:00；免费不免票、分时限量、提前 24 小时实名预约。<b>夜游：</b>船票 60 元起、淡季售票 8:30–21:00；春节船班待核〔以官方票务页为准〕。</div>
+        <a class="rt-text" href="#spot-xiangbishan"><b>象鼻山 · 两江四湖</b><i>桂林城徽，免费实名预约</i></a>
       </div>
-      <div class="spot-card" id="spot-lingqu">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="灵渠/灵渠水街生活.jpg" alt="图库示意：兴安灵渠水街生活场景（公开报道存档）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="灵渠/灵渠水街生活.jpg" alt="图库示意：灵渠水街生活" loading="lazy" decoding="async">
-            <img src="灵渠/灵渠浣衣雕像.jpg" alt="图库示意：灵渠水街浣衣女雕像" loading="lazy" decoding="async">
-            <img src="桂林山水/独秀峰晨雾.jpg" alt="图库示意：独秀峰晨雾" loading="lazy" decoding="async">
-            <img src="桂林山水/靖江王城城门.jpg" alt="图库示意：靖江王城城门" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="灵渠/灵渠水街生活.jpg" alt="图库示意：兴安灵渠水街生活场景（公开报道存档）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="灵渠/灵渠水街生活.jpg" alt="图库示意：灵渠水街生活" loading="lazy" decoding="async">
+          <img src="灵渠/灵渠浣衣雕像.jpg" alt="图库示意：灵渠水街浣衣女雕像" loading="lazy" decoding="async">
+          <img src="桂林山水/独秀峰晨雾.jpg" alt="图库示意：独秀峰晨雾" loading="lazy" decoding="async">
+          <img src="桂林山水/靖江王城城门.jpg" alt="图库示意：靖江王城城门" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>兴安灵渠 · 靖江王城（唯一节前日的深度双点）</h4><span class="spot-card-dist">灵渠车程约 1 小时 ／ 王城市区 · 排 2/4</span></div>
-        <div class="spot-card-body"><p><b>灵渠是公元前 214 年凿成的运河</b>——连接湘江与漓江、沟通长江珠江两大水系，世界灌溉工程遗产："三分漓水七分湘"的分水塘就是给孩子讲的实景地理课。午后回城逛<b>靖江王城·独秀峰</b>（约 100 元含讲解、70+ 免票）——"桂林山水甲天下"诗句石刻就出土在独秀峰读书岩。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">2/4 节前日</span><span class="spot-tag">世界遗产</span><span class="spot-tag kid">地理＋历史双课</span></div>
-        <div class="spot-hours"><b>开放：</b>灵渠约 8:30–17:00（冬季口径并存待核），约 45 元（仿古游船套票约 115 元口径）；王城开放 7:30–19:00、约 100 元含讲解、70 岁免票学生半价〔春节口径待核〕。<b>错峰：</b>灵渠客流远小于漓江主线（P4）。</div>
+        <a class="rt-text" href="#spot-lingqu"><b>兴安灵渠 · 靖江王城</b><i>2200 年运河＋一句诗的出处</i></a>
       </div>
-      <div class="spot-card" id="spot-xingping">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="漓江阳朔/漓江竹筏鸬鹚.jpg" alt="图库示意：漓江渔筏鸬鹚（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="漓江阳朔/漓江竹筏鸬鹚.jpg" alt="图库示意：漓江渔筏鸬鹚" loading="lazy" decoding="async">
-            <img src="漓江阳朔/遇龙河竹筏.jpg" alt="图库示意：遇龙河竹筏" loading="lazy" decoding="async">
-            <img src="漓江阳朔/喀斯特航拍.jpg" alt="图库示意：喀斯特山水航拍" loading="lazy" decoding="async">
-            <img src="漓江阳朔/西街街景.jpg" alt="图库示意：阳朔西街街景" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="漓江阳朔/漓江竹筏鸬鹚.jpg" alt="图库示意：漓江渔筏鸬鹚（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="漓江阳朔/漓江竹筏鸬鹚.jpg" alt="图库示意：漓江渔筏鸬鹚" loading="lazy" decoding="async">
+          <img src="漓江阳朔/遇龙河竹筏.jpg" alt="图库示意：遇龙河竹筏" loading="lazy" decoding="async">
+          <img src="漓江阳朔/喀斯特航拍.jpg" alt="图库示意：喀斯特山水航拍" loading="lazy" decoding="async">
+          <img src="漓江阳朔/西街街景.jpg" alt="图库示意：阳朔西街街景" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>兴坪竹筏 · 遇龙河 · 西街（阳朔峰值段）</h4><span class="spot-card-dist">阳朔住处半径 40 分钟 · 初二初三清晨场</span></div>
-        <div class="spot-card-body"><p><b>20 元人民币背景就在兴坪段</b>——朝板山码头⇄九马画山往返竹筏约 140–170 元/人、1.5 小时，坐筏观景不徒步（适老）；<b>已实名预约、码头分时限流</b>，春节建议提前 3–7 天约。遇龙河是"小漓江"田园竹筏（金龙桥—旧县缓流段 160 元/筏 2 人、提前一晚 20:00 线上开抢）。<b>西街白天不进主街</b>——只排傍晚夜场外围与清晨外围。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">清晨首班筏</span><span class="spot-tag kid">20 元人民币取景地</span><span class="spot-tag warn">西街白天绕行</span></div>
-        <div class="spot-hours"><b>开放：</b>竹筏按预约时段开行（枯水期正常运营，码头路线可能调整）；西街街区全天、主街禁机动车。<b>错峰：</b>初三清晨＝顶流的"第二窗口"；初二县域峰值日午后留白。</div>
+        <a class="rt-text" href="#spot-xingping"><b>兴坪竹筏 · 遇龙河 · 西街</b><i>20 元人民币背景，清晨首班筏</i></a>
       </div>
-      <div class="spot-card" id="spot-qingxiushan">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="南宁北海/青秀山湖畔塔影.jpg" alt="图库示意：南宁青秀山湖畔塔影（公开报道存档）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="南宁北海/青秀山湖畔塔影.jpg" alt="图库示意：青秀山湖畔塔影" loading="lazy" decoding="async">
-            <img src="南宁北海/三街两巷夜色.jpg" alt="图库示意：三街两巷夜色骑楼" loading="lazy" decoding="async">
-            <img src="南宁北海/广西民族博物馆.jpg" alt="公开报道存档示意：广西民族博物馆·铜鼓造型建筑（Tripadvisor）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="南宁北海/青秀山湖畔塔影.jpg" alt="图库示意：南宁青秀山湖畔塔影（公开报道存档）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="南宁北海/青秀山湖畔塔影.jpg" alt="图库示意：青秀山湖畔塔影" loading="lazy" decoding="async">
+          <img src="南宁北海/三街两巷夜色.jpg" alt="图库示意：三街两巷夜色骑楼" loading="lazy" decoding="async">
+          <img src="南宁北海/广西民族博物馆.jpg" alt="公开报道存档示意：广西民族博物馆·铜鼓造型建筑（Tripadvisor）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>青秀山 · 三街两巷 · 广西民族博物馆（方案 B）</h4><span class="spot-card-dist">南宁市区 · 2/4 节前日主场</span></div>
-        <div class="spot-card-body"><p>青秀山是南宁 5A 城市山景（20 元、65+ 免票、<b>观光车 5 元代步</b>适老）；<b>广西民族博物馆免费预约</b>（铜鼓文化＋民族文物，周一闭馆、法定节假日除外）——博物馆陈列不触"民族村寨体验"排除口径。<b>三街两巷</b>骑楼历史街区免费免预约，到达日下午与除夕上午的主场。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">2/4 节前日</span><span class="spot-tag free">民博免费</span><span class="spot-tag">观光车代步</span></div>
-        <div class="spot-hours"><b>开放：</b>青秀山全天（门票三天有效）；民博 9:00–17:00（16:15 停入）、周一闭馆（法定节假日除外）、线上预约。<b>错峰：</b>青秀山<b>只排 2/4 节前日</b>——2026 年初一新春灯会日限 2700 张，初一初二不排。</div>
+        <a class="rt-text" href="#spot-qingxiushan"><b>青秀山 · 三街两巷 · 民博</b><i>南宁节前主场，观光车代步</i></a>
       </div>
-      <div class="spot-card" id="spot-beihai">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="南宁北海/北海老街骑楼.jpg" alt="图库示意：北海老街骑楼街景（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="南宁北海/北海老街骑楼.jpg" alt="图库示意：北海老街骑楼" loading="lazy" decoding="async">
-            <img src="南宁北海/北海老街傍晚.jpg" alt="图库示意：北海老街傍晚" loading="lazy" decoding="async">
-            <img src="南宁北海/银滩沙滩.jpg" alt="图库示意：北海银滩" loading="lazy" decoding="async">
-            <img src="南宁北海/侨港风情街夜色.jpg" alt="公开报道存档示意：侨港风情街夜市牌坊（搜狐）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="南宁北海/北海老街骑楼.jpg" alt="图库示意：北海老街骑楼街景（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="南宁北海/北海老街骑楼.jpg" alt="图库示意：北海老街骑楼" loading="lazy" decoding="async">
+          <img src="南宁北海/北海老街傍晚.jpg" alt="图库示意：北海老街傍晚" loading="lazy" decoding="async">
+          <img src="南宁北海/银滩沙滩.jpg" alt="图库示意：北海银滩" loading="lazy" decoding="async">
+          <img src="南宁北海/侨港风情街夜色.jpg" alt="公开报道存档示意：侨港风情街夜市牌坊（搜狐）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>北海老街 · 银滩 · 侨港风情街（方案 B）</h4><span class="spot-card-dist">北海 · 初二清晨场＋初三清晨</span></div>
-        <div class="spot-card-body"><p>始于 1883 年的骑楼老街（免费）——中西合璧商埠建筑，骑楼柱廊遮阳避雨、全天适老；银滩"天下第一滩"细白沙滩免费，滩面平缓适合老人孩子拾贝；<b>侨港风情街</b>是越南归侨聚居的"深夜食堂"——24 栋糖水、芒果炒冰、越南卷粉。2 月北海 15–20℃ 全程最暖，是三条线里的"温和档"。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">清晨场＋夜场</span><span class="spot-tag free">全部免费</span><span class="spot-tag kid">银滩拾贝</span></div>
-        <div class="spot-hours"><b>开放：</b>老街、银滩全天免费；侨港街区免费、店铺营业以现场为准。<b>涠洲岛不排</b>：春节船票贵约三成且一票难求、快艇颠簸＋岛上医疗有限——3 位 70 岁老人家庭按保守口径放弃〔推断〕。</div>
+        <a class="rt-text" href="#spot-beihai"><b>北海老街 · 银滩 · 侨港</b><i>1883 骑楼老街，全程最暖</i></a>
       </div>
-      <div class="spot-card" id="spot-huangyao">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="黄姚古镇/黄姚石拱桥.jpg" alt="图库示意：黄姚古镇石拱桥倒影（图库）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="黄姚古镇/黄姚石拱桥.jpg" alt="图库示意：黄姚石拱桥倒影" loading="lazy" decoding="async">
-            <img src="黄姚古镇/黄姚古镇_石板街灯笼_去哪儿.jpg" alt="图库示意：黄姚古镇石板街红灯笼（去哪儿）" loading="lazy" decoding="async">
-            <img src="黄姚古镇/黄姚古镇_古榕树石板路_中关村在线.jpg" alt="图库示意：黄姚古镇古榕树与石板路（中关村在线）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">6</span>
+        <div class="media-cover"><img src="黄姚古镇/黄姚石拱桥.jpg" alt="图库示意：黄姚古镇石拱桥倒影（图库）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="黄姚古镇/黄姚石拱桥.jpg" alt="图库示意：黄姚石拱桥倒影" loading="lazy" decoding="async">
+          <img src="黄姚古镇/黄姚古镇_石板街灯笼_去哪儿.jpg" alt="图库示意：黄姚古镇石板街红灯笼（去哪儿）" loading="lazy" decoding="async">
+          <img src="黄姚古镇/黄姚古镇_古榕树石板路_中关村在线.jpg" alt="图库示意：黄姚古镇古榕树与石板路（中关村在线）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>黄姚古镇（方案 C · 千年汉族古镇）</h4><span class="spot-card-dist">贺州站车程约 1 小时 · 2/4 主日</span></div>
-        <div class="spot-card-body"><p>千年汉族古镇：明清民居、带龙桥、古榕与石板街——"找龙"游戏是给孩子的（桥、榕、井都有龙的名字）。<b>门票 66 元</b>（2026-10-10 起，原 75 元）；2026 春节客流 15.06 万、+23.93%〔口径分歧、以官方通报为准〕——<b>只排 2/4 主日＋清晨场</b>，住古镇内早起 7:00–9:00 独享空巷。石板路雨天湿滑，老人备防滑鞋。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">2/4 主日</span><span class="spot-tag">古镇年味</span><span class="spot-tag warn">石板路防滑</span></div>
-        <div class="spot-hours"><b>开放：</b>全天（门票 66 元，两广户籍 5 折口径待核）。<b>住：</b>古镇内民宿清晨独享——订前电话确认车位与搬行李动线。</div>
+        <a class="rt-text" href="#spot-huangyao"><b>黄姚古镇</b><i>住进古镇里，清晨独享空巷</i></a>
       </div>
-      <div class="spot-card" id="spot-wuzhou">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="梧州/梧州骑楼城牌坊.jpg" alt="公开报道存档示意：梧州骑楼城·中国骑楼城牌坊夜景（搜狐）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="梧州/梧州骑楼城牌坊.jpg" alt="公开报道存档示意：中国骑楼城牌坊夜景" loading="lazy" decoding="async">
-            <img src="梧州/梧州中山纪念堂.jpg" alt="公开报道存档示意：梧州中山纪念堂与孙中山铜像（高德图源）" loading="lazy" decoding="async">
-            <img src="梧州/梧州骑楼城_骑楼街景_中关村在线.jpg" alt="图库示意：梧州骑楼城骑楼街景（中关村在线）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">7</span>
+        <div class="media-cover"><img src="梧州/梧州骑楼城牌坊.jpg" alt="公开报道存档示意：梧州骑楼城·中国骑楼城牌坊夜景（搜狐）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="梧州/梧州骑楼城牌坊.jpg" alt="公开报道存档示意：中国骑楼城牌坊夜景" loading="lazy" decoding="async">
+          <img src="梧州/梧州中山纪念堂.jpg" alt="公开报道存档示意：梧州中山纪念堂与孙中山铜像（高德图源）" loading="lazy" decoding="async">
+          <img src="梧州/梧州骑楼城_骑楼街景_中关村在线.jpg" alt="图库示意：梧州骑楼城骑楼街景（中关村在线）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>梧州骑楼城 · 龙母庙 · 中山纪念堂（方案 C）</h4><span class="spot-card-dist">梧州市区步行圈 · 初一错位日＋初二慢日</span></div>
-        <div class="spot-card-body"><p>连片骑楼 22 条街道、按"百年商埠"水运城市原貌保存（免费，9 景区免首道门票口径）——骑楼柱廊遮雨遮阳、初一到初三的"零强度人文日"；骑楼柱脚的"水门"是给孩子看的防洪设计。<b>龙母庙初一香客集中（错峰日不排白天场）</b>；中山纪念堂为全国最早建成（1930 年），"为什么梧州最早"的故事给孩子。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag recommended">初一错位＋初二慢日</span><span class="spot-tag free">骑楼城免费</span><span class="spot-tag">零强度人文</span></div>
-        <div class="spot-hours"><b>开放：</b>骑楼城街区全天；龙母庙 28 元口径与政府免首道门票口径存在时间差待核；中山纪念堂现状待核（渠道：梧州市博物馆系统）。<b>图注：</b>配图为公开报道存档示意（非实拍）；此前两轮检索素材带媒体水印弃用，本轮经逐张目检后换用无水印合规件（SPEC-039），出行后以实拍补。</div>
+        <a class="rt-text" href="#spot-wuzhou"><b>梧州骑楼城 · 中山纪念堂</b><i>22 条骑楼街，零强度人文日</i></a>
       </div>
-      <div class="spot-card" id="spot-ludiy">
-        <div class="media-block" style="border:0;border-radius:0;margin:0;">
-          <div class="media-cover"><img src="桂林山水/芦笛岩_溶洞蓝色倒影_携程.jpg" alt="图库示意：芦笛岩溶洞蓝色灯光倒影（携程）" loading="lazy" decoding="async"></div>
-          <div class="media-gallery">
-            <img src="桂林山水/芦笛岩_溶洞蓝色倒影_携程.jpg" alt="图库示意：芦笛岩溶洞蓝色灯光倒影" loading="lazy" decoding="async">
-            <img src="桂林山水/桂海碑林_摩崖石刻岩壁_携程.jpg" alt="图库示意：桂海碑林摩崖石刻岩壁（携程）" loading="lazy" decoding="async">
-            <img src="桂林山水/大圩古镇_老街石板灯笼_同程.jpg" alt="图库示意：大圩古镇老街石板路红灯笼（同程）" loading="lazy" decoding="async">
-          </div>
+      <div class="media-block rt">
+        <span class="rank-badge">8</span>
+        <div class="media-cover"><img src="桂林山水/芦笛岩_溶洞蓝色倒影_携程.jpg" alt="图库示意：芦笛岩溶洞蓝色灯光倒影（携程）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery">
+          <img src="桂林山水/芦笛岩_溶洞蓝色倒影_携程.jpg" alt="图库示意：芦笛岩溶洞蓝色灯光倒影" loading="lazy" decoding="async">
+          <img src="桂林山水/桂海碑林_摩崖石刻岩壁_携程.jpg" alt="图库示意：桂海碑林摩崖石刻岩壁（携程）" loading="lazy" decoding="async">
+          <img src="桂林山水/大圩古镇_老街石板灯笼_同程.jpg" alt="图库示意：大圩古镇老街石板路红灯笼（同程）" loading="lazy" decoding="async">
         </div>
-        <div class="spot-card-header"><h4>芦笛岩 · 桂海碑林 · 大圩古镇（雨天备案与备选）</h4><span class="spot-card-dist">桂林市区半径 40 分钟 · 按天启用</span></div>
-        <div class="spot-card-body"><p><b>芦笛岩"国宾洞"是喀斯特地理课的室内版</b>——洞内步道平缓恒温，连雨天把竹筏日换到这里；桂海碑林（9:00–17:00、节假日照常，需七星公园门票 55 元）是"看山如观画、游山如读史"的摩崖石刻馆；大圩古镇免费、车程 40 分钟——兴坪竹筏排不上时的 P3 替代。</p></div>
-        <div class="spot-card-footer"><span class="spot-tag">雨天备案</span><span class="spot-tag free">大圩免费</span><span class="spot-tag kid">溶洞地理课</span></div>
-        <div class="spot-hours"><b>开放：</b>芦笛岩单票待核（三景联票 110–128 元口径）；桂海碑林 9:00–17:00、双休节假日照常；大圩全天免费。<b>注：</b>伏波山/叠彩山除夕轻量段用三景联票口径〔单票现价待核〕。</div>
+        <a class="rt-text" href="#spot-ludiy"><b>芦笛岩 · 桂海碑林 · 大圩</b><i>雨天备案：洞内恒温地理课</i></a>
       </div>
+    </div>
+    <details class="fnote">
+      <summary>图片与信息说明</summary>
+      <div class="fnote-body">核实日期 2026-12-07；2027 年春节各点位安排尚未公布，按常识与 2026 年口径参照、出发前一周逐项复核。本节配图为图库真实摄影与公开报道存档示意（非 AI 生成），仅作场景示意、非广西实拍，出行后以实拍替换；票价为量级参考，以官方当日公告为准；梧州卡配图为公开报道存档示意（非实拍，此前两轮检索素材带媒体水印弃用，经逐张目检后换用无水印合规件）。</div>
+    </details>
+    <h3 class="rlist-title">逐个看怎么玩（点标题展开）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-xiangbishan">
+        <summary>
+          <span class="rc-rank">1</span>
+          <span class="rc-t"><b>象鼻山 · 两江四湖（桂林城徽）</b><i>"大象饮水"是桂林城徽，2022 年起免费开放</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">到达日＋初一清晨</span><span class="spot-tag free">免费</span><span class="spot-tag">夜景</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="桂林山水/象鼻山江景.jpg" alt="图库示意：象鼻山江景" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="桂林山水/象鼻山江景.jpg" alt="图库示意：象鼻山江景" loading="lazy" decoding="async">
+              <img src="桂林山水/象鼻山远景.jpg" alt="图库示意：象鼻山远景" loading="lazy" decoding="async">
+              <img src="桂林山水/日月双塔夜景.jpg" alt="图库示意：日月双塔夜景航拍（两江四湖）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>"免费不免票"：分时限量、提前 24 小时实名预约、7:00 开园</li>
+            <li>傍晚两江四湖夜游（60 元起）看日月双塔</li>
+            <li>或沿湖免费步行环线——夜景免费看也好看</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 预约 · 夜游票价</summary>
+            <div class="org-body"><p>桂林市区 · 到达日下午＋初一清晨场。开放：7:00–21:00；免费不免票、分时限量、提前 24 小时实名预约。夜游：船票 60 元起、淡季售票 8:30–21:00；春节船班待核〔以官方票务页为准〕。</p><p>原文出处：本站 v4「景点总览·象鼻山」卡与 spot-hours 平移，2026-12-13。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-lingqu">
+        <summary>
+          <span class="rc-rank">2</span>
+          <span class="rc-t"><b>兴安灵渠 · 靖江王城</b><i>唯一节前日的深度双点，两堂课一天上完</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">2/4 节前日</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag recommended">老人好走</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="灵渠/灵渠水街生活.jpg" alt="图库示意：灵渠水街生活（公开报道存档）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="灵渠/灵渠水街生活.jpg" alt="图库示意：灵渠水街生活" loading="lazy" decoding="async">
+              <img src="灵渠/灵渠浣衣雕像.jpg" alt="图库示意：灵渠水街浣衣女雕像" loading="lazy" decoding="async">
+              <img src="桂林山水/独秀峰晨雾.jpg" alt="图库示意：独秀峰晨雾" loading="lazy" decoding="async">
+              <img src="桂林山水/靖江王城城门.jpg" alt="图库示意：靖江王城城门" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>灵渠是公元前 214 年凿成的运河，世界灌溉工程遗产</li>
+            <li>"三分漓水七分湘"的分水塘是给孩子的实景地理课</li>
+            <li>午后回城逛靖江王城·独秀峰——"甲天下"诗句石刻在读书岩</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 错峰口径</summary>
+            <div class="org-body"><p>灵渠车程约 1 小时／王城市区 · 排 2/4。开放：灵渠约 8:30–17:00（冬季口径并存待核），约 45 元（仿古游船套票约 115 元口径）；王城开放 7:30–19:00、约 100 元含讲解、70 岁免票学生半价〔春节口径待核〕。错峰：灵渠客流远小于漓江主线（P4）。登峰可只走前段，老人走的都是平路与缓坡。</p><p>原文出处：本站 v4「景点总览·灵渠王城」卡与 spot-hours 平移，2026-12-13。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-xingping">
+        <summary>
+          <span class="rc-rank">3</span>
+          <span class="rc-t"><b>兴坪竹筏 · 遇龙河 · 西街</b><i>阳朔峰值段——清晨首班筏是错峰的核心技术</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">清晨首班筏</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag recommended">老人好走</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="漓江阳朔/漓江竹筏鸬鹚.jpg" alt="图库示意：漓江渔筏鸬鹚（图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="漓江阳朔/漓江竹筏鸬鹚.jpg" alt="图库示意：漓江渔筏鸬鹚" loading="lazy" decoding="async">
+              <img src="漓江阳朔/遇龙河竹筏.jpg" alt="图库示意：遇龙河竹筏" loading="lazy" decoding="async">
+              <img src="漓江阳朔/喀斯特航拍.jpg" alt="图库示意：喀斯特山水航拍" loading="lazy" decoding="async">
+              <img src="漓江阳朔/西街街景.jpg" alt="图库示意：阳朔西街街景" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>20 元人民币背景就在兴坪段——朝板山码头⇄九马画山约 1.5 小时</li>
+            <li>坐筏观景不徒步（适老）；码头分时限流，提前 3–7 天实名约</li>
+            <li>遇龙河前晚 20:00 线上开抢；西街白天不进主街</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：票价 · 预约 · 错峰口径</summary>
+            <div class="org-body"><p>阳朔住处半径 40 分钟 · 初二初三清晨场。兴坪往返竹筏约 140–170 元/人；遇龙河"小漓江"田园竹筏（金龙桥—旧县缓流段 160 元/筏 2 人、提前一晚 20:00 线上开抢）。开放：竹筏按预约时段开行（枯水期正常运营，码头路线可能调整）；西街街区全天、主街禁机动车。错峰：初三清晨＝顶流的"第二窗口"；初二县域峰值日午后留白。</p><p>原文出处：本站 v4「景点总览·兴坪竹筏」卡与 spot-hours 平移，2026-12-13。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-qingxiushan">
+        <summary>
+          <span class="rc-rank">4</span>
+          <span class="rc-t"><b>青秀山 · 三街两巷 · 广西民族博物馆</b><i>方案 B 南宁主场——2/4 节前日的三位一体</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">2/4 节前日</span><span class="spot-tag free">民博免费</span><span class="spot-tag recommended">老人好走</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="南宁北海/青秀山湖畔塔影.jpg" alt="图库示意：青秀山湖畔塔影（公开报道存档）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="南宁北海/青秀山湖畔塔影.jpg" alt="图库示意：青秀山湖畔塔影" loading="lazy" decoding="async">
+              <img src="南宁北海/三街两巷夜色.jpg" alt="图库示意：三街两巷夜色骑楼" loading="lazy" decoding="async">
+              <img src="南宁北海/广西民族博物馆.jpg" alt="公开报道存档示意：广西民族博物馆·铜鼓造型建筑（Tripadvisor）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>青秀山是南宁 5A 城市山景——20 元、65+ 免票、观光车 5 元代步</li>
+            <li>广西民族博物馆免费预约：铜鼓文化＋民族文物</li>
+            <li>三街两巷骑楼历史街区免费免预约——到达日下午与除夕上午的主场</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 错峰口径</summary>
+            <div class="org-body"><p>南宁市区 · 2/4 节前日主场。开放：青秀山全天（门票三天有效）；民博 9:00–17:00（16:15 停入）、周一闭馆（法定节假日除外）、线上预约。错峰：青秀山只排 2/4 节前日——2026 年初一新春灯会日限 2700 张，初一初二不排。博物馆陈列不触"民族村寨体验"排除口径。</p><p>原文出处：本站 v4「景点总览·青秀山」卡与 spot-hours 平移，2026-12-13。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-beihai">
+        <summary>
+          <span class="rc-rank">5</span>
+          <span class="rc-t"><b>北海老街 · 银滩 · 侨港风情街</b><i>方案 B 的温和档——2 月全程最暖的海滨日</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">免费</span><span class="spot-tag kid">孩子最爱</span><span class="spot-tag recommended">清晨场＋夜场</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="南宁北海/北海老街骑楼.jpg" alt="图库示意：北海老街骑楼（图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="南宁北海/北海老街骑楼.jpg" alt="图库示意：北海老街骑楼" loading="lazy" decoding="async">
+              <img src="南宁北海/北海老街傍晚.jpg" alt="图库示意：北海老街傍晚" loading="lazy" decoding="async">
+              <img src="南宁北海/银滩沙滩.jpg" alt="图库示意：北海银滩" loading="lazy" decoding="async">
+              <img src="南宁北海/侨港风情街夜色.jpg" alt="公开报道存档示意：侨港风情街夜市牌坊（搜狐）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>始于 1883 年的骑楼老街——中西合璧商埠建筑、柱廊遮阳避雨</li>
+            <li>银滩"天下第一滩"细白沙滩免费，滩面平缓适合老人孩子拾贝</li>
+            <li>侨港风情街是越南归侨聚居的"深夜食堂"——糖水、炒冰、卷粉</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 排期 · 涠洲岛口径</summary>
+            <div class="org-body"><p>北海 · 初二清晨场＋初三清晨。开放：老街、银滩全天免费；侨港街区免费、店铺营业以现场为准。2 月北海 15–20℃ 全程最暖，是三条线里的"温和档"。涠洲岛不排：春节船票贵约三成且一票难求、快艇颠簸＋岛上医疗有限——3 位 70 岁老人家庭按保守口径放弃〔推断〕。</p><p>原文出处：本站 v4「景点总览·北海老街」卡与 spot-hours 平移，2026-12-13。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-huangyao">
+        <summary>
+          <span class="rc-rank">6</span>
+          <span class="rc-t"><b>黄姚古镇</b><i>方案 C 主日——住进古镇里的千年汉族古镇</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag recommended">2/4 主日＋清晨场</span><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="黄姚古镇/黄姚石拱桥.jpg" alt="图库示意：黄姚石拱桥倒影（图库）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="黄姚古镇/黄姚石拱桥.jpg" alt="图库示意：黄姚石拱桥倒影" loading="lazy" decoding="async">
+              <img src="黄姚古镇/黄姚古镇_石板街灯笼_去哪儿.jpg" alt="图库示意：黄姚古镇石板街红灯笼（去哪儿）" loading="lazy" decoding="async">
+              <img src="黄姚古镇/黄姚古镇_古榕树石板路_中关村在线.jpg" alt="图库示意：黄姚古镇古榕树与石板路（中关村在线）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>千年汉族古镇：明清民居、带龙桥、古榕与石板街</li>
+            <li>"找龙"游戏是给孩子的——桥、榕、井都有龙的名字</li>
+            <li>住古镇内早起 7:00–9:00 独享空巷；石板路雨天湿滑备防滑鞋</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：门票 · 客流 · 住宿口径</summary>
+            <div class="org-body"><p>贺州站车程约 1 小时 · 2/4 主日。门票 66 元（2026-10-10 起，原 75 元）；2026 春节客流 15.06 万、+23.93%〔口径分歧、以官方通报为准〕——只排 2/4 主日＋清晨场。开放：全天（两广户籍 5 折口径待核）。住：古镇内民宿清晨独享——订前电话确认车位与搬行李动线。</p><p>原文出处：本站 v4「景点总览·黄姚古镇」卡与 spot-hours 平移，2026-12-13。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-wuzhou">
+        <summary>
+          <span class="rc-rank">7</span>
+          <span class="rc-t"><b>梧州骑楼城 · 龙母庙 · 中山纪念堂</b><i>方案 C——初一到初三的"零强度人文日"</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag free">骑楼城免费</span><span class="spot-tag recommended">初一错位＋初二慢日</span><span class="spot-tag">夜景</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="梧州/梧州骑楼城牌坊.jpg" alt="公开报道存档示意：中国骑楼城牌坊夜景（搜狐）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="梧州/梧州骑楼城牌坊.jpg" alt="公开报道存档示意：中国骑楼城牌坊夜景" loading="lazy" decoding="async">
+              <img src="梧州/梧州中山纪念堂.jpg" alt="公开报道存档示意：梧州中山纪念堂与孙中山铜像（高德图源）" loading="lazy" decoding="async">
+              <img src="梧州/梧州骑楼城_骑楼街景_中关村在线.jpg" alt="图库示意：梧州骑楼城骑楼街景（中关村在线）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>连片骑楼 22 条街道，按"百年商埠"水运城市原貌保存（免费）</li>
+            <li>骑楼柱廊遮雨遮阳，骑楼柱脚的"水门"是给孩子看的防洪设计</li>
+            <li>中山纪念堂为全国最早建成（1930 年）——"为什么梧州最早"的故事</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票 · 图注口径</summary>
+            <div class="org-body"><p>梧州市区步行圈 · 初一错位日＋初二慢日。开放：骑楼城街区全天；龙母庙 28 元口径与政府免首道门票口径存在时间差待核；中山纪念堂现状待核（渠道：梧州市博物馆系统）。龙母庙初一香客集中（错峰日不排白天场）。图注：配图为公开报道存档示意（非实拍）；此前两轮检索素材带媒体水印弃用，经逐张目检后换用无水印合规件（SPEC-039），出行后以实拍补。</p><p>原文出处：本站 v4「景点总览·梧州骑楼城」卡与 spot-hours 平移，2026-12-13。</p></div>
+          </details>
+        </div>
+      </details>
+      <details class="rc" id="spot-ludiy">
+        <summary>
+          <span class="rc-rank">8</span>
+          <span class="rc-t"><b>芦笛岩 · 桂海碑林 · 大圩古镇</b><i>雨天备案与备选——按天启用</i></span>
+          <svg class="rc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="rc-body">
+          <div class="rc-tags"><span class="spot-tag">雨天也行</span><span class="spot-tag free">大圩免费</span><span class="spot-tag kid">孩子最爱</span></div>
+          <div class="media-block">
+            <div class="media-cover"><img src="桂林山水/芦笛岩_溶洞蓝色倒影_携程.jpg" alt="图库示意：芦笛岩溶洞蓝色灯光倒影（携程）" loading="lazy" decoding="async"></div>
+            <div class="media-gallery">
+              <img src="桂林山水/芦笛岩_溶洞蓝色倒影_携程.jpg" alt="图库示意：芦笛岩溶洞蓝色灯光倒影" loading="lazy" decoding="async">
+              <img src="桂林山水/桂海碑林_摩崖石刻岩壁_携程.jpg" alt="图库示意：桂海碑林摩崖石刻岩壁（携程）" loading="lazy" decoding="async">
+              <img src="桂林山水/大圩古镇_老街石板灯笼_同程.jpg" alt="图库示意：大圩古镇老街石板路红灯笼（同程）" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <ul class="rc-why">
+            <li>芦笛岩"国宾洞"是喀斯特地理课的室内版——洞内步道平缓恒温</li>
+            <li>桂海碑林："看山如观画、游山如读史"的摩崖石刻馆</li>
+            <li>大圩古镇免费、车程 40 分钟——兴坪竹筏排不上时的 P3 替代</li>
+          </ul>
+          <details class="org">
+            <summary>组织者备注：开放 · 门票口径</summary>
+            <div class="org-body"><p>桂林市区半径 40 分钟 · 按天启用。开放：芦笛岩单票待核（三景联票 110–128 元口径）；桂海碑林 9:00–17:00、双休节假日照常（需七星公园门票 55 元口径）；大圩全天免费。注：伏波山/叠彩山除夕轻量段用三景联票口径〔单票现价待核〕。连雨天把竹筏日换到芦笛岩。</p><p>原文出处：本站 v4「景点总览·芦笛岩」卡与 spot-hours 平移，2026-12-13。</p></div>
+          </details>
+        </div>
+      </details>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 怎么玩（方案 A 天表骨架时刻条） ===== -->
+  <!-- ===== 怎么玩（V5：推荐方案 A 一天一张行卡；B/C 留在攻略层「行程方案」）===== -->
   <section class="section" id="day">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      七天怎么玩（推荐方案 · 方案 A 桂林山水人文线骨架）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>6 天怎么玩（推荐方案 A 桂林山水人文线）</span>
     </h2>
-    <p class="section-desc">逐日首列看节奏。完整逐日表、方案 B（南宁北海温暖线）与方案 C（黄姚梧州两镇线）在下方「行程方案」区。</p>
-    <div class="day-label">DAY 1 · 2/3 周三（年廿八）· 广州站 → 桂林（节前工作日）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:15</div><h4>广州站集合 → 地铁 2 号线 → 广州南</h4><p>广州站集合 → 地铁 2 号线 → 广州南（白天广州站无直达广西班次）</p></div>
-      <div class="fday-item"><div class="fday-t">08:46</div><h4>| D1854 → 桂林西 | </h4><p>| D1854 → 桂林西 | （经阳朔 11:28；早档 G2266 08:05→10:17 须 06:40 集合）</p></div>
-      <div class="fday-item"><div class="fday-t">12:30</div><h4>出站取车</h4><p>出站取车（7 座 MPV · 桂林西〔网点待核〕）＋午餐</p></div>
-    </div>
-    <div class="day-label">DAY 2 · 2/4 周四（年廿九）· 灵渠＋王城（唯一节前日，深度双点）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:30</div><h4>驱车 → 兴安灵渠</h4><p>驱车 → 兴安灵渠（走高速，约 1 小时）</p></div>
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>灵渠水街＋分水塘</h4><p>灵渠水街＋分水塘（"三分漓水七分湘"实景地理课）</p></div>
-      <div class="fday-item"><div class="fday-t">12:00</div><h4>兴安午餐 → 返桂林</h4><p>兴安午餐 → 返桂林</p></div>
-    </div>
-    <div class="day-label">DAY 3 · 2/5 周五（除夕）· 轻量段＋年夜饭</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">自然醒</div><h4>伏波山</h4><p>伏波山（山下还珠洞）或叠彩山轻量段</p></div>
-      <div class="fday-item"><div class="fday-t">12:00</div><h4>午餐＋午休</h4><p>午餐＋午休（除夕刻意留白）</p></div>
-      <div class="fday-item"><div class="fday-t">15:00</div><h4>酒店周边散步 → 收拾行装准备年夜饭</h4><p>酒店周边散步 → 收拾行装准备年夜饭</p></div>
-    </div>
-    <div class="day-label">DAY 4 · 2/6 周六（初一）· 错位日＋移师阳朔</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:30</div><h4>象鼻山清晨场</h4><p>象鼻山清晨场（7:00 开园即入，预约首时段）或酒店休整</p></div>
-      <div class="fday-item"><div class="fday-t">09:00</div><h4>回酒店早餐＋休整</h4><p>回酒店早餐＋休整（初一不排庙宇灯会白天场）</p></div>
-      <div class="fday-item"><div class="fday-t">13:00</div><h4>| 移师阳朔 | </h4><p>| 移师阳朔 | （1.5–2 小时，避对向高峰）</p></div>
-    </div>
-    <div class="day-label">DAY 5 · 2/7 周日（初二）· 清晨场日（县域峰值错位）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">08:00</div><h4>| 遇龙河清晨首班筏 | </h4><p>| 遇龙河清晨首班筏 | （前晚 20:00 开抢已约；金龙桥—旧县缓流段 160 元/筏）</p></div>
-      <div class="fday-item"><div class="fday-t">10:30</div><h4>回住处午餐＋午休</h4><p>回住处午餐＋午休（ | 初二县域峰值日，午后不外出 | ）</p></div>
-      <div class="fday-item"><div class="fday-t">16:30</div><h4>西街外围夜场</h4><p>西街外围夜场（灯光骑楼）</p></div>
-    </div>
-    <div class="day-label">DAY 6 · 2/8 周一（初三）· 兴坪收尾＋返程（全案最紧一环）</div>
-    <div class="fday">
-      <div class="fday-item"><div class="fday-t">07:00</div><h4>出发 → 兴坪朝板山码头</h4><p>出发 → 兴坪朝板山码头</p></div>
-      <div class="fday-item"><div class="fday-t">08:00</div><h4>| 兴坪竹筏清晨首班 | </h4><p>| 兴坪竹筏清晨首班 | （已预约；20 元人民币背景＋九马画山）</p></div>
-      <div class="fday-item"><div class="fday-t">09:30</div><h4>兴坪古镇快览</h4><p>兴坪古镇快览（石板路缓行）</p></div>
+    <p class="lead">逐日看节奏；完整逐日表与方案 B（南宁北海温暖线）、C（黄姚梧州两镇线）在下方「行程方案」区。</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">2/3 周三 · 年廿八</span><b class="fd-theme">广州 → 桂林，午后首逛</b></div>
+        <div class="fd-steps"><span><b>07:15</b>广州站集合 · 地铁接驳广州南</span><span><b>08:46</b>D1854 → 桂林西</span><span><b>12:30</b>出站取车＋午餐</span><span><b>16:30</b>东西巷 · 逍遥楼（免费街区）</span></div>
+        <p class="fd-eat"><b>吃的：</b>桂林站周边米粉/桂菜聚集区（候选见<a class="in-doc-link" href="#dining">餐饮安排 ↓</a>）；晚两江四湖夜游或湖畔免费夜景</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 2</span><span class="fd-date">2/4 周四 · 年廿九</span><b class="fd-theme">灵渠＋王城深度双点</b></div>
+        <div class="fd-steps"><span><b>08:30</b>驱车 → 兴安灵渠（高速约 1 小时）</span><span><b>09:30</b>灵渠水街＋分水塘</span><span><b>14:30</b>靖江王城 · 独秀峰（含讲解场）</span><span><b>18:00</b>椿记烧鹅正餐（中山中路店）</span></div>
+        <p class="fd-eat"><b>吃的：</b>兴安午餐（运河食府/老罐米粉）；晚餐椿记烧鹅</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 3</span><span class="fd-date">2/5 周五 · 除夕</span><b class="fd-theme">轻量段＋年夜饭</b></div>
+        <div class="fd-steps"><span><b>自然醒</b>伏波山或叠彩山轻量段</span><span><b>12:00</b>午餐＋午休（除夕刻意留白）</span><span><b>15:00</b>酒店周边散步＋收拾行装</span><span><b>18:00</b>年夜饭椿记烧鹅包间</span></div>
+        <p class="fd-eat"><b>吃的：</b>年夜饭椿记烧鹅包间——荔浦芋扣肉＝"节节高"、全鱼＝"年年有余"</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 4</span><span class="fd-date">2/6 周六 · 初一</span><b class="fd-theme">错位日＋移师阳朔</b></div>
+        <div class="fd-steps"><span><b>07:30</b>象鼻山清晨场或酒店休整</span><span><b>13:00</b>移师阳朔（1.5–2 小时避对向高峰）</span><span><b>15:00</b>十里画廊入住＋外围电瓶车兜风</span><span><b>18:00</b>西街外围看灯笼＋晚餐（不进主街）</span></div>
+        <p class="fd-eat"><b>吃的：</b>西街外围晚餐；初一不排庙宇灯会白天场</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 5</span><span class="fd-date">2/7 周日 · 初二</span><b class="fd-theme">清晨首班筏＋午后留白</b></div>
+        <div class="fd-steps"><span><b>08:00</b>遇龙河清晨首班筏（前晚 20:00 开抢）</span><span><b>10:30</b>回住处午餐＋午休（午后不外出）</span><span><b>16:30</b>西街外围夜场（灯光骑楼）</span><span><b>18:00</b>啤酒鱼晚餐＋收拾行李</span></div>
+        <p class="fd-eat"><b>吃的：</b>啤酒鱼——谢大姐/大师傅十年老连锁口径</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 6</span><span class="fd-date">2/8 周一 · 初三</span><b class="fd-theme">兴坪收尾＋返程</b></div>
+        <div class="fd-steps"><span><b>08:00</b>兴坪竹筏清晨首班（已预约）</span><span><b>09:30</b>兴坪古镇快览</span><span><b>10:30</b>驱车 → 桂林北还车</span><span><b>15:30</b>G2951 → 广州南（到家赶得上晚饭）</span></div>
+        <p class="fd-eat"><b>吃的：</b>站旁午餐候车（打包桂林米粉与罗汉果手信）</p>
+      </div>
     </div>
     <p class="fday-note">⏱ 为什么两个竹筏都排清晨首班？票要抢（遇龙河前晚 20:00 线上开抢）且清晨最平——三案对照见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 住哪里（整节逐字平移） ===== -->
-  <section class="section" id="hotels">
+  <!-- ===== 吃什么与手信（V6：菜品图图墙＋手信卡；逐餐候选在攻略层「餐饮安排」——§14.16.5）===== -->
+  <section class="section" id="eat">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
-      住宿（每天 3 间房 · 按走法两段）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>吃什么与手信</span>
     </h2>
-    <p class="section-desc">口径：春节房价为量级估算、本稿未核实价（距出行 8 周，OTA 春节价未全放出）——<b>圈定走法后首轮实查</b>。房型搭配 2 双床＋1 大床或 3 双床；老人间要<b>电梯或一层＋近洗手间</b>；<b>酒店必须有停车场</b>——阳朔西街段、黄姚古镇内是两条"车位敏感带"。</p>
-    <div class="info-grid">
-      <div class="info-card"><h4>📍 方案 A：桂林两江四湖沿线（3 晚）＋阳朔十里画廊外围（2 晚）</h4><p>桂林段步行达东西巷/日月双塔、连锁供给足；阳朔段免西街停车摩擦（西街主街禁车＋假期管制）——选"外围＋车位＋电梯或一层房"。3 间×5 晚约 <b>¥6,600–13,200</b>。</p></div>
-      <div class="info-card"><h4>📍 方案 B：南宁青秀/万象城商圈（3 晚）＋北海银滩段（2 晚）</h4><p>南宁商圈配套全、博物馆与青秀山半径 15 分钟；北海选银滩段（车位多）而非老街段（民宿车位少）。南宁为劳务输出城市、春节房涨预期低于桂林〔推断〕。3 间×5 晚约 <b>¥6,000–12,600</b>。</p></div>
-      <div class="info-card"><h4>📍 方案 C：黄姚古镇内民宿（2 晚）＋梧州骑楼城周边（3 晚）</h4><p>黄姚住古镇内换"清晨独享空巷"——订前电话确认车位与搬行李动线，老人间要一层或电梯房；梧州骑楼城周边步行覆盖"四味"，价格全程最低档。3 间×5 晚约 <b>¥4,500–9,000</b>。</p></div>
+    <p class="lead">三线各有味道：桂林与阳朔的粉与鱼、南宁与侨港的酸鲜、梧州骑楼老味</p>
+    <div class="ewall">
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/桂林米粉.jpg" alt="图库示意：桂林米粉（图库）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/桂林米粉.jpg" alt="图库示意：桂林米粉" loading="lazy" decoding="async">
+          <img src="美食/桂林米粉卤蛋.jpg" alt="公开报道存档示意：桂林米粉配卤蛋" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>桂林米粉</b><span>卤菜粉是桂林人的早晨，先干拌后加汤</span><i>Day 1/6 午餐 · 桂林</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/啤酒鱼.jpg" alt="图库示意：啤酒鱼（图库）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/啤酒鱼.jpg" alt="图库示意：啤酒鱼" loading="lazy" decoding="async">
+          <img src="美食/啤酒鱼特写.jpg" alt="图库示意：啤酒鱼特写" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>啤酒鱼</b><span>阳朔名片，清甜少辣全家宜</span><i>Day 5 晚餐 · 阳朔西街外围</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="住宿餐饮/团圆饭.jpg" alt="图库示意：一家人围桌吃饭（Unsplash）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="住宿餐饮/团圆饭.jpg" alt="图库示意：一家人围桌吃饭" loading="lazy" decoding="async">
+          <img src="住宿餐饮/圆桌家宴.jpg" alt="图库示意：圆桌家宴" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>年夜饭围炉</b><span>全鱼＋荔浦芋扣肉，团圆符号找齐两样</span><i>Day 3 除夕 · 包间</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/椿记烧鹅门店.jpg" alt="公开报道存档示意：椿记烧鹅门店（痞客邦食记）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/椿记烧鹅门店.jpg" alt="公开报道存档示意：椿记烧鹅门店" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>椿记烧鹅</b><span>烧鹅软嫩，酿菜是"菜里包菜"的地理故事</span><i>Day 2 正餐 · Day 3 年夜饭</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/老友粉.jpg" alt="图库示意：老友粉（公开报道存档）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/老友粉.jpg" alt="图库示意：老友粉" loading="lazy" decoding="async">
+          <img src="美食/柠檬鸭.jpg" alt="公开报道存档示意：柠檬鸭" loading="lazy" decoding="async">
+          <img src="美食/卷筒粉.jpg" alt="公开报道存档示意：卷筒粉" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>老友粉 · 柠檬鸭 · 卷筒粉</b><span>南宁的味觉身份证——大人主场孩子浅尝</span><i>方案 B · 南宁</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/纸包鸡.jpg" alt="图库示意：纸包鸡" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/纸包鸡.jpg" alt="图库示意：纸包鸡" loading="lazy" decoding="async">
+          <img src="美食/龟苓膏.jpg" alt="公开报道存档示意：龟苓膏" loading="lazy" decoding="async">
+          <img src="美食/梧州骑楼美食店招.jpg" alt="公开报道存档示意：梧州骑楼老街·龟苓膏豆浆店招（中恒集团官网）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>梧州四味</b><span>纸包鸡/龟苓膏/冰泉豆浆/上汤河粉</span><i>方案 C · 梧州骑楼街</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/恭城油茶_油茶碗_搜狐.jpg" alt="公开报道存档示意：恭城油茶与配料碗（搜狐）" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/恭城油茶_油茶碗_搜狐.jpg" alt="公开报道存档示意：恭城油茶与配料碗" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>恭城油茶</b><span>一碗苦二碗呷三碗才有味——老人浅尝</span><i>方案 A · 阳朔茶歇</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="美食/烤海螺.jpg" alt="公开报道存档示意：烤海螺" loading="lazy" decoding="async"></div><div class="media-gallery">
+          <img src="美食/烤海螺.jpg" alt="公开报道存档示意：烤海螺" loading="lazy" decoding="async">
+          <img src="南宁北海/侨港风情街夜色.jpg" alt="公开报道存档示意：侨港风情街夜市牌坊（搜狐）" loading="lazy" decoding="async">
+        </div></div>
+        <figcaption><b>侨港风味</b><span>24 栋糖水＋烤海螺——点海鲜先问价</span><i>方案 B · 北海侨港风情街</i></figcaption>
+      </figure>
     </div>
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">预订提示</div>
-      <ul>
-        <li>春节房源开价高、取消政策严——锁定走法后尽快订<b>"元旦前可免费取消"档</b>，比价两平台（先例潮汕口径：节中民宿普遍数倍溢价、越晚订越贵）。</li>
-        <li><b>订房时同步问酒店年夜饭</b>（见餐饮节）——B/C 线酒店若自家有年夜饭套餐，与包间酒楼二选一。</li>
-        <li>古镇内民宿（黄姚/阳朔西街段）多数车位弱——坚持民宿先电话确认车位；否则退一档选景区外围带车位酒店。</li>
-      </ul>
+    <div class="info-grid" style="margin-top:1rem;">
+      <div class="info-card"><h4>🎁 手信带什么</h4><p>站内已落的手信事实——桂林<b>罗汉果</b>（Day 6 桂林北站旁候车时打包）。其余手信待补（轻量检索后续批次，如实留痕、不强造）；全家口味桂林米粉可到店吃、袋装随买随吃不作手信推荐。</p></div>
     </div>
+    <p class="fday-note">每顿饭吃哪家：<a class="in-doc-link" href="#dining">餐饮安排 · 逐餐候选一览 ↓</a></p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 讲给孩子听（钩子卡） ===== -->
+  <!-- ===== 住哪里（V7：每段住宿一张紧凑卡；预订口径原文折叠）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里（每天 3 间房 · 按走法两段）</span>
+    </h2>
+    <p class="lead">房型搭配 2 双床＋1 大床或 3 双床；老人间要电梯或一层＋近洗手间；酒店必须有停车场——阳朔西街段、黄姚古镇内是两条"车位敏感带"</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>方案 A：桂林两江四湖沿线＋阳朔十里画廊外围</h4>
+        <span class="stay-nights">3 晚＋2 晚 · 只搬一次行李</span>
+        <p>桂林段步行达东西巷/日月双塔、连锁供给足；阳朔段免西街停车摩擦（西街主街禁车＋假期管制）</p>
+        <div class="rc-tags"><span class="spot-tag recommended">外围＋车位</span><span class="spot-tag">电梯或一层房</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>选"外围＋车位＋电梯或一层房"。3 间×5 晚约 <b>¥6,600–13,200</b>。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>方案 B：南宁青秀/万象城商圈＋北海银滩段</h4>
+        <span class="stay-nights">3 晚＋2 晚</span>
+        <p>南宁商圈配套全、博物馆与青秀山半径 15 分钟；北海选银滩段（车位多）而非老街段（民宿车位少）</p>
+        <div class="rc-tags"><span class="spot-tag recommended">配套全</span><span class="spot-tag">银滩车位多</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>南宁为劳务输出城市、春节房涨预期低于桂林〔推断〕。3 间×5 晚约 <b>¥6,000–12,600</b>。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>方案 C：黄姚古镇内民宿＋梧州骑楼城周边</h4>
+        <span class="stay-nights">2 晚＋3 晚</span>
+        <p>黄姚住古镇内换"清晨独享空巷"；梧州骑楼城周边步行覆盖"四味"，价格全程最低档</p>
+        <div class="rc-tags"><span class="spot-tag recommended">古镇内民宿</span><span class="spot-tag warn">车位敏感</span></div>
+        <details class="org"><summary>预订细则与价位</summary><div class="org-body"><p>订前电话确认车位与搬行李动线，老人间要一层或电梯房。3 间×5 晚约 <b>¥4,500–9,000</b>。</p></div></details>
+      </div>
+    </div>
+    <details class="fnote">
+      <summary>房价口径 · 预订提示</summary>
+      <div class="fnote-body"><p>口径：春节房价为量级估算、本稿未核实价（距出行 8 周，OTA 春节价未全放出）——圈定走法后首轮实查。</p>
+        <div class="tips-box">
+          <div class="tips-box-title">预订提示</div>
+          <ul>
+            <li>春节房源开价高、取消政策严——锁定走法后尽快订<b>"元旦前可免费取消"档</b>，比价两平台（先例潮汕口径：节中民宿普遍数倍溢价、越晚订越贵）。</li>
+            <li><b>订房时同步问酒店年夜饭</b>（见餐饮节）——B/C 线酒店若自家有年夜饭套餐，与包间酒楼二选一。</li>
+            <li>古镇内民宿（黄姚/阳朔西街段）多数车位弱——坚持民宿先电话确认车位；否则退一档选景区外围带车位酒店。</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  <!-- ===== 讲给孩子听（钩子卡；完整故事在攻略层「人文背景」折叠块）===== -->
   <section class="section" id="kids">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
-      讲给孩子听（出发前 4 个小故事）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg><span>讲给孩子听（出发前 4 个小故事）</span>
     </h2>
-    <p class="section-desc">读懂脚下这片土地，才能理解喀斯特、灵渠水利与一句诗的 800 年。每个故事都有现场小任务。</p>
+    <p class="lead">读懂脚下这片土地，才能理解喀斯特、灵渠水利与一句诗的 800 年。每个故事都有现场小任务。</p>
     <div class="fkid-grid">
       <div class="fkid-card"><div class="k-icon">⛰️</div><h4>喀斯特：大海留给陆地的雕塑</h4><p>大海留给陆地的雕塑——漓江两岸都是地理课本实景。</p><a href="#culture-karst">完整故事 ↓</a></div>
-      <div class="fkid-card"><div class="k-icon">💧</div><h4>灵渠：2200 年前的" Rivers 互联工程"</h4><p>分水塘的「三七分水」讲了两千年的水利智慧。</p><a href="#culture-lingqu">完整故事 ↓</a></div>
-      <div class="fkid-card"><div class="k-icon">🏔️</div><h4>独秀峰：一句诗在这里刻了 800 年</h4><p>一句诗在这里刻了 800 年。</p><a href="#culture-wangcheng">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">💧</div><h4>灵渠：2200 年前的"Rivers 互联工程"</h4><p>分水塘的「三七分水」讲了两千年的水利智慧。</p><a href="#culture-lingqu">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🏔️</div><h4>独秀峰：一句诗在这里刻了 800 年</h4><p>"桂林山水甲天下"的原句石刻就在读书岩。</p><a href="#culture-wangcheng">完整故事 ↓</a></div>
       <div class="fkid-card"><div class="k-icon">🏘️</div><h4>骑楼与百年商埠：水路带来的广东街</h4><p>水路带来的广东街——梧州骑楼城粤味最浓（走法 C）。</p><a href="#culture-qilou">完整故事 ↓</a></div>
     </div>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
 
-  <!-- ===== 带什么（轻量条） ===== -->
+  <!-- ===== 带什么（轻量条，v4 逐字平移）===== -->
   <section class="section" id="bring">
     <h2 class="section-title">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      出发带什么（一分钟点完）
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>出发带什么（一分钟点完）</span>
     </h2>
     <div class="fbring">
       <span>🏮 <b>年夜饭包间</b>——12 月内锁定（椿记烧鹅路径）</span>
@@ -845,6 +1355,7 @@
     <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
     <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
   </section>
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
 
   <!-- ===== 决策分界 ===== -->
   <div class="decide-band" id="decide">
@@ -1423,93 +1934,281 @@
   <details class="fold" id="dining">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
-      <span class="fd-t">餐饮与年夜饭（这趟的重头戏）</span>
-      <span class="fd-hint">桂林米粉与年夜饭</span>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">7 个餐位 · 17 家候选</span>
       <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
     </summary>
     <div class="fold-body">
-<p class="section-desc">桂北菜咸鲜微辣可调、北海海鲜清甜，与广州家庭口味基本合拍；<b>老友粉酸辣带酸笋——大人主场、孩子浅尝</b>；油茶微苦带姜辣老人浅尝即可。春节营业风险：初一到初二部分街巷小店歇业——正餐尽量落在包间酒楼、酒店餐厅与连市大店，小吃集中在节前与初三清晨场解决；出发前逐店核对营业状态。</p>
-    <div class="media-block">
-      <div class="media-cover"><img src="住宿餐饮/团圆饭.jpg" alt="图库示意：围炉团圆饭（Unsplash）" loading="lazy" decoding="async"></div>
-      <div class="media-gallery">
-        <img src="住宿餐饮/团圆饭.jpg" alt="图库示意：一家人围桌吃饭" loading="lazy" decoding="async">
-        <img src="住宿餐饮/圆桌家宴.jpg" alt="图库示意：圆桌家宴" loading="lazy" decoding="async">
-      </div>
+<p class="section-desc">桂北菜咸鲜微辣可调、北海海鲜清甜，与广州家庭口味基本合拍；<b>老友粉酸辣带酸笋——大人主场、孩子浅尝</b>；油茶微苦带姜辣老人浅尝即可。春节营业风险：初一到初二部分街巷小店歇业——正餐尽量落在包间酒楼、酒店餐厅与连市大店，小吃集中在节前与初三清晨场解决；出发前逐店核对营业状态。餐位按方案 A 轴列出（候选一览 2026-12-12 调研核验）；行程表中 D2 晚餐为椿记烧鹅正餐（中山中路店）、候选同除夕年夜饭餐位，D3 午餐与 D6 晚餐行程未安排馆餐。</p>
+    <p class="meal-note">图片口径：下列图片为门店／招牌菜示意，非实拍，出行后替换；检索不到可靠图源的店显示「实景图待补」占位（不以同一张图重复计数、不用无关图冒充）。</p>
+    <div class="meal-list">
+      <!-- D1 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D1 午餐</span>
+          <span class="meal-loc">桂林站周边</span>
+          <span class="meal-stores">中山南路—中山中路米粉/桂菜聚集区〔类型口径〕／椿记烧鹅（中山店）</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：站旁首选中山南路—中山中路沿线桂林米粉/桂菜聚集区（站旁具名店调研未获可证来源，按"类型＋聚集区"执行）；要稳就直奔椿记烧鹅中山店（距站约 1.5km〔估算〕·4.7 分 3,100+ 评价）。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>椿记烧鹅（中山店）</h4>
+              <p class="meal-addr">中山中路 2 号云端大酒店旁</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="美食/椿记烧鹅门店.jpg" alt="门店·示意非实拍：椿记烧鹅门店（痞客邦食记；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="美食/椿记烧鹅门店.jpg" alt="门店·示意非实拍：椿记烧鹅门店" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">中山轴降级候选；烧鹅/酿菜/荔浦芋菜著称，套餐与预订口径待核。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D2 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D2 午餐</span>
+          <span class="meal-loc">兴安（灵渠日）</span>
+          <span class="meal-stores">灵渠运河食府土菜馆／老罐米粉店（第一分店）／凤林饭店（迎宾路店·备选）</span>
+          <span class="meal-n">3 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：看灵渠南渠进水口最顺路选运河食府土菜馆；米粉简餐选老罐米粉店；前两家不理想用备选凤林饭店。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>灵渠运河食府土菜馆</h4>
+              <p class="meal-addr">灵渠南路南陡口 · 灵渠南渠进水口旁</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">灵渠日午餐首选——土菜馆，位置就在灵渠南渠进水口旁。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>老罐米粉店（第一分店）</h4>
+              <p class="meal-addr">丹桂街 30 号</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="美食/桂林米粉.jpg" alt="招牌菜·示意非实拍：桂林米粉（图库；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="美食/桂林米粉.jpg" alt="招牌菜·示意非实拍：桂林米粉" loading="lazy" decoding="async">
+                  <img src="美食/桂林米粉卤蛋.jpg" alt="招牌菜·示意非实拍：桂林米粉配卤蛋" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（2/3）</div>
+              </div>
+              <p class="meal-desc">兴安本地米粉店；米粉简餐快而且孩子接受度高。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>凤林饭店（迎宾路店·备选）</h4>
+              <p class="meal-addr">迎宾路店</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">备选；前两家不理想时用。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D2 晚餐说明 -->
+      <p class="meal-none"><b>D2 晚餐：</b>椿记烧鹅正餐（中山中路店）——候选同「D3 晚餐（除夕年夜饭）」餐位，不另设行。</p>
+      <!-- D3 晚餐（年夜饭） -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D3 晚餐</span>
+          <span class="meal-loc">除夕年夜饭（桂林）</span>
+          <span class="meal-stores">椿记烧鹅（中山店）／本地菜馆散台〔类型口径〕</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：年夜饭锁椿记烧鹅包间——12 月内电话/公众号锁定；本地菜馆散台除夕夜营业不稳定，不作为主案；两条路都订不到改"酒店餐厅套餐 → 本地菜馆散台 → 年夜饭外送回酒店"（提前一天下单）。年俗彩蛋：全鱼（年年有余）＋荔浦芋扣肉（"节节高"）——让孩子在桌上找齐这两样。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>椿记烧鹅（中山店）</h4>
+              <p class="meal-addr">中山中路 2 号云端大酒店旁</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="美食/椿记烧鹅门店.jpg" alt="门店·示意非实拍：椿记烧鹅门店（痞客邦食记；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="美食/椿记烧鹅门店.jpg" alt="门店·示意非实拍：椿记烧鹅门店" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">中华餐饮名店（1999 年创立·快懂百科词条核实）；年夜饭需预订确认；荔浦芋扣肉炖到软糯最宜牙口弱者。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D4 晚餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D4 晚餐</span>
+          <span class="meal-loc">阳朔西街外围</span>
+          <span class="meal-stores">椿记烧鹅（阳朔店）／大师傅金奖啤酒鱼（西街老店）</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：西街外围晚餐不进主街——烧鹅正餐选椿记阳朔店（叠翠路×桂花路交口，1,525 则评价）；想先吃上阳朔名片就选大师傅金奖啤酒鱼（西街老店）。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>椿记烧鹅（阳朔店）</h4>
+              <p class="meal-addr">叠翠路×桂花路交口 · 1,525 则评价</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="美食/椿记烧鹅门店.jpg" alt="门店·示意非实拍：椿记烧鹅门店（痞客邦食记；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="美食/椿记烧鹅门店.jpg" alt="门店·示意非实拍：椿记烧鹅门店" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（1/3）</div>
+              </div>
+              <p class="meal-desc">与桂林中山店同品牌；叠翠路×桂花路交口，西街外围不进主街。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>大师傅金奖啤酒鱼（西街老店）</h4>
+              <p class="meal-addr">西街 F 栋 101 号 · 0773-8816826〔city8 店铺页核实〕</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="美食/啤酒鱼.jpg" alt="招牌菜·示意非实拍：啤酒鱼（图库；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="美食/啤酒鱼.jpg" alt="招牌菜·示意非实拍：啤酒鱼" loading="lazy" decoding="async">
+                  <img src="美食/啤酒鱼特写.jpg" alt="招牌菜·示意非实拍：啤酒鱼特写" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（2/3）</div>
+              </div>
+              <p class="meal-desc">西街十年老连锁口径；鱼约 80–120 元/斤、清甜少辣全家宜。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D5 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D5 午餐</span>
+          <span class="meal-loc">阳朔</span>
+          <span class="meal-stores">胜利米粉（西街店）／瘦子桂林米粉店（总店）／聚之味螺蛳粉（城西路·备选）</span>
+          <span class="meal-n">3 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：两家米粉店任选其一——胜利米粉在阳朔公园对面最顺路；想换口味选备选聚之味螺蛳粉。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>胜利米粉（西街店）</h4>
+              <p class="meal-addr">蟠桃路 65 号 · 阳朔公园对面</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="美食/桂林米粉.jpg" alt="招牌菜·示意非实拍：桂林米粉（图库；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="美食/桂林米粉.jpg" alt="招牌菜·示意非实拍：桂林米粉" loading="lazy" decoding="async">
+                  <img src="美食/桂林米粉卤蛋.jpg" alt="招牌菜·示意非实拍：桂林米粉配卤蛋" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（2/3）</div>
+              </div>
+              <p class="meal-desc">卤菜粉是桂林人的早晨——先干拌后加汤的本地吃法。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>瘦子桂林米粉店（总店）</h4>
+              <p class="meal-addr">城中路 22 号</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="美食/桂林米粉.jpg" alt="招牌菜·示意非实拍：桂林米粉（图库；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="美食/桂林米粉.jpg" alt="招牌菜·示意非实拍：桂林米粉" loading="lazy" decoding="async">
+                  <img src="美食/桂林米粉卤蛋.jpg" alt="招牌菜·示意非实拍：桂林米粉配卤蛋" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（2/3）</div>
+              </div>
+              <p class="meal-desc">本地米粉店；与胜利米粉二选一。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>聚之味螺蛳粉（备选）</h4>
+              <p class="meal-addr">城西路 1 号</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">备选换口味；螺蛳粉气味重，孩子可嘱"不辣"浅尝。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D5 晚餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D5 晚餐</span>
+          <span class="meal-loc">啤酒鱼（阳朔）</span>
+          <span class="meal-stores">谢大姐啤酒鱼（总店）／大师傅金奖啤酒鱼（西街老店）</span>
+          <span class="meal-n">2 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：双品牌双店核实——谢大姐总店在叠翠路 18 号；大师傅为西街十年老连锁（另有刘姐、陈大姐、火小牛）；鱼约 80–120 元/斤、清甜少辣全家宜。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>谢大姐啤酒鱼（总店）</h4>
+              <p class="meal-addr">叠翠路 18 号〔快懂百科核实〕</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="美食/啤酒鱼.jpg" alt="招牌菜·示意非实拍：啤酒鱼（图库；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="美食/啤酒鱼.jpg" alt="招牌菜·示意非实拍：啤酒鱼" loading="lazy" decoding="async">
+                  <img src="美食/啤酒鱼特写.jpg" alt="招牌菜·示意非实拍：啤酒鱼特写" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（2/3）</div>
+              </div>
+              <p class="meal-desc">啤酒鱼是阳朔名片；鱼约 80–120 元/斤〔约 ¥60–120/斤价口径〕。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>大师傅金奖啤酒鱼（西街老店）</h4>
+              <p class="meal-addr">西街 F 栋 101 号 · 0773-8816826〔city8 店铺页核实〕</p>
+              <div class="media-block">
+                <div class="media-cover"><img src="美食/啤酒鱼.jpg" alt="招牌菜·示意非实拍：啤酒鱼（图库；出行后替换）" loading="lazy" decoding="async"></div>
+                <div class="media-gallery">
+                  <img src="美食/啤酒鱼.jpg" alt="招牌菜·示意非实拍：啤酒鱼" loading="lazy" decoding="async">
+                  <img src="美食/啤酒鱼特写.jpg" alt="招牌菜·示意非实拍：啤酒鱼特写" loading="lazy" decoding="async">
+                </div>
+                <div class="meal-missing">实景图待补（2/3）</div>
+              </div>
+              <p class="meal-desc">西街十年老连锁；与 D4 晚餐同一家人可换吃另一家。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- D6 午餐 -->
+      <details class="meal">
+        <summary>
+          <span class="meal-slot">D6 午餐</span>
+          <span class="meal-loc">桂林站旁（返程候车）</span>
+          <span class="meal-stores">中山南路沿线米粉/小吃聚集区〔类型口径〕／正宗油炸王（正阳步行街依仁路 7 号）／宏源糕点马蹄糕（铁西老店）</span>
+          <span class="meal-n">3 家候选</span>
+          <svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="meal-body">
+          <p class="meal-how">怎么选：候车餐以中山南路沿线米粉/小吃为主（站旁具名店调研未获可证来源），顺手打包罗汉果手信；加小食选正宗油炸王，带甜点选宏源马蹄糕。</p>
+          <div class="meal-grid">
+            <div class="meal-card is-partial">
+              <h4>正宗油炸王</h4>
+              <p class="meal-addr">正阳步行街依仁路 7 号</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">油炸小食；候车前顺路加餐。</p>
+            </div>
+            <div class="meal-card is-partial">
+              <h4>宏源糕点马蹄糕（铁西老店）</h4>
+              <p class="meal-addr">环城西二路 57 号</p>
+              <div class="meal-missing">实景图待补（0/3）</div>
+              <p class="meal-desc">马蹄糕甜点，老幼通吃；可作路上零嘴。</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <!-- 方案 B/C 餐位 -->
+      <p class="meal-none"><b>方案 B/C 餐位：</b>南宁建政路夜市、梧州骑楼街老店（纸包鸡）等按「类型＋聚集区」口径执行（具名店未核实到、不编造店名）；侨港风情街 24 栋糖水等见家人层「吃什么与手信」图墙口径。</p>
     </div>
-    <h3 class="food-cat" id="dining-reunion">🧧 年夜饭 · 除夕 2/5（三线通用口径）</h3>
-    <div class="tips-box">
-      <div class="tips-box-title">三条路径（推荐①）＋年俗一句话</div>
+    <div class="tips-box" style="margin-top:.9rem;">
+      <div class="tips-box-title">其他吃法（不落在固定餐位上）</div>
       <ul>
-        <li><b>① 包间型酒楼／宾馆中餐厅（推荐）</b>：A 线锚点<b>椿记烧鹅</b>（中山中路 2 号店，烧鹅/酿菜/荔浦芋菜著称——套餐与预订口径待核，<b>2026-12 内电话/公众号锁定</b>）；B 线南宁酒店中餐厅包间；C 线梧州酒店中餐厅或骑楼街老店包间〔口径待核〕。</li>
-        <li><b>② 本地菜馆散台</b>——除夕夜营业不稳定，不作为主案。</li>
-        <li><b>备选</b>：两条路都订不到，改"酒店餐厅套餐 → 本地菜馆散台 → 年夜饭外送回酒店"（提前一天下单）。</li>
-        <li><b>年俗彩蛋</b>：广西年夜饭的团圆符号——<b>全鱼（年年有余）＋荔浦芋扣肉（"节节高"）</b>；梧州粤式家宴与广州相近，让孩子在桌上找齐这两样。</li>
+        <li><b>🍵 恭城油茶</b>（郭记/姚飞·阳朔口径）：微苦带姜辣——"一碗苦二碗呷三碗才有味"；瑶家待客礼，老人浅尝、孩子看热闹；约 ¥30–50/位（估）。</li>
+        <li><b>🦆 白果炖老鸭与荔浦芋扣肉</b>：炖到软糯——最宜牙口弱者（椿记与本地菜馆可点）。</li>
+        <li><b>🦪 海鲜大排档（B 线侨港）</b>：点熟制清蒸白灼、<b>先问价防掉包</b>；海鲜约 ¥80–150（估）。</li>
+        <li><b>🥤 酸嘢与卷筒粉（B 线早市零嘴）</b>：大唐卷筒粉约 4 元/条、酸嘢 10 元/袋是孩子零嘴；老友粉配水街早市（复记老友粉＋卷筒粉＋酸嘢）。</li>
       </ul>
     </div>
-    <h3 class="food-cat" id="dining-daily">🥣 日常怎么吃（"吃"就是这趟的人文课）</h3>
-    <div class="food-grid">
-      <div class="food-card">
-        <h4>🍜 桂林米粉＋椿记烧鹅（方案 A）</h4>
-        <p>卤菜粉是桂林人的早晨——约 7 元/碗的街坊粉店"先干拌后加汤"是本地吃法〔崇善/石记/明桂三家存在性待核，按"居民区粉店＋连锁品牌"双线执行〕；正餐锚点椿记烧鹅（烧鹅软嫩、酿菜是"菜里包菜"的地理故事）；白果炖老鸭与荔浦芋扣肉炖到软糯——<b>最宜牙口弱者</b>。</p>
-        <div class="media-cover"><img src="美食/桂林米粉.jpg" alt="图库示意：桂林米粉（图库）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="美食/桂林米粉.jpg" alt="图库示意：桂林米粉" loading="lazy" decoding="async">
-          <img src="美食/桂林米粉卤蛋.jpg" alt="公开报道存档示意：桂林米粉配卤蛋" loading="lazy" decoding="async">
-          <img src="美食/椿记烧鹅门店.jpg" alt="公开报道存档示意：椿记烧鹅门店（痞客邦食记）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">米粉约 ¥7–15；椿记人均约 ¥80–150（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🐟 啤酒鱼＋恭城油茶（方案 A · 阳朔）</h4>
-        <p>啤酒鱼是阳朔名片——<b>谢大姐、大师傅为西街十年老连锁</b>（另有刘姐、陈大姐、火小牛），鱼约 80–120 元/斤、清甜少辣全家宜；恭城油茶（郭记/姚飞）微苦带姜辣——"一碗苦二碗呷三碗才有味"，老人浅尝、孩子看热闹。</p>
-        <div class="media-cover"><img src="美食/啤酒鱼.jpg" alt="图库示意：啤酒鱼（图库）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="美食/啤酒鱼.jpg" alt="图库示意：啤酒鱼" loading="lazy" decoding="async">
-          <img src="美食/啤酒鱼特写.jpg" alt="图库示意：啤酒鱼特写" loading="lazy" decoding="async">
-          <img src="美食/恭城油茶_油茶碗_搜狐.jpg" alt="公开报道存档示意：恭城油茶与配料碗（搜狐）" loading="lazy" decoding="async">
-        </div>
-        <div class="price">啤酒鱼约 ¥60–120/斤价；油茶约 ¥30–50/位（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🌶️ 老友粉＋柠檬鸭＋卷筒粉（方案 B）</h4>
-        <p>老友粉是南宁的味觉身份证——<b>复记老友粉（水街）、天福香确认存在</b>、人均约 15 元；酸辣带酸笋、气味重——<b>大人主场，孩子可嘱"不辣"浅尝</b>；甘家界牌柠檬鸭偏酸咸；大唐卷筒粉约 4 元/条、酸嘢 10 元/袋是孩子零嘴。</p>
-        <div class="media-cover"><img src="美食/老友粉.jpg" alt="图库示意：老友粉（公开报道存档）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="美食/老友粉.jpg" alt="图库示意：老友粉" loading="lazy" decoding="async">
-          <img src="美食/柠檬鸭.jpg" alt="公开报道存档示意：柠檬鸭" loading="lazy" decoding="async">
-          <img src="美食/卷筒粉.jpg" alt="公开报道存档示意：卷筒粉" loading="lazy" decoding="async">
-        </div>
-        <div class="price">老友粉约 ¥15–25；柠檬鸭约 ¥60–90；卷筒粉约 ¥4/条（估）</div>
-      </div>
-      <div class="food-card">
-        <h4>🥤 梧州四味＋侨港糖水（方案 B/C）</h4>
-        <p>梧州"四味"——纸包鸡、龟苓膏、冰泉豆浆、上汤河粉〔菜式确认；粤北旅馆/双钱/冰泉豆浆馆等具体店名待核，按"骑楼街老店"类型执行〕：纸包鸡软嫩好嚼、龟苓膏微苦性凉老幼适量。北海侨港风情街——24 栋糖水、芒果炒冰约 10 元、越南卷粉（黄皮酱），糖水老幼通吃；海鲜大排档点熟制清蒸白灼、<b>先问价防掉包</b>。</p>
-        <div class="media-cover"><img src="美食/梧州骑楼美食店招.jpg" alt="公开报道存档示意：梧州骑楼老街·龟苓膏豆浆店招（中恒集团官网）" loading="lazy" decoding="async"></div>
-        <div class="media-gallery">
-          <img src="美食/梧州骑楼美食店招.jpg" alt="公开报道存档示意：梧州骑楼美食店招" loading="lazy" decoding="async">
-          <img src="美食/纸包鸡.jpg" alt="图库示意：纸包鸡" loading="lazy" decoding="async">
-          <img src="美食/龟苓膏.jpg" alt="公开报道存档示意：龟苓膏" loading="lazy" decoding="async">
-          <img src="美食/烤海螺.jpg" alt="公开报道存档示意：烤海螺" loading="lazy" decoding="async">
-        </div>
-        <div class="price">梧州四味约 ¥15–50；侨港约 ¥15–40；海鲜约 ¥80–150（估）</div>
-      </div>
-    </div>
-    <div class="tips-box" style="margin-top:1rem;">
-      <div class="tips-box-title">🍽️ 逐餐候选一览（2026-12-12 调研核验·方案 A 轴）</div>
-      <ul>
-        <li><b>D1 午餐｜桂林站周边：</b>中山南路—中山中路沿线桂林米粉/桂菜聚集区〔站旁具名店调研未获可证来源〕；中山轴降级候选：椿记烧鹅（中山店·中山中路 2 号云端大酒店旁·4.7 分 3,100+ 评价·距站约 1.5km〔估算〕）。</li>
-        <li><b>D2 午餐｜兴安：</b>灵渠运河食府土菜馆（灵渠南路南陡口·灵渠南渠进水口旁）／老罐米粉店（第一分店·丹桂街 30 号）；备选：凤林饭店（迎宾路店）。</li>
-        <li><b>D3 晚餐｜除夕年夜饭（桂林）：</b>椿记烧鹅（中山店）——中华餐饮名店（1999 年创立·快懂百科词条核实），年夜饭需预订确认。</li>
-        <li><b>D4 晚餐｜阳朔西街外围：</b>椿记烧鹅（阳朔店·叠翠路×桂花路交口·1,525 则评价）／大师傅金奖啤酒鱼（西街老店·西街 F 栋 101 号·0773-8816826〔city8 店铺页核实〕）。</li>
-        <li><b>D5 午餐｜阳朔：</b>胜利米粉（西街店·蟠桃路 65 号阳朔公园对面）／瘦子桂林米粉店（总店·城中路 22 号）；备选：聚之味螺蛳粉（城西路 1 号）。</li>
-        <li><b>D5 晚餐｜啤酒鱼：</b>谢大姐啤酒鱼（总店·叠翠路 18 号〔快懂百科核实〕）／大师傅金奖啤酒鱼（西街老店）——双品牌双店核实。</li>
-        <li><b>D6 午餐｜桂林站旁（返程）：</b>中山南路沿线米粉/小吃聚集区＋正宗油炸王（正阳步行街依仁路 7 号）／宏源糕点马蹄糕（铁西老店·环城西二路 57 号）。</li>
-        <li><b>方案 B/C 餐位：</b>南宁建政路夜市、梧州骑楼街老店（纸包鸡）等按立格「类型＋聚集区」口径执行；侨港风情街 24 栋糖水等见美食卡。</li>
-      </ul>
-      <p style="font-size:.78rem;color:var(--text-hint);line-height:1.6;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕；Trip.com 目的地页/快懂百科/city8 店铺页）；阳朔自媒体推广文来源的候选未采信入表；营业状态与春节档以预订时为准。</p>
-    </div>
+    <p class="meal-note" style="margin-top:.8rem;">候选店名均经来源页核实存在（2026-12-12，来源清单存 SPEC-052 5.2 留痕；Trip.com 目的地页/快懂百科/city8 店铺页）；阳朔自媒体推广文来源的候选未采信入表；营业状态与春节档以预订时为准。</p>
     </div>
   </details>
+
   <details class="fold" id="weather">
     <summary>
       <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
@@ -1641,10 +2340,10 @@
 
   <footer>
     <div class="footer-line"></div>
-    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 广西春节家庭游（候选方案规划页）</div>
-    <div class="footer-version">广西春节 · 错峰窗口 2027-02-03 → 02-08 · v1.0 · 2026-12-07</div>
+    <div>广西·桂林山水人文线 · 广西春节家庭游（候选方案规划页）</div>
+    <div>由 <a href="../index.html">XBrain · 四季景点</a> 生成 · 核实日期 2026-12-07 · 第 5 代版式（SPEC-055）</div>
+    <div class="footer-version">错峰窗口 2027-02-03 → 02-08 · 配图为图库真实摄影与公开报道存档示意（非 AI 生成），出行后以实拍替换</div>
   </footer>
-
   <div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
     <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
     <span class="lb-count" id="lbCount"></span>
@@ -1880,7 +2579,13 @@
         var rendered = function (el) { return !!(el && el.getClientRects().length); };
         function stop() { gen++; target = null; }
         function expired() { if (performance.now() <= until) return false; target = null; return true; }
-        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - 80); }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
         function jump(y) {
           var de = document.documentElement, prev = de.style.scrollBehavior;
           de.style.scrollBehavior = 'auto';
@@ -1991,8 +2696,31 @@
       updateLogo();
 
       // ===== 入场动画（SPEC-046 新增组件入名单）=====
-      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card');
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
       var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
     })();
     </script>
+</body>
+</html>
