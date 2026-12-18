@@ -175,9 +175,15 @@ def build_summary_data(sites_cfg, latest):
                         if rec["state"] == "not_yet":
                             not_yet = True
                         continue
+                    try:
+                        ex = json.loads(rec.get("extra_json") or "{}")
+                    except json.JSONDecodeError:
+                        ex = {}
                     t = trains.setdefault(svc, {"no": svc, "dep": rec["dept_time"],
                                                 "arr": rec["arr_time"],
-                                                "dur": rec["duration"], "s": []})
+                                                "dur": rec["duration"],
+                                                "org": ex.get("train_org", rec["dept_station"]),
+                                                "s": []})
                     if rec["seat_class"]:
                         p = rec["price_cny"]
                         p = float(p) if p not in ("", None) else None
@@ -251,7 +257,8 @@ _SUMMARY_JS = r"""
   function el(id) { return document.getElementById(id); }
   var DATA = JSON.parse(el('tm-data').textContent);
   var ROWS = DATA.rows;
-  var ST = { sites: {}, gz: false, direct: false, price: 0, dur: 0, from: 'all', to: 'all' };
+  var ST = { sites: {}, gz: false, direct: false, price: 0, dur: 0, from: 'all', to: 'all', org: 'all' };
+  var OG4 = ['广州', '广州东', '广州白云', '广州南'];
   var SORT = { key: null, dir: 1 };
   var STRANK = { on_sale: 0, standby: 1, unavailable: 2, not_yet: 3, source_blocked: 4, no_data: 5 };
   var SLabel = { on_sale: '在售', standby: '候补', not_yet: '未开售', unavailable: '无票/无直达', source_blocked: '源受阻', no_data: '无快照' };
@@ -285,7 +292,7 @@ _SUMMARY_JS = r"""
       DESTS[s.site] = { site: s.site, dir: s.dir, gz: false, has_dep: false, train_d: false,
         price_d: null, pd_no: '', pd_seat: '', dur_d: null,
         price_r: null, pr_no: '', pr_seat: '', dur_r: null,
-        spring: 'not_yet', has_air: false, air_price: null, air_src: '', air_blocked: 0 };
+        spring: 'not_yet', has_air: false, air_price: null, air_src: '', air_blocked: 0, orgs: {} };
     }
     for (i = 0; i < ROWS.length; i++) {
       var r = ROWS[i];
@@ -306,6 +313,10 @@ _SUMMARY_JS = r"""
       if (r.date === DATA.canary && r.ntrains) {
         if (r.direction === 'depart') {
           d.train_d = true;
+          for (var ti = 0; ti < r.trains.length; ti++) {
+            var og = r.trains[ti].org || '未知';
+            d.orgs[og] = (d.orgs[og] || 0) + 1;
+          }
           if (r.min_price != null && (d.price_d == null || r.min_price < d.price_d)) {
             d.price_d = r.min_price; d.pd_no = r.min_price_no; d.pd_seat = r.min_price_seat;
           }
@@ -344,7 +355,18 @@ _SUMMARY_JS = r"""
     if (ST.price > 0 && !(d.price_d != null && d.price_d <= ST.price)) return false;
     if (ST.dur > 0 && !(d.dur_d != null && d.dur_d <= ST.dur)) return false;
     if ((ST.from !== 'all' || ST.to !== 'all') && !siteHasMatch(d.site)) return false;
+    if (ST.org !== 'all' && !orgHit(d)) return false;
     return true;
+  }
+  function orgHit(d) {
+    var k, any = 0, other = 0;
+    for (k in d.orgs) {
+      any += d.orgs[k];
+      if (OG4.indexOf(k) < 0) other += d.orgs[k];
+    }
+    if (!any) return false;
+    if (ST.org === '其它始发') return other > 0;
+    return (d.orgs[ST.org] || 0) > 0;
   }
   function sortVal(d, k) {
     if (k === 'site') return d.site;
@@ -373,6 +395,17 @@ _SUMMARY_JS = r"""
       : '<span class="empty">未采得</span><span class="meta">·源受阻' + d.air_blocked + '</span>';
     var note = (!d.train_d && !d.has_dep) ? '<br><span class="meta">无直达·中转/机票口径</span>'
       : (!d.train_d && d.has_dep) ? '<br><span class="meta">直达待核（见明细）</span>' : '';
+    if (d.train_d) {
+      var parts = [], other = 0, k, i;
+      for (k in d.orgs) {
+        if (OG4.indexOf(k) < 0) { other += d.orgs[k]; }
+      }
+      for (i = 0; i < OG4.length; i++) {
+        if (d.orgs[OG4[i]]) parts.push(OG4[i] + '×' + d.orgs[OG4[i]]);
+      }
+      if (other) parts.push('其它始发×' + other);
+      if (parts.length) note += '<br><span class="meta">始发 ' + esc(parts.join('·')) + '</span>';
+    }
     return '<tr class="drow" data-d="' + esc(d.site) + '" title="点开/收起该站路线×日期明细">'
       + '<td>▸ <b>' + esc(d.site) + '</b>' + note
       + '<br><span class="meta"><a href="' + esc(d.dir) + '/tickets.html">票务页›</a> <a href="' + esc(d.dir) + '/index.html">子站›</a></span></td>'
@@ -413,11 +446,11 @@ _SUMMARY_JS = r"""
         + ' 免费公开源受限（多源尽力口径，裁定 TD-071），价格以 OTA 实显为准。</p>';
     }
     if (!r.trains || !r.trains.length) return '<p class="meta">' + esc(r.note || '无车次明细') + '</p>';
-    var h = '<div class="tblwrap"><table><thead><tr><th>车次</th><th>时刻</th><th>历时</th>'
+    var h = '<div class="tblwrap"><table><thead><tr><th>车次</th><th>始发站</th><th>时刻</th><th>历时</th>'
       + '<th>席别·状态·票价</th></tr></thead><tbody>';
     for (var i = 0; i < r.trains.length; i++) {
       var t = r.trains[i];
-      h += '<tr><td><b>' + esc(t.no) + '</b></td><td>' + esc(t.dep) + ' → ' + esc(t.arr)
+      h += '<tr><td><b>' + esc(t.no) + '</b></td><td>' + esc(t.org || '—') + '</td><td>' + esc(t.dep) + ' → ' + esc(t.arr)
         + '</td><td>' + esc(t.dur) + '</td><td>';
       for (var j = 0; j < t.s.length; j++) h += chip(t.s[j][1], t.s[j][2] != null ? '¥' + t.s[j][2] : '') + ' ';
       h += '</td></tr>';
@@ -472,6 +505,14 @@ _SUMMARY_JS = r"""
       else { ST.sites[s] = 1; t.className = 'fchip active'; }
       render();
     });
+  }
+  function fillOrgSelect() {
+    var seen = {};
+    var opts = ['<option value="all">全部</option>'];
+    var i;
+    for (i = 0; i < OG4.length; i++) opts.push('<option value="' + esc(OG4[i]) + '">' + esc(OG4[i]) + '</option>');
+    opts.push('<option value="其它始发">其它始发</option>');
+    el('f-org').innerHTML = opts.join('');
   }
   function fillStationSelect(id, field) {
     var seen = {};
@@ -543,10 +584,11 @@ _SUMMARY_JS = r"""
   }
   function reset() {
     ST.sites = {}; ST.gz = false; ST.direct = false;
-    ST.price = 0; ST.dur = 0; ST.from = 'all'; ST.to = 'all';
+    ST.price = 0; ST.dur = 0; ST.from = 'all'; ST.to = 'all'; ST.org = 'all';
     SORT.key = null; SORT.dir = 1;
     el('f-from').value = 'all';
     el('f-to').value = 'all';
+    el('f-org').value = 'all';
     el('f-price').value = '0';
     el('f-dur').value = '0';
     el('f-gz').className = 'fbtn';
@@ -560,6 +602,7 @@ _SUMMARY_JS = r"""
   fillStationSelect('f-to', 'to');
   bindSelect('f-from', 'from');
   bindSelect('f-to', 'to');
+  bindSelect('f-org', 'org');
   bindSelect('f-price', 'price', Number);
   bindSelect('f-dur', 'dur', Number);
   el('f-gz').addEventListener('click', function () {
@@ -591,7 +634,7 @@ def render_summary(sites_cfg, latest, all_time):
               "<b>开售时间线</b>（15 天预售，§11.11）：02-02 去程车票 <b>2027-01-19 起售</b>、"
               "02-08（初三）返程 <b>2027-01-25 起售</b>——当前全部未开售，开售后每日快照自动刷新实价与候补。　"
               "<b>参考价口径</b>：校验日 %s（平日）实采价，用于横比选型；春运实价以开售后 12306 实显为准（通常上浮），勿直接预算。"
-              "机票免费源首轮全部受阻（多源尽力口径，裁定 TD-071）。"
+              "机票免费源首轮全部受阻（多源尽力口径，裁定 TD-071）。<b>走廊语义</b>：12306 查询返回经停走廊全量车（含区间外始发的过途车，如深圳北→长沙南 途经广州南），逐车已标注真实始发站；乘车点以 12306 实显为准。"
               "<b>点目的地行展开「路线×日期」明细，再点展开「车次×席别」；点表头排序。</b></div>" % CANARY_DATE)
     data = build_summary_data(sites_cfg, latest)
     data["generated_at"] = all_time
@@ -605,6 +648,7 @@ def render_summary(sites_cfg, latest, all_time):
         "<button type='button' class='fbtn' id='f-direct' title='只看校验日有直达高铁车次的目的地'>只看有直达</button>"
         "<label>出发站 <select id='f-from'><option value='all'>全部</option></select></label>"
         "<label>目的站 <select id='f-to'><option value='all'>全部</option></select></label>"
+        "<label>始发站 <select id='f-org'><option value='all'>全部</option></select></label>"
         "<label>去程价≤ <select id='f-price'><option value='0'>不限</option>"
         "<option value='300'>¥300</option><option value='600'>¥600</option>"
         "<option value='1000'>¥1000</option><option value='1500'>¥1500</option></select></label>"

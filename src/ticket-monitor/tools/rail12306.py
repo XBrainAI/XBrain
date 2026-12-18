@@ -148,12 +148,16 @@ def parse_row(raw, from_code, to_code, codemap):
 
     seats = [(name, g(idx)) for idx, name in SEAT_IDX]
     prices = _parse_price_str(g(39))
+    # idx4/idx5 = 车次真实始发站/终点站电报码（走廊级查询的如实标注锚点，2026-12-18 探针裁决）
+    org = codemap.get(g(4), codemap.get(from_code, from_code))
+    ter = codemap.get(g(5), "")
     return {
         "train_no": g(2), "service_no": g(3),
-        "dept_station": codemap.get(from_code, from_code),
+        "dept_station": org,
         "arr_station": codemap.get(to_code, to_code),
         "dept_time": g(8), "arr_time": g(9), "duration": g(10),
         "can_buy": g(11), "seats": seats, "prices": prices,
+        "train_org": org, "train_ter": ter,
         "raw_price_str": g(39),
     }
 
@@ -238,6 +242,7 @@ def collect_site_route(site, route, date, codemap):
                     "avail_raw": avail, "can_buy": t["can_buy"],
                     "avail_count": next((i["count"] for i in t["prices"].values()
                                          if i["seat"] == seat), ""),
+                    "train_org": t["train_org"], "train_ter": t["train_ter"],
                     "raw_price_str": t["raw_price_str"][:120],
                 },
             ))
@@ -250,6 +255,8 @@ def collect_all(sites_cfg, data_dir, log=print):
     返回 (records, meta_extra)。连续 5 次网络级失败熔断本轮（AC9）。
     """
     codemap = load_station_codes(data_dir)
+    # 解析层全部按电报码查名（idx4/查询回显均为电报码）——传反向表（2026-12-18 修复：此前误传正向表致站名落库为电报码）
+    codemap_r = {v: k for k, v in codemap.items()}
     records = []
     queries = fail_pages = total_pages = 0
     fail_streak = 0
@@ -268,7 +275,7 @@ def collect_all(sites_cfg, data_dir, log=print):
             for date in route.get("dates", dates):
                 total_pages += 1
                 try:
-                    recs = collect_site_route(site["site"], route, date, codemap)
+                    recs = collect_site_route(site["site"], route, date, codemap_r)
                     records.extend(recs)
                     fail_streak = 0
                 except (RuntimeError, urllib.error.URLError, OSError) as e:
