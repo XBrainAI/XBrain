@@ -14,7 +14,7 @@ tools/common.py     17 字段记录 schema＋快照落盘＋fetch_meta（sha256�
 tools/rail12306.py  12306 官方公开接口适配器（站码缓存/query 端点族回退/未开售如实记态）
 tools/flights/      机票多源适配器（registry：ctrip_lowest/qunar_touch/csair_h5，源隔离、受阻留痕）
 tools/index_db.py   快照全量重建 data/records-all.jsonl＋同键取最新取数
-tools/report.py     12 张 四季景点/<站>/tickets.html 生成器（单文件自包含，品牌四件套自动提取）
+tools/report.py     12 张 四季景点/<站>/tickets.html ＋门户级 四季景点/票务汇总.html（全局决策矩阵）生成器
 data/               （gitignore）records-all.jsonl＋INDEX-STAMP.json＋站码缓存
 snapshots/          （gitignore）<源>/<YYMMDD-HHMMSS-auto>/records.json＋fetch_meta.json，只增不改
 refresh.log         （gitignore）运行留痕

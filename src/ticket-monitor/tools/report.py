@@ -99,6 +99,136 @@ def extract_brand():
     return m.group(0)
 
 
+# ============ 全局票务汇总页（SPEC-068 范围扩展，km 2026-12-18 指令） ============
+SUMMARY_OUT = REPO_ROOT / "四季景点" / "票务汇总.html"
+CANARY_DATE = "2026-12-25"
+SPRING_DEPART = "2027-02-02"
+SPRING_RETURN = "2027-02-08"
+
+SUMMARY_TMPL = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>{css}</style>
+</head>
+<body id="top">
+{brand}
+<nav class="nav"><a href="index.html">← 四季景点门户</a>｜<a href="春节家庭游/index.html">春节·家庭游线路池</a></nav>
+<h1>四季景点·春运票务汇总（12 站）</h1>
+<p class="meta">全局决策视图：12 个春节子站高铁/机票票务监测一屏横比｜采集程序：src/ticket-monitor（SPEC-068）
+｜本页由监测数据库每轮自动再生成；逐站明细点各站「票务页」。</p>
+{notice}
+{body}
+<footer>
+票价与余票为采集时点快照，<b>春运实时价与时刻以 12306、航司与购票平台实显为准</b>；机票为多源尽力采集，
+未采得与源受阻显式标注、不虚构。取数约定：同键（站×路线×日期×车次×席别）取采集时点最新一条。
+数据文件：src/ticket-monitor/data/records-all.jsonl（gitignore 本地面）。<br>
+related: <a href="index.html">四季景点门户</a> ｜ <a href="春节家庭游/index.html">春节·家庭游线路池</a> ｜ 参考: SPEC-068
+</footer>
+</body>
+</html>
+"""
+
+
+def _fnum(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _spring_chip(site, ids, date, latest):
+    if not ids:
+        return "<span class='meta'>—</span>"
+    recs = [rec for k, rec in latest.items()
+            if k[0] == site and k[1] in ids and k[2] == date]
+    if not recs:
+        return "<span class='meta'>无快照</span>"
+    sts = {r["state"] for r in recs}
+    if sts <= {"not_yet"}:
+        return _chip("not_yet")
+    if "on_sale" in sts:
+        return _chip("on_sale")
+    if "standby" in sts:
+        return _chip("standby")
+    return _chip("unavailable")
+
+
+def render_summary(sites_cfg, latest, all_time):
+    rail_n = sum(1 for s in sites_cfg["sites"] for r in s["routes"] if r["type"] == "rail")
+    air_n = sum(1 for s in sites_cfg["sites"] for r in s["routes"] if r["type"] == "air")
+    head = ("<p class='meta'>覆盖 %d 站 · 干线高铁路线 %d 条 · 机票走廊 %d 条 · 数据截止 <b>%s</b>"
+            " · 自动采集：每日 06:20 / 09:50 / 13:50 / 20:50（Windows 计划任务 siji-ticket-monitor，当日幂等）</p>"
+            % (len(sites_cfg["sites"]), rail_n, air_n, _esc(all_time)))
+    notice = ("<div class='notice'><b>开售时间线</b>（15 天预售，§11.11）：02-02 去程车票 <b>2027-01-19 起售</b>、"
+              "02-08（初三）返程 <b>2027-01-25 起售</b>——当前全部春运日期未开售，开售后本页每日快照自动刷新实价与候补状态。</div>"
+              "<div class='notice'><b>参考价口径</b>：表中票价为校验日 %s（平日、真实可购）实采价，用于跨站横向比选与解析链路验证；"
+              "<b>春运实际票价以开售后 12306 实显为准</b>（春运价通常较平日上浮，勿以本列直接预算）。</div>" % CANARY_DATE)
+    trs = []
+    for s in sites_cfg["sites"]:
+        site = s["site"]
+        dir_ = SITE_DIRS[site]
+        rail = [r for r in s["routes"] if r["type"] == "rail"]
+        air = [r for r in s["routes"] if r["type"] == "air"]
+        dep_ids = {r["route_id"]: r for r in rail if r.get("direction") == "depart"}
+        ret_ids = {r["route_id"] for r in rail if r.get("direction") == "return"}
+        # 校验日去程最低价（二等优先语义＝直接取全席别最低并标注席别）
+        best = None
+        for k, rec in latest.items():
+            if k[0] == site and k[1] in dep_ids and k[2] == CANARY_DATE and k[3]:
+                p = _fnum(rec["price_cny"])
+                if p is not None and (best is None or p < best[0]):
+                    best = (p, rec["seat_class"], k[3])
+        if best:
+            price_html = ("<b>¥%g</b> 起<span class='meta'>（%s·%s）</span>"
+                          % (best[0], _esc(best[2]), _esc(best[1])))
+        else:
+            has_train = any(k[0] == site and k[1] in dep_ids and k[2] == CANARY_DATE and k[3]
+                            for k in latest)
+            price_html = "<span class='empty'>%s</span>" % (
+                "有车次（价格未解析）" if has_train else "无直达车次/未采得")
+        # 春运窗口状态（02-02 去 / 02-08 返）
+        st_d = _spring_chip(site, set(dep_ids), SPRING_DEPART, latest)
+        st_r = _spring_chip(site, ret_ids, SPRING_RETURN, latest) if ret_ids else "<span class='meta'>—</span>"
+        # 机票（多源尽力语义）
+        air_ids = {r["route_id"] for r in air}
+        if not air_ids:
+            air_html = "<span class='meta'>—（纯高铁口径）</span>"
+        else:
+            ab = None
+            blocked = 0
+            for k, rec in latest.items():
+                if k[0] == site and k[1] in air_ids:
+                    if rec["state"] == "on_sale":
+                        p = _fnum(rec["price_cny"])
+                        if p is not None and (ab is None or p < ab[0]):
+                            ab = (p, rec["source"])
+                    elif rec["state"] == "source_blocked":
+                        blocked += 1
+            if ab:
+                air_html = "<b>¥%g</b> 起<span class='meta'>（%s）</span>" % (ab[0], _esc(ab[1]))
+            else:
+                air_html = ("<span class='empty'>未采得</span><span class='meta'>·源受阻 %d 查询（原因见各站票务页）</span>"
+                            % blocked)
+        trs.append(
+            "<tr><td><b>%s</b></td><td>%s</td><td>%s %s</td><td>%s</td>"
+            "<td><a href='%s/tickets.html'>票务页</a> · <a href='%s/index.html'>子站</a></td></tr>"
+            % (_esc(site), price_html, st_d, st_r, air_html, _esc(dir_), _esc(dir_)))
+    body = (head + notice +
+            "<h2>全局决策矩阵（12 站横比）</h2>"
+            "<div class='tblwrap'><table><thead><tr><th>站</th>"
+            "<th>高铁参考价（校验日 %s · 去程最低席别）</th>"
+            "<th>春运窗口（02-02 去｜02-08 返）</th><th>机票（多源尽力）</th><th>入口</th>"
+            "</tr></thead><tbody>%s</tbody></table></div>"
+            "<h2>跨站速读</h2>"
+            "<div class='notice'>① 直达高铁覆盖：除长江三峡（站内口径「中转双轨」）外的 11 站均有干线直达/动卧口径；"
+            "② 机票三源（携程/去哪儿/南航 H5）首轮全部受阻（432 whaleguard / 404），全部走廊显式「未采得」——"
+            "源扩展裁定在 TD-071 待 km 提供渠道；③ 高铁席别余票与票价明细、境内段（平遥/敦煌/建水等）逐站见各票务页。</div>")
+    return body % (CANARY_DATE, "".join(trs))
+
+
 def _esc(v):
     return html.escape(str(v), quote=True)
 
@@ -226,6 +356,16 @@ def generate(sites_cfg, log=print):
         out.write_text(page, encoding="utf-8")
         written.append(str(out))
         log("[report] 写出 %s" % out)
+    # 全局汇总页（范围扩展 km 2026-12-18）：品牌链接相对层级修正为门户根
+    brand_sum = brand.replace('href="../index.html"', 'href="index.html"', 1)
+    sum_page = SUMMARY_TMPL.format(
+        title="四季景点·春运票务汇总（12 站） | XBrain",
+        css=_CSS, brand=brand_sum, notice="",
+        body=render_summary(sites_cfg, latest, all_time),
+    )
+    SUMMARY_OUT.write_text(sum_page, encoding="utf-8")
+    written.append(str(SUMMARY_OUT))
+    log("[report] 写出 %s（全局汇总）" % SUMMARY_OUT)
     return {"pages": len(written), "records": len(latest), "rail_routes": rail_routes,
             "air_routes": air_routes, "data_time": all_time}
 
