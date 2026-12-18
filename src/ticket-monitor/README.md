@@ -1,0 +1,58 @@
+# ticket-monitor · 春节子站票务监测采集系统（SPEC-068）
+
+12 个春节家庭游子站的高铁/机票票务监测：**采集 → 快照式文件数据库 → 按子站分类票务页**，Windows 任务计划程序每日自动采集。
+
+形态蓝本：`ai-bench-survey`（多源适配器＋清单声明件＋快照只增不改＋fetch_meta 自证＋JSONL 整合＋当日幂等多触发点）——只读参照，零改动。
+
+## 布局
+
+```
+refresh.py          触发器（当日幂等/编排/日志/退出码 0=成功 1=全败 2=部分成功）
+refresh-task.cmd    计划任务包装件（ASCII，追加写 refresh.log）
+sites.json          声明件：12 站×路线×监测日期（新增路线只改此件；路线口径来源标注到各站 #transport）
+tools/common.py     17 字段记录 schema＋快照落盘＋fetch_meta（sha256＋条数自证）＋缺页门＋限速
+tools/rail12306.py  12306 官方公开接口适配器（站码缓存/query 端点族回退/未开售如实记态）
+tools/flights/      机票多源适配器（registry：ctrip_lowest/qunar_touch/csair_h5，源隔离、受阻留痕）
+tools/index_db.py   快照全量重建 data/records-all.jsonl＋同键取最新取数
+tools/report.py     12 张 四季景点/<站>/tickets.html 生成器（单文件自包含，品牌四件套自动提取）
+data/               （gitignore）records-all.jsonl＋INDEX-STAMP.json＋站码缓存
+snapshots/          （gitignore）<源>/<YYMMDD-HHMMSS-auto>/records.json＋fetch_meta.json，只增不改
+refresh.log         （gitignore）运行留痕
+```
+
+## 取数约定（AC5）
+
+`data/records-all.jsonl` 每行＝17 字段＋`snapshot` 溯源字段。现值 = 同键
+（`site, route_id, travel_date, service_no, seat_class`）取 `collected_at` 最大者。
+`state ∈ {on_sale, standby(候补), not_yet(未开售), unavailable(无票/无直达), source_blocked}`。
+
+## 运行
+
+```bash
+python refresh.py            # 全量采集＋出页（单次）
+python refresh.py --daily    # 计划任务语义：当日已成功则空跑
+python refresh.py --force    # 无视幂等强制追采
+python refresh.py --rail-only
+```
+
+## 计划任务注册（km 2026-12-18 需求原话授权）
+
+```powershell
+Register-ScheduledTask -TaskName 'siji-ticket-monitor' -Action (New-ScheduledTaskAction -Execute '<仓库根>\src\ticket-monitor\refresh-task.cmd') -Trigger @((New-ScheduledTaskTrigger -Daily -At 06:20),(New-ScheduledTaskTrigger -Daily -At 09:50),(New-ScheduledTaskTrigger -Daily -At 13:50),(New-ScheduledTaskTrigger -Daily -At 20:50)) -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries) -Force
+```
+
+四触发点与参考件（aa 06:00 系/ai 06:10 系）错峰；当日幂等＝首成功落盘、其余空跑；`StartWhenAvailable` 错过尽快补跑。
+
+## 采集合规（红线）
+
+- 只读公开页 GET；零密钥零登录；每日 1 轮（4 触发点幂等）；查询间隔 ≥1.2s；连续 5 次网络级失败熔断本轮。
+- **不规避反爬**：拦截即记 `source_blocked`＋原因留痕（携程 432 whaleguard 先例），不轮换 UA 池、不破解签名、不代理。
+- 数据全程本地落盘本地处理，不出境；`data/`/`snapshots/`/`refresh.log` 不入 git。
+- 页面每轮采集后自动再生成（git 工作区会持续出现 tickets.html 改动——入库时机由 km 手动提交决定）。
+
+## 解析保真度（如实声明）
+
+- 席别余票状态：全席别可采（商务/一等/二等/软卧/硬卧/动卧/硬座·无座），索引经 2026-12-18 真实响应探针校验。
+- 票价：G/D 车取价格串一等（M）/二等（O）字母段（×1000 编码，与余票计数交叉验证一致）；普速车（Z/T/K/V）价格串为纯数字段、暂不解析——余票状态照常采集、完整价格串留 `extra_json.raw_price_str` 供人工/后续迭代解析。
+- 超预售期日期（>today+14）：单端点试探，被拒即记 `not_yet`；开售日后状态迁移（在售/候补/售罄）从时序自动可复现。
+- 机票：多源尽力（km 2026-12-18 实答），首轮源可达性实测结论落 SPEC-068 §5.2；未采得显式呈现，不虚构。
