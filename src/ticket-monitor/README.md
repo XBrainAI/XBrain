@@ -9,12 +9,12 @@
 ```
 refresh.py          触发器（当日幂等/编排/日志/退出码 0=成功 1=全败 2=部分成功）
 refresh-task.cmd    计划任务包装件（ASCII，追加写 refresh.log）
-sites.json          声明件：12 站×路线×监测日期（新增路线只改此件；路线口径来源标注到各站 #transport）
+sites.json          声明件：13 站×路线×监测日期（新增路线只改此件；路线口径来源标注到各站 #transport；新增站点另需在 tools/report.py SITE_DIRS 登记一行站名→目录映射——2026-12-19 大连扩站实证缺登记致页面生成 KeyError）
 tools/common.py     17 字段记录 schema＋快照落盘＋fetch_meta（sha256＋条数自证）＋缺页门＋限速
 tools/rail12306.py  12306 官方公开接口适配器（站码缓存/query 端点族回退/未开售如实记态）
 tools/flights/      机票多源适配器（registry：ctrip_lowest/qunar_touch/csair_h5，源隔离、受阻留痕）
 tools/index_db.py   快照全量重建 data/records-all.jsonl＋同键取最新取数
-tools/report.py     12 张 四季景点/<站>/tickets.html ＋门户级 四季景点/票务汇总.html（静态总览矩阵＋全维度明细·表头排序·出发/目的站筛选·广州往返快捷·车次级展开）生成器
+tools/report.py     13 张 四季景点/<站>/tickets.html ＋门户级 四季景点/票务汇总.html（静态总览矩阵＋全维度明细·表头排序·出发/目的站筛选·广州往返快捷·车次级展开）生成器
 data/               （gitignore）records-all.jsonl＋INDEX-STAMP.json＋站码缓存
 snapshots/          （gitignore）<源>/<YYMMDD-HHMMSS-auto>/records.json＋fetch_meta.json，只增不改
 refresh.log         （gitignore）运行留痕
