@@ -47,16 +47,31 @@ def rebuild(monitor_root: Path):
     tmp.write_text("".join(json.dumps(l, ensure_ascii=False) + "\n" for l in lines),
                    encoding="utf-8")
     tmp.replace(out_path)
+    stamp_path = monitor_root / "data" / "INDEX-STAMP.json"
     stamp = {"rebuilt_at": now_iso(), "records": len(lines),
              "snapshots": {k: len(v) for k, v in per_source.items()},
              "partial_skipped": partial}
-    (monitor_root / "data" / "INDEX-STAMP.json").write_text(
-        json.dumps(stamp, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 2026-12-19 扩展⑧：rebuild 此前整文件覆写 INDEX-STAMP，会抹掉 refresh.py 的
+    # last_ok_day 幂等戳（手动 rebuild 后下一 --daily 触发点会多余地全量重采）——改为合并保留未知键
+    if stamp_path.is_file():
+        try:
+            old = json.loads(stamp_path.read_text(encoding="utf-8"))
+            for k, v in old.items():
+                if k not in stamp:
+                    stamp[k] = v
+        except (json.JSONDecodeError, OSError):
+            pass
+    stamp_path.write_text(json.dumps(stamp, ensure_ascii=False, indent=1),
+                          encoding="utf-8")
     return stamp
 
 
 def load_latest(monitor_root: Path):
-    """读 jsonl → 现值映射：同键取 collected_at 最大者（README 取数约定）。"""
+    """读 jsonl → 现值映射：同键取 collected_at 最大者（README 取数约定）。
+
+    2026-12-19 扩展⑧：键加入 source 维度——机票多源同键（blocked 记录 service_no 为空）
+    此前互斥覆盖，现值层只余最后采集源，「按源呈现」失真；加源后各源独立取现值。
+    rail 记录 source 恒为 rail12306，行为不变。"""
     out_path = monitor_root / "data" / "records-all.jsonl"
     latest = {}
     if not out_path.is_file():
@@ -68,7 +83,7 @@ def load_latest(monitor_root: Path):
                 continue
             rec = json.loads(line)
             key = (rec["site"], rec["route_id"], rec["travel_date"],
-                   rec["service_no"], rec["seat_class"])
+                   rec.get("source", ""), rec["service_no"], rec["seat_class"])
             old = latest.get(key)
             if old is None or rec["collected_at"] >= old["collected_at"]:
                 latest[key] = rec
