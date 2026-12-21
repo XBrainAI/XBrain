@@ -2,16 +2,23 @@
 """SPEC-068 12306 高铁票采集适配器（官方公开接口，只读 GET，无鉴权零密钥）。
 
 先例：SPEC-064 §三 Task1 C 路「12306 官方接口全程实取 [A]」。
-合规口径（AC2/AC10）：限速 ≥1.2s/查询；每日 1 轮（4 触发点当日幂等）；
+合规口径（AC2/AC10）：查询间隔 ≥1.2s（现行 2.2–3.0s）；每日 1 轮（4 触发点当日幂等）；
 连续 5 次网络级失败熔断；未开售日期如实记 not_yet，不虚构票价；
 不规避反爬——拦截即记录失败，不轮换 UA 池、不破解签名、不代理。
 
-字段映射为 2026-12-18 首轮实采探针校验（.tmp/tm/probe1~5，G696/G408/G1554/
-G2078/G942/Z168 真实响应交叉验证：席别索引 30/31/32 与价格串 M/O 段计数一致）。
+解析器 v2（2026-12-21 扩展⑩，全车种全席别）——原始响应字段：
+  [34] train_seat_feature  逐段真实席别码（席别码+标志位成对，段数＝[39] 段数）
+  [35]                     逐段计价码（无座段按二等座/硬座计价，故与 [34] 可不同）
+  [39] yp_info_new         定长 10 字符/段：席别码 1 + 票价 5（×0.1 元）+ 余票 4
+                           （无座段余票取末 3 位，首位为标志位）
+  余票状态取该席别对应的余票索引字段（「有」/「无」/数字 ≤20/「候补」）。
+v1 缺陷（扩展⑩审计定案）：正则只认字母首段→普速/动集全漏；商务座码误作 P（实为 9）；
+  普速席别索引错位（[23]=软卧/[29]=硬座 被标成「动卧/无座」「软卧」）。
 """
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import http.cookiejar
@@ -32,15 +39,30 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 QUERY_EPS = ["queryZ", "queryG", "query", "queryA", "queryC", "queryF", "queryE", "queryD"]
 # 官方 15 天预售含乘车当天 → today+14 为最后一日（project-context §11.11 开售日历口径）
 PRESALE_DAYS = 14
+PARSER_VERSION = 2
 
-# 席别字段索引（探针校验：26=硬座〔普速〕/无座〔高铁〕共用位，23=动卧/无座计数位）
-SEAT_IDX = [
-    (32, "商务座"), (31, "一等座"), (30, "二等座"),
-    (29, "软卧"), (28, "硬卧"), (27, "动卧"),
-    (26, "硬座/无座"), (23, "动卧/无座"),
-]
-# 价格串（idx39）字母 → 席别；仅 G/D 车字母段格式，普速纯数字段不解析（留 raw）
-PRICE_LETTER = {"O": "二等座", "M": "一等座", "P": "商务座", "F": "动卧", "W": "无座"}
+# 席别码 → (席别名, 余票字段索引)。2026-12-21 以 570 行原始响应做计数交叉验证
+# （余票计数 ≤20 时与索引字段数值逐行相等、计数 0 时字段为「无」）：
+#   O→[30] 二等座 32/32 · M→[31] 一等座 330/330 · 9→[32] 商务座 279/279 · P→[25] 特等座 27/27 ·
+#   D→[20] 优选一等座 7/7 · 1→[29] 硬座 · 3→[28] 硬卧 · 4→[23] 软卧 54/63 · 6→[21] 高级软卧 4/4 ·
+#   I→[23] 一等卧（D190/D36 余票 12/11 逐行相等）· F→[23] 动卧 · J→[28] 二等卧（软卧/动卧/一等卧共列、
+#   硬卧/二等卧共列——12306 页面同列语义＋同车相对价位印证）· A→[21] 高级动卧（计数 0↔「无」）·
+#   W→[26] 无座（G1052 段末 066↔「有」；G 车 000↔「无」）
+# 未实测码（2 软座/E 二等包座/H 其他）按同列语义给出，遇到时照常落库、以席别名呈现。
+SEAT_CODES = {
+    "9": ("商务座", 32), "P": ("特等座", 25), "D": ("优选一等座", 20),
+    "M": ("一等座", 31), "O": ("二等座", 30),
+    "6": ("高级软卧", 21), "A": ("高级动卧", 21),
+    "4": ("软卧", 23), "F": ("动卧", 23), "I": ("一等卧", 23),
+    "3": ("硬卧", 28), "J": ("二等卧", 28), "E": ("二等包座", 28),
+    "2": ("软座", 24), "1": ("硬座", 29), "W": ("无座", 26), "H": ("其他", 22),
+}
+SEAT_ORDER = ["商务座", "特等座", "优选一等座", "一等座", "二等座", "高级软卧", "高级动卧",
+              "软卧", "动卧", "一等卧", "硬卧", "二等卧", "二等包座", "软座", "硬座", "无座", "其他"]
+# [34]/[39] 结构不符时的降级口径：只取余票状态、不定价（raw 留档供人工），并以 yp_shape 标记
+FALLBACK_IDX = [(32, "商务座"), (25, "特等座"), (31, "一等座"), (30, "二等座"),
+                (21, "高级软卧"), (23, "软卧/动卧/一等卧"), (28, "硬卧/二等卧"),
+                (29, "硬座"), (26, "无座")]
 
 _cj = http.cookiejar.CookieJar()
 
@@ -115,27 +137,60 @@ def _query_once(date, from_code, to_code, ep):
     return (obj.get("data") or {}).get("result") or []
 
 
-def query_od(date, from_code, to_code, beyond_presale=False):
-    """单次车次查询：返回 (rows, endpoint)。
+_last_ok_ep = None  # 记住最近成功的端点（粘性）：12306 按日切换活跃端点，旧序每次都先打一个被 302 的端点
 
-    超预售期日期只试单端点（12306 对超窗日期全族拒绝，探针实证）；
-    失败返回 (None, ep)——由调用方记 not_yet（区别于 in-window 空结果=无直达）。
-    """
+
+def query_od(date, from_code, to_code):
+    """单次车次查询：返回 (rows, endpoint)。空列表＝在售窗内无车次（无直达）。
+
+    端点族按「最近成功者优先」回退；重定向（30x）与报错按失败换下一端点，不冒充「无直达」。
+    全端点失败抛 RuntimeError——由调用方冷却后重试一次，再败计失败（扩展⑩限流对策：
+    2026-12-21 实测查询间隔压到 1.7s 后约 90 次即被间歇 302 拒绝，恢复 3s 量级间隔后正常）。"""
+    global _last_ok_ep
     _boot()
-    eps = QUERY_EPS[:1] if beyond_presale else QUERY_EPS
+    eps = list(QUERY_EPS)
+    if _last_ok_ep in eps:
+        eps = [_last_ok_ep] + [e for e in eps if e != _last_ok_ep]
     last_err = ""
-    for ep in eps:
+    for n, ep in enumerate(eps):
         try:
             rows = _query_once(date, from_code, to_code, ep)
-            return rows or [], ep
+            if rows is not None:
+                _last_ok_ep = ep
+                return rows, ep
+            last_err = "%s redirect" % ep
         except urllib.error.HTTPError as e:
             last_err = "%s HTTP %s" % (ep, e.code)
         except Exception as e:
             last_err = "%s %s: %s" % (ep, type(e).__name__, e)
-        polite_sleep(0.6, 0.4)
-    if beyond_presale:
-        return None, last_err
+        if n < len(eps) - 1:
+            polite_sleep(0.6, 0.4)  # 仅端点回退之间限速；查询间隔由调用方保证
     raise RuntimeError("leftTicket 全端点失败: %s" % last_err)
+
+
+def _parse_seats(feat, yp, f):
+    """[34]+[39] → 席别列表；结构不符时降级取余票状态、不定价。"""
+    n = len(yp) // 10
+    if n >= 1 and len(yp) % 10 == 0 and len(feat) == 2 * n:
+        seats = []
+        for k in range(n):
+            code = feat[2 * k]
+            name, idx = SEAT_CODES.get(code, ("其他", 22))
+            price5, cnt = yp[10 * k + 1:10 * k + 6], yp[10 * k + 6:10 * k + 10]
+            price = int(price5) / 10.0 if price5.isdigit() else None
+            if price is not None and not 1 <= price <= 20000:
+                price = None
+            seats.append({
+                "code": code, "seat": name,
+                "avail": f[idx].strip() if idx < len(f) else "",
+                "price": price,
+                "count": (int(cnt[1:]) if code == "W" else int(cnt)) if cnt.isdigit() else "",
+            })
+        return seats, "ok"
+    seats = [{"code": "", "seat": name,
+              "avail": f[i].strip() if i < len(f) else "", "price": None, "count": ""}
+             for i, name in FALLBACK_IDX]
+    return seats, "unexpected"
 
 
 def parse_row(raw, from_code, to_code, codemap):
@@ -146,42 +201,24 @@ def parse_row(raw, from_code, to_code, codemap):
     def g(i):
         return f[i].strip() if i < len(f) else ""
 
-    seats = [(name, g(idx)) for idx, name in SEAT_IDX]
-    prices = _parse_price_str(g(39))
     # idx4/idx5 = 车次真实始发站/终点站电报码（走廊级查询的如实标注锚点，2026-12-18 探针裁决）
     org = codemap.get(g(4), codemap.get(from_code, from_code))
     ter = codemap.get(g(5), "")
+    seats, shape = _parse_seats(g(34), g(39), f)
     return {
         "train_no": g(2), "service_no": g(3),
         "dept_station": org,
         "arr_station": codemap.get(to_code, to_code),
         "dept_time": g(8), "arr_time": g(9), "duration": g(10),
-        "can_buy": g(11), "seats": seats, "prices": prices,
+        "can_buy": g(11), "seats": seats, "yp_shape": shape,
         "train_org": org, "train_ter": ter,
         "raw_price_str": g(39),
     }
 
 
-def _parse_price_str(s):
-    """idx39 价格串：G/D 车为 <字母><7位价×1000><计数> 段（探针交叉验证）；
-    每字母取首现段；普速纯数字串不解析（返回 {}，raw 留档）。"""
-    out = {}
-    for m in re.finditer(r"([A-Z])(\d{7})(\d{1,3})", s or ""):
-        letter, digits, cnt = m.group(1), m.group(2), m.group(3)
-        if letter in PRICE_LETTER and letter not in out:
-            try:
-                price = int(digits) / 1000.0
-                if 20 <= price <= 6000:
-                    out[letter] = {"seat": PRICE_LETTER[letter],
-                                   "price": price, "count": int(cnt)}
-            except ValueError:
-                continue
-    return out
-
-
 def _norm_avail(text):
     t = (text or "").strip()
-    if t in ("", "--", "无"):
+    if t in ("", "--", "无", "*"):
         return "unavailable"
     if "候补" in t:
         return "standby"
@@ -189,61 +226,59 @@ def _norm_avail(text):
 
 
 def collect_site_route(site, route, date, codemap):
-    """一条路线×一日期 → 记录列表（席别级）；空结果按未开售/无直达二分如实记态。"""
+    """一条路线×一日期 → 记录列表（席别级）；空结果如实记「无直达」。
+
+    日期三态（扩展⑩）：① 早于今日——防御性跳过（12306 对过去日期全端点 302，查询即被计失败）；
+    ② 超出预售期（>today+14）——按日历直接记 not_yet，不发请求（旧实现每轮为此多打数百次被拒请求）；
+    ③ 在售窗内——实采。"""
     out = []
     today = datetime.now(TZ8).date()
-    beyond = datetime.strptime(date, "%Y-%m-%d").date() > today + timedelta(days=PRESALE_DAYS)
-    rows, ep = query_od(date, route["_fc"], route["_tc"], beyond_presale=beyond)
-    polite_sleep(0.3, 0.3) if (rows is None) else polite_sleep()
-    if rows is None:
-        # 超预售期且单端点试探被拒——未开售如实记录（不虚构票价）
-        out.append(make_record(
-            SOURCE_ID, site, route["route_id"], date,
-            service_name=route.get("label", ""),
-            dept_station=route["from"], arr_station=route["to"],
-            state="not_yet", source_url=BASE + "/otn/leftTicket/init",
-            extra_json={"reason": "beyond_presale_query_rejected", "endpoint": ep},
-        ))
+    d = datetime.strptime(date, "%Y-%m-%d").date()
+    base = dict(service_name=route.get("label", ""),
+                dept_station=route["from"], arr_station=route["to"],
+                source_url=BASE + "/otn/leftTicket/init")
+    if d < today:
+        out.append(make_record(SOURCE_ID, site, route["route_id"], date, state="unavailable",
+                               extra_json={"reason": "past_date_skipped"}, **base))
         return out
+    if d > today + timedelta(days=PRESALE_DAYS):
+        out.append(make_record(SOURCE_ID, site, route["route_id"], date, state="not_yet",
+                               extra_json={"reason": "beyond_presale_by_calendar",
+                                           "presale_days": PRESALE_DAYS}, **base))
+        return out
+    rows, ep = query_od(date, route["_fc"], route["_tc"])
     if not rows:
-        state = "not_yet" if beyond else "unavailable"
-        out.append(make_record(
-            SOURCE_ID, site, route["route_id"], date,
-            service_name=route.get("label", ""),
-            dept_station=route["from"], arr_station=route["to"],
-            state=state, source_url=BASE + "/otn/leftTicket/init",
-            extra_json={"reason": "empty_result", "beyond_presale": beyond,
-                        "endpoint": ep},
-        ))
+        out.append(make_record(SOURCE_ID, site, route["route_id"], date, state="unavailable",
+                               extra_json={"reason": "empty_result", "endpoint": ep}, **base))
         return out
     for raw in rows:
         t = parse_row(raw, route["_fc"], route["_tc"], codemap)
         if not t or not t["service_no"]:
             continue
-        for seat, avail in t["seats"]:
-            if avail == "":
+        seen = set()
+        for seat in t["seats"]:
+            if seat["avail"] == "":
                 continue
-            state = _norm_avail(avail)
-            if t["can_buy"] == "IS_TIME_NOT_BUY" or beyond:
+            name = seat["seat"]
+            if name in seen:  # 同列双席别（如软卧＋动卧同映射 [23]）——以码后缀保键唯一
+                name = "%s(%s)" % (name, seat["code"])
+            seen.add(name)
+            state = _norm_avail(seat["avail"])
+            if t["can_buy"] == "IS_TIME_NOT_BUY":  # 开售时点未到（当日 D-14 且未到该站起售时刻）
                 state = "not_yet"
-            price = ""
-            for info in t["prices"].values():
-                if info["seat"] == seat:
-                    price = info["price"]
-                    break
             out.append(make_record(
                 SOURCE_ID, site, route["route_id"], date,
                 service_no=t["service_no"], service_name=route.get("label", ""),
                 dept_station=t["dept_station"], arr_station=t["arr_station"],
                 dept_time=t["dept_time"], arr_time=t["arr_time"],
-                duration=t["duration"], seat_class=seat, price_cny=price,
+                duration=t["duration"], seat_class=name,
+                price_cny=seat["price"] if seat["price"] is not None else "",
                 state=state, source_url=BASE + "/otn/leftTicket/init",
                 extra_json={
-                    "avail_raw": avail, "can_buy": t["can_buy"],
-                    "avail_count": next((i["count"] for i in t["prices"].values()
-                                         if i["seat"] == seat), ""),
+                    "seat_code": seat["code"], "avail_raw": seat["avail"],
+                    "can_buy": t["can_buy"], "avail_count": seat["count"],
                     "train_org": t["train_org"], "train_ter": t["train_ter"],
-                    "raw_price_str": t["raw_price_str"][:120],
+                    "yp_shape": t["yp_shape"], "yp_info": t["raw_price_str"],
                 },
             ))
     return out
@@ -274,26 +309,39 @@ def collect_all(sites_cfg, data_dir, log=print):
                                      % (route["from"], route["to"], route["route_id"]))
             for date in route.get("dates", dates):
                 total_pages += 1
-                try:
-                    recs = collect_site_route(site["site"], route, date, codemap_r)
-                    records.extend(recs)
-                    fail_streak = 0
-                except (RuntimeError, urllib.error.URLError, OSError) as e:
+                recs = None
+                err = None
+                for attempt in (1, 2):
+                    try:
+                        recs = collect_site_route(site["site"], route, date, codemap_r)
+                        err = None
+                        break
+                    except (RuntimeError, urllib.error.URLError, OSError) as e:
+                        err = e
+                        log("[rail12306] 查询失败(第 %d 次) %s %s %s: %s%s"
+                            % (attempt, route["route_id"], date, type(e).__name__, e,
+                               "——冷却 90s 后重试" if attempt == 1 else ""))
+                        if attempt == 1:
+                            time.sleep(90)  # 限流冷却：被 302 拒绝后给对端恢复窗口，不计入熔断
+                if err is not None:
                     fail_pages += 1
                     fail_streak += 1
-                    log("[rail12306] 查询失败 %s %s %s: %s"
-                        % (route["route_id"], date, type(e).__name__, e))
                     if fail_streak >= 5:
                         raise NetworkAbort("连续 %d 次网络级失败，熔断本轮" % fail_streak)
                     polite_sleep(3.0, 2.0)
                     continue
+                records.extend(recs)
+                fail_streak = 0
                 queries += 1
-                polite_sleep()
+                polite_sleep(2.2, 0.8)  # 查询间隔 2.2–3.0s（规格下限 1.2s；2026-12-21 实测更快会触发间歇限流）
+        log("[rail12306] %s 完成：累计 %d 条记录、查询 %d（失败 %d）"
+            % (site["site"], len(records), queries, fail_pages))
     meta = {
         "source_url": BASE + "/otn/leftTicket/init",
         "queries_ok": queries, "queries_fail": fail_pages,
         "queries_total": total_pages, "presale_days": PRESALE_DAYS,
-        "seat_index_map": {str(i): n for i, n in SEAT_IDX},
-        "price_letter_map": PRICE_LETTER,
+        "parser_version": PARSER_VERSION,
+        "seat_codes": {k: v[0] for k, v in SEAT_CODES.items()},
+        "seat_index_map": {str(v[1]): v[0] for v in SEAT_CODES.values()},
     }
     return records, meta

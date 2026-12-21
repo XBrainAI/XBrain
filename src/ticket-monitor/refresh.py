@@ -87,6 +87,8 @@ def main():
         return 0
 
     cfg = json.loads((MONITOR_ROOT / "sites.json").read_text(encoding="utf-8"))
+    # 日期口径解析（扩展⑩）：参考日按 today+ref_offsets 滚动、春运窗口取基线——采集与页面同源
+    common.apply_dates(cfg)
     tag = "%s-auto" % now_tag()
     rail_ok = flight_ok = rail_n = flight_n = 0
     failure = None
@@ -128,8 +130,9 @@ def main():
 
     # ③ 索引重建
     stamp = index_db.rebuild(MONITOR_ROOT)
-    log("[index] %d 条记录、快照 %s、半成品跳过 %d"
-        % (stamp["records"], stamp["snapshots"], stamp["partial_skipped"]))
+    log("[index] %d 条记录、快照 %s、半成品跳过 %d（参考日历史行裁剪 %d，窗口日期全量保留）"
+        % (stamp["records"], stamp["snapshots"], stamp["partial_skipped"],
+           stamp.get("ref_rows_pruned", 0)))
 
     # ④ 页面再生成
     gen = None
@@ -146,7 +149,9 @@ def main():
     # 幂等戳只记全量成功（rc=0）——部分成功不挡当日后续触发点重试
     if rc == 0:
         mark_success({"last_tag": tag, "rail_records": rail_n,
-                      "flight_records": flight_n, "index": stamp})
+                      "flight_records": flight_n, "index": stamp,
+                      "ref_dates": cfg["defaults"]["ref_dates"],
+                      "window_dates": cfg["defaults"]["window_dates"]})
     log("[结束] rc=%d rail=%d条 flights=%d条 tag=%s" % (rc, rail_n, flight_n, tag))
     if rc != 0 and args.notify:
         notify("票务监测异常", "rc=%d\n%s" % (rc, failure or "部分源失败"))
