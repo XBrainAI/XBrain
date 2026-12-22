@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 子站 · 太原春节家庭游 · 第 5 代版式
+  ----------------------------------------------------------------------------
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  派生：由威海春节家庭游站（第 5 代版式、SPEC-071 交付·最近同型）派生换肤「晋阳绛红」与内容重写，
+        内容为 SPEC-073（太原春节家庭游调研与子站）调研交付——A/B/C 三路调研＋SPEC-068 管线
+        12306 实采互证（年味实况/景点逐点/交通住宿餐饮），证据分级与来源见
+        待出行方案/太原春节家庭游候选方案（20270202-0208）.md
+  纪律：h1 属地名前缀与门户 title 逐字一致（§14.16.1）；实体卡 ≥3 图（§14.16.2）；
+        「餐饮安排」逐餐化 V10（§14.16.6）；「吃什么与手信」在位（§14.16.5）；
+        未出行站图注一律「示意·非实拍，出行后替换」（§14.16.2）；
+        票务面：本站不设独立票务页——同走廊（广州⇌太原）由 SPEC-068 采集面山西站点块承载
+        （v6 去重政策合规·K5 默认口径），动态入口经「四季景点 · 票务汇总」页发现（站内零票务链接惯例）
+  ============================================================================
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>太原·晋阳年味七日候选 · XBrain</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #170f12;
+      --xb-mid: #211619;
+      --xb-light: #2e2024;
+      --accent: #a8434f;            /* 晋阳绛红（太原子站·古县城灯会与晋祠古建的绛红系） */
+      --accent2: #e4b8ae;
+      --accent-glow: rgba(168, 67, 79, 0.16);
+      --accent-border: rgba(168, 67, 79, 0.26);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(168, 67, 79, 0.22) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(228, 184, 174, 0.10) 0%, transparent 40%);
+      --text: #f2ece4;
+      --text-dim: rgba(226, 214, 200, 0.62);
+      --text-hint: rgba(226, 214, 200, 0.35);
+      --danger: #ff6b6b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #6fb9c4); color: #241a06; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(127,179,198,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(127,179,198,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #241a06; background: linear-gradient(160deg, #e3c878, #c39a38); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(127,179,198,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(127,179,198,.10), rgba(127,170,186,.06) 55%, transparent); border-top: 1px solid rgba(127,179,198,.35); border-bottom: 1px solid rgba(127,179,198,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,170,186,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,170,186,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #241a06; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,170,186,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(127,179,198,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,170,186,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #241a06; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 月湖晨景 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与 src/site-template-v5-test.html 同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,170,186,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,170,186,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
+    </style>
+</head>
+  <body>
+
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+    
+
+    <!-- ===== TOP NAV（游玩组＋决策组；完成页加「游记」组尾链接；按站点改条目）===== -->
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
+      <a href="#transport">交通用车</a>
+      <a href="#peak">错峰策略</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">气候适老</a>
+      <a href="#budget">费用估算</a>
+      <a href="#tips">贴士装备</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩榜</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案</a>
+      <a href="#transport">往返交通与当地用车</a>
+      <a href="#peak">错峰策略</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">营业时间</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">气候与适老评估</a>
+      <a href="#budget">费用估算</a>
+      <a href="#tips">实用贴士与装备</a>
+    </div>
+  </nav>
+
+
+    <!-- ===== 宣传 HERO（V1）===== -->
+
+    <section class="fhero" id="top">
+    <img class="fhero-bg" src="index.html.jpg" alt="图库示意：太原古县城灰瓦屋顶群与城市天际线（携程；出行后替换实拍）" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">太原</span>
+      <span class="fh-vline">晋祠宋塑 · 古县城灯会 · 面香醋香年味</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">7 天 6 晚 · 直飞约 2.5-2.9 小时〔A/B〕 · 全家 7 人</span>
+      <h1 class="fh-title">太原·晋阳年味七日候选<span>晋祠宋塑 × 古县城灯会 × 晋商面香</span></h1>
+      <p class="fh-slogan">节前吃透晋祠与文博的淡季红利，除夕围炉一桌晋味宴，初一在古城灯会里过年</p>
+      <div class="fh-chips">
+        <span class="fh-chip">直飞广州⇌太原日均 8 班〔B·冬航季〕南航 3 往返含 C919〔A〕</span>
+        <span class="fh-chip">高铁 G408 8h04 · 动卧 D918 夜行〔A·12306 实采〕</span>
+        <span class="fh-chip">山西博物院免费预约 · 晋祠 60 周岁+ 免票〔A〕</span>
+        <span class="fh-chip">干冷 -6~9℃ · 集中供暖 11 月~3 月〔A·条例〕</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== 速览四格（V2）===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>玩几天</small><b>7 天 6 晚</b><span>年廿六去 · 初三回</span></div>
+      <div class="fs-item"><small>怎么去</small><b>直飞约 2.5-2.9 小时</b><span>广州⇌太原 · G408/动卧 D918 兜底〔A/B〕</span></div>
+      <div class="fs-item"><small>住哪里</small><b>迎泽·柳巷 · 一住到底</b><span>6 晚不搬行李 · 晋源一日圈</span></div>
+      <div class="fs-item"><small>花多少</small><b>约 ¥2.8万–11万</b><span>7 人全包的估算 [估算]</span></div>
+    </div>
+    </div>
+
+  </div>
+
+<!-- ===== 家人层容器（.fam）：吸顶页签装在首位，滚到决策分界即随容器滚走 ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+    <!-- ===== 必玩榜（V4：图墙＋点开细看）===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>太原必玩榜</span>
+    </h2>
+    <p class="lead">10 个地方，点图看大图，点名字看怎么玩；古县城嘉年华 2027 会期待官宣（2026 先例腊月廿三开灯·免费入城）回捞卡在下方逐个看区</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="晋祠/晋祠_圣母殿彩塑侍女_搜狐.jpg" alt="图库示意：晋祠圣母殿彩塑侍女像（搜狐）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="晋祠/晋祠_圣母殿彩塑侍女_搜狐.jpg" alt="图库示意：圣母殿彩塑侍女像（搜狐）" loading="lazy" decoding="async"><img src="晋祠/晋祠_水镜台匾额_山西晚报.jpg" alt="图库示意：水镜台匾额（山西晚报）" loading="lazy" decoding="async"><img src="晋祠/晋祠_石狮红灯笼匾额_抖音百科.jpg" alt="图库示意：晋祠石狮与红灯笼（抖音百科）" loading="lazy" decoding="async"><img src="晋祠/晋祠_古亭绿瓦红柱_小宇宙.jpg" alt="图库示意：古亭绿瓦红柱（小宇宙）" loading="lazy" decoding="async"><img src="晋祠/晋祠_献殿匾额_階上生活.jpg" alt="图库示意：献殿匾额（階上生活）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-jinci"><b>晋祠（60+ 免票·适老主力）</b><i>宋塑侍女像·难老泉·周柏"三绝"〔A·官网〕——平地为主全行程最适老</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="山西博物院/山西博物院_西周鸟尊_搜狐.jpg" alt="图库示意：西周鸟尊（搜狐）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="山西博物院/山西博物院_西周鸟尊_搜狐.jpg" alt="图库示意：西周鸟尊（搜狐）" loading="lazy" decoding="async"><img src="山西博物院/山西博物院_青铜展厅凤鸟浮雕_wangtat.jpg" alt="图库示意：青铜展厅凤鸟浮雕（wangtat）" loading="lazy" decoding="async"><img src="山西博物院/山西博物院_青铜展柜陈列_icity.jpg" alt="图库示意：青铜展柜陈列（icity）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-bowuyuan"><b>山西博物院（免费预约）</b><i>晋侯鸟尊的老家——提前 3 日约·每单 3 人拆 3 单〔A·官网〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="太原古县城/太原古县城_灰瓦屋顶群鸟瞰_携程.jpg" alt="图库示意：古县城灰瓦屋顶群鸟瞰（携程）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="太原古县城/太原古县城_灰瓦屋顶群鸟瞰_携程.jpg" alt="图库示意：灰瓦屋顶群鸟瞰（携程）" loading="lazy" decoding="async"><img src="太原古县城/太原古县城_城墙灯光秀_凤凰网.jpg" alt="图库示意：城墙灯光秀（凤凰网）" loading="lazy" decoding="async"><img src="太原古县城/古县城_舞狮表演_人民网.jpg" alt="图库示意：舞狮巡游（人民网）" loading="lazy" decoding="async"><img src="太原古县城/太原古县城_湖畔亭阁夜色_欧洲时报.jpg" alt="图库示意：湖畔亭阁夜色（欧洲时报）" loading="lazy" decoding="async"><img src="太原古县城/太原古县城_屋顶群与现代高楼_携程.jpg" alt="图库示意：屋顶群与现代高楼（携程）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-gucheng"><b>太原古县城（年味主场）</b><i>免费入城嘉年华·2026 先例 3000 架无人机〔B〕89.8 万人次〔A〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="天龙山石窟/天龙山佛首_回归特写_人民网山西.jpg" alt="图库示意：天龙山回归佛首特写（人民网山西）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="天龙山石窟/天龙山佛首_回归特写_人民网山西.jpg" alt="图库示意：回归佛首特写（人民网山西）" loading="lazy" decoding="async"><img src="天龙山石窟/天龙山石窟_崖壁窟龛山林_速豹新闻.jpg" alt="图库示意：崖壁窟龛（速豹新闻）" loading="lazy" decoding="async"><img src="天龙山石窟/天龙山_道入西天石阶_階上生活.jpg" alt="图库示意：道入西天石阶（階上生活）" loading="lazy" decoding="async"><img src="天龙山石窟/天龙山佛首_木座陈列_icity.jpg" alt="图库示意：佛首木座陈列（icity）" loading="lazy" decoding="async"><img src="天龙山石窟/天龙山佛首_石雕头像_搜狐.jpg" alt="图库示意：石雕佛头像（搜狐）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-tianlongshan"><b>天龙山石窟（佛首回归）</b><i>第 8 窟北齐佛首 2021 回归故土〔A〕——晋祠同日联游动线</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="蒙山大佛/蒙山大佛_崖壁祈福锦旗_tripadvisor.jpg" alt="图库示意：蒙山大佛崖壁祈福锦旗（tripadvisor）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="蒙山大佛/蒙山大佛_崖壁祈福锦旗_tripadvisor.jpg" alt="图库示意：崖壁祈福锦旗（tripadvisor）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山大佛_双目闭合特写_抖音百科.jpg" alt="图库示意：大佛双目闭合特写（抖音百科）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山大佛_夜色金光钟亭_携程.jpg" alt="图库示意：夜色金光钟亭（携程）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山景区_山碑花田_携程.jpg" alt="图库示意：蒙山山碑（携程）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山_连理塔绿树丝带_B站.jpg" alt="图库示意：连理塔（B站）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-mengshan"><b>蒙山大佛（晋源机动）</b><i>摩崖巨佛·开化寺连理塔〔C〕——晋源翼补漏位</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">6</span>
+        <div class="media-cover"><img src="中国煤炭博物馆/煤炭博物馆_煤海探秘展区_搜狐.jpg" alt="图库示意：煤海探秘展区（搜狐）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="中国煤炭博物馆/煤炭博物馆_煤海探秘展区_搜狐.jpg" alt="图库示意：煤海探秘展区（搜狐）" loading="lazy" decoding="async"><img src="中国煤炭博物馆/煤炭博物馆_模拟矿井调度盘_携程.jpg" alt="图库示意：模拟矿井调度盘（携程）" loading="lazy" decoding="async"><img src="中国煤炭博物馆/煤炭博物馆_精品馆地图墙_搜狐.jpg" alt="图库示意：精品馆地图墙（搜狐）" loading="lazy" decoding="async"><img src="中国煤炭博物馆/煤炭博物馆_煤精标本展柜_搜狐.jpg" alt="图库示意：煤精标本展柜（搜狐）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-meiboguan"><b>中国煤炭博物馆（模拟矿井）</b><i>乘矿车"下井"的沉浸爆点——孩子的文博线最爱</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">7</span>
+        <div class="media-cover"><img src="食品街/食品街_牌楼夜景_抖音百科.jpg" alt="图库示意：食品街牌楼夜景（抖音百科）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="食品街/食品街_牌楼夜景_抖音百科.jpg" alt="图库示意：食品街牌楼夜景（抖音百科）" loading="lazy" decoding="async"><img src="食品街/食品街_牌楼人流霓虹_搜狐.jpg" alt="图库示意：牌楼人流霓虹（搜狐）" loading="lazy" decoding="async"><img src="食品街/太原食品街_老香村夜景_Trip.jpg" alt="图库示意：老香村夜景（Trip）" loading="lazy" decoding="async"><img src="食品街/太原食品街_灯饰拱门_Trip.jpg" alt="图库示意：灯饰拱门（Trip）" loading="lazy" decoding="async"><img src="食品街/食品街_仿古街夜色_携程.jpg" alt="图库示意：仿古街夜色（携程）" loading="lazy" decoding="async"><img src="柳巷钟楼街/钟楼街_灰砖巷欧式老楼_搜狐.jpg" alt="图库示意：钟楼街灰砖巷老楼（搜狐）" loading="lazy" decoding="async"><img src="柳巷钟楼街/柳巷年味_古巷红灯笼金匾_搜狐.jpg" alt="图库示意：柳巷年味红灯笼（搜狐）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-liuxiang"><b>食品街·柳巷钟楼街（年市夜彩）</b><i>钟楼街春节 106.1 万人次〔A〕——每晚晚餐锚点＋年货线</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">8</span>
+        <div class="media-cover"><img src="太原植物园/太原植物园_温室环形步道_澎湃.jpg" alt="图库示意：温室环形步道（澎湃）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="太原植物园/太原植物园_温室环形步道_澎湃.jpg" alt="图库示意：温室环形步道（澎湃）" loading="lazy" decoding="async"><img src="太原植物园/太原植物园_温室内喷雾绿意_澎湃.jpg" alt="图库示意：温室内喷雾绿意（澎湃）" loading="lazy" decoding="async"><img src="太原植物园/太原植物园_湖畔玻璃穹顶_浮生世界.jpg" alt="图库示意：湖畔玻璃穹顶（浮生世界）" loading="lazy" decoding="async"><img src="太原植物园/太原植物园_入口石碑_抖音百科.jpg" alt="图库示意：入口石碑（抖音百科）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-zhiwuyuan"><b>太原植物园（温室穹顶）</b><i>冬季"室内热带"——三个木结构穹顶的适老适幼名片</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">9</span>
+        <div class="media-cover"><img src="永祚寺双塔/永祚寺双塔_太原双塔寺航拍_携程.jpg" alt="图库示意：永祚寺双塔航拍（携程）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="永祚寺双塔/永祚寺双塔_太原双塔寺航拍_携程.jpg" alt="图库示意：双塔寺航拍（携程）" loading="lazy" decoding="async"><img src="永祚寺双塔/双塔公园_红亭框景双塔湖景_携程.jpg" alt="图库示意：红亭框景双塔（携程）" loading="lazy" decoding="async"><img src="永祚寺双塔/永祚寺_牡丹雨珠_央广网.jpg" alt="图库示意：永祚寺牡丹（央广网·5 月花季）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-shuangta"><b>永祚寺双塔（文笔双峰）</b><i>太原城市地标·明代砖塔无梁殿——半日轻量位</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">10</span>
+        <div class="media-cover"><img src="太原动物园/动物园_大熊猫特写_搜狐.jpg" alt="品类示意：动物园大熊猫（搜狐）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="太原动物园/动物园_大熊猫特写_搜狐.jpg" alt="品类示意：大熊猫（搜狐）" loading="lazy" decoding="async"><img src="太原动物园/动物园_亚洲象_携程.jpg" alt="品类示意：亚洲象（携程）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-dongwuyuan"><b>动物园庙会（初一启幕·推定）</b><i>十二届先例 16 天·首道门票 10 元〔C〕——2027 会期 1 月官宣盯办</i></a>
+      </div>
+    </div>
+
+
+        <h3 class="rlist-title">逐个看怎么玩（点标题展开；古县城 2027 会期待官宣回捞卡在列）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-jinci">
+        <summary><span class="rc-emoji">🏛️</span><b>晋祠（晋祠天龙山景区）</b><span class="rc-tag">宋建瑰宝 · 半日 · 适老主力</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="晋祠/晋祠_圣母殿彩塑侍女_搜狐.jpg" alt="图库示意：晋祠圣母殿彩塑侍女像（搜狐）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="晋祠/晋祠_圣母殿彩塑侍女_搜狐.jpg" alt="图库示意：圣母殿彩塑侍女像（搜狐）" loading="lazy" decoding="async"><img src="晋祠/晋祠_水镜台匾额_山西晚报.jpg" alt="图库示意：水镜台匾额（山西晚报）" loading="lazy" decoding="async"><img src="晋祠/晋祠_石狮红灯笼匾额_抖音百科.jpg" alt="图库示意：石狮红灯笼（抖音百科）" loading="lazy" decoding="async"><img src="晋祠/晋祠_古亭绿瓦红柱_小宇宙.jpg" alt="图库示意：古亭绿瓦红柱（小宇宙）" loading="lazy" decoding="async"><img src="晋祠/晋祠_献殿匾额_階上生活.jpg" alt="图库示意：献殿匾额（階上生活）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>"三绝"＝圣母殿宋代彩塑侍女像、难老泉、周柏（约三千年）——中国现存最早的皇家园林祠堂</li><li><b>淡季 9:00-17:00；全价 80/半价 40；60 周岁+ 凭身份证免票 [A·官网]——3 位老人免票</b>；晋祠天龙山通票仅当日有效 [A]</li><li>晋祠公园（免费区）先走一段、再进博物馆收费区 [D·通行口径]——老人节奏自选；讲解价格未核到（到馆咨询）</li><li><b>2024-12-26 起晋祠天龙山景区为国家 5A（太原首个）[A·文旅部名录经省文旅厅]</b>；公交 308/804/856 路直达 [A·官网]</li><li>平地为主＋少量台阶＝全行程最适老的人文主力点；与天龙山石窟同日联游（<b>联票 110 元当日有效 [A·官网]</b>·包车动线）</li><li>淡季 16:30 停止检票、售票 8:30-17:00 [A·官网]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>太原市晋源区悬瓮山麓（市区西南约 25km、车程 40 分钟 [D]）</p><p><b>开放 · 门票 · 预约：</b>淡季 9:00-17:00、80/40、60+ 免票 [A·官网]；2026 先例"无预约不入馆"严格限流预约 [A·底稿]——2027 春节预约口径 1 月盯办 [D]</p><p><b>冬季注意：</b>园区风大体感冷——室内殿宇与室外轮换；泉池边石板防滑</p><p><b>人流错峰：</b>节前工作日从容 [D·方向性]；初一~初三本地香客与游客叠峰——初二补漏位避开上午主峰</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-bowuyuan">
+        <summary><span class="rc-emoji">🏺</span><b>山西博物院</b><span class="rc-tag">免费预约 · 半日 · 室内主力</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="山西博物院/山西博物院_西周鸟尊_搜狐.jpg" alt="图库示意：西周鸟尊（搜狐）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="山西博物院/山西博物院_西周鸟尊_搜狐.jpg" alt="图库示意：西周鸟尊（搜狐）" loading="lazy" decoding="async"><img src="山西博物院/山西博物院_青铜展厅凤鸟浮雕_wangtat.jpg" alt="图库示意：青铜展厅凤鸟浮雕（wangtat）" loading="lazy" decoding="async"><img src="山西博物院/山西博物院_青铜展柜陈列_icity.jpg" alt="图库示意：青铜展柜陈列（icity）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>晋侯鸟尊（院徽原型）、商代鸮卣"愤怒的小鸟"、三清殿琉璃鸱吻——晋文明一万年一条线</li><li><b>免费；2025-09-01 起提前 3 日（不含当天）经微信服务号/公众号实名预约 [B·省文旅厅转官方公告]、每单限 3 人→7 人拆 3 单 [A·官网票务须知]</b>；9:00-17:00、16:00 停入 [A]；<b>青铜博物馆分馆免预约入馆 [A·官网]＝青铜博物馆分馆免预约入馆 [A·官网]＝溢出预案</b></li><li>特展口径：收费特展在档（"时空变调"数字艺术展 [A·省文物局公示]）；"晋魂"12 专题基本陈列 [A]</li><li><b>周一闭馆、逢法定节假日正常开放；2026 先例＝除夕(2/16)、初一(2/17)闭馆、初二起开放 [B·太原市政府门户转]→2027 预计 2/5-2/6 闭馆、2/8（周一逢假期）照常</b></li><li>雨雪天/最冷时段的室内主力模块；骨架排 02-03 全日上午（开门即入）；与煤炭博物馆同区块（滨河西路一线）可同日串联 [D]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>太原市万柏林区滨河西路（市区打车约 20-30 分钟 [D估]）</p><p><b>开放 · 门票 · 预约：</b>9:00 开馆/16:00 停入 [A·官网]；预约＝公众号提前 3 日、每单 3 人、每日每证 1 次 [A]——<b>D1 到达当晚就约 02-03 的单（拆 3 单）</b></p><p><b>冬季注意：</b>馆内暖气足——进门脱外套；文创店控制在馆时长</p><p><b>人流错峰：</b>免费馆春节亲子多——开门即入；闭馆日（除夕/初一预计）改古县城/食品街</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-gucheng">
+        <summary><span class="rc-emoji">🎆</span><b>太原古县城（年味主场）</b><span class="rc-tag">免费入城 · 晚间 · 初一主线</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="太原古县城/太原古县城_城墙灯光秀_凤凰网.jpg" alt="图库示意：太原古县城城墙灯光秀（凤凰网）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="太原古县城/太原古县城_城墙灯光秀_凤凰网.jpg" alt="图库示意：城墙灯光秀（凤凰网）" loading="lazy" decoding="async"><img src="太原古县城/太原古县城_灯光秀大场面_凤凰网.jpg" alt="图库示意：灯光秀大场面（凤凰网）" loading="lazy" decoding="async"><img src="太原古县城/古县城_晋阳古城光影_凤凰网.jpg" alt="图库示意：晋阳古城光影（凤凰网）" loading="lazy" decoding="async"><img src="太原古县城/古县城_舞狮表演_人民网.jpg" alt="图库示意：舞狮巡游（人民网）" loading="lazy" decoding="async"><img src="太原古县城/太原古县城_湖畔亭阁夜色_欧洲时报.jpg" alt="图库示意：湖畔亭阁夜色（欧洲时报）" loading="lazy" decoding="async"><img src="太原古县城/太原古县城_楼阁灯笼醋铺坊_高德.jpg" alt="图库示意：楼阁灯笼醋铺坊（高德）" loading="lazy" decoding="async"><img src="太原古县城/太原古县城_德隆望重牌楼_欧洲时报.jpg" alt="图库示意：德隆望重牌楼（欧洲时报）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>明代太原县城复建城——"一城看晋阳"；2026"欢乐中国年 古城奇遇记"福马迎春嘉年华：城墙灯光秀＋巡游＋社火舞狮＋<b>3000 架无人机灯光秀 [A·太原市文旅局→B·央视网增证]</b></li><li><b>免门票、免费登城墙、免费停车 [C]；2026 嘉年华免预约、2/10（小年夜）开灯 [A·太原市文旅局/B·太原广播电视台]——2027 大概率延续（1 月官宣盯办）</b></li><li><b>2026 春节接待 89.8 万人次、日均客流创开城以来新高 [A·山西省政府转文]——太原年味载体体量第一</b>；开放约 9:30-22:00 [C·POI]，夜景平地适老</li><li>2026 先例腊月廿三（小年）即开灯——**节前 02-02（腊月廿五）起即可看首场**〔A 路推定〕；食品街/柳巷晚餐天然串联</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>太原市晋源区（古城）；主城车程约 30 分钟 [D·估]</p><p><b>开放 · 门票 · 预约：</b>免费入城 [B/C]；2027 嘉年华会期待官宣（2027-01 腊月廿三前后终核）；夜场灯光秀以当日公告为准</p><p><b>冬季注意：</b>夜间室外限时 40-60 分钟一轮＋热食取暖轮换；人潮看好孩子（联系卡）</p><p><b>人流错峰：</b>节前工作日晚最从容；除夕夜/初一晚峰值——晚餐错峰后再入场</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-tianlongshan">
+        <summary><span class="rc-emoji">🪷</span><b>天龙山石窟（佛首回归）</b><span class="rc-tag">国宝线 · 半日 · 晋祠联游</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="天龙山石窟/天龙山佛首_回归特写_人民网山西.jpg" alt="图库示意：天龙山回归佛首特写（人民网山西）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="天龙山石窟/天龙山佛首_回归特写_人民网山西.jpg" alt="图库示意：回归佛首特写（人民网山西）" loading="lazy" decoding="async"><img src="天龙山石窟/天龙山石窟_崖壁窟龛山林_速豹新闻.jpg" alt="图库示意：崖壁窟龛（速豹新闻）" loading="lazy" decoding="async"><img src="天龙山石窟/天龙山_道入西天石阶_階上生活.jpg" alt="图库示意：道入西天石阶（階上生活）" loading="lazy" decoding="async"><img src="天龙山石窟/天龙山佛首_木座陈列_icity.jpg" alt="图库示意：佛首木座陈列（icity）" loading="lazy" decoding="async"><img src="天龙山石窟/天龙山佛首_石雕头像_搜狐.jpg" alt="图库示意：石雕佛头像（搜狐）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>东魏~北齐~隋唐 25 窟 500 余尊造像——"天龙山样式"石窟艺术〔C·百科〕；<b>第 8 窟北齐佛首 2021 年回归（第 100 件回归流失文物）、2023 归位 [A·新华社系/B·新华网]——"天龙山回归佛首特展"国宝回归厅常设 [B]</b></li><li><b>门票 50/半价 25；60 周岁+ 免票 [A·官网价格公示]</b>；8:30-17:00、售票至 16:30 [A]；山上无索道（同名景区条目已排除 [B 路]）</li><li><b>雪天即临时闭馆（2023/2025/2026 三年连续先例 [B·央视/新华网/锦绣太原]）——"看天出行"纪律</b>；观光专线公交同步停发 [B]；封闭则晋祠半天＋返城文博线加时，<b>不自驾盘山路 [D]</b></li><li><b>官方推荐动线＝摆渡车上山顶一路向下，"适合老年人、带孩子游客" [C·本地宝]</b>；与晋祠同景区、车程约 10-15 分钟——上午晋祠＋午后天龙山包车联游 [D·设计]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>晋源区西南天龙山（晋祠西约 11km·同 5A 景区 [A·晋源区政府]）</p><p><b>开放 · 门票 · 预约：</b>8:30-17:00、50 元/60+ 免 [A]；雪天即闭馆三年先例 [B]——当日以景区公告为准</p><p><b>冬季注意：</b>山风更大、体感更冷——压缩户外段；栈道台阶防滑</p><p><b>人流错峰：</b>午后段人少于晋祠主峰 [D·方向性]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-mengshan">
+        <summary><span class="rc-emoji">🛕</span><b>蒙山大佛（晋源机动）</b><span class="rc-tag">摩崖巨佛 · 机动半日 · 晋源翼</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="蒙山大佛/蒙山大佛_崖壁祈福锦旗_tripadvisor.jpg" alt="图库示意：蒙山大佛崖壁祈福锦旗（tripadvisor）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="蒙山大佛/蒙山大佛_崖壁祈福锦旗_tripadvisor.jpg" alt="图库示意：崖壁祈福锦旗（tripadvisor）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山大佛_双目闭合特写_抖音百科.jpg" alt="图库示意：大佛特写（抖音百科）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山大佛_夜色金光钟亭_携程.jpg" alt="图库示意：夜色金光钟亭（携程）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山景区_山碑花田_携程.jpg" alt="图库示意：蒙山山碑（携程）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山大佛_花坛国泰民安_携程.jpg" alt="图库示意：花坛国泰民安（携程）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山胜境_景区大门石刻_携程.jpg" alt="图库示意：蒙山胜境大门（携程）" loading="lazy" decoding="async"><img src="蒙山大佛/蒙山_连理塔绿树丝带_B站.jpg" alt="图库示意：连理塔（B站）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>北齐天保年间摩崖大佛（外露胸颈高 17.5m、唐记载"高二百尺"约合 63m、比乐山大佛早 162 年 [C·多源]）＋开化寺连理塔＋"蒙山晓月"〔C〕</li><li><b>淡季六折 30 元（原 50；2026-10-21 起运营期至 2027-03-31 覆盖窗口）[A·太原文旅局]</b>；观光车单程 6 元/往返 12 元 [C·两源]＝老人压减步行刚需</li><li><b>淡季 8:30-17:30、16:00 停止售检票 [A·淡季运营公告]</b>；电话 0351-6856911 [C]；雪天专项先例未核到（纳入雪天预案 [D]）</li><li>晋源翼补漏位：初二"蒙山/植物园/东湖醋园"三选二 [D·设计]</li><li>夜间亮灯场景（图证 [C·携程]）——若排傍晚则注意返程照明与防滑 [D]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>晋源区寺底村（主城西南约 20km、车程 30-40 分钟 [C/D]）</p><p><b>开放 · 门票 · 预约：</b>淡季 8:30-17:30、30 元、观光车 12 元往返 [A/C]</p><p><b>冬季注意：</b>山谷风大；登山段视小交通运行情况量力 [D]</p><p><b>人流错峰：</b>晋源三点位互为备份——哪家人少进哪家 [D]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-meiboguan">
+        <summary><span class="rc-emoji">⛏️</span><b>中国煤炭博物馆（模拟矿井）</b><span class="rc-tag">煤海探秘 · 半日 · 孩子爆点</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="中国煤炭博物馆/煤炭博物馆_煤海探秘展区_搜狐.jpg" alt="图库示意：煤海探秘展区（搜狐）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="中国煤炭博物馆/煤炭博物馆_煤海探秘展区_搜狐.jpg" alt="图库示意：煤海探秘展区（搜狐）" loading="lazy" decoding="async"><img src="中国煤炭博物馆/煤炭博物馆_模拟矿井调度盘_携程.jpg" alt="图库示意：模拟矿井调度盘（携程）" loading="lazy" decoding="async"><img src="中国煤炭博物馆/煤炭博物馆_精品馆地图墙_搜狐.jpg" alt="图库示意：精品馆地图墙（搜狐）" loading="lazy" decoding="async"><img src="中国煤炭博物馆/煤炭博物馆_煤精标本展柜_搜狐.jpg" alt="图库示意：煤精标本展柜（搜狐）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>成人 60 元全含（"煤海探秘"全套展馆＋模拟矿井＋4D 动感影厅）；优待 30；60-70 周岁半价；70 周岁+ 免票 [C·三源交叉]</b>——底稿"60/80 口径不一"更新为 60 全含口径</li><li>模拟矿井＝亚洲最大（3200㎡、参观线 800m、1993 年建成）[C·百科]；每批配安全引导讲解员 [C]</li><li><b>9:00-16:30（2025-11-01 起 [A+C]）</b>；周一闭馆口径不一 [C·冲突留痕]；<b>除夕/初一是否闭馆未核到——行前电话 0351-6180108 [B 路]</b></li><li>与博物院相距约 1.5km（滨河西文博带同日串联动线 [C/D]）；井下巷道低矮、体感凉——老人量力、孩子加外套 [C/D]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>万柏林区迎泽西大街 2 号（迎泽桥西·距博物院约 1.5km [C]）</p><p><b>开放 · 门票 · 预约：</b>9:00-16:30、60 元全含/优待 30 [A+C/C]；预约渠道＝馆方/「乌金之旅」公众号 [C]</p><p><b>冬季注意：</b>模拟矿井段恒温偏凉——给孩子加一件外套 [D·体验口径]</p><p><b>人流错峰：</b>上午博物院→午后煤博馆错峰 [D·设计]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-shuangta">
+        <summary><span class="rc-emoji">🗼</span><b>永祚寺双塔（文笔双峰）</b><span class="rc-tag">城市地标 · 半日轻量 · 收官位</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="永祚寺双塔/永祚寺双塔_太原双塔寺航拍_携程.jpg" alt="图库示意：永祚寺双塔航拍（携程）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="永祚寺双塔/永祚寺双塔_太原双塔寺航拍_携程.jpg" alt="图库示意：双塔寺航拍（携程）" loading="lazy" decoding="async"><img src="永祚寺双塔/双塔公园_红亭框景双塔湖景_携程.jpg" alt="图库示意：红亭框景双塔（携程）" loading="lazy" decoding="async"><img src="永祚寺双塔/永祚寺_牡丹雨珠_央广网.jpg" alt="图库示意：永祚寺牡丹（央广网·5 月花季非冬季实拍）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>"双塔凌霄"＝太原古八景、城市地标：明代砖塔双峰并立、<b>全砖无梁殿建筑 [C·省文物局口径]</b>——"太原"影像的第一符号</li><li><b>淡季（11/1-次年 3/31）门票 20 元（旺季 30）[A·太原市政府门户原文]</b>；淡季 9:00-17:00 [A+C]；游览 1-2 小时 [A·市政府]</li><li>明代牡丹"紫霞仙"400 余年（5 月花季·图注明非冬季实拍）[C·央广网图证]；宝贤堂碑刻 [C]</li><li>双塔公园＝塔影湖景＋红亭框景机位、免费 [C]——平地散步适老；初二收官午后段或任一傍晚轻量排入 [D·设计]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>迎泽区郝庄镇（市区东南约 4km [D·估]）</p><p><b>开放 · 门票 · 预约：</b>淡季 9:00-17:00、20 元 [A]</p><p><b>冬季注意：</b>塔院风大；公园步道防滑</p><p><b>人流错峰：</b>轻量点——任一午后顺访即可 [D]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-fenhe">
+        <summary><span class="rc-emoji">🌉</span><b>汾河景区（雁丘·汾河晚渡）</b><span class="rc-tag">免费滨水 · 傍晚散步锚点</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="汾河景区/汾河景区_河流穿城航拍_人民网山西.jpg" alt="图库示意：汾河穿城航拍（人民网山西）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="汾河景区/汾河景区_河流穿城航拍_人民网山西.jpg" alt="图库示意：汾河穿城航拍（人民网山西）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.2rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（1/3）——滨水步道/雁丘图源受限〔AC12 缺图态〕</div></div></div>
+          <ul class="rc-why">
+<li>汾河景区＝43km 穿城滨水绿带（免费 [C·城市公园属性]）；<b>雁丘园＝汾河四期（2023-09-30 开放 [A·市政府专页]、尖草坪区柴西高速桥南 800 米·市中心以北约 10-12km [D]）</b>——元好问《摸鱼儿·雁丘词》主题仿金元古建群（好问楼/双飞亭/千山亭）[A/C]</li><li>"汾河晚渡"为重塑"古晋阳八景"段（滨河市区段）[A·省水利厅转述]；<b>官方"雁丘园冬日景致"摄影专题印证冬季正常开放 [A·山西省政府]</b></li><li>非独立半天：任一天傍晚的散步锚点（滨河东/西路多入口）——老人晚饭后 40 分钟一轮往返 [D·设计]</li><li>冬季河畔风大——限时一轮、防风帽 [D]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>滨河东西路沿线（柳巷商圈打车 10-15 分钟 [D·估]）</p><p><b>开放 · 门票 · 预约：</b>全天候免费开放〔D〕</p><p><b>冬季注意：</b>河面结冰勿上冰；岸边湿滑段绕行</p><p><b>人流错峰：</b>晚饭后本地散步流多——早一点去 [D·方向性]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-zhiwuyuan">
+        <summary><span class="rc-emoji">🌴</span><b>太原植物园（温室穹顶）</b><span class="rc-tag">室内热带 · 半日 · 雨雪备选</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="太原植物园/太原植物园_温室环形步道_澎湃.jpg" alt="图库示意：温室环形步道（澎湃）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="太原植物园/太原植物园_温室环形步道_澎湃.jpg" alt="图库示意：温室环形步道（澎湃）" loading="lazy" decoding="async"><img src="太原植物园/太原植物园_温室内喷雾绿意_澎湃.jpg" alt="图库示意：温室内喷雾绿意（澎湃）" loading="lazy" decoding="async"><img src="太原植物园/太原植物园_湖畔玻璃穹顶_浮生世界.jpg" alt="图库示意：湖畔玻璃穹顶（浮生世界）" loading="lazy" decoding="async"><img src="太原植物园/太原植物园_入口石碑_抖音百科.jpg" alt="图库示意：入口石碑（抖音百科）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>三大温室穹顶（热带雨林馆/沙生植物馆/主题花卉馆）＋植物科普馆＋昆虫标本馆 [C·百科＋多篇交叉]</b>——冬季"室内热带"＝干冷线的适老适幼王牌：温室内温暖、环形步道平缓 [C·图证]</li><li><b>冬季（11/1-3/31）门票 30/半价 15 元 [A·文旅局＋本地宝两源]</b>；旺季 50 [C]；冬季 8:30-18:00（与文旅局 2025 版 9:00-18:00 差 30 分钟 [C·冲突留痕]——以当日公示为准）</li><li>"6 岁以下/60+ 免票"仅 [C] 单源弱证据——现场核 [B 路留痕]</li><li>晋源翼成员（市区西南约 13km [D·估]）——初二"蒙山/植物园/东湖醋园"三选二；雨雪/极冷日顶替位 [D·设计]</li><li>网红打卡属性（穹顶夜景灯光 [C·浮生世界图证]）——白天适老优先、夜景机动 [D]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>晋源区太古路与晋阳大道交叉口（近古县城/晋阳湖·主城西南约 15km [C/D]）</p><p><b>开放 · 门票 · 预约：</b>冬季 8:30-18:00、30/15 元 [A+C/C]</p><p><b>冬季注意：</b>温室内外温差大——进出脱穿纪律；馆内湿滑段防滑</p><p><b>人流错峰：</b>工作日午前从容；周末亲子多 [D·方向性]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-dongwuyuan">
+        <summary><span class="rc-emoji">🎪</span><b>动物园庙会（初一启幕·推定）</b><span class="rc-tag">年俗 IP · 半日 · 窗口尾段</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="太原动物园/动物园_大熊猫特写_搜狐.jpg" alt="品类示意：动物园大熊猫（搜狐；非庙会实拍）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="太原动物园/动物园_大熊猫特写_搜狐.jpg" alt="品类示意：大熊猫（搜狐；示意）" loading="lazy" decoding="async"><img src="太原动物园/动物园_亚洲象_携程.jpg" alt="品类示意：亚洲象（携程；示意）" loading="lazy" decoding="async"><img src="柳巷钟楼街/柳巷年味_古巷红灯笼金匾_搜狐.jpg" alt="年味氛围示意：古巷红灯笼金匾（搜狐；非庙会实拍，出行后替换）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>第十二届太原庙会先例（2026）</b>：2026-02-17~03-04（初一至正月十六 16 天）、北门广场盛世锣鼓、"锦绣太原年味记忆展"＋海狮表演 [C·本地宝/B·新浪（30 万+ 为初一至十五口径）]</li><li><b>首道门票 10 元/人次 [A·太原市政府门户]——工作日免票预约制、周六日及法定节假日正常售票 [A]：窗口内春节假期收 10 元</b>；冬季首道门 8:00-17:00、猛兽散放区乘车游览 9:00-17:10 [A·园林局]</li><li><b>2027 庙会未官宣——按先例推定 02-06（初一）开庙</b>：窗口尾段（初一~初三）踩到；节前无庙会先例勿提前排〔A 路裁定〕</li><li>冬季看点＝乘车游览猛兽散放区＋大熊猫馆 [D]；科莫多巨蜥（2026 亚洲首例孤雌繁殖 [B]）</li><li>庙会＋动物双重吸引力＝2 名小孩的半天主场；锣鼓段人流密集——看好孩子、联系卡随身 [D]</li><li>图源纪律：本卡熊猫/大象为动物园品类示意——<b>非太原动物园庙会实拍</b>，出行后替换〔AC12·如实标注〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>杏花岭区涧河路（主城北约 6-8km [D·估]）</p><p><b>开放 · 门票 · 预约：</b>先例首道 10 元/人 [C·庙会口径]；2027 会期 1 月官宣盯办</p><p><b>冬季注意：</b>户外为主——保暖轮换；动物馆舍室内段穿插</p><p><b>人流错峰：</b>庙会峰值＝初一上午开庙段 [C·先例]——午后到访更从容 [D]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-chongshan">
+        <summary><span class="rc-emoji">🛐</span><b>崇善寺·纯阳宫（主城顺访）</b><span class="rc-tag">古建遗存 · 顺访 1-1.5h</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="崇善寺/崇善寺_大悲殿香炉经幡_世界朱氏网.jpg" alt="图库示意：崇善寺大悲殿香炉经幡（世界朱氏网）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="崇善寺/崇善寺_大悲殿香炉经幡_世界朱氏网.jpg" alt="图库示意：大悲殿香炉经幡（世界朱氏网）" loading="lazy" decoding="async"><img src="崇善寺/崇善寺_大悲殿香炉亭_tripadvisor.jpg" alt="图库示意：大悲殿香炉亭（tripadvisor）" loading="lazy" decoding="async"><img src="崇善寺/崇善寺_楼阁红灯笼_tripadvisor.jpg" alt="图库示意：楼阁红灯笼（tripadvisor）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>崇善寺＝明晋王府家寺遗存：大悲殿（明代原构）内千手千眼观音等三大士像、"崇善三宝"〔C·百科＋三源〕——<b>免费开放 [C·三源]</b>、8:30-17:00（开放时点口径不一留痕 [C]）</li><li><b>纯阳宫已由"山西省艺术博物馆"改组为"山西古建筑博物馆（纯阳宫）" [A·省政府 2025-12-31]</b>：<b>30/15 元、60+ 免票 [C·两源]</b>；周一闭馆（法定节假日正常开放）[A·馆方公告]——02-08（初三）照常 [A·口径推定]；九宫八卦院明代道教格局 [A]</li><li>文瀛公园顺带：免费、太原最古老公园（600 年）、<b>万字楼＝国内现存唯一"卍"字顶建筑 [B]</b>、地铁 1 号线"万字楼"站直达 [C]</li><li>两点位均在迎泽主城步行/短打车圈——晋祠日返城后的顺访位或除夕轻量段 [D·设计]；初一香客高峰——顺访排节前或初二 [D]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>迎泽区（崇善寺街 9 号近文庙片区·纯阳宫近五一广场 [C/D]）</p><p><b>开放 · 门票 · 预约：</b>崇善寺免费 8:30-17:00 口径 [C]；纯阳宫 9:00-17:00、30/15 元、60+ 免 [A/C]</p><p><b>冬季注意：</b>殿宇内外石板平滑；香炉周边看护孩子</p><p><b>人流错峰：</b>初一香客高峰——顺访排节前或初二 [D·§11.11 初一香客高峰口径]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-liuxiang">
+        <summary><span class="rc-emoji">🏮</span><b>柳巷·钟楼街（年市夜彩）</b><span class="rc-tag">免费商圈 · 每晚锚点 · 年货线</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="柳巷钟楼街/钟楼街_灰砖巷欧式老楼_搜狐.jpg" alt="图库示意：钟楼街灰砖巷欧式老楼（搜狐）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="柳巷钟楼街/钟楼街_灰砖巷欧式老楼_搜狐.jpg" alt="图库示意：灰砖巷欧式老楼（搜狐）" loading="lazy" decoding="async"><img src="柳巷钟楼街/钟楼街_街头演出人群_凤凰网.jpg" alt="图库示意：街头演出人群（凤凰网）" loading="lazy" decoding="async"><img src="柳巷钟楼街/柳巷年味_古巷红灯笼金匾_搜狐.jpg" alt="图库示意：柳巷年味红灯笼（搜狐）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>钟楼街＋柳巷＝太原百年商脉主轴：灰砖老楼＋霓虹新貌共生；<b>2026 春节假期钟楼街接待 106.1 万人次、同比 +10.09% [A·太原市政府 2026-02-28]</b></li><li><b>省商务厅"乐购新春 晋情消费"串联钟楼街/食品街"一街一主题" [A·2026-02-12]——春节年市有官方组织面</b>；新春夜市捏面塑/剪窗花非遗展演 [C·2026 实况单源]</li><li>住宿圈步行可达（柳巷商圈大本营）——<b>每晚晚餐＋夜散的天然锚点</b>；年货手信首采段（六味斋/双合成/老鼠窟/宁化府柳巷一线集齐 [C 路口径]）</li><li>春节傍晚灯亮后人流峰值——晚餐错峰后再逛街 [D]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>迎泽区柳巷-钟楼街商圈（住宿圈步行 0-1km [D]）</p><p><b>开放 · 门票 · 预约：</b>街区免费常年营业 [C/D]</p><p><b>冬季注意：</b>户外逛街限时一轮＋商场回暖穿插；孩子人流中牵行</p><p><b>人流错峰：</b>节前工作日晚最从容；初一~初三晚 19:00 后峰值 [D·方向性]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-shipinjie">
+        <summary><span class="rc-emoji">🍢</span><b>食品街（帽儿巷）</b><span class="rc-tag">小吃街 · 晚餐主场 · 夜彩</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="食品街/食品街_牌楼夜景_抖音百科.jpg" alt="图库示意：食品街牌楼夜景（抖音百科）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="食品街/食品街_牌楼夜景_抖音百科.jpg" alt="图库示意：牌楼夜景（抖音百科）" loading="lazy" decoding="async"><img src="食品街/食品街_牌楼人流霓虹_搜狐.jpg" alt="图库示意：牌楼人流霓虹（搜狐）" loading="lazy" decoding="async"><img src="食品街/太原食品街_老香村夜景_Trip.jpg" alt="图库示意：老香村夜景（Trip）" loading="lazy" decoding="async"><img src="食品街/太原食品街_灯饰拱门_Trip.jpg" alt="图库示意：灯饰拱门（Trip）" loading="lazy" decoding="async"><img src="食品街/食品街_仿古街夜色_携程.jpg" alt="图库示意：仿古街夜色（携程）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>帽儿巷百年小吃街：牌楼＋灯饰拱门＋老香村等老字号门面——太原夜宵/小吃的第一符号 [C·图证与底稿口径]</li><li>D1 抵达晚的"晋味开场"位（步行/短打车即达）＋任一晚补访；小吃档口自由发挥 [D·设计]</li><li>与柳巷钟楼街同商圈串联——"晚餐食品街＋夜散钟楼街"一条线 [D]</li><li>春节营业面：街区整体营业惯例＋档口个体差异——正餐仍以正店为主、小吃为辅 [D·通识]</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>迎泽区帽儿巷（柳巷商圈南口 [D]）</p><p><b>开放 · 门票 · 预约：</b>街区免费；档口 17:00 后最热闹 [C/D]</p><p><b>冬季注意：</b>竹签热食小心烫；人流密集牵好孩子</p><p><b>人流错峰：</b>17:30 早段或 20:00 后；正晚餐峰值 18:30-19:30 [D·方向性]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-cuyuan">
+        <summary><span class="rc-emoji">🍶</span><b>东湖醋园（醋都研学）</b><span class="rc-tag">半日室内 · 雨雪备选 · 手信正源</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="醋坊与手信/老陈醋_翻动发酵大缸_中国日报.jpg" alt="品类示意：醋厂翻动发酵大缸（中国日报）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="醋坊与手信/老陈醋_翻动发酵大缸_中国日报.jpg" alt="品类示意：翻动发酵大缸（中国日报）" loading="lazy" decoding="async"><img src="醋坊与手信/手信_散打传统柜台_人民政协网.jpg" alt="品类示意：传统散打柜台（人民政协网）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（2/3）——醋园园区/门店图源受限〔AC12 缺图态〕</div></div></div>
+          <ul class="rc-why">
+<li>杏花岭区马道坡街 26 号（市区·东山高速与建设北路之间 [A·4A 名录]——"东湖"为商标、品牌大本营在清徐 [C]）——我国唯一醋文化旅游园口径：醋史陈列＋古法酿醋车间（美和居技艺）＋年份醋品鉴＋园内直营店 [C·三源]</li><li><b>免费参观 [C·2026 多篇笔记交叉]</b>；开放 8:00-17:30 量级（口径不一留痕 [C]）；2026-07 游记显示正常接待 [C]——春节营业行前电话 [C 路]</li><li>"山西老陈醋"的具象课堂：夏伏晒、冬捞冰——孩子"酸味研学"半日 [C·类型]；<b>半日室内备选位</b>：雨雪/极冷日的顶替项</li><li>宁化府益源庆（桥头街宁化府 60 号前店后厂 [A·太原文旅局专题]）为市区便捷购醋正源——两处取一即可</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>杏花岭区马道坡街 26 号（主城东北·车程约 20-30 分钟 [D·估]）</p><p><b>开放 · 门票 · 预约：</b>免费参观、8:00-17:30 量级 [C]——春节营业行前电话</p><p><b>冬季注意：</b>厂区讲解段室内为主；购醋托运口径（液体随身限制——托运或高铁可带 [D·民航常识]）</p><p><b>人流错峰：</b>小众工业游点位——工作日从容 [D·方向性]</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-qinglong">
+        <summary><span class="rc-emoji">🏘️</span><b>青龙古镇（机动档）</b><span class="rc-tag">明清商道古镇 · 视核证回捞</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="青龙古镇/青龙古镇_城门楼红灯笼_携程.jpg" alt="图库示意：青龙古镇城门楼红灯笼（携程）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="青龙古镇/青龙古镇_城门楼红灯笼_携程.jpg" alt="图库示意：城门楼红灯笼（携程）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.2rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（1/3）——古镇街巷/民居图源受限〔AC12 缺图态〕</div></div></div>
+          <ul class="rc-why">
+<li>阳曲县明清商道古镇（晋商北上门户叙事）·国家 4A〔C·百科〕；主城东北约 25km、车程 40-50 分钟 [C/D]</li><li><b>口碑两极 [C·笔记交叉]：庙会期年味浓（民俗大庙会/古装巡游/"冰灯中国节"先例 [C·锦绣太原]）、平日"修复感重/内容单薄"避坑笔记多</b>——<b>2027 庙会官宣前不排</b>；若排＝庙会日＋地面区（明代古地道低窄·老人孩子量力 [D]）；2022 套票先例 27 元（含馆区联票）[C]</li><li>同片区互斥备选＝<b>方特东方神画（阳曲锦绣大街·2021-07 开园 [A·方特官网]）</b>：节假日 9:30-21:00 [A]；2026 春节先例夜场 129 元＋真雪乐园 [C]——2 名小孩的适幼备选、"青龙古镇 vs 方特"二选一 [D]</li><li>图源纪律：本卡 1 图＋缺图态占位——古镇街巷实拍图源受限〔AC12〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放门票 · 冬季注意 · 人流错峰）</summary><div class="org-body"><p><b>位置：</b>阳曲县侯村乡（主城东北约 25km [C/D]）</p><p><b>开放 · 门票 · 预约：</b>入镇免费、馆区联票收费口径；2022 套票 27 元先例 [C]——2027 庙会会期待官宣</p><p><b>冬季注意：</b>户外古镇风大；判定不达即改晋源三选二</p><p><b>人流错峰：</b>春节若有灯会/庙会则以官宣为准 [D]</p></div></details>
+        </div>
+      </details>
+    </div>
+
+<div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+
+  <!-- ===== 怎么玩（V5 七天一览：推荐方案 A；D1／D7 取三方案共同骨架）===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>7 天怎么玩</span>
+    </h2>
+    <p class="lead">推荐方案 A 的骨架；完整逐日表与方案 B／C 在下方「行程方案」。冬季纪律：干冷＋室内供暖——白天利用 11:00-15:00 相对暖段，<b>室内外穿插、进出脱穿、户外限时轮换、每天留雪天弹性</b>；文博线全部排节前（博物馆系除夕初一闭馆先例〔B〕），午后回酒店回暖。</p>
+    <div class="fdays">
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 1</span><span class="fd-date">2/2 周二 · 年廿六</span><b class="fd-theme">飞太原，晋味年开场</b></div>
+        <div class="fd-steps"><span><b>午后</b>直飞抵达武宿（CZ3695 16:05→18:45〔A·省厅稿〕或早班 07:50 档〔C〕——时刻以购票平台实显为准）</span><span><b>18:45</b>地铁 1 号线航站楼站进城（2 元起步〔A〕）/网约车 30-40 元〔D·计价推算〕；入住柳巷商圈酒店（3 间房）；当晚约博物院 02-03 单（拆 3 单〔A〕）</span><span><b>19:30</b>食品街晚餐开场（帽儿巷小吃街）</span><span><b>20:30</b>钟楼街·柳巷夜景首看（春节氛围〔A·106.1 万人次档〕）</span></div>
+        <p class="fd-eat"><b>吃的：</b>食品街小吃＋正店晚餐（过油肉/刀削面候选〔C 路口径〕）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-date">DAY 2</span><span class="fd-date">2/3 周三 · 年廿七</span><b class="fd-theme">节前全日：博物院＋煤博馆文博线</b></div>
+        <div class="fd-steps"><span><b>08:45</b>打车赴山西博物院（9:00 开馆即入〔A〕——3 单预约分别入场〔A·每单 3 人〕）</span><span><b>09:00-12:00</b>晋侯鸟尊/鸮卣/青铜线（老人讲述层＋孩子"愤怒的小鸟"打卡）</span><span><b>12:30</b>午餐（滨河西路商圈〔D·类型〕）</span><span><b>14:00</b>中国煤炭博物馆"煤海探秘"＋模拟矿井乘矿车下井（孩子的爆点〔C〕）</span><span><b>17:00</b>回柳巷休整；傍晚柳巷年货首采（六味斋/双合成）</span></div>
+        <p class="fd-eat"><b>吃的：</b>早餐酒店；午餐商圈简餐；晚餐柳巷正店（糖醋丸子＋过油肉粤口四件套〔C〕）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 3</span><span class="fd-date">2/4 周四 · 年廿八</span><b class="fd-theme">晋祠＋天龙山晋源线（包车日）</b></div>
+        <div class="fd-steps"><span><b>08:00</b>7 座包车出发（600-1100 元/天〔C〕——行李同车、老人上下车 2 次变 0 次）</span><span><b>09:00</b>晋祠开园即入（淡季 9:00-17:00〔A·官网〕；60+ 免票刷证〔A〕）——圣母殿三绝＋献殿鱼沼飞梁</span><span><b>12:00</b>晋源午餐〔D·类型〕</span><span><b>13:30</b>天龙山石窟（佛首回归叙事〔A〕——<b>盘山路冬季通行行前核〔B〕；封闭则改崇善寺/纯阳宫顺访</b>）</span><span><b>16:30</b>返城；傍晚汾河景区散步一轮</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐晋源农家菜〔D〕；晚餐柳巷（认一力羊肉蒸饺＋太原面食店刀削面候选〔C〕）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 4</span><span class="fd-date">2/5 周五 · 除夕（立春次日）</span><b class="fd-theme">主城轻量 → 晋味年夜饭围炉</b></div>
+        <div class="fd-steps"><span><b>07:30</b>清和元"赶头脑"早餐（季末供应行前电话核〔B·澎湃口径〕——<b>每老人先小碗试</b>〔C 路建议〕）</span><span><b>09:30</b>纯阳宫/崇善寺顺访或酒店休整（除夕白天主城最空〔D·结构性〕）</span><span><b>15:00</b>年夜饭位就位（<b>山西会馆体育路店包间 12-15 人〔C〕或万达文华品珍〔C〕——2026-12 下旬电话锁位</b>）</span><span><b>18:00</b><b>晋味年夜饭</b>（过油肉＋糖醋丸子＋莜面栲栳栳＋黄米凉糕〔C·粤口四件套〕）</span><span><b>20:00</b>春晚＋窗内看钟楼街灯火（不凑户外峰值）</span></div>
+        <p class="fd-eat"><b>吃的：</b>年夜饭＝山西会馆包间/酒店品珍（店单行前电话实取——交接项）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 5</span><span class="fd-date">2/6 周六 · 初一</span><b class="fd-theme">古县城灯会主场＋庙会开庙（推定）</b></div>
+        <div class="fd-steps"><span><b>09:30</b>出发古县城（免预约·免费入城〔C·2026 口径〕；2027 嘉年华 1 月官宣盯办）</span><span><b>10:00</b>城内巡游/社火段＋城墙灯彩白天场</span><span><b>12:00</b>城内/晋源午餐〔D·类型〕</span><span><b>14:30</b>动物园庙会（推定初一开庙〔C·先例〕——锣鼓＋年味记忆展；午后到访避开庙段峰值）</span><span><b>17:30</b>回古县城占灯光秀位（<b>3000 架无人机先例〔B·央视〕——日落 17:56 后入主时段〔C〕</b>）</span><span><b>19:30</b>灯会夜场后返主城</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐古县城内小吃；晚餐回柳巷简餐（商场餐饮春节基本营业〔D〕）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 6</span><span class="fd-date">2/7 周日 · 初二</span><b class="fd-theme">晋源补漏：蒙山/植物园/醋园三选二＋双塔收官</b></div>
+        <div class="fd-steps"><span><b>09:00</b>包车/两车出发（哪家人少进哪家〔D〕）</span><span><b>09:30</b>三选一：蒙山大佛（观光车压减步行〔D〕）/植物园温室（"室内热带"）/东湖醋园（酸味研学＋购醋）</span><span><b>12:00</b>午餐〔D·类型〕</span><span><b>13:30</b>三选二：上列第二项</span><span><b>15:30</b>永祚寺双塔公园收官（文笔双峰机位）</span><span><b>17:00</b>柳巷手信集齐：宁化府醋＋老鼠窟元宵＋六味斋＋双合成（柳巷一线集齐〔C〕）；汾河傍晚散步机动</span></div>
+        <p class="fd-eat"><b>吃的：</b>午餐晋源/市区；晚餐收官晋菜正店（山西会馆/晋韵楼候选〔C〕——或"除夕吃剩的年味"简餐）</p>
+      </div>
+      <div class="fday-row">
+        <div class="fday-hd"><span class="fd-badge">DAY 7</span><span class="fd-date">2/8 周一 · 初三</span><b class="fd-theme">返程：午后从容走人（全天机动）</b></div>
+        <div class="fd-steps"><span><b>12:30</b>赴武宿机场（直飞返穗〔B·日均 8 班〕——<b>初三＝全省客流峰值日 870 万量级〔A·底稿〕机场 2 小时余量＋候补预案</b>）</span><span><b>全天机动</b>——初三不排任何预约点位〔A 路口径〕；博物院若逢"周一逢假期照常开放"〔B·先例推定〕可作晨间加场（2/8 照常口径）</span><span><b>预案</b>直飞误点→当日改签（日均 8 班密度〔B〕）；高铁兜底 G407 09:28→17:13〔A·live〕或动卧 D918</span><span><b>手信</b>已在 D2/D6 沿途采买（宁化府醋托运口径注意〔D〕）</span></div>
+        <p class="fd-eat"><b>吃的：</b>早餐酒店；午餐旅途或机场</p>
+      </div>
+    </div>
+    <p class="fday-note">⏱ 为什么柳巷商圈一住到底？7 口带 3 位老人，不搬行李＝最大减负；主城主力（博物院/煤博馆/柳巷钟楼街/双塔）全部 30 分钟半径内，晋源翼（晋祠/天龙山/蒙山/古县城/植物园）都是"包车一日圈"。节前 02-02~04 吃掉全部重量级点位（文博线避开除夕初一闭馆〔B〕＋低人流窗口〔D〕），除夕围炉晋味宴、初一起"灯会＋补漏"。想年味沉浸加码 → 见方案 B（初一宿古县城）；想砍天数为六日 → 见方案 C。三案对照与窗口伸缩见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。
+</p>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+<!-- ===== 吃什么（V6 必吃榜：图墙；每顿饭的候选店在攻略层「餐饮安排」逐餐候选一览）===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg><span>这趟必吃 6 样（与手信）</span>
+    </h2>
+    <p class="lead">面食醋香是太原的底色，粤口家庭策略＝<b>少醋声明＋糖醋丸子＋过油肉＋黄米凉糕＋莜面栲栳栳</b>（晋菜几乎无辣菜体系·整体友好〔C〕）；<b>6 家老字号全部具名核到〔C 路 2026-12-22〕</b>；每顿饭的候选在攻略层「餐饮安排」逐餐候选一览</p>
+    <div class="ewall">
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/头脑_清和元瓷碗_Locus.jpg" alt="品类示意：头脑清和元瓷碗（Locus；出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/头脑_清和元瓷碗_Locus.jpg" alt="品类示意：头脑清和元瓷碗（Locus；示意）" loading="lazy" decoding="async"><img src="餐饮/头脑_汤状药膳_百家号.jpg" alt="品类示意：头脑汤状药膳（百家号；示意）" loading="lazy" decoding="async"><img src="餐饮/头脑_配料七盘_Locus.jpg" alt="品类示意：头脑配料七盘（Locus；示意）" loading="lazy" decoding="async"><img src="餐饮/清和元_店内实景_Locus.jpg" alt="门店示意：清和元店内实景（Locus；示意）" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>头脑（八珍药膳·赶头脑）</b><span>傅山传方：羊肉＋黄芪＋煨面＋莲藕＋长山药＋酒糟〔C·百科〕——配帽盒/稍梅/腌韭菜；<b>盛食季白露至立春（2027 立春＝02-04）——春节周供应行前电话确认〔B·澎湃政务号〕</b>；<b>每老人先小碗试</b>（药膳腥甜＋黄酒·接受度两极〔C 路建议〕）；清和元现址＝柳巷铜锣湾宝地小区 A1 座〔C·三源——非帽儿巷旧址〕</span><i>D4 早 · 清和元（仅上午供应）〔C〕</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/认一力_金字牌匾_中关村在线.jpg" alt="门店示意：认一力金字牌匾（中关村在线；出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/认一力_金字牌匾_中关村在线.jpg" alt="门店示意：认一力金字牌匾（中关村在线；示意）" loading="lazy" decoding="async"><img src="餐饮/蒸饺_竹笼饱满_大众点评.jpg" alt="品类示意：羊肉蒸饺竹笼（豆果美食；示意）" loading="lazy" decoding="async"><img src="餐饮/认一力_南中环店门店_大众点评.jpg" alt="门店示意：认一力门店（大众点评；示意）" loading="lazy" decoding="async"><img src="餐饮/蒸饺_竹笼饱满_大众点评.jpg" alt="品类示意：蒸饺竹笼（大众点评；示意）" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>认一力羊肉蒸饺</b><span>1930 年创办、蒸饺技艺 2017 省非遗〔B〕——皮薄大馅一屉十只；过油肉也正宗〔C〕；<b>桥头街总店</b>（柳巷商圈步行串）；清真老店春节惯例营业·行前电话〔C〕</span><i>D3 晚 · 桥头街总店〔C〕</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/过油肉_木耳蒜薹盘_澎湃.jpg" alt="品类示意：过油肉木耳蒜薹盘（澎湃；出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/过油肉_木耳蒜薹盘_澎湃.jpg" alt="品类示意：过油肉（澎湃；示意）" loading="lazy" decoding="async"><img src="醋坊与手信/过油肉_蒜苔木耳盘_新浪.jpg" alt="品类示意：过油肉蒜苔木耳盘（新浪；示意）" loading="lazy" decoding="async"><img src="餐饮/过油肉_青花盘蒜苔木耳_新浪.jpg" alt="品类示意：过油肉青花盘（新浪；示意）" loading="lazy" decoding="async"><img src="餐饮/大烩菜_山西家常_新浪.jpg" alt="品类示意：大烩菜（新浪；示意）" loading="lazy" decoding="async"><img src="餐饮/过油肉_金黄盘菜_百家号.jpg" alt="品类示意：过油肉金黄盘菜（百家号；示意）" loading="lazy" decoding="async"><img src="餐饮/刀削面_茄汁青菜_大众点评.jpg" alt="品类示意：刀削面茄汁青菜（大众点评；示意）" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>过油肉＋糖醋丸子（晋菜双壁）</b><span>山西第一名菜：里脊过油急火快炒木耳蒜薹——<b>醋香不辣、老幼通吃〔C·非遗技艺口径〕</b>；糖醋丸子"酸甜可口壳脆肉嫩"〔C〕＝广州家庭甜口最稳入口；点单声明"少醋"即可〔D〕</span><i>D2/D4/D6 晚 · 宴请正店候选〔C〕</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/刀削面_师傅现场削面_搜狐.jpg" alt="品类示意：师傅现场削面（搜狐；出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/刀削面_师傅现场削面_搜狐.jpg" alt="品类示意：现场削面（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/刀削面_一碗好面_百家号.jpg" alt="品类示意：一碗好面（百家号；示意）" loading="lazy" decoding="async"><img src="餐饮/栲栳栳_蒸笼蜂窝_搜狐.jpg" alt="品类示意：莜面栲栳栳蒸笼（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/栲栳栳_玻璃盘浇汁_Dealmoon.jpg" alt="品类示意：栲栳栳浇汁（Dealmoon；示意）" loading="lazy" decoding="async"><img src="餐饮/烧麦_竹笼皮薄_拓荒族.jpg" alt="品类示意：烧麦竹笼（拓荒族；示意）" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>刀削面＋莜面栲栳栳</b><span>太原面食店（解放路 5 号·老字号〔C·百度地图 4.2〕）现削现煮；莜面栲栳栳＝粗粮主食配清汤蘸料〔C〕——孩子看"削面飞刀"比吃面更兴奋〔D〕</span><i>D3 晚 · 太原面食店/山西会馆拉面展示〔C〕</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="醋坊与手信/鼓楼羊杂割_汤饼凉菜_华人头条.jpg" alt="品类示意：鼓楼羊杂割汤饼（华人头条；出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="醋坊与手信/鼓楼羊杂割_汤饼凉菜_华人头条.jpg" alt="品类示意：羊杂割（华人头条；示意）" loading="lazy" decoding="async"><img src="醋坊与手信/老鼠窟元宵_恒义诚门店_腾讯新闻.jpg" alt="门店示意：老鼠窟元宵恒义诚门店（腾讯新闻；示意）" loading="lazy" decoding="async"><img src="餐饮/羊杂_羊肉汤碗_搜狐.jpg" alt="品类示意：羊杂汤碗（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/羊杂汤_粉丝热气_哔哩哔哩.jpg" alt="品类示意：羊杂汤粉丝（哔哩哔哩；示意）" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>羊杂割＋老鼠窟元宵（暖身＋甜品线）</b><span>羊杂割＝太原冬日暖身名物〔C·品类〕；<b>老鼠窟元宵（钟楼街 22 号·1928 起源·省非遗）玫瑰/桂花/芝麻/花生四馅〔C/B·太原日报〕——元宵节（02-20）前排队惯例，初三到访属旺季前段可行〔C〕</b></span><i>D5/D6 · 钟楼街顺访〔C〕</i></figcaption>
+      </figure>
+      <figure class="et">
+        <div class="media-block"><div class="media-cover"><img src="醋坊与手信/老陈醋_翻动发酵大缸_中国日报.jpg" alt="品类示意：老陈醋翻缸酿造（中国日报；出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="醋坊与手信/老陈醋_翻动发酵大缸_中国日报.jpg" alt="品类示意：翻动发酵大缸（中国日报；示意）" loading="lazy" decoding="async"><img src="醋坊与手信/手信_散打传统柜台_人民政协网.jpg" alt="品类示意：传统散打柜台（人民政协网；示意）" loading="lazy" decoding="async"></div></div>
+        <figcaption><b>手信清单（柳巷一线集齐）</b><span><b>宁化府益源庆老陈醋</b>（桥头街宁化府 60 号前店后厂·600 年王府作坊·商务部首批老字号〔A·太原文旅局专题〕）＋<b>六味斋酱肉</b>（1738·真空装〔A·官网〕）＋<b>双合成点心</b>（1828·郭杜林月饼国家级非遗〔A·中国非遗网〕）＋老鼠窟元宵礼盒——<b>液体醋注意托运口径〔D·民航常识〕</b></span><i>D2/D6 · 柳巷年货线〔C〕</i></figcaption>
+      </figure>
+    </div>
+
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+
+<!-- ===== 住哪里（V7：迎泽大本营；具名候选＋预订提示）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-7 9 7v12"/><polyline points="9 21 9 12 15 12 15 21"/></svg><span>住哪里</span>
+    </h2>
+    <p class="lead">方案 A：迎泽大街/柳巷一带 <b>6 晚一住到底</b>（不搬行李＝带 3 位老人的最大减负）；方案 B 为"5＋1 拆晚"（初一宿古县城泰·桃源·年味沉浸）；<b>4 家具名候选已核到、三晋国际饭店 2026-12 起闭店装修已排除〔C 路〕</b>；法定供暖期 11-01~03-31 全覆盖窗口〔A·条例〕；订前电话确认供暖与春节营业；7 人 3 间房</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <h4>迎泽·柳巷主城（D1–D7 主位）</h4>
+        <span class="stay-nights">6 晚 · 2/2–2/8（一住到底）</span>
+        <p>步行覆盖柳巷/钟楼街/食品街年市带；地铁 1 号线五一广场/2 号线开化寺街站双线可达〔A/C〕；博物院/煤博馆 20-30 分钟车程〔D〕；晋源翼包车一日圈</p>
+        <div class="rc-tags"><span class="spot-tag recommended">位置第一</span><span class="spot-tag">不搬行李</span></div>
+        <details class="org"><summary>选型口径与价位</summary><div class="org-body"><p><b>四家具名候选〔C 路 2026-12-22〕</b>：① <b>太原富力万达文华</b>（解放路 169 号·豪华型 358 间·2 号线沿解放路·品珍中餐厅年夜饭已上市〔C〕）；② <b>并州饭店</b>（迎泽大街 118 号·1957 年"太原第一店"三晋老字号·市级文保·五一广场步行圈〔A·市政府/C·沿革〕）；③ <b>山西饭店</b>（纯阳宫 21 号·1914"自省堂"旧址·店内晋菜餐厅＝住宿＋年夜饭双候选〔C·百科＋360 地图〕）；④ <b>太原富力雅高铂尔曼</b>（晋安东街 7 号·距机场约 20 分钟〔A·雅高官网〕·距柳巷约 3-4km 步行性弱〔D〕）。<b>~~三晋国际饭店~~（迎泽大街 108 号）2026-12 起闭店装修——已排除〔C·两源交叉〕</b>。</p><p><b>房价量级〔D·估算〕</b>：高档档春节估 ¥800-1500/间/晚、五星 ¥1500-3000；3 间×6 晚约 <b>¥1.0万–3.5万</b>。<b>订房三硬条件</b>：供暖方式电话确认、春节营业与最晚到店容错、<b>订房时同步问酒店年夜饭包间</b>。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>古县城泰·桃源拆晚变体（方案 B）</h4>
+        <span class="stay-nights">1 晚 · 2/6–2/7（初一夜·5＋1 拆晚）</span>
+        <p>初一宿古县城＝"灯会散场即回房"（年味沉浸王牌夜）：无人机灯光秀散场后步行回院、初二晨游空城；削主城一晚峰值房价〔D〕</p>
+        <div class="rc-tags"><span class="spot-tag">年味沉浸</span><span class="spot-tag">削峰房价</span></div>
+        <details class="org"><summary>候选与价位</summary><div class="org-body"><p><b>载体〔B/C〕</b>：<b>泰·桃源精品民宿</b>（延西门内郭家老巷 1 号院·4 院落 19 间房＋餐厅·订房 13453187617〔B·太原市融媒体中心/C·复访稿〕——城内唯一具名两源交叉品质民宿）；周边补档＝晋宏小院（泰和巷 8 号院·晋式四合院〔C〕）/凤城东街民宿（4.7 分有接驳〔C〕）。</p><p><b>口径〔D·判定〕</b>：城内供给＝民宿级小体量（19 间级），3 间房可行但<b>春节须早订</b>；品质上限低于主城五星——宿 1 晚"为年味值一晚"可行、主力 6 晚不建议全放古县城；2026 先例嘉年华期免预约免费入城〔A〕，城内客栈房价口径未核到〔行前实取〕。</p></div></details>
+      </div>
+      <div class="stay-card">
+        <h4>选型纪律（4 家对位怎么选）</h4>
+        <span class="stay-nights">圈定前 · 行前实取</span>
+        <p>带 3 位老人的一住到底选型：位置步行性 ＞ 供暖确定性 ＞ 年夜饭联动 ＞ 品牌——万达文华（品牌+品珍联动）vs 并州饭店（老字号情感+五一广场）vs 山西饭店（晋菜餐厅+老城核心）vs 铂尔曼（国际标准+安静但偏）</p>
+        <div class="rc-tags"><span class="spot-tag">老人房备注</span><span class="spot-tag">同层或相邻</span></div>
+        <details class="org"><summary>圈定口径</summary><div class="org-body"><p><b>建议排序〔D·设计〕</b>：默认<b>万达文华或并州饭店</b>（解放路/五一广场一线＝地铁双线＋柳巷步行圈＋年夜饭联动）；山西饭店为"晋菜年夜饭一体化"替代；铂尔曼仅当房价显著优时考虑。</p><p>3 间房＝2 双床＋1 大床、老人间近洗手间、同层或相邻；高楼层新装修房优先〔D〕；订前电话逐家核"春节营业＋供暖＋最晚到店"。</p></div></details>
+      </div>
+    </div>
+
+
+        <details class="fnote">
+      <summary>房源示意 · 预订时间线与提示</summary>
+      <div class="fnote-body">
+        <div class="media-block"><div class="media-cover"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="房源示意：双床城景房品类（雅辰；示意非实拍，出行后替换）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="房源示意：双床暖色房品类（凯悦；示意）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="房源示意：双床城景房（雅辰；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="房源示意：双床暖色房（凯悦；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_大床商务_丽筠.jpg" alt="房源示意：大床商务房（丽筠；示意）" loading="lazy" decoding="async"></div></div>
+        <p class="meal-note" style="margin:.6rem 0;">房源图为连锁客房品类示意（公开平台图），<b>非具名酒店实拍</b>；圈定具体酒店后以 OTA 实拍替换。</p>
+        <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">预订时间线与提示</div>
+      <ul>
+        <li><b>2026 年底—2027 年 1 月上旬锁定"可免费取消"房源</b>（与机票锁位联动；春节房价越晚越贵〔D·先例口径〕）；<b>具名店行前 OTA 实取</b>。</li>
+        <li><b>订房时同步问酒店年夜饭包间</b>——万达文华品珍/山西饭店晋菜餐厅双候选〔C〕；问清除夕营业与最晚到店容错。</li>
+        <li><b>供暖确认</b>：法定供暖期 11-01~03-31〔A·条例〕——订前电话确认供暖正常与浴室防滑垫；备注"老人房"。</li>
+        <li>柳巷一住到底 vs 古县城拆晚：不搬行李选一住到底（方案 A）；年味沉浸选拆晚（方案 B）〔D〕。</li>
+      </ul>
+    </div>
+      </div>
+    </details>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+
+<section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18v-4"/><circle cx="12" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+      讲给孩子听（出发前 4 个小故事）
+    </h2>
+    <p class="section-desc">四十三尊活了九百年的宋代侍女、一尊流失百年又回家的佛首、一座能"下井"的煤矿、一对写了情词的雁丘。每个故事都有现场小任务。</p>
+    <div class="fkid-grid">
+      <div class="fkid-card"><div class="k-icon">🏛️</div><h4>晋祠：为什么侍女像被叫作"活的"？</h4><p>圣母殿里有四十三尊宋代彩塑侍女像，快一千岁了——她们有的捧印、有的奏乐、有的怯生生看着你，表情各不相同，被称为晋祠"三绝"之一〔C·百科/底稿口径〕。殿前的鱼沼飞梁是中国现存唯一的十字形古桥，献殿 whole 是用斗拱"搭"出来的〔C〕。院里那棵周柏活了约三千年，比"三千年前的周朝"还要老。现场任务：找一尊"在笑"和一尊"在发愁"的侍女像；数一数鱼沼飞梁有几个桥孔；摸一摸（隔着栏杆看）周柏的"年轮纹"。</p><a href="#culture-jinci">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🪷</div><h4>天龙山：一尊佛头怎么"回家"的？</h4><p>天龙山石窟的第 8 窟里，有一尊北齐佛首 1924-25 年间被盗凿流失海外——2021 年它从日本回到祖国，2023 年"归位"，重新安放在它离开近百年的地方〔A·新华社系/B·新华网〕。这就是"天龙山回归佛首特展"（国宝回归厅常设）〔B〕。石窟里还有 500 多尊造像，学家叫它"天龙山样式"〔C〕。现场任务：在国宝回归厅找到回归佛首并记住它"离家"多少年；数一数崖壁上能认出几个窟；采访爸妈"为什么要保护文物"。</p><a href="#culture-tianlongshan">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">⛏️</div><h4>煤炭博物馆：乘矿车"下井"看煤怎么来的？</h4><p>山西是"煤炭大省"——你书包里的铅笔芯、冬天供暖的煤、炼钢的焦炭，很多都从山西地下来。中国煤炭博物馆里有亚洲最大的模拟矿井（3200㎡、参观线 800 米〔C·百科〕）：戴上矿工帽、乘真正的矿车"下井"，走过几亿年前的煤层变成的巷道。煤是远古植物被埋进地下、经过亿万年变成的——所以煤是可以摸到的"时间"。现场任务：记住矿车里"煤"摸起来的手感；找到"4D 影厅"按钮像什么；问讲解员"瓦斯是什么"。</p><a href="#culture-meibo">完整故事 ↓</a></div>
+      <div class="fkid-card"><div class="k-icon">🗼</div><h4>双塔与雁丘："问世间情为何物"是谁写的？</h4><p>太原的天空线上，永祚寺双塔"文笔双峰"并立了四百多年〔C〕。而汾河边的雁丘园，藏着一句你可能听过的词："问世间情为何物，直教生死相许"——金代诗人元好问在汾河边，为一只殉情的大雁写下《摸鱼儿·雁丘词》〔C·人文常识〕。现场任务：在双塔公园找到拍"双塔同框"的最好机位；在雁丘园大声念一遍这句词；数一数汾河上几座桥。</p><a href="#culture-shuangta">完整故事 ↓</a></div>
+    </div>
+
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+
+<!-- ===== 带什么：行装清单（2 月太原版·干冷内陆）；行前待办原文折叠 ===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      出发带什么（一分钟点完）
+    </h2>
+    <div class="fbring">
+      <span>🧥 <b>长羽绒服＋防风帽围巾手套</b>——太原 2 月干冷约 -6~9℃〔C·2026 实况〕、室内供暖 20℃+：进出脱穿是第一纪律</span>
+      <span>👟 <b>防滑鞋（＋冰爪备选）</b>——雪少但雪后次日晨路面最滑〔D〕；天龙山/蒙山台阶段必备；老人必配</span>
+      <span>🔥 <b>暖宝宝两包＋保温杯</b>——晋祠/古县城/灯会夜场户外限时轮换；北方干燥与湿冷线相反：润肤霜唇膏常备</span>
+      <span>🕶 <b>墨镜＋润肤霜</b>——雪后反光＋干冷空气；孩子面霜每日两次〔D〕</span>
+      <span>💊 <b>老人 8 天药量</b>——带处方或药盒照片；心脑血管慢病药足量随身（不托运）；进出温差的血压保护〔D〕</span>
+      <span>📋 <b>全员身份证</b>——值机、晋祠/天龙山/纯阳宫等 60+ 免票刷证〔A〕、博物院预约实名都要；充电宝随身；孩子口袋放联系卡</span>
+    </div>
+    <p class="fday-note">完整贴士与装备清单在<a class="in-doc-link" href="#tips">「实用贴士」折叠块 ↓</a>；天气应对策略在<a class="in-doc-link" href="#weather">「天气」折叠块 ↓</a>。</p>
+    <details class="fnote">
+      <summary>组织者行前要办的 6 件事</summary>
+<div class="fnote-body"><div class="fbring">
+      <span>🥟 <b>年夜饭包间</b>——2026-12 下旬电话实取锁位（山西会馆体育路店包间 12-15 人〔C〕/万达文华品珍〔C〕/三晋饭庄〔A·省厅名单〕；付订金时点问清）</span>
+      <span>🎫 <b>机票 7 人同订单</b>——冬航季日均 8 班〔B〕南航 3 往返含 C919〔A〕；选可改签档、01 月盯价（淡季单程 920-990〔C〕为锚）</span>
+      <span>🎪 <b>会期官宣盯办</b>——古县城嘉年华/动物园庙会/青龙古镇庙会 2027 会期（2027-01 腊月廿三前后终核〔A 路〕）</span>
+      <span>📞 <b>场次电话核</b>——煤炭博物馆 0351-6180108（除夕初一开放〔B 合入〕）、蒙山 0351-6856911〔C〕、清和元头脑春节周供应〔B〕、天龙山盘山路雪天通行〔B〕、东湖醋园春节营业〔C〕</span>
+      <span>🏛️ <b>博物院约票</b>——公众号提前 3 日（不含当天）·每单 3 人拆 3 单〔A〕——D1 到达当晚约 02-03 的单；青铜博物馆分馆免预约〔A〕可作溢出预案</span>
+      <span>🧣 <b>干冷装备点验</b>——防滑鞋逐人配、冰爪一对、润肤霜唇膏、保温杯</span>
+    </div></div>
+
+    </details>
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+  </div><!-- /.fam：家人层容器结束；其下为决策分界与组织者区 -->
+
+<!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、交通核证、错峰策略、费用量级、天气预案、核对清单一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 决策结论（结论先行） ===== -->
+  <section class="section" id="conclusion">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      决策结论（结论先行）
+    </h2>
+    <p class="section-desc">广州 ⇄ 太原（<b>直飞日均 8 班〔B·冬航季〕南航 3 往返含 C919〔A〕约 2h35-2h50m 为主选——高铁 G408 8h04 二等 997〔A·12306 实采〕与动卧 D918 夜行〔A〕兜底</b>）→ <b>"迎泽大本营＋晋源一日圈＋文博线节前吃透"：主城 6 晚＋D2 博物院·煤博馆＋D3 晋祠·天龙山（5A·联票 110〔A〕）＋初一古县城灯会＋初二晋源补漏＋初三返程</b>（除夕山西会馆/品珍包间围炉——2026-12 下旬电话锁位〔C·策略〕）。这趟以 <b>「宋塑佛首＋面香醋香＋古城灯会」串「迎泽＋晋源＋城北」</b>：年味窗口判定成立〔A 路〕——古县城 2026 先例腊月廿三开灯、庙会初一启幕、头脑季末梢赶早；全家首访（山西＝全家无人去过，km 2026-11-26 实答、§11.9 在案引用即合规）。<b>本站不设独立票务页：同走廊（广州⇌太原）动态监测由山西站承载（SPEC-068 采集面 15 站·v6 去重政策合规），动态入口经「四季景点 · 票务汇总」页发现</b>。</p>
+<div class="info-grid">
+      <div class="info-card"><h4>🧭 三走法怎么选</h4><p><b>A 迎泽大本营＋两翼各一日</b>（推荐：6 晚一住到底，文博线节前＋晋源包车圈，适老减负）｜<b>B 古县城年味沉浸＋5+1 拆晚</b>（初一宿泰·桃源 19 间〔B〕——灯会散场即回房）｜<b>C 六日压缩·节前主力线</b>（初二返程避峰值，砍晋源补漏日）——逐日对比见<a class="in-doc-link" href="#plans">行程方案 ↓</a>。</p></div>
+      <div class="info-card"><h4>🎯 三个必须守住的时刻</h4><p>① <b>年夜饭 2026-12 下旬电话锁包间</b>（山西会馆包间 12-15 人〔C〕——付订金时点问清）；② <b>博物院 D1 到达当晚约票</b>（提前 3 日·拆 3 单〔A〕——除夕初一预计闭馆〔B·先例〕文博线全排节前）；③ <b>01 月官宣总核对</b>（古县城嘉年华/动物园庙会/青龙古镇〔A 路〕＋清和元头脑春节周供应〔B〕）。</p></div>
+      <div class="info-card"><h4>🧓 适老一句话</h4><p><b>干冷与室内外温差是主敌、集中供暖与免票红利是底气</b>——防滑防冻＋"进出脱穿＋限时轮换"双纪律；晋源翼包车一日圈（老人上下车 2 次变 0 次〔D〕）、天龙山摆渡车"山顶一路向下"官带动线〔C〕、蒙山观光车 12 元〔C〕；<b>60+ 免票红利：晋祠〔A〕天龙山〔A〕蒙山〔淡季六折口径〕植物园〔弱证据〕双塔〔无长者注记·以现场为准〕纯阳宫〔C〕逐点核对</b>；医疗：主城三甲可达〔D·行前核最近院区〕。</p></div>
+      <div class="info-card"><h4>💰 花多少</h4><p>7 人全包约 <b>¥2.8万–11万</b> 三档量级 [D·估算·经济≈2.8-3.8/舒适≈4.2-6.2/品质≈7.5-11 万·C 路框架＋淡季机票 920-990〔C〕锚]——分项见<a class="in-doc-link" href="#budget">费用估算 ↓</a>，一切以预订时为准。</p></div>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+<!-- ===== 行程方案（整节） ===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（7 天 6 晚 · 三选一）
+    </h2>
+    <p class="section-desc">三案共享"广州⇌太原大交通双轨"（见共同骨架）；除夕日（2/5）A/C 案在主城围炉（山西会馆包间/品珍〔C〕）、B 案同为除夕主城围炉但初一宿古县城拆晚；C 案砍初二为六日。点选切换、地址栏可深链分享（#planA / #planB / #planC）；缺省展示推荐的方案 A。时间为骨架（航班以购票平台实显为准〔B〕），圈定后再细到逐小时。</p>
+
+    <div class="info-card" id="common-days">
+      <h4>📅 共同骨架（大交通双轨 · 三方案一致）</h4>
+      <div class="plan-summary">
+        <div class="day-label">去程 · 02-02（A 案）· 广州 → 太原</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>16:05</td><td>18:45</td><td><b>主选：直飞南航 CZ3695 广州白云→太原武宿（C919 执飞、2h40m〔A·省交通运输厅〕）；备选早班 07:50 档 CZ3701/MU3368〔C〕</b>——冬航季广州日均计划 8 班〔B〕＝误点改签空间大；7 人同订单锁定</td><td>约 3.5h 门到门</td></tr><tr><td>10:48</td><td>18:52</td><td><b>高铁兜底：G408 广州南→太原南（8h04、二等 997/一等 1596〔A·12306 live 实采〕）</b>；或 G1586 07:17→17:08（9h51、二等 872〔A·live〕——12-28 调图起由 G696 改号，同槽位同时刻〔A〕）；7 人二等口径约 ¥1.4 万往返</td><td>全天在途</td></tr><tr><td>夜间</td><td>次日晨</td><td><b>动卧体验轨：去程动卧 D916（站内史号）——现行图整周未开行〔TD-079 盯办在案〕，01-19 开售日以 12306 实显为准</b>；返向对照＝D918 太原南 18:58→广州南 06:32+1〔A·live〕；新运行图 1 月下旬换图后复核〔D·提示〕</td><td>夜行省白日</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="day-label">返程 · 02-08（初三）· 回广州（A/B 案共用纪律）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>午后</td><td>傍晚</td><td><b>主选：直飞返穗（日均 8 班〔B〕——CZ3696 太原 19:55→广州 22:45〔A·省厅稿〕等档位，以购票平台实显为准）</b>——<b>初三＝全省客流峰值日（2026 同日 870.43 万〔A·底稿"数说中国年"〕）</b>：午后从容赴机场、全天只留机动内容、机场 2 小时余量〔D〕</td><td>午后在途</td></tr><tr><td>09:28</td><td>17:13</td><td><b>高铁当日达兜底：G407 太原南→广州南（7h45、二等 997〔A·live〕）</b>——初三开售即候补（01-25 起售〔B·15 天预售〕）；候补兑现自动推送已上线〔B·中国铁路〕</td><td>全天在途</td></tr><tr><td>18:58</td><td>06:32+1</td><td><b>动卧夜车变体：D918 太原南→广州南（11h34、动卧 1010/二等 694〔A·live〕）</b>——初三晚走初四晨到＝多住 1 晚变体，3 位老人睡眠舒适度最优〔D〕</td><td>夜行</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="plan-selector">
+      <button class="plan-btn active" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · 迎泽大本营＋晋源一日圈（推荐）</span>
+        <span class="plan-desc">柳巷商圈 6 晚一住到底——文博线节前＋晋源包车圈，不搬行李适老减负；除夕主城围炉晋味宴</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planB')">
+        <span class="plan-name">方案 B · 古县城年味沉浸＋5+1 拆晚</span>
+        <span class="plan-desc">初一宿泰·桃源（19 间〔B〕）"灯会散场即回房"——年味王牌夜；代价＝民宿级体量春节须早订</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planC')">
+        <span class="plan-name">方案 C · 六日压缩·节前主力线</span>
+        <span class="plan-desc">02-07 初二返程避初三峰值——砍晋源补漏日，总费用降约 0.5-0.8 万〔D〕</span>
+      </button>
+    </div>
+
+    <!-- 方案 A -->
+    <div class="plan-content active" id="planA">
+      <div class="day-label">DAY 2 · 2/3 周三（年廿七）· 滨河西文博带</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>08:30</td><td>09:00</td><td>打车赴山西博物院（滨河西路；9:00 开馆即入〔A〕——3 单预约分别入场〔A·每单 3 人〕；青铜博物馆分馆免预约〔A〕为溢出预案）</td><td>约 4.5h 馆内</td></tr>
+<tr><td>12:30</td><td>—</td><td>午餐滨河西路商圈〔D·类型〕</td><td>1h</td></tr>
+<tr><td>14:00</td><td>16:30</td><td>中国煤炭博物馆"煤海探秘"＋模拟矿井（60 元全含/优待 30/60-70 半价/70+ 免〔C·三源〕；9:00-16:30〔A+C〕；孩子乘矿车下井＝爆点）</td><td>约 2.5h</td></tr>
+<tr><td>17:30</td><td>—</td><td>回柳巷休整；傍晚柳巷年货首采（六味斋/双合成〔C〕）＋钟楼街夜景</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 3 · 2/4 周四（年廿八）· 晋祠＋天龙山（5A 联票日·包车）</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>08:00</td><td>09:00</td><td>7 座包车出发（600-1100 元/天〔C〕——行李同车、老人上下车 2 次变 0 次〔D〕）</td><td>1h 车程</td></tr>
+<tr><td>09:00</td><td>12:00</td><td>晋祠博物馆（淡季 9:00-17:00、16:30 停止检票〔A·官网〕；60+ 免票刷证〔A〕）——圣母殿三绝＋献殿＋鱼沼飞梁；官方 90 分钟讲解动线可选〔A〕</td><td>3h</td></tr>
+<tr><td>12:15</td><td>13:15</td><td>晋源午餐〔D·类型〕</td><td>1h</td></tr>
+<tr><td>13:30</td><td>15:30</td><td>天龙山石窟（50 元·60+ 免〔A〕；或晋祠天龙山联票 110 当日有效〔A〕——<b>雪天即临时闭馆三年先例〔B〕：封闭则改崇善寺/纯阳宫顺访；摆渡车"山顶一路向下"官带动线适合老人孩子〔C〕</b>）＋国宝回归厅看回归佛首〔B〕</td><td>约 2h</td></tr>
+<tr><td>16:30</td><td>—</td><td>返城；傍晚汾河景区散步一轮（免费〔D〕）</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 4 · 2/5 周五 · 除夕 · 主城轻量＋晋味围炉</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>07:30</td><td>08:30</td><td>清和元"赶头脑"早餐（柳巷铜锣湾 A1 座〔C〕；盛食季至立春 02-04——春节周供应行前电话〔B〕；<b>每老人先小碗试</b>〔C〕）</td><td>1h</td></tr>
+<tr><td>09:30</td><td>11:30</td><td>纯阳宫（山西古建筑博物馆·30 元/60+ 免〔C〕·法定节假日照常〔A〕）或文瀛公园万字楼（免费〔B〕）顺访——除夕白天主城最空〔D·结构性〕</td><td>2h</td></tr>
+<tr><td>15:00</td><td>—</td><td>年夜饭位就位（<b>山西会馆体育路店包间〔C〕或万达文华品珍〔C〕——2026-12 下旬电话锁位＋航班容错声明〔D·策略〕</b>）</td><td>—</td></tr>
+<tr><td>18:00</td><td>20:00</td><td><b>晋味年夜饭</b>（过油肉＋糖醋丸子＋莜面栲栳栳＋黄米凉糕〔C·粤口四件套〕）→ 春晚＋窗内看钟楼街灯火（不凑户外峰值〔D〕）</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 5 · 2/6 周六 · 初一 · 古县城灯会＋庙会开庙（推定）</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>09:30</td><td>10:00</td><td>出发古县城（免预约免费入城〔A·2026 口径〕；2027 嘉年华会期 1 月官宣盯办）</td><td>0.5h</td></tr>
+<tr><td>10:00</td><td>12:00</td><td>城内巡游/社火段＋城墙灯彩白天场（古建院落＋醋铺坊街巷〔C〕）</td><td>2h</td></tr>
+<tr><td>12:00</td><td>13:30</td><td>城内/晋源午餐〔D·类型〕；城内紫林醋苑顺带〔C〕</td><td>1.5h</td></tr>
+<tr><td>14:30</td><td>17:00</td><td>动物园庙会（推定初一开庙〔C·先例〕——首道 10 元〔A〕节假日售票制〔A〕；锣鼓＋年味记忆展；午后到避庙段峰值〔D〕）</td><td>2.5h</td></tr>
+<tr><td>17:30</td><td>19:30</td><td>回古县城占灯光秀位（<b>3000 架无人机先例〔B·央视〕；日落 17:56〔C〕后入主时段</b>）→ 灯会夜场后返主城</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 6 · 2/7 周日 · 初二 · 晋源补漏＋双塔收官</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>09:00</td><td>09:30</td><td>包车/两车出发晋源（哪家人少进哪家〔D〕）</td><td>0.5h</td></tr>
+<tr><td>09:30</td><td>11:30</td><td><b>三选一</b>：蒙山大佛（<b>淡季六折 30 元〔A·运营期至 2027-03-31〕＋观光车往返 12 元〔C〕</b>·8:30-17:30 16:00 停售〔A〕）/太原植物园（<b>冬季 30/15 元〔A+C〕三大温室穹顶</b>）/东湖醋园（免费〔C〕·马道坡街〔A·4A 名录〕）</td><td>2h</td></tr>
+<tr><td>12:00</td><td>13:00</td><td>午餐〔D·类型〕</td><td>1h</td></tr>
+<tr><td>13:30</td><td>15:30</td><td><b>三选二</b>：上列第二项</td><td>2h</td></tr>
+<tr><td>15:45</td><td>17:00</td><td>永祚寺双塔公园收官（<b>淡季 20 元〔A·市政府门户〕9:00-17:00〔A〕</b>——"文笔双峰"机位）</td><td>1h+</td></tr>
+<tr><td>17:30</td><td>—</td><td>柳巷手信集齐（宁化府 60 号前店后厂〔A〕＋老鼠窟钟楼街 22 号〔C〕＋六味斋/双合成〔C〕）；汾河傍晚机动</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 7 · 2/8 周一（初三）· 返程（全天机动）</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>午前</td><td>—</td><td>机动：博物院若逢"周一逢法定节假日照常开放"〔B·先例推定〕可作晨间加场；否则酒店休整＋行李收拾</td><td>—</td></tr>
+<tr><td>12:30</td><td>—</td><td>赴武宿机场（<b>初三＝全省客流峰值日 870 万量级〔A·底稿〕机场 2 小时余量从严〔D〕</b>）</td><td>0.5h</td></tr>
+<tr><td>午后</td><td>傍晚</td><td>直飞返穗（主选）；<b>预案</b>：误点当日改签（日均 8 班〔B〕）或转高铁 G407 09:28→17:13〔A·live〕/动卧 D918〔A〕</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+    </div>
+
+    <!-- 方案 B -->
+    <div class="plan-content" id="planB">
+      <div class="day-label">方案 B · 与 A 的差异（5＋1 拆晚）</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>日期</th><th>安排</th><th>与 A 案差异</th></tr></thead>
+            <tbody>
+<tr><td>D1-D4</td><td>同方案 A（节前吃透文博＋晋祠）</td><td>抵达＋文博线＋晋祠天龙山＋除夕围炉——全部一致</td></tr>
+<tr><td>D5 02-06 初一</td><td><b>日场同 A；夜间宿古县城泰·桃源（19 间〔B〕·延西门内郭家老巷）</b></td><td>灯会散场步行回房＝年味沉浸王牌夜；行李拆分随身一晚量〔D〕</td></tr>
+<tr><td>D6 02-07 初二</td><td>晨游空城古县城（人流最少的古城晨景）→ 晋源补漏压缩版</td><td>补漏三选二压缩为一选＋双塔收官；行李回主城寄存或随身</td></tr>
+<tr><td>D7 02-08 初三</td><td>同方案 A 返程</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p class="meal-note" style="margin:.8rem 0;">代价与口径：城内供给＝民宿级小体量（19 间）——<b>3 间房春节须早订</b>〔B/C〕；品质上限低于主城五星〔D〕；2026 嘉年华期免预约免费入城〔A〕、城内客栈房价未核到〔行前实取〕。</p>
+    </div>
+
+    <!-- 方案 C -->
+    <div class="plan-content" id="planC">
+      <div class="day-label">方案 C · 六日压缩（初二返程）</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>日期</th><th>安排</th><th>与 A 案差异</th></tr></thead>
+            <tbody>
+<tr><td>D1-D3</td><td>同方案 A（节前吃透主力）</td><td>抵达＋文博线＋晋祠天龙山</td></tr>
+<tr><td>D4 02-05 除夕</td><td>主城轻量＋晋味年夜饭围炉</td><td>同方案 A D4</td></tr>
+<tr><td>D5 02-06 初一</td><td>古县城灯会＋庙会开庙（日场优先）</td><td>夜场压缩——19:00 前返主城（次晨赶早）</td></tr>
+<tr><td>D6 02-07 初二</td><td>午后直飞返穗（避开初三峰值）</td><td>砍晋源补漏日＋双塔顺访压缩到 D5 前段；6 日 5 晚；返程兜底同共同骨架</td></tr>
+            </tbody>
+          </table>
+        </div>
+    </div>
+
+    <div class="section-backtop"><a href="#top">↑ 返回顶部</a></div>
+  </section>
+
+
+<!-- ===== 攻略层折叠块 ===== -->
+  <div class="section" style="padding-top:1.2rem; position:static;">
+    <p class="section-desc" style="margin-bottom:1rem;">以下八块是完整攻略，默认折叠收纳——展开即完整原文。</p>
+
+  <details class="fold" id="transport">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      <span class="fd-t">往返交通与当地用车</span>
+      <span class="fd-hint">双轨框架 · 12306 实采互证</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">核实框架日 <b>2026-12-22</b>（A/B/C 三路＋12306 管线实采已合入）。全家 7 人＝爸妈＋哥（中学生）＋弟（小学生）＋3 位老人。<b>春运实时价与时刻以 12306、航司与购票平台实显为准</b>；本站 #transport 写死值与 SPEC-068 采集面山西站点块（gz-taiyuan/taiyuan-gz/gz-taiyuan-air）同走廊互证——<b>本站不设独立票务页：同走廊动态监测由山西站承载（v6 去重政策合规），动态入口经「四季景点 · 票务汇总」页发现</b>。</p>
+    <h4>✈️ 去回双轨对比（7 人 · 02-02 去 / 02-08 回）</h4>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>维度</th><th>直飞（主选）</th><th>高铁（兜底）</th><th>动卧（体验轨/夜行变体）</th></tr></thead>
+        <tbody>
+          <tr><td>班次</td><td><b>冬航季（2026-10-25 起）广州列"高频干线：日均计划 8 班"〔B·机场官方发布〕</b>——南航每日 3 往返（含 C919：CZ3695 广州 16:05→太原 18:45 / CZ3696 太原 19:55→广州 22:45〔A·省交通运输厅〕）＋东航 MU3368/MU3270、海航 HU7380〔C·两源〕；早班 07:50 档 CZ3701/MU3368〔C〕</td><td><b>G408 广州南 10:48→太原南 18:52（8h04、二等 997〔A·live〕）；返程 G407 09:28→17:13（7h45〔A·live〕）</b>；G1586 07:17→17:08（9h51、二等 872〔A·live〕——12-28 起由 G696 改号〔A〕）</td><td><b>去程动卧 D916（站内史号）现行图整周未开行〔TD-079 盯办〕；返程动卧 D918 太原南 18:58→广州南 06:32+1（动卧 1010/二等 694〔A·live〕）</b>；G695/G1585 大同南→广州南为晋北线异站兜底〔A·live〕——本单城线仅备忘</td></tr>
+          <tr><td>票价量级</td><td>淡季单程最低含税 920-990 元〔C〕→ <b>春运预算按单程 1100-1800 压力测试〔D〕；往返 7 人约 1.4-2.2 万〔D〕</b>；儿童票"全价 50% vs 成人折扣票"倒挂比对〔B·民航规则〕</td><td>G407/G408 二等 997〔A·live〕→ 往返 7 人二等口径约 <b>¥1.4 万</b>；一等 1596/商务 3202〔A·live〕</td><td>D918 动卧 1010〔A·live〕——夜行省白日、老人睡眠友好；2027 春运新图（1 月下旬换图）后复核班期〔D·提示〕</td></tr>
+          <tr><td>适老适幼</td><td><b>最快最省力；日均 8 班＝误点容错好〔B〕</b>——早班 07:50 需凌晨出门〔D〕、午后 CZ3695 16:05 档从容〔A〕</td><td>8h04 连坐——老人量力；一等/商务减压〔D〕；广州南/太原南双枢纽地铁接驳〔A/C〕</td><td>动卧躺行——<b>3 位老人睡眠舒适度最优〔D〕</b>；仅作去程体验轨/返程晚走变体</td></tr>
+          <tr><td>结论</td><td><b>主选：去回均直飞（01 月盯价后锁 7 人同订单；去程午后档 CZ3695〔A〕、初三返程午后从容档）</b></td><td>兜底：开售（01-19/01-25〔B·15 天预售〕）即候补〔B·候补自动推送〕</td><td>备选：返程 D918 晚走变体（多住 1 晚）〔D〕</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>🚄 境内段：机场接驳与市内（地铁王牌＋包车一日圈）</h4>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>区段</th><th>口径</th><th>耗时</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>武宿机场 ⇌ 主城</td><td><b>地铁 1 号线"武宿 1 号 2 号航站楼站"直达（2025-02-22 开通〔A·省交通运输厅〕）——2 元起步/5km 分段〔A〕；机场大巴 10 元、09:00 起每半小时一班经太原南站/五一广场/火车站〔C·本地宝 2024-01 整理——始发点"三晋国际饭店前"因该店闭店装修 2027-02 是否迁移行前确认〔C〕〕；出租车起步 8 元/3km＋1.6/km、超 10km 加收 50% 空驶〔A·计价规则〕——机场→柳巷（14-16km）约 30-40 元/辆〔D·按计价推算〕</b></td><td>地铁约 40 分钟进城〔D·估〕</td><td><b>7 人＝6 座网约车 ×1 或出租车 ×2（老人孩子一车）〔D〕</b>；地铁 1 号线沿迎泽大街串太原站—五一广场—大南门（换 2 号线）—太原南站〔A〕</td></tr>
+          <tr><td>市内移动</td><td><b>地铁 1 号线（2025-02 开通〔A〕）＋2 号线（2020-12 开通〔C〕）2 元起步</b>；出租车计价同上〔A〕</td><td>—</td><td><b>地铁不到晋祠/古县城/植物园〔D·由站点表判定〕</b>——三处靠包车或双出租；柳巷-钟楼街-食品街＝住宿圈步行圈〔D〕</td></tr>
+          <tr><td>晋源翼（晋祠/天龙山/蒙山/古县城/植物园）</td><td><b>7 座包车 600-1100 元/天〔C〕</b>；公交 308/804/856 路直达晋祠〔A·官网〕；古县城⇌晋祠 6-9km 旅游专线 5 元口径〔C〕</td><td>主城→晋源 30-50 分钟〔D〕</td><td><b>包车日＝老人上下车 2 次变 0 次〔D〕</b>；打车到晋祠单程约 50-70 元/辆〔D·按计价推算〕——7 人需 2 辆双程约 220-280 元</td></tr>
+          <tr><td>城北轻量圈（动物园/雁丘园）</td><td>公交 830/25/845/855/864/878"动物园"站〔A·市政府〕；雁丘园＝汾河四期（市中心以北约 10-12km〔D〕）</td><td>20-30 分钟〔D〕</td><td>地铁＋短途双出租组合即可〔D〕</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>🎫 预售与购票时间线</h4>
+    <ul class="rc-why">
+      <li>机票：<b>7 人同订单锁位、选可改签档</b>；01 月盯价（淡季单程 920-990〔C〕为锚、春运溢价未核到〔D〕）；儿童票"全价 50% vs 成人折扣票"倒挂比对〔B〕；"日均 8 班"为架次口径还是对数——购票平台实显复核〔D〕。</li>
+      <li>火车（若走兜底）：预售期 15 天含当天〔B·三源交叉〕——<b>02-02 去程＝01-19 开售、02-08 返程＝01-25 开售</b>；开售即候补＋候补兑现自动推送〔B·中国铁路〕；各站网上起售时刻不同——查 12306"起售时间"表〔C〕；<b>2027 春运新图（1 月下旬）复核 D916/D918 珿期〔D·TD-079 关联盯办〕</b>。</li>
+      <li><b>初三返程＝客流峰值</b>（全省 2026 同日 870.43 万〔A·底稿〕）：直飞午后档＋G407 候补两手〔A〕；7 人候补＝同一订单挂 7 人＋多班次多日期〔D〕。</li>
+    </ul>
+    <h4>🚕 落地交通</h4>
+    <div class="info-grid">
+      <div class="info-card"><h4>到达接驳（武宿机场）</h4><p><b>首推地铁 1 号线直达航站楼站〔A〕</b>（行李多/到港晚则网约车 6 座 ×1〔D〕量级 40-60 元/车〔D·计价推算〕）；机场大巴 10 元〔C·时效与始发点迁移注意〕。</p></div>
+      <div class="info-card"><h4>市内与晋源翼</h4><p>主城＝地铁＋步行＋短途双出租〔D〕；<b>晋源日＝7 座包车</b>（能包车不双出租——老人减负〔D〕）；城北轻量圈＝地铁＋短途〔D〕；<b>能地铁不打车、能包车不多次换乘</b>；冰雪路面打车优于步行夜段〔D〕。</p></div>
+    </div>
+    <div class="tips-box"><div class="tips-box-title">止损线</div><ul>
+      <li>去程直飞误点/取消：日均 8 班当日改签空间大〔B〕；备选当日转高铁（G408 10:48 或 G1586 07:17〔A·live〕）——出发前 1 日决定权交给带队人。</li>
+      <li>返程直飞误点：改签当日后续班次（8 班密度〔B〕）；或多住 1 晚走 D918 动卧（18:58〔A·live〕）/次日 G407（09:28〔A·live〕）。</li>
+      <li><b>天龙山雪天闭馆（三年先例〔B〕）</b>：D3 晋祠照常＋午后改崇善寺/纯阳宫/文瀛公园主城线；连续雪日切博物院/煤博馆/东湖醋园室内线。</li>
+      <li>火车票无票：G407/G408 候补＋石家庄中转分段候补（合计约 7.5-8.5h 不省时〔D·推算〕）＋动卧变体。</li>
+    </ul></div>
+    </div>
+
+  </details><details class="fold" id="peak">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+      <span class="fd-t">错峰策略（本页的主轴）</span>
+      <span class="fd-hint">错峰三招 · 本页主轴</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">太原春节客流主轴（A 路 2026-12-22 核证）：<b>古县城 2026 春节 89.8 万人次（日均创开城新高〔A〕）、钟楼街 106.1 万人次〔A〕——年味载体体量大＝峰值也大</b>；动物园庙会先例初一至十五 30 万+（日均约 2 万〔C·由 30 万+ 口径推〕）；<b>博物馆系除夕初一闭馆〔B·先例〕＝节前是文博线的黄金窗口</b>；除夕白天主城最空〔D·结构性〕。骨架主轴：<b>节前吃透文博＋晋祠淡季红利＋除夕围炉＋初一灯会庙会＋初二晋源补漏＋返程日机动</b>。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>日期</th><th>属性</th><th>太原客流研判</th><th>骨架取向</th></tr></thead>
+        <tbody>
+          <tr><td>2/2 周二（年廿六）</td><td>节前工作日</td><td>低峰——全年最舒展段之一〔D·方向性〕</td><td>午后抵达＋食品街晚＋钟楼街夜景首看</td></tr>
+          <tr><td>2/3 周三（年廿七）</td><td>节前工作日</td><td>低峰；博物院免费馆预约压力最小〔D〕</td><td>文博线全日（博物院＋煤博馆）</td></tr>
+          <tr><td>2/4 周四（年廿八）</td><td>节前工作日末</td><td>仍低；年市年货峰值段在小年前后〔D·方向性〕</td><td>晋祠＋天龙山包车日＋汾河傍晚</td></tr>
+          <tr><td>2/5 周五（除夕·立春次日）</td><td>假期头一天</td><td>除夕白天主城最空〔D·结构性〕；晚峰值起</td><td>晨赶头脑→顺访轻量→<b>晋味年夜饭围炉</b>→窗内看灯火</td></tr>
+          <tr><td>2/6 周六（初一）</td><td>假期高峰日</td><td><b>古县城灯会与庙会开庙双峰值日〔A/C·先例〕</b>；香火点（崇善寺等）初一香客高峰〔D〕</td><td>古县城日场→动物园庙会→回古县城夜场（晚场占位）</td></tr>
+          <tr><td>2/7 周日（初二）</td><td>游客峰值段</td><td>晋源翼分流（蒙山/植物园容客高〔D〕）；古县城初二晚为峰值晚场〔D·方向性〕</td><td>晋源补漏三选二＋双塔收官＋手信集齐</td></tr>
+          <tr><td>2/8 周一（初三）</td><td>返程日</td><td><b>全省客流峰值日 870 万量级〔A·底稿〕＋机场车站双高峰</b></td><td>午后直飞返穗；全天机动不排预约点位</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box"><div class="tips-box-title">五个高风险点的错峰替代位</div><ul>
+      <li><b>古县城夜场峰值（P1·初一到初三晚〔A·89.8 万先例〕）</b>：节前 02-02~04 晚先看首场（2026 先例腊月廿三开灯〔A 路〕——节前段客流远低于假期峰值）；初一晚提前 30 分钟占灯光秀位、散场错峰撤离〔D〕；替代位＝钟楼街/汾河夜色。</li>
+      <li><b>动物园庙会开庙段（P2·初一上午峰值〔C·先例〕）</b>：改午后到访〔D〕；替代位＝古县城巡游段（社火同款年味〔A 路〕）。</li>
+      <li><b>博物院免费馆亲子潮（P2·初二起开放后〔B·先例〕）</b>：节前 02-03 从容〔D〕；开门即入〔D·§11.6〕；替代位＝青铜博物馆分馆免预约〔A〕。</li>
+      <li><b>晋祠初二初三本地香客叠加（P2·〔D·方向性〕）</b>：晋祠排节前 02-04；60+ 免票刷证通道 vs 购票窗口分流〔D〕。</li>
+      <li><b>柳巷/食品街晚市峰值（P3·18:30-19:30〔D·方向性〕）</b>：17:30 早段或 20:00 后；正餐正店预订、小吃档口错峰补〔D〕。</li>
+    </ul></div>
+    </div>
+
+  </details><details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="fd-t">人文背景 · 讲给孩子听</span>
+      <span class="fd-hint">4 个故事 · 讲给孩子听</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">太原的故事线＝<b>四十三尊活了九百年的宋代侍女、一尊流失百年又回家的佛首、一座能"下井"的煤矿、一句写在汾河边的情词</b>——宋塑艺术、国宝回归、能源家底、人文典故。四个故事对应四个现场，孩子出发前读一遍，到场就能对上号。</p>
+    <div class="info-grid">
+      <div class="info-card" id="culture-jinci"><h4>🏛️ 故事一：四十三尊"活的"侍女像（晋祠）</h4>
+        <p>晋祠圣母殿里站着四十三尊宋代彩塑侍女像——她们是九百多年前（北宋）工匠捏出来的，有的捧着印、有的拿着乐器、有的刚哭过、有的在偷偷笑。老一辈雕塑家称她们是"活的"，因为每个人的表情都不一样〔C·百科/底稿口径〕。圣母殿前还有两件"国宝之最"：鱼沼飞梁是中国现存唯一的十字形古桥〔C〕，献殿整座大殿不用一根钉子、全靠斗拱咬合〔C〕。院里那棵周柏活了约三千年——它发芽的时候，"周朝"才刚刚开始〔C〕。难老泉的名字取自《诗经》"永锡难老"，是晋水的主要源头〔C〕。</p>
+        <p><b>现场小任务</b>：找一尊"在笑"和一尊"在发愁"的侍女像；数鱼沼飞梁的桥孔；在周柏旁说说"三千年"有多久（从周朝到现在）。</p>
+        <p><b>给爸妈的口径</b>：淡季 9:00-17:00、60+ 免票〔A·官网〕；殿内塑像禁止闪光灯〔D·文保通识〕；官方 90 分钟讲解动线可选〔A〕。</p>
+      </div>
+      <div class="info-card" id="culture-tianlongshan"><h4>🪷 故事二：流失百年的佛首回家了（天龙山）</h4>
+        <p>天龙山石窟开凿于东魏至唐代，500 多尊造像美学家叫它"天龙山样式"〔C〕。1924-25 年间，石窟遭大规模盗凿，第 8 窟北齐佛首流失海外〔B〕。2021 年，这尊佛首从日本回到祖国——它是<b>第一百件回国的流失文物</b>；2023 年归位安放〔A·新华社系〕。现在"天龙山回归佛首特展"在国宝回归厅常设〔B〕——孩子站在它面前，看到的是"离家近一百年，终于回家"的完整故事。山腰的"道入西天"石刻台阶，是古人上山礼佛的路〔C〕。</p>
+        <p><b>现场小任务</b>：在国宝回归厅找到回归佛首，记下它"离家"多少年；数崖壁上能认出几个窟；问问爸妈"为什么要花大力气把文物找回来"。</p>
+        <p><b>给爸妈的口径</b>：50 元/60+ 免〔A〕；<b>雪天即闭馆三年先例〔B〕——看天出行</b>；摆渡车"山顶一路向下"动线省力〔C〕；联票 110 当日有效〔A〕。</p>
+      </div>
+      <div class="info-card" id="culture-meibo"><h4>⛏️ 故事三：可以摸到的"时间"——煤是怎么来的（煤炭博物馆）</h4>
+        <p>山西的地下埋着上千亿吨煤〔D·量级常识〕。煤是几亿年前的植物倒进沼泽、被泥沙埋住、越埋越深、在地下"熬"了几亿年才变成的——所以有人说，<b>煤是可以摸到的"时间"</b>。中国煤炭博物馆的模拟矿井是亚洲最大的（3200㎡、参观线 800 米〔C·百科〕）：戴上矿工帽、乘真正的矿车下井，穿过从古到今四个采煤时代的巷道，最后还能在 4D 影厅里"感受"一次矿震。山西人冬天暖气烧的、电厂发的电，很多都从这里来。</p>
+        <p><b>现场小任务</b>：摸一摸煤块（讲解员指定展品）；记住矿车在巷道里走了几分钟；问讲解员"瓦斯是什么、为什么要监测它"。</p>
+        <p><b>给爸妈的口径</b>：60 元全含/优待 30/60-70 半价/70+ 免〔C·三源〕；9:00-16:30〔A+C〕；井下巷道低矮、灯光暗、体感凉——老人量力、孩子加外套〔C/D〕。</p>
+      </div>
+      <div class="info-card" id="culture-shuangta"><h4>🗼 故事四："问世间情为何物"——写在汾河边的一句词（双塔与雁丘）</h4>
+        <p>太原的天空线上，永祚寺双塔"文笔双峰"并立了四百多年——明代工匠造塔不用木梁，全砖砌成的"无梁殿"是全国孤例级建筑〔C〕；寺里的牡丹"紫霞仙"活了四百多年（5 月花季，冬天看不到，留个念想〔C〕）。而汾河边的雁丘园藏着更有名的一句话：金代诗人元好问赴考路上，听捕雁人说一只殉情的大雁——他在汾河边为它垒了坟，写下《摸鱼儿·雁丘词》：<b>"问世间情为何物，直教生死相许"</b>〔C·人文常识〕。这句词你可能在电视剧里听过——它的出生地就在太原汾河边。</p>
+        <p><b>现场小任务</b>：双塔公园找"双塔同框"最佳机位；雁丘园大声念一遍那句词；数汾河上的桥。</p>
+        <p><b>给爸妈的口径</b>：双塔淡季 20 元〔A·市政府门户〕；雁丘园免费〔A·市政府专页〕、四期位置（市中心以北约 10-12km〔D〕）——傍晚一轮 40 分钟。</p>
+      </div>
+    </div>
+    </div>
+
+  </details><details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="fd-t">营业时间 & 行程复核</span>
+      <span class="fd-hint">总表 · 待核清单</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">核实框架日 <b>2026-12-22</b>（A 路＋B 路＋C 路核证已合入；B 路 15 点位逐点核证）。<b>2027 年春节专项安排多未公布</b>——下表为现行/淡季口径＋2026 回溯；未核到项如实留痕，行前电话/公众号二次确认。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>点位</th><th>现行开放</th><th>春节（参照）</th><th>门票参考</th></tr></thead>
+        <tbody>
+          <tr><td>晋祠博物馆（5A〔A·2024-12〕）</td><td><b>淡季 9:00-17:00、16:30 停止检票〔A·官网〕</b>；公交 308/804/856 直达〔A〕</td><td>2026 先例"无预约不入馆"限流预约〔A·底稿〕；2027 待官宣</td><td><b>80/40；60+ 免票；1.2m 以下免；6-18 半价〔A·官网票务页〕</b>；晋祠天龙山联票 110 当日有效〔A〕</td></tr>
+          <tr><td>天龙山石窟（同 5A 景区）</td><td><b>8:30-17:00、售票至 16:30〔A〕；雪天即临时闭馆（2023/2025/2026 三年先例〔B〕）——专线公交同步停发〔B〕</b></td><td>看天出行〔B 路裁定〕；摆渡车下山动线适老〔C〕</td><td><b>50/25；60+ 免票〔A〕</b></td></tr>
+          <tr><td>蒙山大佛</td><td><b>淡季 8:30-17:30、16:00 停止售检票〔A〕（淡季运营期至 2027-03-31〔A〕）</b>；观光车上行 8:00-16:00〔C〕</td><td>冬季开放〔A〕；雪天专项先例未核到〔留痕〕——电话 0351-6856911〔C〕</td><td><b>淡季六折 30 元（原 50）〔A〕</b>；观光车单程 6/往返 12〔C·两源〕</td></tr>
+          <tr><td>山西博物院</td><td><b>9:00-17:00、16:00 停入；周一闭馆（法定节假日除外）〔A〕</b>；提前 3 日（不含当天）预约〔B·2025-09 新规〕；青铜博物馆分馆免预约〔A〕</td><td><b>2026 先例＝除夕初一闭馆、初二起开放〔A·文旅局排定〕→2027 推定 02-05/06 闭馆、02-07 起开放、02-08（周一逢假期）照常〔D·推定〕</b></td><td><b>免费；每单限 3 人→7 人拆 3 单〔A〕</b>"时空变调"特展收费〔A〕</td></tr>
+          <tr><td>中国煤炭博物馆</td><td><b>9:00-16:30（2025-11-01 起〔A+C〕）</b>；周一闭馆口径不一〔C·冲突留痕〕</td><td><b>除夕初一是否闭馆未核到——行前电话 0351-6180108〔B 合入〕</b></td><td><b>60 元全含（展馆＋模拟矿井＋4D）；优待 30；60-70 半价；70+ 免〔C·三源〕</b></td></tr>
+          <tr><td>太原博物馆（室内备选）</td><td>9:00-17:00、16:00 停入；周一/除夕/初一闭馆〔C·两源〕；<b>已免预约（刷证入馆）〔B/C〕</b></td><td>闭馆口径同上〔C〕</td><td>免费〔C〕</td></tr>
+          <tr><td>永祚寺双塔/双塔公园</td><td><b>淡季 9:00-17:00〔A·市政府门户〕</b>；公园免费〔C〕</td><td>春节当日口径未核到〔留痕〕——文博惯例预期〔D〕</td><td><b>淡季 20 元（旺季 30）〔A〕</b></td></tr>
+          <tr><td>太原植物园</td><td><b>冬季（11/1-3/31）8:30-18:00〔C〕（与文旅局 2025 版 9:00-18:00 差 30 分钟〔C·冲突留痕〕——以当日公示为准）</b></td><td>温室冬季主打名片〔C〕</td><td><b>冬季 30/15 元〔A+C〕</b>；旺季 50〔C〕</td></tr>
+          <tr><td>太原动物园</td><td><b>冬季首道门 8:00-17:00；猛兽散放区乘车游览 9:00-17:10〔A·园林局〕</b></td><td><b>周六日及法定节假日正常售票〔A〕</b>；庙会推定初一启幕（十二届先例 16 天〔C/B〕）——2027 官宣盯办</td><td><b>首道门 10 元〔A〕</b>；学生半价〔A〕</td></tr>
+          <tr><td>纯阳宫（山西古建筑博物馆）</td><td><b>9:00-17:00、16:30 停售入；周一闭馆（法定节假日正常开放）〔A·馆方公告〕</b></td><td>02-08（初三）照常〔A·口径推定〕</td><td><b>30/15 元；60+ 免票〔C·两源〕</b></td></tr>
+          <tr><td>崇善寺/文瀛公园</td><td>崇善寺免费 8:30-17:00〔C·三源（开放时点口径不一留痕）〕；文瀛公园免费全天〔C〕</td><td><b>初一香客高峰〔D〕</b>——顺访排节前或初二</td><td>均免费〔C〕</td></tr>
+          <tr><td>东湖醋园（4A〔A·名录〕）</td><td>8:00-17:30 量级〔C·口径不一留痕〕；2026-07 游记显示正常接待〔C〕</td><td>春节营业行前电话〔C 路交接〕</td><td><b>免费参观〔C·多篇笔记交叉〕</b></td></tr>
+          <tr><td>太原古县城</td><td>约 9:30-22:00〔C·POI〕；距晋祠 6-9km 旅游专线 5 元口径〔C〕</td><td><b>2026 嘉年华免预约免费入城〔A〕；2025 届花灯会曾收费（早鸟 9.9 元）〔C〕——2027 免费/收费口径待官宣</b></td><td>日常免费入城〔C〕</td></tr>
+          <tr><td>柳巷/钟楼街/食品街</td><td>街区常年营业〔C/D〕</td><td><b>2026 商务厅"乐购新春"串联商圈〔A〕＋106.1 万人次〔A〕</b></td><td>免费〔D〕</td></tr>
+          <tr><td>雁丘园（汾河四期）</td><td>全天开放〔A·市政府专页〕；<b>官方冬季摄影专题印证冬季正常开放〔A〕</b></td><td>河畔风大限时〔D〕</td><td>免费〔A/C〕</td></tr>
+          <tr><td>山西自然博物馆（原地质博物馆）</td><td><b>2026-09-28 起闭馆施工、恢复待通知〔A·官网〕——不依赖</b></td><td>—</td><td>—</td></tr>
+          <tr><td>方特东方神画（阳曲·适幼备选）</td><td>平日 9:30/10:00-17:30；节假日 9:30-21:00〔A·方特官网〕</td><td>2026 春节先例 2/10-14、2/17-3/3 夜场 129 元＋真雪乐园〔C〕；2027 待官宣</td><td>2024 口径 280/199〔C〕——现价以方特 APP 为准</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;">
+      <div class="tips-box-title">✅ 行程复核结论</div>
+      <ul>
+        <li><b>硬约束一</b>：博物院 02-05/06 预计闭馆〔B·先例〕——文博线排节前 02-03；<b>D1 到达当晚约 02-03 的单（拆 3 单）</b>。</li>
+        <li><b>硬约束二</b>：天龙山看天出行〔B〕——雪天预案＝崇善寺/纯阳宫/文瀛公园主城线；晋祠不受影响照常。</li>
+        <li><b>硬约束三</b>：初三返程峰值〔A·底稿〕——机场 2 小时余量、全天机动。</li>
+        <li><b>待核清单（出发前一周·B 路 8 项＋C 路交接浓缩）</b>：煤博馆除夕初一开放（0351-6180108）、古县城 2027 嘉年华会期与免费/收费口径、动物园庙会 2027 会期、青龙古镇庙会会期、方特 2027 春节档、晋祠春节预约口径、蒙山雪天口径（0351-6856911）、清和元头脑春节周供应、东湖醋园春节营业、三晋国际饭店闭店后机场大巴始发点、酒店 3 间房春节实价、年夜饭包间报价。</li>
+      </ul>
+    </div>
+    </div>
+
+  </details><details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">7 个餐位 · 老字号具名候选</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">面食醋香主场（家庭口径：<b>少醋声明＋糖醋丸子＋过油肉＋黄米凉糕＋莜面栲栳栳</b>——晋菜几乎无辣菜体系〔C〕）。<b>6 家老字号＋3 家宴请店全部具名核到〔C 路 2026-12-22〕</b>；春节歇业面：正店/商场餐饮基本营业、社区小店歇业概率高〔D·通识〕——行程餐饮尽量挂靠正店/酒店/商场连锁；头脑类早餐店"仅上午供应"错峰到店〔C〕。</p>
+      <p class="meal-note">图片口径：下列图片为品类/门店示意（公开媒体与平台图，部分跨站复用自山西站图库——SPEC-073 5.2 留痕），<strong>非实拍、非本店出品</strong>，出行后替换；站内没有对应图的餐位显示「实景图待补」占位（不以同一张图重复计数、不用无关图冒充）。</p>
+      <div class="meal-list">
+<details class="meal"><summary><span class="meal-slot">D1 晚餐</span><span class="meal-loc">食品街—柳巷</span><span class="meal-stores">食品街小吃＋柳巷正店（过油肉/刀削面候选）</span><span class="meal-n">2 类候选</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：抵达日首餐立口味——<b>柳巷正店主打"过油肉＋刀削面"双样〔C 路口径〕</b>；饭后食品街小吃档口自由发挥〔D〕。人均约 ¥50-80（估〔D〕）。</p><div class="meal-grid"><div class="meal-card"><h4>柳巷正店（类型候选·商圈）</h4><p class="meal-addr">柳巷/钟楼街商圈晋菜正店聚集〔D·聚集区〕；招牌吃法＝过油肉＋糖醋丸子〔C〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/过油肉_家乡味道_百家号.jpg" alt="品类示意：过油肉（百家号；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/过油肉_家乡味道_百家号.jpg" alt="品类示意：过油肉（百家号；示意）" loading="lazy" decoding="async"><img src="餐饮/刀削面_番茄鸡蛋_大众点评.jpg" alt="品类示意：刀削面（大众点评；示意）" loading="lazy" decoding="async"><img src="餐饮/大烩菜_山西家常_新浪.jpg" alt="品类示意：大烩菜（新浪；示意）" loading="lazy" decoding="async"><img src="餐饮/过油肉_金黄盘菜_百家号.jpg" alt="品类示意：过油肉金黄盘菜（百家号；示意）" loading="lazy" decoding="async"><img src="餐饮/刀削面_茄汁青菜_大众点评.jpg" alt="品类示意：刀削面茄汁青菜（大众点评；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">品类图注：上图为晋菜品类示意（公开平台图），<b>非具名店实拍</b>；具名正店行前点评实取。</p></div><div class="meal-card"><h4>食品街档口（类型候选）</h4><p class="meal-addr">帽儿巷百年小吃街〔C·图证〕；串串/烤肉/甜品档口自由发挥〔D〕</p><div class="media-block"><div class="media-cover"><img src="食品街/食品街_牌楼人流霓虹_搜狐.jpg" alt="街区示意：食品街牌楼人流（搜狐；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="食品街/食品街_牌楼人流霓虹_搜狐.jpg" alt="街区示意：牌楼人流（搜狐；示意）" loading="lazy" decoding="async"><img src="醋坊与手信/老鼠窟元宵_恒义诚门店_腾讯新闻.jpg" alt="门店示意：恒义诚门店（腾讯新闻；示意）" loading="lazy" decoding="async"><img src="醋坊与手信/稍梅烧麦_竹笼热气_腾讯.jpg" alt="品类示意：稍梅烧麦（腾讯；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">小吃人均 ¥20-40（估〔D〕）；正月档口营业以现场为准〔D〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D2 三餐</span><span class="meal-loc">酒店—滨河西</span><span class="meal-stores">酒店早／商圈午／柳巷正店（晚）</span><span class="meal-n">说明行＋1 卡</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：早餐酒店；午餐滨河西商圈简餐〔D·类型〕；<b>晚餐柳巷正店"粤口四件套"首秀：糖醋丸子＋过油肉＋黄米凉糕＋莜面栲栳栳〔C〕</b>；点单声明"少醋"〔D〕。</p><div class="meal-grid"><div class="meal-card"><h4>柳巷粤口四件套（类型候选）</h4><p class="meal-addr">柳巷商圈晋菜正店〔D·聚集区〕；菜品线＝糖醋丸子/过油肉/栲栳栳〔C〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/过油肉_木耳蒜薹盘_澎湃.jpg" alt="品类示意：过油肉（澎湃；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/过油肉_木耳蒜薹盘_澎湃.jpg" alt="品类示意：过油肉（澎湃；示意）" loading="lazy" decoding="async"><img src="餐饮/栲栳栳_蒸笼蜂窝_搜狐.jpg" alt="品类示意：莜面栲栳栳（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/过油肉_葱段木耳盘_山西人文地图.jpg" alt="品类示意：过油肉葱段木耳（山西人文地图；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">人均 ¥60-100（估〔D〕）。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D3 三餐</span><span class="meal-loc">晋源线</span><span class="meal-loc">晋源农家菜（午）／认一力＋太原面食店（晚）</span><span class="meal-n">2 具名店卡</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：午餐晋源农家菜/景区周边〔D·类型〕；<b>晚餐转场桥头街——认一力羊肉蒸饺＋太原面食店刀削面双老字号一晚吃齐〔C〕</b>（两店柳巷商圈步行串）。</p><div class="meal-grid"><div class="meal-card"><h4>认一力（桥头街总店·具名）</h4><p class="meal-addr">1930 创办·羊肉蒸饺省非遗〔B/C〕；过油肉也正宗〔C〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/认一力_金字牌匾_中关村在线.jpg" alt="门店示意：认一力金字牌匾（中关村在线；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/认一力_金字牌匾_中关村在线.jpg" alt="门店示意：金字牌匾（中关村在线；示意）" loading="lazy" decoding="async"><img src="餐饮/认一力_门楼灯笼_搜狐.jpg" alt="门店示意：门楼灯笼（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/羊肉蒸饺_竹笼特写_豆果美食.jpg" alt="品类示意：羊肉蒸饺（豆果美食；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">大众快餐量级〔D〕；清真老店春节惯例营业·行前电话〔C〕。</p></div><div class="meal-card"><h4>太原面食店（解放路 5 号·具名）</h4><p class="meal-addr">老字号面食〔C·百度地图 4.2〕；现削现煮刀削面</p><div class="media-block"><div class="media-cover"><img src="餐饮/刀削面_青花碗肉臊_搜狐.jpg" alt="品类示意：刀削面青花碗（搜狐；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/刀削面_青花碗肉臊_搜狐.jpg" alt="品类示意：刀削面（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/刀削面_师傅现场削面_搜狐.jpg" alt="品类示意：现场削面（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/牛肉汤面_青花双碗_大众点评.jpg" alt="品类示意：牛肉汤面（大众点评；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">人均 ¥30-50〔D〕；2 号线沿线〔C〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D4 年夜饭（除夕）</span><span class="meal-loc">主城</span><span class="meal-stores">山西会馆（体育路）／万达文华品珍（主位二选一）</span><span class="meal-n">2 具名候选</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：<b>山西会馆体育路店＝"能吃饭的博物馆"〔B·太原日报〕</b>——晋商大院风＋民俗表演＋拉面技艺展示、最大包间 12-15 人（7 人充裕）、人均 118-121、年夜饭业务实存（2022 市监专项检查口径〔C〕）；<b>万达文华品珍＝酒店线兜底</b>（2026 新春年夜饭已上市〔C〕）；<b>2026-12 下旬电话实取付订、2027-01-10 前锁位</b>〔D·策略〕；订位声明"航班晚点容错"。</p><div class="meal-grid"><div class="meal-card"><h4>山西会馆（体育路 7 号·具名）</h4><p class="meal-addr">小店区体育路 7 号〔C〕；莜面栲栳栳/过油肉/刀削面＋民俗表演</p><div class="media-block"><div class="media-cover"><img src="餐饮/中餐厅包间_金顶红柱_IHG.jpg" alt="包间示意：金顶红柱中餐包间（IHG；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/中餐厅包间_金顶红柱_IHG.jpg" alt="包间示意：金顶红柱包间（IHG；示意）" loading="lazy" decoding="async"><img src="餐饮/中餐厅包间_吊灯圆桌_凤凰网.jpg" alt="包间示意：吊灯圆桌包间（凤凰网；示意）" loading="lazy" decoding="async"><img src="餐饮/年夜饭_大赏团圆桌_搜狐.jpg" alt="品类示意：团圆年夜饭桌（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/年夜饭_圆桌出锅_搜狐.jpg" alt="品类示意：年夜饭圆桌出锅（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/烧麦_筷子热气_搜狐.jpg" alt="品类示意：稍梅筷子热气（搜狐；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">包间图注：上图为中餐包间品类示意（公开平台图），<b>非山西会馆实拍</b>；人均 118-121〔C〕；免费停车〔C〕。</p></div><div class="meal-card"><h4>万达文华·品珍中餐厅（解放路 169 号·具名）</h4><p class="meal-addr">酒店内〔C〕；2026 新春年夜饭盆菜＋早鸟预订〔C〕</p><div class="media-block"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.2rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）——圈定后以 OTA 实拍补齐〔AC12 缺图态〕</div></div><p class="meal-note">酒店年夜饭兜底位；桌价量级行前询价〔D〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D5 三餐</span><span class="meal-loc">古县城—动物园—主城</span><span class="meal-stores">城内小吃（午）／主城简餐（晚）</span><span class="meal-n">说明行</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：午餐古县城内小吃/城内正店〔D·类型——城内紫林醋苑顺带〔C〕〕；灯会夜场前简餐垫腹、夜场后回主城晚餐（商场餐饮春节基本营业〔D〕）。</p><div class="meal-grid"></div><p class="meal-note">说明行：古县城城内餐饮具名商户未专项核到〔D〕——按城内档口类型口径。</p></div></details>
+<details class="meal"><summary><span class="meal-slot">D6 三餐</span><span class="meal-loc">晋源—主城</span><span class="meal-stores">晋源农家菜（午）／收官晋菜正店（晚）＋老鼠窟甜品</span><span class="meal-n">2 类候选＋具名甜品</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：午餐晋源农家菜〔D·类型〕；<b>晚餐收官晋菜正店（山西会馆/晋韵楼候选〔C〕——或除夕年味简餐二吃）</b>；<b>甜品线＝老鼠窟元宵（钟楼街 22 号·元宵节前排队惯例〔B/C〕——初三前到访属旺季前段可行）</b>。</p><div class="meal-grid"><div class="meal-card"><h4>老鼠窟元宵·恒义诚（钟楼街 22 号·具名）</h4><p class="meal-addr">1928 起源·省非遗〔C/B〕；玫瑰/桂花/芝麻/花生四馅</p><div class="media-block"><div class="media-cover"><img src="醋坊与手信/老鼠窟元宵_恒义诚门店_腾讯新闻.jpg" alt="门店示意：老鼠窟元宵恒义诚门店（腾讯新闻；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="醋坊与手信/老鼠窟元宵_恒义诚门店_腾讯新闻.jpg" alt="门店示意：恒义诚门店（腾讯新闻；示意）" loading="lazy" decoding="async"><img src="餐饮/早点铺_蒸笼热气_新浪.jpg" alt="品类示意：蒸笼热气（新浪；示意）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 元宵成品图待补（2/3）〔AC12〕</div></div><p class="meal-note">人均 ¥15-30〔D〕；外卖礼盒可带走〔C〕。</p></div><div class="meal-card"><h4>鼓楼羊杂割（类型候选·太原名物）</h4><p class="meal-addr">羊杂割＝太原冬日暖身名物〔C·品类〕；市区门店密集〔D·类型〕</p><div class="media-block"><div class="media-cover"><img src="醋坊与手信/鼓楼羊杂割_汤饼凉菜_华人头条.jpg" alt="品类示意：鼓楼羊杂割（华人头条；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="醋坊与手信/鼓楼羊杂割_汤饼凉菜_华人头条.jpg" alt="品类示意：羊杂割（华人头条；示意）" loading="lazy" decoding="async"><img src="餐饮/羊杂_白汤熬煮_搜狐.jpg" alt="品类示意：羊杂白汤（搜狐；示意）" loading="lazy" decoding="async"><img src="餐饮/羊杂汤_粉丝热气_哔哩哔哩.jpg" alt="品类示意：羊杂汤粉丝（哔哩哔哩；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">暖身早餐/午餐替代位；人均 ¥20-40〔D〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D4 早 · 加位</span><span class="meal-loc">柳巷铜锣湾</span><span class="meal-stores">清和元"赶头脑"（仅上午·季末供应电话核）</span><span class="meal-n">1 具名店卡</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：<b>头脑＝傅山传方八珍药膳（羊肉＋黄芪＋煨面＋莲藕＋长山药＋酒糟）〔C〕</b>——配帽盒/稍梅/腌韭菜/黄酒；"从白露到立春每天赶第一锅"〔B·澎湃〕；<b>2027 立春＝02-04——02-02~04 在季内、除夕起为季末延续口径：春节周供应行前电话确认〔B/C 路裁定〕</b>；<b>每老人先小碗试（药膳腥甜＋黄酒·接受度两极）〔C 路建议〕</b>。</p><div class="meal-grid"><div class="meal-card"><h4>清和元（柳巷铜锣湾 A1 座 21-26 号·具名）</h4><p class="meal-addr">1632 年创始·中华老字号〔C·百科＋老字号数字博物馆〕；<b>现址柳巷铜锣湾（非帽儿巷历史旧址）〔C·三源〕</b>；仅上午供应〔C〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/清和元_始于1632门店_Locus.jpg" alt="门店示意：清和元门店（Locus；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/清和元_始于1632门店_Locus.jpg" alt="门店示意：清和元门店（Locus；示意）" loading="lazy" decoding="async"><img src="餐饮/清和元_店内实景_Locus.jpg" alt="门店示意：清和元店内（Locus；示意）" loading="lazy" decoding="async"><img src="餐饮/头脑_配料七盘_Locus.jpg" alt="品类示意：头脑配料七盘（Locus；示意）" loading="lazy" decoding="async"><img src="餐饮/烧麦_蒸笼小酒壶_Locus.jpg" alt="品类示意：稍梅烧麦小酒壶（Locus；示意）" loading="lazy" decoding="async"><img src="餐饮/早点铺_笼屉清晨_新浪.jpg" alt="品类示意：清晨第一锅早点铺（新浪；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">人均约 49〔C〕；百度地图 4.4 分〔C〕；另桃园南路店口径弱〔C〕——认总店。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D7 返程日</span><span class="meal-loc">酒店—机场</span><span class="meal-stores">早简餐＋机场</span><span class="meal-n">说明行</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：直飞午后档〔B〕——午后从容：酒店早餐＋退房；机场登机前简餐；<b>初三全天机动、不在外排队用餐</b>〔A 路口径〕。</p><div class="meal-grid"></div><p class="meal-note">说明行：返程日无正餐安排——手信已在 D2/D6 采买（宁化府醋/六味斋/双合成/老鼠窟礼盒〔C〕；<b>液体醋托运口径注意〔D·民航常识〕</b>）。</p></div></details>
+      </div>
+      <details class="org"><summary>其他吃法与手信采买</summary><div class="org-body"><div class="org-body">
+        <p><b>其他吃法（类型口径）</b>：羊杂割（鼓楼羊杂割等〔C〕）、砂锅面/牛肉汤面〔C·品类〕、烧麦稍梅（清和元配食〔C〕）、灌肠/凉粉〔C·太原名小吃〕——辣度均低、点单声明"少醋"〔D〕。</p>
+        <p><b>手信</b>：<b>宁化府益源庆老陈醋</b>（桥头街宁化府 60 号前店后厂〔A·文旅局专题〕600 年王府作坊）＋<b>六味斋酱肉</b>（1738·真空装·柳巷总店〔A·官网/C〕）＋<b>双合成</b>（1828·郭杜林月饼国家级非遗〔A·中国非遗网〕·柳巷现址 200+ 门店〔C〕）＋老鼠窟元宵礼盒〔C〕——<b>柳巷—钟楼街一线集齐</b>；东湖醋园园内直营年份醋〔C〕；机场/高铁站也有东湖/宁化府专柜〔D〕。</p>
+        <p><b>年夜饭与锁位节奏</b>：山西会馆（体育路）/万达文华品珍/三晋饭庄（北大街·省商务厅"十大晋菜"名店〔A〕）2026-12 下旬电话实取、2027-01-10 前锁包间；问清"除夕营业最晚到店容错"〔D〕。</p>
+        <p><b>口碑风险提示</b>：本轮具名店均有平台分与来源〔C〕——行前点评 App 实取时同步看近 3 月差评〔D·方法〕；头脑"小碗试"纪律当面立好〔C〕。</p>
+      </div></details>
+    </div>
+  </details><details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      <span class="fd-t">气候与适老评估</span>
+      <span class="fd-hint">干冷内陆 · 适老评估 · 弹性预案</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">2 月上旬太原（A 路 2026-12-22 核证）：<b>2026 年 2 月实况＝月均最高约 8.9℃/最低约 -6.4℃、极值 18℃/-14℃、白天晴 22 天、雪日 2-3 天〔C·天气后报〕；干冷少雪、日照多（年均日照 2808 小时〔B·中国天气网〕）；日落 17:56~18:00〔C·天文计算〕</b>。关键利好：<b>法定供暖期 11-01~03-31〔A·条例〕＝室内温暖、"室内外温差防护"替代"御寒"；干冷少雪＝户外窗口稳定</b>；关键风险：<b>雪后次日晨路面结冰最滑〔D〕、山区（天龙山）雪天即闭〔B〕、空气干燥</b>——出发前 10 天看 8-15 天预报。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🌤 三档天气三套打法</h4>
+        <p><b>晴冷主档（太原冬季常态）</b>：户外模块照常——白天 11:00-15:00 相对暖段排重头户外（晋祠/古县城/双塔），<b>每天午休制度化</b>（回酒店供暖回暖）。</p>
+        <p><b>风雪日</b>：天龙山即闭（雪天即闭馆三年先例〔B〕）→D3 改晋祠＋主城线；晋祠/古县城照常（平地为主）；包车日交给本地司机〔D〕。</p>
+        <p><b>极冷日（日最低跌破 -12℃）</b>：全室内组合——博物院/煤博馆/东湖醋园/植物园温室四选二；户外等回暖段〔D〕。</p>
+      </div>
+      <div class="info-card"><h4>🧓 3 位老人的适老评估</h4>
+        <p>① 干冷 -6~9℃：长羽绒＋防风帽围巾手套＋暖宝宝——"进出脱穿"纪律（室内 20℃+ 供暖〔A〕）；② 冰雪路面：防滑鞋＋冰爪备选、扶栏杆慢行；③ <b>免票红利</b>：晋祠 60+ 免〔A〕天龙山 60+ 免〔A〕纯阳宫 60+ 免〔C〕煤博 60-70 半价 70+ 免〔C〕——窗口门票支出大幅下探；④ 步行压减：晋源翼包车〔D〕、天龙山摆渡车下山线〔C〕、蒙山观光车 12 元〔C〕；⑤ 医疗：主城三甲可达〔D·行前核最近院区〕。</p>
+      </div>
+      <div class="info-card"><h4>👦 2 个小孩的节奏保障</h4>
+        <p>① 作息：每天一个"主菜"不排满，午后回暖位固定；② 趣味：模拟矿井乘矿车〔C〕/无人机灯光秀〔B〕/庙会锣鼓〔C〕/削面飞刀〔C〕四个爆点分散 D2/D5/D5/D3；③ 安全：雪后路面不奔跑；古县城/庙会人潮联系卡（衣服口袋）；灯会夜场限时一轮。</p>
+      </div>
+    </div>
+    <div class="tips-box"><div class="tips-box-title">干冷与风雪备案</div><ul>
+      <li>风雪预警日全室内组合：博物院→午休→煤博馆/东湖醋园＋傍晚钟楼街限时一轮（风力降级后）。</li>
+      <li><b>天龙山雪天闭馆预案固化</b>（三年先例〔B〕）：D3 晋祠照常＋午后主城顺访；连续雪日切全室内线。</li>
+      <li>寒潮突袭（日最低跌破 -12℃）：先室内（博物院/温室），户外等回暖；头脑早餐照常（室内店）〔D〕。</li>
+      <li>干燥防护：北方室内干燥——润肤霜/唇膏/水杯常备〔D〕。</li>
+    </ul></div>
+    </div>
+
+  </details><details class="fold" id="budget">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 0 0 7H6"/></svg>
+      <span class="fd-t">费用估算（7 人 · 量级口径）</span>
+      <span class="fd-hint">7 人三档口径 · 三案对照</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">7 人口径量级 [D·估算·C 路三档框架 2026-12-22]，<b>一切以预订时实价为准</b>。门票锚＝晋祠 80·60+ 免〔A〕天龙山 50〔A〕蒙山淡季 30〔A〕煤博 60〔C〕双塔淡季 20〔A〕植物园冬季 30〔A〕纯阳宫 30〔C〕动物园 10〔A〕——<b>长者免票红利在主点位全部有效</b>；机票锚＝淡季单程 920-990〔C〕。</p>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>分项</th><th>经济（约 2.8-3.8 万）</th><th>舒适（约 4.2-6.2 万）</th><th>品质（约 7.5-11 万）</th><th>口径</th></tr></thead>
+        <tbody>
+          <tr><td>大交通（广州⇌太原往返）</td><td><b>≈¥1.2-1.5 万</b>（直飞特价窗口锁定）</td><td><b>≈¥1.5-2.0 万</b>（直飞春运常态价）</td><td><b>≈¥2.4-3.4 万</b>（直飞公务舱/高铁一等）</td><td>淡季 920-990〔C〕×春运系数〔D〕；儿童票倒挂比对〔B〕；高铁二等往返 ≈1.4 万〔A·live〕兜底</td></tr>
+          <tr><td>住宿（3 间 ×6 晚）</td><td><b>≈¥0.7-1.0 万</b>（舒适快捷档〔D〕）</td><td><b>≈¥1.0-1.8 万</b>（主城高档档〔D〕）</td><td><b>≈¥2.2-3.5 万</b>（五星档〔D〕）</td><td>4 家具名候选〔C〕；拆晚变体：泰·桃源〔B〕房价行前实取</td></tr>
+          <tr><td>餐饮（含年夜饭）</td><td><b>≈¥0.5-0.7 万</b></td><td><b>≈¥0.8-1.2 万</b></td><td><b>≈¥1.4-2.0 万</b></td><td>日常 ¥150-300/人天〔D〕；年夜饭山西会馆人均 118-121〔C〕/酒店线行前询价〔D〕</td></tr>
+          <tr><td>市内交通＋包车</td><td>≈¥0.1-0.2 万</td><td>≈¥0.15-0.3 万</td><td>≈¥0.3-0.5 万</td><td>地铁 2 元起步〔A〕/机场大巴 10 元〔C〕/包车 600-1100〔C〕；7 人口径两车/包车〔D〕</td></tr>
+          <tr><td>门票（全程）</td><td colspan="3" style="text-align:center;"><b>约 ¥0.15-0.3 万</b>（晋祠 80·60+ 免〔A〕＋天龙山 50〔A〕＋蒙山 30〔A〕＋煤博 60〔C〕＋双塔 20〔A〕＋植物园 30〔A〕＋纯阳宫 30〔C〕＋动物园 10〔A〕＋联票/免票红利落地则下探）</td><td>金额行前核各项〔A/C〕；古县城 2027 免费/收费口径待官宣〔C〕</td></tr>
+          <tr><td>手信杂项</td><td colspan="3" style="text-align:center;">约 ¥0.1-0.2 万</td><td>宁化府醋/六味斋/双合成/老鼠窟〔A/C〕</td></tr>
+          <tr><td><b>合计（7 人全包）</b></td><td><b>≈¥2.8万–3.8万</b></td><td><b>≈¥4.2万–6.2万</b></td><td><b>≈¥7.5万–11万</b></td><td>[D·估算]——春运机票与春节房价波动大，锁位后按实价更新</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-box" style="margin-top:1rem;"><div class="tips-box-title">三条省钱与避坑</div><ul>
+      <li><b>早锁三样</b>：机票（01 月盯价·7 人同订单·可改签档〔B/D〕）、酒店（2026 年底锁免费取消档〔D〕）、<b>年夜饭包间——2026-12 下旬电话实取、2027-01-10 前锁位〔D·策略〕</b>。</li>
+      <li><b>淡季与免票红利吃满</b>：晋祠/天龙山 60+ 免〔A〕、蒙山淡季六折 30〔A〕、双塔淡季 20〔A〕、植物园冬季 30〔A〕、纯阳宫 60+ 免〔C〕、煤博 70+ 免〔C〕、动物园 10 元〔A〕、东湖醋园免费〔C〕；1.2m/6 岁以下免票线逐点核对〔A/C〕；<b>地铁比打车省〔A〕、包车比双出租适老〔D〕</b>。</li>
+      <li><b>住宿不执念五星</b>：位置＋供暖确认＋早餐三条件优先〔D〕；柳巷一住到底省搬行李；儿童票"倒挂"比对（民航规则〔B〕）；<b>具名店 OTA 实取时同步核"春节可订"状态〔D〕</b>。</li>
+    </ul></div>
+    </div>
+
+  </details><details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <span class="fd-t">实用贴士与装备</span>
+      <span class="fd-hint">行前时间线 · 装备 · 避坑</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">行前时间线（从现在到出发）＋现场贴士。所有"待官宣"项集中在时间线里盯办。</p>
+    <h4>⏱ 行前时间线</h4>
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>时点</th><th>要办的事</th><th>口径</th></tr></thead>
+        <tbody>
+          <tr><td><b>2026-12 下旬</b></td><td><b>年夜饭包间电话实取启动（山西会馆体育路/品珍/三晋饭庄〔C/A〕）＋酒店锁"免费取消"房</b>（万达文华/并州饭店/山西饭店〔C〕——具名店 OTA 实取同步核"春节可订"）</td><td>[C/D·策略倒排]</td></tr>
+          <tr><td>2027-01 上中旬</td><td><b>官宣总核对窗</b>：古县城嘉年华 2027 会期与免费/收费口径（腊月廿三前后〔A 路〕）；动物园庙会/青龙古镇庙会/方特春节档〔C→盯办〕；晋祠春节预约口径〔A〕</td><td>[A/C·待官宣清单]</td></tr>
+          <tr><td>2027-01 中旬</td><td><b>机票 7 人同订单锁位</b>（冬航季日均 8 班〔B〕盯价；淡季 920-990〔C〕锚；选可改签档〔D〕）；若走兜底——G408 开售（01-19〔B·15 天预售〕）即候补＋返程 01-25〔B〕</td><td>[B/C/D/A]</td></tr>
+          <tr><td>出发前 7 天</td><td><b>场次电话总核</b>：煤炭博物馆 0351-6180108（除夕初一〔B〕）、蒙山 0351-6856911〔C〕、清和元头脑春节周供应〔B〕、天龙山雪天通行〔B〕、东湖醋园春节营业〔C〕、酒店"老人房＋供暖确认"；三晋国际饭店闭店后机场大巴始发点〔C〕</td><td>[A/B/C/D·复核清单]</td></tr>
+          <tr><td>出发前 3 日</td><td>风雪预报终核（8-15 天预报；天龙山闭馆预案切换点）；博物院 02-03 约票复核（3 单）〔A〕</td><td>[B/D/A]</td></tr>
+          <tr><td>出发前 1 日</td><td>年夜饭店到达容错声明；装备点验（防滑鞋/冰爪/润肤霜/保温杯）；打包（初三午后走人）</td><td>[D]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>🎒 现场贴士</h4>
+    <div class="tips-box"><div class="tips-box-title">干冷三纪律</div><ul>
+      <li><b>防风三层穿法</b>：保暖内层＋抓绒＋长羽绒服；防风帽围巾手套出门四件套——干冷体感低于温度计的时间段在早晚〔D〕。</li>
+      <li><b>进出脱穿＋限时轮换</b>：室内供暖与室外干冷的大温差——进门即脱外套防汗湿；户外每 40-60 分钟回暖一轮（商场/展馆/车内）。</li>
+      <li><b>冰雪路面防滑</b>：防滑鞋逐人配；冰爪备选（雪后次日晨）；老人扶栏杆、孩子不奔跑。</li>
+    </ul></div>
+    <div class="tips-box"><div class="tips-box-title">景区与预约</div><ul>
+      <li><b>晋祠</b>：延续预约购票制预期（2026"无预约不入馆"先例〔A〕）——公众号/OTA 提前购；淡季 16:30 停止检票〔A〕；60+ 刷证免票〔A〕。</li>
+      <li><b>山西博物院</b>：提前 3 日（不含当天）预约、每单 3 人拆 3 单〔A/B〕——D1 当晚就约；青铜博物馆分馆免预约〔A〕为溢出预案。</li>
+      <li><b>天龙山</b>：看天出行〔B〕；摆渡车下山动线〔C〕；联票当日有效〔A〕。</li>
+      <li><b>煤博馆</b>：模拟矿井批次引导〔C〕——井下段老人量力、孩子加外套〔C/D〕。</li>
+    </ul></div>
+    <div class="tips-box"><div class="tips-box-title">春节营业与排队</div><ul>
+      <li>正店/商场餐饮基本营业、社区小店歇业概率高〔D·通识〕——正餐挂靠正店/酒店/商场连锁；头脑类早餐店"仅上午供应"错峰到店〔C〕。</li>
+      <li>年货与手信＝柳巷—钟楼街一线集齐〔C〕；初三返程日不在外排队〔A 路口径〕。</li>
+      <li>烟花爆竹禁放区以当年通告为准〔D〕——除夕夜观以酒店/钟楼街灯火为主，勿期待"放鞭"场面。</li>
+    </ul></div>
+    </div>
+
+  </details>  </div>
+
+
+
+  <footer>
+    <p>太原·晋阳年味线 · 年廿六去 · 初三回</p>
+    <p>四季景点 · XBrain 家庭出行站 · 数据核实日期 2026-12-22（第 5 代版式 · SPEC-073 交付；候选与图片来源见页内声明）</p>
+  </footer>
+
+
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
+    })();
+    </script>
+</body>
+</html>
