@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 子站 · 冰岛春节家庭游 · 第 5 代版式
+  ----------------------------------------------------------------------------
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  派生：由太原春节家庭游站（第 5 代版式、SPEC-073 交付·最近同型）派生换肤「极光松绿」与内容重写，
+        内容为 SPEC-074（冰岛春节家庭游调研与子站）调研交付——A/B/C 三路调研＋主会话航线表互证
+        （签证官方原文/极光窗口/景点逐点/交通住宿餐饮），证据分级与来源见
+        待出行方案/冰岛春节家庭游候选方案（20270202-0208）.md
+  纪律：h1 属地名前缀与门户 title 逐字一致（§14.16.1）；实体卡 ≥3 图（§14.16.2）；
+        「餐饮安排」逐餐化 V10（§14.16.6）；「吃什么与手信」在位（§14.16.5）；
+        未出行站图注一律「示意·非实拍，出行后替换」（§14.16.2）；
+        票务面：本站不设独立票务页——海外航线不在 SPEC-068 采集范围（K5 海外无监测口径），
+        #transport 为调研实采值；站内零票务链接惯例不破
+  ============================================================================
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>冰岛·极光冰雪七日候选 · XBrain</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #170f12;
+      --xb-mid: #211619;
+      --xb-light: #2e2024;
+      --accent: #2f9e8f;            /* 极光松绿（冰岛子站·极光与冰川湖的青绿系） */
+      --accent2: #b8ddd2;
+      --accent-glow: rgba(168, 67, 79, 0.16);
+      --accent-border: rgba(168, 67, 79, 0.26);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(168, 67, 79, 0.22) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(228, 184, 174, 0.10) 0%, transparent 40%);
+      --text: #f2ece4;
+      --text-dim: rgba(226, 214, 200, 0.62);
+      --text-hint: rgba(226, 214, 200, 0.35);
+      --danger: #ff6b6b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,15,.30) 0%, rgba(6,17,15,.18) 30%, rgba(6,17,15,.62) 68%, rgba(6,17,15,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,15,.55) 0%, rgba(6,17,15,.12) 45%, rgba(6,17,15,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,15,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,15,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #6fb9c4); color: #241a06; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(127,179,198,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(127,179,198,.45); }
+    .fh-btn.ghost { background: rgba(6,17,15,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #241a06; background: linear-gradient(160deg, #e3c878, #c39a38); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(127,179,198,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,15,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(127,179,198,.10), rgba(127,170,186,.06) 55%, transparent); border-top: 1px solid rgba(127,179,198,.35); border-bottom: 1px solid rgba(127,179,198,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,170,186,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,170,186,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #241a06; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,170,186,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(127,179,198,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,170,186,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,15,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #241a06; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 月湖晨景 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与 src/site-template-v5-test.html 同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,170,186,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,170,186,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
+    </style>
+</head>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+    
+
+
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
+      <a href="#transport">签证交通</a>
+      <a href="#peak">错峰风暴</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">开放时间</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">气候适老</a>
+      <a href="#budget">费用估算</a>
+      <a href="#tips">贴士装备</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩榜</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案</a>
+      <a href="#transport">签证与交通走廊</a>
+      <a href="#peak">错峰与风暴策略</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">开放时间</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">气候与适老评估</a>
+      <a href="#budget">费用估算</a>
+      <a href="#tips">实用贴士与装备</a>
+    </div>
+  </nav>
+
+
+    <!-- ===== 宣传 HERO（V1）===== -->
+
+    <section class="fhero" id="top">
+    <img class="fhero-bg" src="极光/极光__479_冰岛人其实知道他们_n.sinaimg.cn.jpg" alt="图库示意：冰岛极光（新浪；出行后替换实拍）" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">冰岛</span>
+      <span class="fh-vline">极光 · 冰河湖 · 温泉 · 板块裂缝</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">名义 7 天（地面约 5.5~6 天）· 无直飞一程中转 · 全家 7 人 · 系列首个海外候选</span>
+      <h1 class="fh-title">冰岛·极光冰雪七日候选<span>极光追光 × 冰河湖蓝冰洞 × 公寓自炊年夜饭</span></h1>
+      <p class="fh-slogan">初一新月＝全年最佳黑暗档的极光窗口，除夕在雷市公寓围炉自炊年夜饭，饭后近郊追光</p>
+      <div class="fh-chips">
+        <span class="fh-chip">芬航 HKG→HEL→KEF 一票到底〔B·维基航线表〕凭申根签申根区转机无过境签〔A〕</span>
+        <span class="fh-chip">初一（02-06）15:56 新月＝全年最佳黑暗档〔A·timeanddate〕每晚黑夜 10.5~11 小时</span>
+        <span class="fh-chip">蓝湖 2-13 岁随行免费〔A·官网〕· Flybus 3,999 ISK 支持支付宝微信〔A·官网〕</span>
+        <span class="fh-chip">签证死线：最迟 01-12~15 递交〔D·倒排〕——先办签证再看行程</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== 速览四格（V2）===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>玩几天</small><b>名义 7 天 · 地面 5.5~6 天</b><span>02-02 启程 · 初三返航 · 02-09 到家〔时差增益〕</span></div>
+      <div class="fs-item"><small>怎么去</small><b>无直飞 · 一程中转</b><span>首选芬航 HKG→HEL→KEF〔B〕· 汉莎 FRA 兜底〔B〕</span></div>
+      <div class="fs-item"><small>住哪里</small><b>雷市公寓 3 单元 · 带厨房</b><span>4~5 晚一住到底 · 自炊年夜饭前提〔C〕</span></div>
+      <div class="fs-item"><small>花多少</small><b>约 ¥15万–25万</b><span>7 人全包估算〔D·系列最贵档〕签证另计</span></div>
+    </div>
+    </div>
+
+  </div>
+
+<!-- ===== 家人层容器（.fam）：吸顶页签装在首位，滚到决策分界即随容器滚走 ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+    <!-- ===== 必玩榜（V4：图墙＋点开细看）===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>冰岛必玩榜</span>
+    </h2>
+    <p class="lead">10 个地方，点图看大图，点名字看怎么玩；<b>图注均为图库/公开报道示意（非实拍），出行后替换</b>；缺图实体如实占位（图源通道受阻——TD-081 承接补图，不以无关图冒充）</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="极光/极光__479_冰岛人其实知道他们_n.sinaimg.cn.jpg" alt="图库示意：冰岛极光（新浪）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="极光/极光__479_冰岛人其实知道他们_n.sinaimg.cn.jpg" alt="图库示意：冰岛极光（新浪；示意）" loading="lazy" decoding="async"><img src="极光/极光_冰岛环岛之旅，冰岛自然景观1_huarenyizhan.com.jpg" alt="图库示意：冰岛自然景观（冰岛地接网；示意）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 极光实拍图待补（2/3）〔AC12〕</div></div>
+        <a class="rt-text" href="#spot-aurora"><b>极光追寻（本趟核心资产）</b><i>初一新月＋每晚黑夜 10.5~11h〔A·timeanddate〕——免费官方预报＋免费重试船团〔A〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_享受 Jokulsarlon 冰川泻湖的_bpic.588ku.com.jpg" alt="图库示意：杰古沙龙冰河湖（588ku）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_享受 Jokulsarlon 冰川泻湖的_bpic.588ku.com.jpg" alt="图库示意：杰古沙龙冰河湖（588ku；示意）" loading="lazy" decoding="async"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_日落前冰岛Jokulsarlon高清图片_img95.699pic.com.jpg" alt="图库示意：日落前冰河湖（摄图网；示意）" loading="lazy" decoding="async"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_Vatnajokull冰川和Jokuls_img95.699pic.com.jpg" alt="图库示意：瓦特纳冰川与冰河湖（摄图网；示意）" loading="lazy" decoding="async"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_Jokulsarlon冰川高清图片下载-_img95.699pic.com.jpg" alt="图库示意：Jokulsarlon 冰川（摄图网；示意）" loading="lazy" decoding="async"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_冰岛Jokulsarlon冰高清图片下载_img95.699pic.com.jpg" alt="图库示意：冰岛冰河湖浮冰（摄图网；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-jokulsarlon"><b>杰古沙龙冰河湖＋钻石海滩（南岸王牌）</b><i>单程 ~5h〔A·Troll FAQ〕＝两日团排法〔D〕——蓝冰洞与冰川徒步同团解锁</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="蓝冰洞/蓝冰洞_Glaciers in Iceland _res.cloudinary.com.jpg" alt="图库示意：冰岛冰川与冰洞（cloudinary）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="蓝冰洞/蓝冰洞_Glaciers in Iceland _res.cloudinary.com.jpg" alt="图库示意：冰岛冰川（cloudinary；示意）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 蓝冰洞实景图待补（1/3）〔AC12〕</div></div>
+        <a class="rt-text" href="#spot-icecave"><b>蓝冰洞（10~4 月限定）</b><i>Vatnajökull 天然洞 6 岁+〔A〕· Katla 冬季 8 岁+〔A·Troll/AA 口径冲突保守取 8〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="斯科加瀑布/斯科加瀑布_冰岛最美的瀑布之一：斯科加瀑_img.xiaodiqiu.cn.jpg" alt="图库示意：斯科加瀑布（小地球旅行）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="斯科加瀑布/斯科加瀑布_冰岛最美的瀑布之一：斯科加瀑_img.xiaodiqiu.cn.jpg" alt="图库示意：斯科加瀑布（小地球旅行；示意）" loading="lazy" decoding="async"><img src="斯科加瀑布/斯科加瀑布_冰岛最美的瀑布之一：斯科加瀑_img.xiaodiqiu.cn2.jpg" alt="图库示意：斯科加瀑布彩虹（小地球旅行；示意）" loading="lazy" decoding="async"><img src="斯科加瀑布/斯科加瀑布_冰岛行之斯科加瀑布_新浪图片_k.sinaimg.cn.jpg" alt="图库示意：斯科加瀑布远眺（新浪图片；示意）" loading="lazy" decoding="async"><img src="斯科加瀑布/斯科加瀑布_冰岛行之斯科加瀑布_新浪图片_k.sinaimg.cn2.jpg" alt="图库示意：斯科加瀑布雪景（新浪图片；示意）" loading="lazy" decoding="async"><img src="斯科加瀑布/斯科加瀑布_冰岛斯科加瀑布_又名森林瀑布_n.sinaimg.cn.jpg" alt="图库示意：森林瀑布全景（新浪；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-skogafoss"><b>南岸双瀑布（斯科加＋塞里雅兰）</b><i>停车场观瀑冬季无障碍·免费〔C〕——后步道/台阶冬季结冰围栏外观瀑〔D〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Thingvellir National_media-cdn.tripadvisor.com.jpg" alt="图库示意：辛格维利尔国家公园（Tripadvisor）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Thingvellir National_media-cdn.tripadvisor.com.jpg" alt="图库示意：辛格维利尔国家公园（Tripadvisor；示意）" loading="lazy" decoding="async"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Thingvellir at the r_images.locationscout.net.jpg" alt="图库示意：Thingvellir 冬景（locationscout；示意）" loading="lazy" decoding="async"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Panoramic view of th_c8.alamy.com.jpg" alt="图库示意：辛格维利尔全景（alamy；示意）" loading="lazy" decoding="async"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Scenic landscape vie_c8.alamy.com.jpg" alt="图库示意：国家公园冬景（alamy；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-thingvellir"><b>黄金圈三件套（经典一日团）</b><i>板块裂缝＋930 年世界最古老议会〔A/C〕——106 USD/人含接送〔A·Troll〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">6</span>
+        <div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 蓝湖温泉实景图待补（0/3）〔AC12〕</div></div>
+        <div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 蓝湖实景图待补（0/3）——图源通道受阻〔TD-081〕</div></div>
+        <a class="rt-text" href="#spot-bluelagoon"><b>蓝湖温泉（2-13 岁免费）</b><i>全年营业〔A·官网〕水温 37~40℃·<b>Pre-booking essential</b>〔A〕——出发前一周复查火山通告</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">7</span>
+        <div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 雷尼斯黑沙滩实景图待补（0/3）〔AC12〕</div></div>
+        <div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 黑沙滩实景图待补（0/3）〔TD-081〕</div></div>
+        <a class="rt-text" href="#spot-reynisfjara"><b>雷尼斯黑沙滩（安全第一课）</b><i>疯狗浪零预警·已有生命损失〔A·SafeTravel 原文〕——全程牵手·只走观景台·离海 ≥25m〔A〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">8</span>
+        <div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 佩兰博物馆实景图待补（0/3）〔AC12〕</div></div>
+        <div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 佩兰实景图待补（0/3）〔TD-081〕</div></div>
+        <a class="rt-text" href="#spot-perlan"><b>Perlan 冰岛奇观馆（风雨兜底）</b><i>室内真冰洞＋极光球幕＋360° 观景台含票〔A〕——4 岁以下免费·室内恒温适老</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">9</span>
+        <div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 冬季观鲸实景图待补（0/3）〔AC12〕</div></div>
+        <div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 观鲸实景图待补（0/3）〔TD-081〕</div></div>
+        <a class="rt-text" href="#spot-whale"><b>冬季观鲸（天气兜底项）</b><i>全年运营·近年成功率约 90%〔B·Elding FAQ〕未遇免费补票〔A〕——老人备晕船药</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">10</span>
+        <div class="media-cover"><img src="雷克雅未克/雷克雅未克_冰岛雷克雅未克美丽的景色_img95.699pic.com.jpg" alt="图库示意：雷克雅未克市景（摄图网）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="雷克雅未克/雷克雅未克_冰岛雷克雅未克美丽的景色_img95.699pic.com.jpg" alt="图库示意：雷克雅未克市景（摄图网；示意）" loading="lazy" decoding="async"><img src="雷克雅未克/雷克雅未克_冰岛雷克雅未克市从上面_img95.699pic.com.jpg" alt="图库示意：雷市俯瞰（摄图网；示意）" loading="lazy" decoding="async"><img src="雷克雅未克/雷克雅未克_雷克雅未克_冰岛共和国的首都_bkimg.cdn.bcebos.com.jpg" alt="图库示意：雷克雅未克（百度百科；示意）" loading="lazy" decoding="async"><img src="雷克雅未克/雷克雅未克_32万人的冰岛,_雷克雅未克_n.sinaimg.cn.jpg" alt="图库示意：袖珍首都雷克雅未克（新浪；示意）" loading="lazy" decoding="async"><img src="雷克雅未克/雷克雅未克_雷克雅未克旅游攻略-雷克雅未_img1.qunarzz.com.jpg" alt="图库示意：雷克雅未克（去哪儿；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-hallgrims"><b>雷克雅未克市区（首都圈步行线）</b><i>大教堂塔楼 1,500 ISK/67+ 1,000〔A〕· 托宁湖/太阳航海者免费——抵达日与舒缓日主场</i></a>
+      </div>
+    </div>
+
+        <h3 class="rlist-title">逐个看怎么玩（点标题展开；缺图实体如实占位——图源通道受阻 TD-081 承接补图）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-aurora">
+        <summary><span class="rc-emoji">🌌</span><b>极光追寻（本趟核心资产）</b><span class="rc-tag">免费官方工具 · 每晚 · 新月黄金档</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="极光/极光__479_冰岛人其实知道他们_n.sinaimg.cn.jpg" alt="图库示意：冰岛极光（新浪）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="极光/极光__479_冰岛人其实知道他们_n.sinaimg.cn.jpg" alt="图库示意：冰岛极光（新浪；示意）" loading="lazy" decoding="async"><img src="极光/极光_冰岛环岛之旅，冰岛自然景观1_huarenyizhan.com.jpg" alt="图库示意：冰岛自然景观（冰岛地接网；示意）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 极光实拍图待补（2/3）〔AC12〕</div></div></div>
+          <ul class="rc-why">
+<li><b>窗口条件＝全年最佳档</b>：初一（02-06）15:56 新月〔A·timeanddate 月相表〕，02-03~08 全程月照 1~6% 且傍晚即落；每晚天文黑暗 10.5~11 小时〔A·日出日落表〕；太阳周期仍处高峰尾部（第 26 周期 2029~2032 年才开始〔B·NOAA〕——推断标注〔D〕）</li><li><b>官方免费读法</b>：冰岛气象局极光页 en.vedur.is/weather/forecasts/aurora/——地图<b>绿色=云、白色=晴</b>（原文），右上角 0~9 极光活动值（≥2 即可看）；极光页第一句 "The spectacle of Aurora Borealis requires dark and partly clear skies."〔A〕</li><li><b>Kp 值管强度、云管看得见</b>：NOAA 原文 K 指数 0~9、≥5 为地磁暴〔A〕——冰岛高纬极光带罩顶，Kp 2~3 已够看，真正变量是云〔D·读法〕</li><li><b>家庭策略</b>：住郊区向公寓免费自行等待为基本盘＋购 1~2 个船团位作保险——<b>Elding 极光船团</b>成人 14,500 ISK/7~15 岁 7,250/<b>0~6 岁免费</b>〔A·价目原文〕；<b>"看不到免费再试"官方条款</b>（Elding/Special Tours 双具名〔A〕）；12 岁以下船上救生衣强制〔A·Special Tours〕</li><li>连住 4 晚＝4~5 次独立碰云机会——这是把"看到"概率最大化的唯一杠杆〔D·策略〕；极光是自然现象，本站不承诺可见</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 玩法 · 风暴注意 · 时机）</summary><div class="org-body"><p><b>位置：</b>住处郊区向房间即可起步；雷市近郊光害小点位车程 15~30 分钟〔D〕</p><p><b>玩法：</b>每晚 21:30 后看 0~9 值＋云图找"白色洞"→公寓等待或短程移位；船团从老港出发 1.5~2.5h〔A〕</p><p><b>风暴注意：</b>云满夜果断休整——极光夜不赶路，团免费重试条款兜底〔A〕</p><p><b>时机：</b>21:00~01:00 为统计高发段〔D〕；孩子们先睡、家长轮值也行——公寓自炊年夜饭夜（除夕）饭后直接近郊追光</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-jokulsarlon">
+        <summary><span class="rc-emoji">🧊</span><b>杰古沙龙冰河湖＋钻石海滩</b><span class="rc-tag">南岸王牌 · 两日团 · 全龄</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_享受 Jokulsarlon 冰川泻湖的_bpic.588ku.com.jpg" alt="图库示意：杰古沙龙冰河湖（588ku）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_享受 Jokulsarlon 冰川泻湖的_bpic.588ku.com.jpg" alt="图库示意：杰古沙龙冰河湖（588ku；示意）" loading="lazy" decoding="async"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_日落前冰岛Jokulsarlon高清图片_img95.699pic.com.jpg" alt="图库示意：日落前冰河湖（摄图网；示意）" loading="lazy" decoding="async"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_Vatnajokull冰川和Jokuls_img95.699pic.com.jpg" alt="图库示意：瓦特纳冰川与冰河湖（摄图网；示意）" loading="lazy" decoding="async"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_Jokulsarlon冰川高清图片下载-_img95.699pic.com.jpg" alt="图库示意：Jokulsarlon 冰川（摄图网；示意）" loading="lazy" decoding="async"><img src="杰古沙龙冰河湖/杰古沙龙冰河湖_冰岛Jokulsarlon冰高清图片下载_img95.699pic.com.jpg" alt="图库示意：冰河湖浮冰（摄图网；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>冰河湖＝冰川入海口的浮冰潟湖，钻石海滩＝浮冰冲上海岸的黑沙"宝石滩"——冰岛最具辨识度的画面〔C·通识〕</li><li><b>单程约 380km/~5 小时</b>（Troll FAQ 原文 "Jökulsárlón is about 380 km (approx. 5 hours driving) from Reykjavík, making it ideal for 2-day or multi-day trips."〔A〕）——<b>一日往返＝车程 10h＋冬季昼短，对本家庭不合理→选两日团</b>〔D·判定〕</li><li><b>冬季两日团（Troll·10~4 月）658.5 USD/人</b>≈83,600 ISK〔A·官网〕：含冰湖＋钻石海滩＋Reynisfjara＋冰川徒步＋蓝冰洞＋乡间住宿（Gerði Guesthouse 或同级）＋追极光＋雷市酒店接送</li><li>年龄口径原文："Suggested for this tour is 8 years old…glacier hike minimum age 8…minimum shoe size EU 34"；未满龄儿童由大人陪同放弃该项目；6 岁以下须安全座椅〔A〕</li><li>乡间夜（团含住宿）本身就是一次郊外极光机会〔D〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 预订 · 风暴注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>冰岛东南岸（环线一号公路沿线；两日团含往返）</p><p><b>预订：</b>冬季冰洞与两日团是稀缺资源——<b>出签前先锁可免费取消席位（Troll 24h 前全退〔A〕），出签后立即确认</b>〔D·策略〕</p><p><b>风暴注意：</b>两日团遇风暴由运营商改期/换活动/全额退〔A·原文〕——行程把两日团排在中段（02-04~05），前后留机动</p><p><b>错峰：</b>乡间住宿夜避开雷市新年档〔D〕；Day2 回程约 19:00~20:00 到雷市——除夕年夜饭 20:30 开饭衔接</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-icecave">
+        <summary><span class="rc-emoji">💎</span><b>蓝冰洞（10~4 月限定）</b><span class="rc-tag">季节限定 · 6~8 岁档 · 中等体力</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="蓝冰洞/蓝冰洞_Glaciers in Iceland _res.cloudinary.com.jpg" alt="图库示意：冰岛冰川（cloudinary）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="蓝冰洞/蓝冰洞_Glaciers in Iceland _res.cloudinary.com.jpg" alt="图库示意：冰岛冰川（cloudinary；示意）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 蓝冰洞实景图待补（1/3）〔AC12〕</div></div></div>
+          <ul class="rc-why">
+<li>冰川融水雕出的天然蓝洞——每年形态不同、仅冬季稳定开放（10/11 月~次年 4/5 月）〔C·通识＋A·运营季节〕</li><li><b>Vatnajökull 天然洞（水晶洞系·Jökulsárlón 集合）：最低 6 岁</b>（Arctic Adventures 与 Troll 口径一致〔A〕）·145~175 USD·2~3h——与两日团衔接最佳</li><li><b>Katla 冰洞（Vík 出发·全年）：Troll 冬季 8 岁 / Arctic Adventures 6 岁</b>——<b>两家口径冲突如实并列，保守按 8 岁</b>〔D·裁定〕·189 USD·Super Jeep 进出</li><li>冰洞步行 15~40 分钟碎石坡＋冰爪——健康老人可行（非探险级）〔C〕；儿童随团由大人陪同口径同两日团〔A〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 预订 · 装备 · 风暴）</summary><div class="org-body"><p><b>位置：</b>Vatnajökull 系在冰河湖一带集合（两日团 Day2 衔接）；Katla 系在 Vík 集合</p><p><b>预订：</b>冰洞席位冬季稀缺——与两日团一并早锁〔D〕</p><p><b>装备：</b>冰爪/头盔团方提供〔C〕；全家防水徒步鞋＋中间层保暖〔D〕</p><p><b>风暴：</b>洞内安全由运营方判定，取消改期条款见两日团〔A〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-skogafoss">
+        <summary><span class="rc-emoji">🌊</span><b>斯科加瀑布 Skógafoss</b><span class="rc-tag">南岸 · 免费 · 观瀑无障碍</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="斯科加瀑布/斯科加瀑布_冰岛最美的瀑布之一：斯科加瀑_img.xiaodiqiu.cn.jpg" alt="图库示意：斯科加瀑布（小地球旅行）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="斯科加瀑布/斯科加瀑布_冰岛最美的瀑布之一：斯科加瀑_img.xiaodiqiu.cn.jpg" alt="图库示意：斯科加瀑布（小地球旅行；示意）" loading="lazy" decoding="async"><img src="斯科加瀑布/斯科加瀑布_冰岛最美的瀑布之一：斯科加瀑_img.xiaodiqiu.cn2.jpg" alt="图库示意：斯科加瀑布彩虹（小地球旅行；示意）" loading="lazy" decoding="async"><img src="斯科加瀑布/斯科加瀑布_冰岛行之斯科加瀑布_新浪图片_k.sinaimg.cn.jpg" alt="图库示意：斯科加瀑布远眺（新浪图片；示意）" loading="lazy" decoding="async"><img src="斯科加瀑布/斯科加瀑布_冰岛行之斯科加瀑布_新浪图片_k.sinaimg.cn2.jpg" alt="图库示意：斯科加瀑布雪景（新浪图片；示意）" loading="lazy" decoding="async"><img src="斯科加瀑布/斯科加瀑布_冰岛斯科加瀑布_又名森林瀑布_n.sinaimg.cn.jpg" alt="图库示意：森林瀑布全景（新浪；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>60m 落差、25m 宽的“森林瀑布”（又名彩虹瀑布）——晴天日光折射水雾成虹〔C·通识〕；冬季水雾在栏杆结冰——近观注意防滑〔D〕</li><li><b>停车场观瀑冬季无障碍、免费</b>〔C·通行口径〕；登山台阶冬季结冰封闭为通行口径（官方明文未核到〔如实〕）——台阶不上、围栏外观瀑〔D·执行〕</li><li>南岸一日/两日团标准停留点（~1 小时）；与塞里雅兰相距约 30 分钟车程〔C〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>南岸一号公路（雷市车程约 2~2.5h·团程内）</p><p><b>开放：</b>露天全天可达；停车场免费/收费以现场为准〔D〕</p><p><b>冬季注意：</b>水雾飘洒＋路面冰——防滑鞋＋防水外层；推车不带上台阶〔D〕</p><p><b>错峰：</b>团程顺访（上午或午后视团序）；自驾车流不在本家庭形态内〔D〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-seljalandsfoss">
+        <summary><span class="rc-emoji">💧</span><b>塞里雅兰瀑布 Seljalandsfoss</b><span class="rc-tag">南岸 · 免费 · 冬季看外观</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 塞里雅兰瀑布实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）——图源通道受阻〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li>60m 细瀑——“可以走到瀑布背后”是它的招牌；<b>冬季后方步道因结冰通常关闭</b>（通行口径·官方明文未核到〔如实〕）——冬季按正面观瀑排〔D〕</li><li>免费开放；停车场观瀑无障碍〔C〕；与斯科加同日串联（南岸团标准动线）〔C〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>南岸一号公路（雷市车程约 2h·团程内）</p><p><b>开放：</b>露天全天；冬季步道口径以现场告示为准〔D〕</p><p><b>冬季注意：</b>水雾＋冰壳——不越围栏；孩子牵手〔D〕</p><p><b>错峰：</b>团程顺访〔D〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-reynisfjara">
+        <summary><span class="rc-emoji">⚠️</span><b>雷尼斯黑沙滩 Reynisfjara（安全第一课）</b><span class="rc-tag">南岸 · 免费 · 硬约束执行</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 雷尼斯黑沙滩实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li>黑沙＋玄武岩柱＋海蚀崖——冰岛最上镜的海岸〔C·通识〕；<b>但它是冰岛最危险的海滩</b></li><li><b>SafeTravel 官方原文硬事实</b>：疯狗浪"occur with zero warning"（零预警）、"can easily sweep an adult out to sea in a matter of seconds"（数秒内可卷走成人）、"Respect nature, lives have been lost here"（已有生命损失）〔A〕</li><li><b>官方守则</b>：勿背对海／<b>儿童必须成人全程陪同</b>／警惕崖壁落石；橙色警报时<b>离海至少 25 米</b>；红色警报仅观景台开放（本次访问当日即 "only from the viewpoint"〔A〕）</li><li><b>本家庭执行口径</b>：全程牵手、只走观景台区、老人儿童远离水线〔D〕——不折不扣执行，行程安全优先于出片</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 警报查询 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>Vík 以西约 10km（南岸团程内）</p><p><b>警报查询：</b>当日海滩警报色级以 safetravel.is/现场信号灯为准〔A〕——红色仅观景台、橙色列队 25 米线外</p><p><b>冬季注意：</b>风大——帽子围巾扎紧；孩子始终在成人海侧〔D〕</p><p><b>错峰：</b>团程顺访；停 Visit 时长 ~45 分钟（团定）〔C〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-thingvellir">
+        <summary><span class="rc-emoji">🏛️</span><b>辛格维利尔国家公园 Þingvellir</b><span class="rc-tag">黄金圈 · 免费 · 讲给孩子故事位</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Thingvellir National_media-cdn.tripadvisor.com.jpg" alt="图库示意：辛格维利尔国家公园（Tripadvisor）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Thingvellir National_media-cdn.tripadvisor.com.jpg" alt="图库示意：辛格维利尔国家公园（Tripadvisor；示意）" loading="lazy" decoding="async"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Thingvellir at the r_images.locationscout.net.jpg" alt="图库示意：Thingvellir 冬景（locationscout；示意）" loading="lazy" decoding="async"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Panoramic view of th_c8.alamy.com.jpg" alt="图库示意：辛格维利尔全景（alamy；示意）" loading="lazy" decoding="async"><img src="辛格维利尔国家公园/辛格维利尔国家公园_Scenic landscape vie_c8.alamy.com.jpg" alt="图库示意：国家公园冬景（alamy；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li>站在欧亚与北美两大板块裂缝（Almannagjá 峡谷）之间——每年以约 2cm 速度分离〔C·通识〕；<b>930 年创立的世界最古老议会（Alþingi）遗址</b>〔C〕——"讲给孩子"故事②原地</li><li>国家公园无门票；热门点附近收停车服务费（金额未核到·团队已含）〔A/B·如实〕；冬季服务设施 16:00 早闭〔B·当日公告口径〕</li><li>冬季步道结冰——防滑鞋、扶栏杆；Silfra 浮潜（12 岁＋150cm＋45kg 三线同时〔A·DIVE.IS 原文〕）<b>本家庭整体不适用，地面看裂缝即可</b>〔D〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>雷市东北约 45km（黄金圈首站·团程内）</p><p><b>开放：</b>园区全天；游客服务冬季早闭〔B〕</p><p><b>冬季注意：</b>峡谷步道冰壳——慢行；风大时段压减户外段〔D〕</p><p><b>错峰：</b>黄金圈团程顺访（上午首站常见）〔C〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-geysir">
+        <summary><span class="rc-emoji">♨️</span><b>盖歇尔地热区 Geysir（Strokkur）</b><span class="rc-tag">黄金圈 · 免费 · 儿童爆点</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 盖歇尔地热区实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li>Strokkur 间歇泉每 5~10 分钟喷发 15~30m——<b>等待成本最低的自然奇观</b>，孩子最能"等到"的爆点〔C·常识口径〕</li><li>免费开放；地热区木板道——儿童务必站围栏外、上风侧（逆风水汽烫伤风险〔D〕）</li><li>冬季水汽结冰路面——木板道防滑〔D〕；Geysir 大间歇泉本体常年休眠，看 Strokkur〔C〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>黄金圈中段（团程内·含午餐衔接 Friðheimar）</p><p><b>开放：</b>地热区全天；周边餐厅商店冬季营业〔C〕</p><p><b>冬季注意：</b>喷发瞬间退到上风向；不越木板道〔D〕</p><p><b>错峰：</b>团程顺访；喷发等待 5~10 分钟内安排孩子就位〔D〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-gullfoss">
+        <summary><span class="rc-emoji">🌊</span><b>古佛斯瀑布 Gullfoss</b><span class="rc-tag">黄金圈 · 免费 · 24/7 观瀑</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 古佛斯瀑布实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li>双层坠落峡谷大瀑布——黄金圈的压轴画面〔C·通识〕；<b>观瀑区 24/7 开放</b>（官网原文 "The sightseeing sight is open 24/7"〔A〕）</li><li>冬季下层台阶结冰常见——<b>上层平台观瀑更稳</b>〔D〕；台阶冬季具体封闭口径未核到〔如实〕</li><li>游客中心餐厅 09:30-18:00（热食提前 1 小时停）〔A〕——团程午餐衔接位</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>黄金圈西段（团程内）</p><p><b>开放：</b>观瀑区 24/7〔A〕；游客中心 09:30-18:00〔A〕</p><p><b>冬季注意：</b>上层平台为主；水雾大——防水外套〔D〕</p><p><b>错峰：</b>团程顺访〔C〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-fridheimar">
+        <summary><span class="rc-emoji">🍅</span><b>Friðheimar 番茄温室餐厅</b><span class="rc-tag">黄金圈午餐 · 需订位 · 儿童友好</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 Friðheimar 温室实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li>火山地质的地热能源种番茄——在温室里吃番茄汤午餐，"世界唯一"的餐厅形态〔C〕；马匹表演可加选〔C〕</li><li><b>每天 11:30-16:00 营业</b>（官网原文〔A〕）；<b>番茄汤＋现烤面包 3,740 ISK</b>（2026 价〔A·菜单〕）；<b>≤5 岁免费/6~14 岁半价</b>〔A·原文〕</li><li>旺季黄金圈午市强烈建议在线订位（官网 Book a table〔A〕）——7 人团体务必提前订〔D〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 订位 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>黄金圈沿线（黄金圈团程顺访或自驾点对点——本家庭随团〔D〕）</p><p><b>订位：</b>官网 dineout 在线订·锁 11:30 首轮〔A/D〕</p><p><b>冬季注意：</b>温室恒温——进门脱外套〔D〕</p><p><b>错峰：</b>11:30 首轮最从容〔D〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-hallgrims">
+        <summary><span class="rc-emoji">⛪</span><b>哈尔格林姆斯大教堂（塔楼）</b><span class="rc-tag">首都圈 · 1,500 ISK · 67+ 半价</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 哈尔格林姆斯大教堂实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li>雷市地标（74m 管风琴造型）——<b>塔楼观景台＝城市全景制高点</b>〔C·通识〕；教堂本体免费</li><li><b>冬季（9 月~5 月中）10:00-17:00、末登塔 16:45</b>〔A·官网〕；<b>塔票成人 1,500 ISK／7~16 岁 200／67+ 老人 1,000</b>〔A·官网价格原文〕——3 位老人半价红利</li><li>塔票现场售、<b>不可预订</b>（官网原文〔A〕）——开塔即到最稳；电梯＋短楼梯至观景台，适老〔C〕</li><li>对面 Café Loki＝羊肉汤/黑麦面包冰激凌/skyr 的轻餐锚点〔B/C〕——塔楼＋Loki 半日组合</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>雷市中心（Skólavörðustígur 主街顶端·步行圈）</p><p><b>开放：</b>冬季 10:00-17:00·末登塔 16:45〔A〕；2027-01 教堂中殿修缮不影响塔楼〔A〕</p><p><b>冬季注意：</b>观景台风大——帽子抓牢；儿童牵好〔D〕</p><p><b>错峰：</b>开门 10:00 即到；傍晚塔楼灯亮也可看外观〔D〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-perlan">
+        <summary><span class="rc-emoji">🌀</span><b>Perlan 冰岛奇观馆（风雨兜底）</b><span class="rc-tag">室内恒温 · 全龄 · 4 岁以下免费</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 佩兰博物馆实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li>热水储蓄罐穹顶改造的自然奇观馆：<b>室内真冰川冰洞展厅</b>（常年约 -10℃·馆发棉服）＋极光球幕（坐姿观影）＋360° 观景台（含票〔A〕）——<b>风暴日与极寒日的全家兜底位</b>〔D〕</li><li>展览 9:00-21:00〔A〕；年龄档 <b>13+/5-12/0-4·4 岁以下免费</b>〔A·购票组件〕；动态定价·参考 EUR 51/人〔C·以选购日为准〕</li><li>冰洞展厅给老人孩子加外套、球幕对老人友好（坐姿）〔C〕；车程市中心 10 分钟〔C〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>Öskjuhlíð 山丘（市中心车程 10 分钟·观景台看市区全景）</p><p><b>开放：</b>9:00-21:00〔A〕；票务官网动态价·行前选购〔C〕</p><p><b>冬季注意：</b>冰洞展厅 -10℃——棉服馆发、孩子手套备好〔C/D〕</p><p><b>错峰：</b>上午开门即入；观景台日落前（16:30）金色段最佳〔D〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-flyover">
+        <summary><span class="rc-emoji">🛫</span><b>FlyOver Iceland（4D 飞越）</b><span class="rc-tag">室内 · 102cm 硬线 · 老港街区</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 FlyOver Iceland 实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li>悬空巨幕 8 分钟"飞越"冰岛全境——极夜短日照下的顶级室内体验〔C〕；<b>最低身高 102cm</b>（官网原文 "all guests must meet our minimum height requirement of 102 cm"〔A〕）——不足 102cm 不能乘</li><li>每天 9:00-18:30〔A·页脚〕；票价未核到（票务为外部预订引擎）〔如实〕</li><li>座位悬空晃动＋风雾效果——恐高/心脏不适老人自酌〔D〕；与鲸鱼博物馆同街区可串半日〔C〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 开放 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>老码头 Fiskislóð 43（步行圈北缘）</p><p><b>开放：</b>9:00-18:30〔A〕</p><p><b>冬季注意：</b>室内项目无风暴风险——行程备选位〔D〕</p><p><b>错峰：</b>开门首轮或 15:00 后〔D〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-whale">
+        <summary><span class="rc-emoji">🐋</span><b>冬季观鲸（Elding 老港）</b><span class="rc-tag">全年运营 · 天气兜底 · 0-6 岁免费</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 冬季观鲸实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 观鲸实景图待补（0/3）〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li>Reykjavík Classic Whale Watching <b>"Season: All year"</b>（官网原文〔A〕）·冬季 09:00 与 13:00 两班·2.5~3.5h〔A〕</li><li><b>票价：成人 14,500 ISK／7~15 岁 7,250／0~6 岁免费</b>；接送另购 3,750/1,875/FREE〔A·价目原文〕；含免费保暖连体服（有儿童尺码〔A〕）</li><li>不承诺 sightings；<b>未遇鲸豚给免费补票</b>（官网原文〔A〕）；近年全年目击成功率约 90%〔B·Elding FAQ〕——冬季以白吻海豚/鼠海豚为主、座头鲸概率低于夏〔B〕</li><li>2 月湾内风浪概率高——<b>老人备晕船药、选 13:00 白班</b>〔D〕；12 岁以下救生衣强制〔A〕——排行程前段便于免费补乘</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 班期 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>老港 Ægisgarður 5c（与 FlyOver/鲸鱼博物馆同街区〔C〕）</p><p><b>班期：</b>冬季 09:00/13:00〔A〕；风浪取消全额退/改期〔A·Special Tours 同款条款〕</p><p><b>冬季注意：</b>连体服保暖＋室内暖舱；晕船药提前 30 分钟〔D〕</p><p><b>错峰：</b>13:00 班日照相对好〔D〕</p></div></details>
+        </div>
+      </details>
+
+      <details class="rc" id="spot-bluelagoon">
+        <summary><span class="rc-emoji">♨️</span><b>蓝湖 Blue Lagoon（家庭温泉首选）</b><span class="rc-tag">2-13 岁免费 · 需预订 · 全年营业</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 蓝湖温泉实景图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 实景图待补（0/3）〔TD-081〕</div></div></div>
+          <ul class="rc-why">
+<li><b>"Children aged two to thirteen can enjoy the Blue Lagoon for free when accompanied by an adult."</b>（官方 FAQ 原文〔A〕）——2 名儿童全免费；12+ 可进 Retreat Spa〔A〕</li><li><b>全年营业</b>（官网原文 "We are open every day of the year."·冬季 08:00-20:00〔A〕）；2026-12-23 访问无火山关闭通告——2023~24 年 Grindavík 火山序列闭园已结束；<b>Reykjanes 半岛活动具突发性，出发前一周复查官网</b>〔A＋如实提示〕</li><li><b>Pre-booking essential</b>（官网原文〔A〕）；动态定价（Comfort 档通行 7,000~10,000+ ISK 量级·以选购日为准〔C〕）；24 小时前免费取消〔A〕</li><li>水温 37~40℃、水深 <1.3m——3 位老人与儿童（2 岁以上）全可下水〔C〕；硅泥膜＋饮品含在 Comfort 档〔C〕；<b>对比排除项：天空之湖 Sky Lagoon 12 岁以下谢绝</b>（官网 FAQ 原文〔A〕）——本家庭无法同游</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 预订 · 冬季注意 · 错峰）</summary><div class="org-body"><p><b>位置：</b>Reykjanes 半岛格林达维克（雷市车程约 45 分钟·与 KEF 同向——可衔接航班日〔D〕）</p><p><b>预订：</b>官网选时段（Comfort 档够用）——7 大 2 小 0-13 岁免费·只购 4~5 张成人票〔A/C〕</p><p><b>冬季注意：</b>室外 0℃ 与 38℃ 水温反差——进出裹浴袍；长发出水前冲净硅泥〔D〕；首饰不戴（硫化物）〔C〕</p><p><b>错峰：</b>午后 14:00~16:00 时段避开早晚团峰〔D〕</p></div></details>
+  </section>
+
+        </div>
+      </details>
+
+  <!-- ===== 怎么玩（逐日骨架·V6）===== -->
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      怎么玩（逐日骨架 · 以方案 A 为例）
+    </h2>
+    <p class="lead">冰岛版"一天一个模块"：白天黄金观光段只有 <b>10:30~16:30</b>（日出 ~10:00/日落 ~17:30〔A·timeanddate〕），夜间 20:00 后固定留给极光；行程弹性为风暴日保留（每案含室内兜底位）。三案差异见「行程方案」。</p>
+    <div class="table-scroll">
+    <table class="plan-summary-table">
+      <thead><tr><th>日期</th><th>白天（10:30~16:30）</th><th>夜间</th><th>模块</th></tr></thead>
+      <tbody>
+<tr><td><b>02-02 腊月廿六</b></td><td>广州/香港启程（芬航 HKG→HEL 或汉莎 CAN→FRA〔B〕）</td><td>机上</td><td>大交通</td></tr>
+<tr><td><b>02-03 廿七</b></td><td>抵达 KEF → Flybus 进城（45min·3,999 ISK〔A〕）→ 公寓安顿 → 大教堂＋太阳航海者轻量步行</td><td>首夜极光尝试（时差早睡亦可）</td><td>抵达＋市区</td></tr>
+<tr><td><b>02-04 廿八</b></td><td><b>南岸两日团 Day1</b>：塞里雅兰→斯科加→雷尼斯黑沙滩（观景台口径）→ 宿南岸〔团含〕</td><td>乡间夜极光（团含追光）</td><td>南岸 D1</td></tr>
+<tr><td><b>02-05 除夕</b></td><td><b>两日团 Day2</b>：杰古沙龙冰河湖＋钻石海滩＋蓝冰洞＋冰川徒步 → ~19:30 回雷市</td><td><b>自炊年夜饭 20:30</b> → 近郊追极光</td><td>冰河湖＋年夜饭</td></tr>
+<tr><td><b>02-06 初一</b></td><td><b>黄金圈一日团</b>：辛格维利尔→盖歇尔→Friðheimar 温室午餐→古佛斯→Kerið</td><td>极光船团（保险位）或灯光节（若 2027 撞期·待公布〔A/B〕）</td><td>黄金圈</td></tr>
+<tr><td><b>02-07 初二</b></td><td>雷市舒缓：Perlan→鲸鱼馆→FlyOver→塔楼；午后<b>蓝湖</b>（2~13 岁免费〔A〕）</td><td>最后一夜极光冲刺</td><td>市区＋温泉</td></tr>
+<tr><td><b>02-08 初三</b></td><td>Flybus→KEF 返航（风暴余量：全天无外排）〔D〕</td><td>机上（时差增益）→ 02-09 到家</td><td>返程</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="tips-box"><div class="tips-box-title">逐日纪律（海外版 §11.10）</div><ul>
+      <li>一天只排一个"主菜"模块——冰岛的模块都很大（团程 8~13h），排两个必翻车〔D〕。</li>
+      <li>极夜读法：起早无用——日出近 10:00，全家睡到自然醒吃早午餐再出发〔D〕。</li>
+      <li>除夕两日团晚归是全行程最晚一天（~19:30）——年夜饭改"快版火锅"，仪式感交给饭后极光〔D〕。</li>
+      <li>风暴日弹性：任意一天遇团取消，切换 Perlan/鲸鱼馆/FlyOver/蓝湖室内四件套〔A/D〕。</li>
+    </ul></div>
+  </section>
+
+  <!-- ===== 吃什么（与手信）V9 ===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      吃什么（与手信）
+    </h2>
+    <p class="lead">境外春节的餐饮主轴＝<b>公寓自炊（除夕年夜饭）＋具名/品类馆餐穿插</b>；雷市正餐人均 ISK 3,000~6,000（≈140~310 CNY〔C·量级〕），自炊可把餐饮预算压到馆餐的 1/3〔D〕。具名中餐厅按平台收录口径（预订前复核·不编造）。</p>
+    <div class="food-grid">
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/餐饮_langoustine_百度_bkimg.cdn.bcebos.com.jpg" alt="品类示意：龙虾汤（百度百科图；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/餐饮_langoustine_百度_bkimg.cdn.bcebos.com.jpg" alt="品类示意：龙虾汤（百度百科图；示意）" loading="lazy" decoding="async"><img src="餐饮/餐饮_The_Ultimate_I_icelandtrippers.com.jpg" alt="品类示意：冰岛餐食（icelandtrippers；示意）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 品类图待补（2/3）〔AC12〕</div></div></div>
+        <h4>海鲜汤与龙虾汤（雷市名物）</h4>
+        <p>Sægreifinn/Sea Baron（旧港·龙虾汤名店〔C·平台收录〕）与 Café Loki（大教堂对面·羊肉汤〔B/C〕）——一碗热汤是极夜最暖的开场；Þorri 食节季（1/22~2/21〔A·Icelandair〕）可试传统食（发酵鲨鱼 hákarl 重口味·老人儿童先试温和选项〔C〕）。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/餐饮_Frozen_Langous_freshcatch.ae.jpg" alt="品类示意：海鳌虾（freshcatch；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/餐饮_Frozen_Langous_freshcatch.ae.jpg" alt="品类示意：海鳌虾（freshcatch；示意）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 品类图待补（1/3）〔AC12〕</div></div></div>
+        <h4>羊肉汤与 hot dog（国民平价线）</h4>
+        <p><b>Bæjarins Beztu Pylsur</b>（1926 年热狗老字号·Tryggvagata〔C〕）——"加一切"（番茄酱/芥末/脆洋葱/remouladi）的国民吃法；冰岛羊肉＝地热草场散养，羊肉汤/羊排是馆餐主菜线〔C〕。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 自炊年夜饭实拍图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 年夜饭图待补（0/3）〔TD-081〕</div></div></div>
+        <h4>除夕自炊年夜饭（境外年味主轴）</h4>
+        <p>公寓厨房（灶具锅具标配〔C〕·230V 欧标插座可带电火锅〔D〕）＋Bónus/Krónan 超市采买（黄猪标折扣连锁·Laugavegur 有店〔C〕）；<b>火锅底料/蘸料/宽粉境内自带</b>（托运合规〔D〕），肉类蔬菜当地采购；菜单＝火锅主轴＋白灼虾/烤三文鱼＋米饭＋skyr 甜品〔D·方案〕——广州口味"有汤有鲜"的境外最大化；天黑早（17:30 日落），20:30 开饭、饭后直接追极光〔D〕。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 中餐厅实拍图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 中餐厅图待补（0/3）〔TD-081〕</div></div></div>
+        <h4>中餐厅候选（平台收录口径）</h4>
+        <p>Fönix、Bambus、Tian、Mei Tian Wei、Jia Yao〔C·Tripadvisor/Restaurant Guru 收录〕——<b>存在性按平台收录、预订前地图/电话复核</b>；未核到任何餐厅春节年夜饭活动记录〔A 路·如实〕——不押注外食年夜饭。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 skyr 品类图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 skyr 图待补（0/3）〔TD-081〕</div></div></div>
+        <h4>skyr 与甜品线</h4>
+        <p>skyr＝维京千年酸奶（高蛋白低脂·超市随处），黑麦面包冰激凌（Café Loki〔B/C〕）——孩子们每天一支的能量补给〔D〕。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.6rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 手信实拍图待补（0/3）〔AC12〕</div></div><div class="media-gallery"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 手信图待补（0/3）〔TD-081〕</div></div></div>
+        <h4>手信（信息卡·不计实体卡图数〔§14.16.5〕）</h4>
+        <p>冰岛羊毛制品（lopapeysa 毛衣/毯·Ístex 系〔C〕）＋OmNom/Nói Síríus 巧克力与甘草糖〔C〕＋海盐（Nordur 系〔C〕）——雷市中心步行圈集齐；退税口径到店咨询〔D〕。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 住哪里（V7）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      住哪里（雷市公寓 3 单元 · 一住到底）
+    </h2>
+    <p class="lead">3 间房口径＝雷市<b>带厨房公寓 3 单元 4~5 晚</b>（方案 A 南岸 1 晚由两日团含）；<b>带厨房是硬筛选条件</b>（除夕自炊依赖）；2 月 3 单元量级 €500~900/晚·5 晚 €2,500~4,500〔C·未询价〕；住宿图为<b>通用品类示意（跨站复用自太原/山西站·SPEC-074 5.2 留痕），非候选实拍</b>。</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <div class="media-block"><div class="media-cover"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="品类示意：双床城景客房（雅辰；示意·非实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="品类示意：双床城景客房（雅辰；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="品类示意：双床暖色客房（凯悦；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_大床商务_丽筠.jpg" alt="品类示意：大床商务客房（丽筠；示意）" loading="lazy" decoding="async"></div></div>
+        <h4>Reykjavik Residence Hotel（首选·具名）</h4>
+        <p>Laugavegur 步行街·公寓酒店带厨房单元·3 单元可拼〔C〕——<b>Flybus 官方接驳名单在册（6 号站）</b>〔A〕；步行圈＝大教堂/托宁湖/超市〔C〕。预订：官网直订＋Booking 可退价对比〔D〕。</p>
+      </div>
+      <div class="stay-card">
+        <div class="media-block"><div class="media-cover"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="品类示意：双床暖色客房（凯悦；示意·非实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="品类示意：双床暖色客房（凯悦；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_大床商务_丽筠.jpg" alt="品类示意：大床商务客房（丽筠；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="品类示意：双床城景客房（雅辰；示意）" loading="lazy" decoding="async"></div></div>
+        <h4>Room With A View（备选一·具名）</h4>
+        <p>Laugavegur 18·公寓酒店大单元带厨房·家庭口碑〔C〕——<b>Flybus 14 号站（Skúlagata）在册</b>〔A〕；与首选同街区互为备份〔D〕。</p>
+      </div>
+      <div class="stay-card">
+        <div class="media-block"><div class="media-cover"><img src="住宿示意/酒店客房_大床商务_丽筠.jpg" alt="品类示意：大床商务客房（丽筠；示意·非实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="住宿示意/酒店客房_大床商务_丽筠.jpg" alt="品类示意：大床商务客房（丽筠；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="品类示意：双床城景客房（雅辰；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="品类示意：双床暖色客房（凯悦；示意）" loading="lazy" decoding="async"></div></div>
+        <h4>IceApartments / CenterHotels（备选二·具名）</h4>
+        <p>IceApartments＝纯公寓多卧单元带全套厨房（Tryggvagata〔C·平台收录〕）；CenterHotels Plaza/Gina＝酒店连锁家庭房〔C·Flybus 多店在册〔A〕〕——厨房口径逐家确认〔D〕。南岸住 1 晚变体：两日团含 Gerði Guesthouse 或同级〔A〕。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 讲给孩子听（V8）===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      讲给孩子听（4 个冰岛故事）
+    </h2>
+    <div class="kids-grid">
+      <div class="kid-card"><h4>🌌 极光是怎么来的</h4><p>太阳吹出的带电粒子流（太阳风）撞上地球磁场，被引到两极高空，让空气发出绿色和红色的光——就像天空的霓虹灯。冰岛气象局每天给极光打 0~9 分，2 分就能看；<b>真正难的是等一片没有云的天空</b>——所以我们连住好几晚，夜夜都留一个"追光窗口"。</p></div>
+      <div class="kid-card"><h4>🏛️ 站在两块大陆之间</h4><p>辛格维利尔的裂缝，一边是欧亚板块、一边是北美板块——地球的"外壳"在这里以每年约 2 厘米的速度慢慢分开，我们一步就能跨在两块大陆之间。930 年前，冰岛人还在这里成立了<b>世界上最早的议会</b>，比很多国家的历史都老。</p></div>
+      <div class="kid-card"><h4>🌋 冰与火之地</h4><p>冰岛的名字里有"冰"，地下却是滚烫的：火山和地热把海水烧热，蓝湖就是一大锅天然的"温泉汤"，温室大棚靠地热种出甜甜的番茄。冰洞藏在冰川下面，而有些冰川底下就睡着火山——冰与火住在一起，全世界很少见。</p></div>
+      <div class="kid-card"><h4>🚢 维京人的第一座城</h4><p>约 874 年，维京人英戈尔夫（Ingólfr）成为冰岛第一位定居者，他定居的地方就是今天的雷克雅未克——"冒烟的海湾"（他看到的地热蒸汽）。海边那艘不锈钢"太阳航海者"船雕，是献给太阳与远航的诗，没有桅杆，因为航程还在想象里。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 带什么（V9 附节）===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3m0 0h18m-18 0 2 12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l2-12"/></svg>
+      带什么（极寒防风装备单）
+    </h2>
+    <div class="tips-box"><div class="tips-box-title">全家装备分层（按"风寒体感可低于 -10℃"配置〔B·雷市 2 月平均风 41 km/h〕）</div><ul>
+      <li><b>外层</b>：防水防风硬壳（长款优先）——冰岛 2 月的风让普通羽绒服直接失效〔D〕；3 位老人各备一件长羽绒＋防风帽。</li>
+      <li><b>中间层</b>：抓绒/薄羽绒内胆——"进出脱穿"纪律（室内暖气/温泉 25℃+〔D〕）。</li>
+      <li><b>内层</b>：排汗速干（运动内衣）——棉质出汗后失温风险〔D〕。</li>
+      <li><b>下半身</b>：防风棉裤/加绒裤＋防滑防水徒步鞋（冰洞/冰川日团方给冰爪〔C〕）；冰爪自备一对轻量款备用〔D〕。</li>
+      <li><b>配件</b>：抓绒帽＋围脖（围巾风大易卷）＋防水手套×2 副/人＋暖宝宝（贴身 10 片/人）〔D〕。</li>
+      <li><b>泳装</b>：蓝湖/泳池夜必备（泳镜免）；浴蓝湖毛巾含票〔C〕。</li>
+      <li><b>药品</b>：晕船药（观鲸日）＋感冒退烧＋肠胃＋创可贴——境外就医贵，保险 ≥3 万欧元是签证硬要求〔A〕。</li>
+      <li><b>电火锅与调料</b>：火锅底料/蘸料/宽粉境内自带（托运）；欧标 C/F 转换插头×3＋插排〔D〕。</li>
+      <li><b>儿童专项</b>：联系卡（写酒店名与电话放口袋）＋防走失手环；雪地反光背心两件〔D〕。</li>
+      <li><b>证件袋</b>：7 本护照＋签证＋保险单打印件——纸质行程单在申根入境抽查时可用〔D〕。</li>
+    </ul></div>
+  </section>
+
+  <!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、签证倒排、走廊核证、风暴策略、费用量级、气候预案一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 行程方案（V5：三案切换）===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（名义 7 天 · 三选一）
+    </h2>
+    <p class="section-desc">三案共享"广州⇌冰岛中转走廊"与"雷市公寓大本营"（见共同骨架）；差异在<b>南岸两日团与冰洞是否排入</b>（A 排／B 不排／C 压缩）。点选切换、地址栏可深链分享（#planA / #planB / #planC）；缺省展示推荐的方案 B。时间为骨架（航班以购票平台实显为准〔B〕），圈定后再细到逐小时。</p>
+
+    <div class="info-card" id="common-days">
+      <h4>📅 共同骨架（中转走廊双选 · 三方案一致）</h4>
+      <div class="plan-summary">
+        <div class="day-label">去程 · 02-02（腊月廿六）· 广州/香港 → 雷克雅未克</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>午前</td><td>当日午后晚</td><td><b>主选：芬航一票到底 HKG→HEL→KEF</b>（两段均芬航现行航点〔B·维基航线表〕——总时长约 15~17h〔C〕；西村→广州南→香港西九龙高铁约 1h＋过关〔D〕）；凭申根签 HEL 入境转申根段无过境签〔A·island.is〕</td><td>全天在途</td></tr>
+<tr><td>午前</td><td>当日午后晚</td><td><b>备选：汉莎系 CAN→FRA→KEF</b>（LH FRA-KEF 年内在册〔B·KEF 航司表〕——<b>CAN-FRA 直飞现况出票前必核〔如实〕</b>；白云机场出发免香港过关〔D〕）</td><td>全天在途</td></tr>
+<tr><td>—</td><td>—</td><td><b>排除项：伦敦 LHR 转机（英方空侧过境 DATV 机制〔A·gov.uk〕→排除）；迪拜 DXB（无 KEF 航点〔B〕→排除）；CAN→AMS→KEF（KLM 未在 KEF 航司表显名〔B〕→联运存疑降级）</b></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="day-label">返程 · 02-08（初三）· KEF → 广州（02-09 到家·时差增益）</div>
+        <div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>午前</td><td>深夜/+1</td><td><b>主选：KEF→HEL→HKG 芬航原路返</b>（班期以购票平台实显为准〔B〕）——<b>初三全天只留机动、机场 2 小时余量、风暴延误缓冲</b>〔D·纪律〕</td><td>全天在途</td></tr>
+<tr><td>—</td><td>—</td><td><b>票量纪律：春运峰值国际段 7 人票尽早出票（估 ¥6~10 万往返/7 人〔C·量级〕）——递签用预订件，出签后立即出票</b>〔D·§3.3〕</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-selector">
+      <button class="plan-btn active" onclick="switchPlan('planA')">
+        <span class="plan-name">方案 A · 南岸两日团主轴（极光冰雪全解锁）</span>
+        <span class="plan-desc">两日团含冰河湖＋蓝冰洞＋冰川徒步＋乡间夜——8 岁档全解锁；除夕夜赶回雷市自炊年夜饭</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planB')">
+        <span class="plan-name">方案 B · 雷市大本营舒缓版（推荐·老人友好）</span>
+        <span class="plan-desc">不排两日团与冰洞——黄金圈＋蓝湖＋市区＋南岸一日；把"极光＋温泉＋年夜饭"做足，拒绝长途拉练</span>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planC')">
+        <span class="plan-name">方案 C · 压缩五日＋中转顺访</span>
+        <span class="plan-desc">芬航去程选 HEL 长衔接（8h+），凭申根签顺访赫尔辛基半日——顺路解锁第二国；冰岛段同 A 减斯奈山/观鲸</span>
+      </button>
+    </div>
+
+    <!-- 方案 A -->
+    <div class="plan-content active" id="planA">
+      <div class="day-label">DAY 2 · 2/3 周三（年廿七）· 抵达＋雷市首日</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>午后</td><td>傍晚</td><td>抵达 KEF → <b>Flybus 进城（45min·单程 3,999 ISK〔A·官网〕支持支付宝微信〔A〕）</b>→ 公寓入住安顿（Reykjavik Residence 6 号站〔A〕）</td><td>1.5h 门到店</td></tr>
+<tr><td>17:00</td><td>18:30</td><td>超市首采（Bónus 黄猪标〔C〕——早餐/水电/极光夜宵补给）＋太阳航海者海滨线〔C〕</td><td>1.5h</td></tr>
+<tr><td>18:30</td><td>—</td><td>晚餐 Café Loki（大教堂对面·羊肉汤〔B/C〕）；<b>21:30 后首次极光窗口</b>（vedur.is 0~9 值＋云图〔A〕——时差疲惫可早睡）〔D〕</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 3 · 2/4 周四（年廿八）· 南岸两日团 Day1</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>08:00</td><td>08:45</td><td><b>两日团雷市酒店接送出发</b>（Troll 冬季两日团 658.5 USD/人〔A〕——出签前锁可退席位〔D〕）</td><td>团程</td></tr>
+<tr><td>10:30</td><td>12:00</td><td>塞里雅兰瀑布（正面观瀑·冬季后步道关闭〔D〕）→ 斯科加瀑布（围栏外观瀑〔D〕）</td><td>团定</td></tr>
+<tr><td>午后</td><td>16:00</td><td><b>雷尼斯黑沙滩</b>（观景台口径·全程牵手·离海 ≥25m〔A·SafeTravel 守则〕）→ 迪霍拉里车览（视风况〔D〕）→ Vík 补给</td><td>团定</td></tr>
+<tr><td>傍晚</td><td>—</td><td>宿南岸乡间（Gerði Guesthouse 或同级·团含〔A〕）；<b>乡间夜极光</b>（团含追光〔A〕）</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 4 · 2/5 周五（除夕）· 冰河湖＋蓝冰洞＋年夜饭</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>08:30</td><td>10:30</td><td>杰古沙龙冰河湖＋钻石海滩（浮冰与黑沙"宝石滩"〔C〕）</td><td>2h</td></tr>
+<tr><td>10:45</td><td>13:00</td><td><b>蓝冰洞</b>（Vatnajökull 天然洞·最低 6 岁〔A〕——未满龄由大人陪同放弃〔A〕）；部分批次含冰川徒步（8 岁+EU34〔A〕）</td><td>2~3h</td></tr>
+<tr><td>13:30</td><td>19:30</td><td>返程雷市（团程·约 5h〔A〕——途中服务区简餐〔D〕）</td><td>5h+</td></tr>
+<tr><td>20:00</td><td>21:00</td><td><b>自炊年夜饭</b>（公寓火锅·调料自带＋Bónus 采买〔D〕——快版：除夕赶回夜主菜精简）</td><td>1h</td></tr>
+<tr><td>21:30</td><td>—</td><td><b>近郊追极光</b>（除夕夜＋新月档·市区灯光不灭的团圆夜〔D〕）</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 5 · 2/6 周六（初一）· 黄金圈</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>09:00</td><td>09:45</td><td>黄金圈一日团出发（106 USD/人〔A·Troll〕含接送）</td><td>团程</td></tr>
+<tr><td>10:30</td><td>12:00</td><td>辛格维利尔国家公园（板块裂缝＋最古老议会〔A/C〕——孩子的故事②原地；Silfra 排除〔A〕）</td><td>1.5h</td></tr>
+<tr><td>12:15</td><td>13:30</td><td><b>Friðheimar 温室午餐</b>（番茄汤 3,740 ISK·≤5 免费/6-14 半价〔A〕——<b>行前官网订位</b>〔A/D〕）</td><td>1.25h</td></tr>
+<tr><td>13:45</td><td>15:00</td><td>盖歇尔 Strokkur 间歇泉（5~10 分钟喷发〔C〕·儿童上风侧〔D〕）→ 古佛斯瀑布（上层平台〔D〕）→ Kerið（团含则顺访〔A〕）</td><td>团定</td></tr>
+<tr><td>17:30</td><td>—</td><td>回雷市休整晚餐；<b>夜：极光船团保险位</b>（Elding 14,500/7,250/免费〔A〕·看不到免费再试〔A〕）<b>或灯光节</b>（若 2027 撞期·博物馆夜/泳池夜免费〔A/B·待公布〕）</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 6 · 2/7 周日（初二）· 雷市舒缓＋蓝湖</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>10:00</td><td>12:00</td><td>Perlan 奇观馆（室内真冰洞＋极光球幕〔A〕·4 岁以下免费〔A〕）＋360° 观景台〔A〕</td><td>2h</td></tr>
+<tr><td>12:30</td><td>14:00</td><td>鲸鱼博物馆（4,000/2,000/0-6 免费/家庭票 8,000〔A〕）→ FlyOver（102cm 硬线〔A〕·票价现场核〔如实〕）——老港同街区〔C〕</td><td>1.5h</td></tr>
+<tr><td>14:30</td><td>17:30</td><td><b>蓝湖温泉</b>（2 大＋3 老购票·2 儿童免费〔A〕·Pre-booking essential〔A〕——出发前一周复查火山通告〔A/如实〕）</td><td>3h</td></tr>
+<tr><td>19:00</td><td>—</td><td>收官晚餐（中餐厅候选/自炊余料〔C/D〕）；<b>最后一夜极光冲刺</b>〔D〕</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 7 · 2/8 周日（初三）· 返航日</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>按航班</td><td>—</td><td>Flybus→KEF（酒店支线接驳〔A〕·<b>初三全天无外排＝风暴延误缓冲</b>〔D〕）；机场退税/免税〔D〕</td><td>45min＋2h</td></tr>
+<tr><td>午前</td><td>02-09</td><td>KEF→HEL→HKG→广州（时差增益到家〔D〕）——回程同样凭申根签转机〔A〕</td><td>全天</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="tips-box"><div class="tips-box-title">方案 A 费用速览（7 人估算〔D〕）</div><ul>
+        <li>国际机票 6~10 万＋住宿 2.2~3.2 万＋两日团 ~3.3 万＋黄金圈 ~0.5 万＋蓝湖/船团/馆票 1.5~2 万＋餐饮 1.5~2 万＋签证保险接驳 0.6 万 → <b>约 15.6~21.8 万</b>。</li>
+        <li>体力提示：Day3~4 两日团为全行程强度峰值——3 位老人体力评估后可随时切方案 B〔D〕。</li>
+      </ul></div>
+    </div>
+
+    <!-- 方案 B -->
+    <div class="plan-content" id="planB">
+      <div class="day-label">DAY 2 · 2/3（年廿七）· 抵达＋雷市首日（同 A 案）</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>午后</td><td>傍晚</td><td>Flybus 进城→公寓安顿→超市首采＋海滨线〔同 A〕</td><td>—</td></tr>
+<tr><td>18:30</td><td>—</td><td>Café Loki 晚餐＋<b>首夜极光窗口</b>〔同 A〕</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 3 · 2/4（年廿八）· 黄金圈一日团</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>09:00</td><td>17:30</td><td>黄金圈一日团（辛格维利尔→Friðheimar 温室午餐→盖歇尔→古佛斯→Kerið〔A·106 USD〕）——雷市回城早，<b>晚间常态极光窗口</b>〔D〕</td><td>全天</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 4 · 2/5（除夕）· 蓝湖＋Perlan＋年夜饭</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>11:00</td><td>14:30</td><td><b>蓝湖温泉</b>（白泡·2 儿童免费〔A〕——出发前一周复查火山通告〔A/如实〕）</td><td>3.5h</td></tr>
+<tr><td>15:00</td><td>17:00</td><td>Perlan（室内冰洞＋球幕＋观景台〔A〕）——风暴日室内主力</td><td>2h</td></tr>
+<tr><td>18:00</td><td>20:00</td><td><b>自炊年夜饭</b>（从容版：4 锅火锅＋白灼虾＋烤三文鱼〔D〕——B 案不赶路，年夜饭做足）</td><td>2h</td></tr>
+<tr><td>21:00</td><td>—</td><td>近郊追极光（除夕主仪式）〔D〕</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 5 · 2/6（初一）· 观鲸＋市区</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>13:00</td><td>16:00</td><td><b>冬季观鲸</b>（Elding 13:00 班·老人晕船药·天气兜底〔A/D〕——上午鲸鱼博物馆+FlyOver 预热〔A/C〕）</td><td>半天</td></tr>
+<tr><td>16:30</td><td>—</td><td>塔楼观景台（末登 16:45〔A〕）→ Loki 甜品；夜：极光船团或灯光节〔A/B〕</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 6 · 2/7（初二）· 南岸一日团（轻量）或斯奈山</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>08:30</td><td>19:00</td><td><b>南岸一日团</b>（瀑布＋黑沙滩观景台〔C·197 USD 档 8 岁+〕）<b>或斯奈山一日团</b>（教会山·140 USD·12h 全年〔A〕——老人酌情二选一〔D〕）</td><td>全天</td></tr>
+<tr><td>夜</td><td>—</td><td>最后一夜极光冲刺＋行李打包〔D〕</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 7 · 2/8（初三）· 返航日（同 A 案）</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>按航班</td><td>02-09</td><td>Flybus→KEF→HEL→HKG→广州（全天无外排〔D〕）</td><td>全天</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="tips-box"><div class="tips-box-title">方案 B 费用速览（7 人估算〔D〕）</div><ul>
+        <li>团活动较 A 案省两日团（-3.3 万）、增南岸/斯奈山一日（+1 万）→ <b>约 14~20 万</b>。</li>
+        <li>适配判定：3 位老人 68~71 岁＋2 名儿童——<b>本稿默认推荐</b>（极光＋温泉＋年夜饭三核心全保留，砍掉的只有长途拉练）〔D〕。</li>
+      </ul></div>
+    </div>
+
+    <!-- 方案 C -->
+    <div class="plan-content" id="planC">
+      <div class="day-label">DAY 1 · 2/2（腊月廿六）· 启程＋赫尔辛基顺访（C 案特有）</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>午前</td><td>午后</td><td>芬航 HKG→HEL（<b>购票时选 8h+ 长衔接档</b>〔D〕）</td><td>~10h</td></tr>
+<tr><td>接机后</td><td>4~5h</td><td><b>赫尔辛基市区半日顺访</b>（行李直挂·凭冰岛申根签入境芬兰合法〔A/D〕——北欧"去过与否"属 §11.9 盲区，只按过境顺访编制、不写首访断言〔D〕；市中心大教堂—集市广场步行线〔C·常识〕）</td><td>半日</td></tr>
+<tr><td>晚</td><td>夜</td><td>HEL→KEF→Flybus 进城〔同 A〕</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 2~6 · 2/3~2/7 · 冰岛段（同 A 案骨架，减斯奈山/观鲸）</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>日期</th><th>主模块</th><th>说明</th></tr></thead>
+            <tbody>
+<tr><td>02-03</td><td>抵达＋雷市首日</td><td>同 A（但 C 案抵雷为 02-03 凌晨→白天补觉，市区线压到午后〔D〕）</td></tr>
+<tr><td>02-04~05</td><td>南岸两日团＋除夕年夜饭</td><td>同 A（两日团＋冰河湖＋蓝冰洞＋自炊年夜饭）</td></tr>
+<tr><td>02-06</td><td>黄金圈</td><td>同 A</td></tr>
+<tr><td>02-07</td><td>市区＋蓝湖</td><td>同 A（观鲸/斯奈山砍除）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="day-label">DAY 7 · 2/8（初三）· 返航</div>
+<div class="table-scroll">
+          <table class="plan-summary-table">
+            <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+            <tbody>
+<tr><td>按航班</td><td>02-09</td><td>KEF→HEL→HKG→广州〔同 A〕</td><td>全天</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <div class="tips-box"><div class="tips-box-title">方案 C 费用与风险速览（7 人估算〔D〕）</div><ul>
+        <li>同 A ±0.5 万 → <b>约 15~22 万</b>。</li>
+        <li>新增风险：长衔接顺访＝行李直挂确认＋海关申报口径到地再核；儿童体力多消耗一段城市步行〔D〕——适合"顺路解锁第二个国家"的玩法偏好。</li>
+      </ul></div>
+    </div>
+
+    <details class="fold" id="transport">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 16v-5a2 2 0 0 1 2-2h14l4 4v3a1 1 0 0 1-1 1h-1"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <span class="fd-t">签证与交通走廊</span>
+      <span class="fd-hint">成立性前提 · 无直飞中转 · KEF 接驳 · 当地用车</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc"><b>签证是成立性前提——先办签证再看行程。</b>申根签证（冰岛受理）·VFS Global 代收〔A·使馆指路〕；官方审阅约两周〔A·原文〕、可提前 6 个月递交〔A〕、约 VFS 名额需数日〔A·原文〕。<b>倒排死线：最迟 2027-01-12~15 前递交，力争 12 月底~1 月第一周约签</b>〔D〕；未成年人材料（出生医学证明公证＋认证等）冰岛官方原文未核到〔如实〕——按申根通行惯例预备并在 VFS 站内冰岛中国清单逐项确认；<b>3 位老人护照逐一检查</b>（签发不超 10 年＋离境后 3 个月有效＋2 空白页〔A·原文〕）。费用：签证 EUR 90/人（6~12 岁 EUR 45）〔A〕＋VFS 服务费〔未核到〕＋保险 ≥EUR 30,000 医疗保额全程〔A〕。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>✈️ 中转走廊对比（7 人口径）</h4>
+        <p><b>首选：芬航 HKG→HEL→KEF 一票到底</b>——两段均芬航现行航点〔B·维基航线表〕；凭申根签 HEL 入境转申根段无过境签〔A〕；误机由承运方担责〔C·联运惯例〕。</p>
+        <p><b>备选：汉莎 CAN→FRA→KEF</b>（FRA-KEF 年内在册〔B〕；CAN-FRA 直飞现况出票前必核〔如实〕）。</p>
+        <p><b>排除：伦敦 LHR</b>（英方空侧过境 DATV 机制〔A·gov.uk〕）；<b>迪拜 DXB</b>（无 KEF 航点〔B〕）；<b>CAN→AMS→KEF 降级</b>（KLM 未在 KEF 航司表显名〔B〕）。</p>
+        <p><b>票价量级</b>：春运峰值国际段 ¥6~10 万/7 人往返〔C·未实时询价〕——递签用预订件、出签立即出票〔D〕。</p>
+      </div>
+      <div class="info-card"><h4>🚌 KEF 接驳与市内</h4>
+        <p><b>Flybus（1979 年起官方接驳）</b>：单程 <b>3,999 ISK/成人</b>·往返省 8%·45 分钟·与到港联动·延误保坐下班车·含 2×23kg 行李·<b>支持支付宝/微信支付/银联</b>〔A·官网〕；酒店支线：Reykjavik Residence 6 号站/Room With A View 14 号站在册〔A〕。</p>
+        <p>私人 9 座包车接机 ISK 25,000~45,000/单程量级〔C〕——去程疲劳可包车（+0.5~0.8 万/全程〔D〕）。</p>
+        <p>市内：雷市中心全步行圈＋团接送上门——无需市内包车〔D〕。</p>
+      </div>
+      <div class="info-card"><h4>🚐 当地地面交通（自驾排除）</h4>
+        <p><b>一日团/两日团为主</b>（酒店接送·风暴改期条款〔A〕）：黄金圈 106 USD·南岸两日 658.5 USD·南岸一日 197 USD·斯奈山 140 USD〔A·官网〕。</p>
+        <p><b>私导包车</b>（7 座+司机）：2,000~2,900 USD/团/日量级〔A·Troll 私团 From $2,290〕——人均摊后与 4 张小团票相当，行程弹性对老人儿童最优〔D〕。</p>
+        <p><b>自驾排除口径</b>：2 月冰雪路面＋SafeTravel"路面看似无雪也可能危险"原文〔A〕＋3 老人 2 儿童＋右舵左驾——主案一律团程〔D〕；km 若要自驾变体另议。</p>
+      </div>
+    </div>
+    </div>
+  </details><details class="fold" id="peak">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/><line x1="3" y1="19" x2="21" y2="19"/></svg>
+      <span class="fd-t">错峰与风暴策略</span>
+      <span class="fd-hint">春节读法海外转译 · 风暴弹性 · 团取消条款</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">春节人潮读法在冰岛基本失效——冰岛不过春节，<b>雷市 2 月的"人潮"来自欧洲冰雪游客（与春节无关）</b>，量级远低于国内顶流〔D〕；真正要错的是<b>云与风</b>：2 月是雷市全年最冷且风最大月份（均温 1℃·平均风 41 km/h〔B·timeanddate〕），风暴日团取消/路闭为常态〔A·SafeTravel〕。<b>止损垫（官方条款）</b>：Troll——运营商因极端天气取消→改期/换活动/全额退款＋24h 前取消全退（扣 3% 卡费）〔A〕；Special Tours 海况取消全额退〔A〕；Blue Lagoon 24h 前免费取消〔A〕；Elding 未遇鲸豚/极光免费补票〔A〕。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>📅 窗口内错峰日历</h4>
+        <p><b>02-03（抵达日）</b>：全天低峰——市区线从容；<b>02-04~05（周末+除夕）</b>：南岸团程错开雷市周末客流〔D〕；<b>02-06~07（初一初二）</b>：黄金圈/市区团峰——订 11:30 Friðheimar 首轮、塔楼开门即到〔D〕。</p>
+        <p><b>灯光节彩蛋</b>：2026 年恰为 02-05~08 与窗口同 dates（全部免费〔A·雷市府〕）——若 2027 撞期（待公布·近年固定 2 月第一个周四~周日），除夕~初二晚间被博物馆夜/泳池夜/光之步道填满〔A/B〕。</p>
+      </div>
+      <div class="info-card"><h4>🌪 风暴日三套打法</h4>
+        <p><b>黄橙预警日</b>：室内四件套顶上——Perlan→鲸鱼馆→FlyOver→蓝湖（全室内恒温〔A/C〕）；团程取消走改期条款〔A〕。</p>
+        <p><b>红色警报日</b>：全公寓休整日——超市采买＋自炊＋作业式极光等待（云洞窗口短，不出门移动）〔D〕。</p>
+        <p><b>返程日（02-08）铁律</b>：全天无外排、机场 2 小时余量、风暴延误预案＝后续航班改签（芬航联运由承运方担责〔C〕）。</p>
+      </div>
+    </div>
+    </div>
+  </details><details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+      <span class="fd-t">人文背景</span>
+      <span class="fd-hint">维京议会 · 冰与火 · 在冰岛过春节（小而真）</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc"><b>世界最早的议会</b>：约 930 年，全岛自由民在辛格维利尔聚会立法（Alþingi）——现代议会制度的源头活水之一〔C〕。<b>冰与火并存</b>：大西洋中脊裂谷带横贯全岛，火山地热供电供暖（约 9 成家庭用可再生能源〔C·通识〕），温泉与冰川共存。<b>语言与货币</b>：冰岛语（英语普及率高〔C〕）；冰岛克朗 ISK——中行不挂牌（2026-12-23 核证〔A/B〕），1 CNY≈19~22 ISK（推算〔D〕），<b>刷卡近乎全覆盖、现金几乎不需要</b>〔C〕；无小费惯例〔C〕。</p>
+<p class="section-desc"><b>在冰岛过春节（如实）</b>：全冰岛华人华侨＋留学生代表聚会规模"近 50 人"〔A·中国驻冰岛使馆 2026-02 原话〕；雷市街头<b>没有</b>张灯结彩的春节景观〔B·Blue Car Rental 原文〕——不要按唐人街预期安排。可碰运气的彩蛋：「欢乐春节」晚会先例 2026-02-07 雷市 Háskólabíó〔B·新华社〕（2027 届待公布）；Þorri 冬季食节季正当头（1/22~2/21〔A·Icelandair〕）。<b>除夕的仪式感放自家公寓</b>：自炊年夜饭＋饭后近郊追光——这是冰岛独有的"境外年味"组合〔D〕。紧急电话 <b>112</b>；官方安全门户 safetravel.is（注册行程计划〔A/B〕）。</p>
+    </div>
+  </details><details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span class="fd-t">开放时间</span>
+      <span class="fd-hint">冬季时刻一览 · 预订纪律</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>实体</th><th>冬季开放</th><th>票价（成人/儿童/老人）</th><th>预订</th></tr></thead>
+        <tbody>
+<tr><td>哈尔格林姆斯塔楼</td><td>10:00-17:00（末登 16:45）〔A〕</td><td>1,500 / 7-16 岁 200 / 67+ 1,000 ISK〔A〕</td><td>现场售·不可预订〔A〕</td></tr>
+<tr><td>Perlan</td><td>9:00-21:00〔A〕</td><td>动态价·参考 EUR 51；4 岁以下免费〔A/C〕</td><td>官网购票〔C〕</td></tr>
+<tr><td>FlyOver Iceland</td><td>9:00-18:30〔A〕</td><td>未核到〔如实〕·102cm 硬线〔A〕</td><td>现场/官网〔D〕</td></tr>
+<tr><td>鲸鱼博物馆</td><td>10:00-17:00 全年〔A〕</td><td>4,000 / 7-15 岁 2,000 / 0-6 免费 / 家庭 8,000 ISK〔A〕</td><td>现场可〔C〕</td></tr>
+<tr><td>观鲸（Elding）</td><td>冬季 09:00/13:00〔A〕</td><td>14,500 / 7-15 岁 7,250 / 0-6 免费〔A〕</td><td>官网〔A〕</td></tr>
+<tr><td>极光船团（Elding）</td><td>9 月~4 月·看天发团〔A〕</td><td>14,500 / 7-15 岁 7,250 / 0-6 免费〔A〕</td><td>官网·免费重试〔A〕</td></tr>
+<tr><td>蓝湖</td><td>08:00-20:00 全年〔A〕</td><td>动态价（Comfort 通行 7,000~10,000+ ISK〔C〕）·2-13 岁随行免费〔A〕</td><td><b>Pre-booking essential〔A〕</b></td></tr>
+<tr><td>黄金圈一日团</td><td>全年〔A〕</td><td>106 USD〔A〕</td><td>提前锁位〔D〕</td></tr>
+<tr><td>南岸两日团</td><td>10~4 月〔A〕</td><td>658.5 USD〔A〕·建议 8 岁+〔A〕</td><td><b>冬季稀缺·早锁</b>〔D〕</td></tr>
+<tr><td>Friðheimar</td><td>每天 11:30-16:00〔A〕</td><td>番茄汤 3,740 ISK·≤5 免费/6-14 半价〔A〕</td><td>官网订位〔A〕</td></tr>
+<tr><td>辛格维利尔/盖歇尔/古佛斯</td><td>全天/全天/24-7〔A/B〕</td><td>免费（停车服务费另）〔A/B〕</td><td>无需〔D〕</td></tr>
+<tr><td>Kerið 火山口</td><td>白昼可入〔A〕</td><td>700 ISK〔A〕</td><td>现场〔C〕</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-desc">注：博物馆系节假日营业口径——冰岛<b>不设春节假期</b>（02-05~08 为正常营业日〔D〕），无"博物馆除夕初一闭馆"问题〔§11.11 海外转译〕；圣诞档（12 月底）已过、无节日闭馆叠加。</p>
+    </div>
+  </details><details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">8 个餐位 · 自炊主轴＋具名/品类候选</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">家庭口径：<b>自炊为主轴（除夕年夜饭）＋馆餐穿插</b>，兼顾广州家庭口味（海鲜/汤品线·微辣可调〔D〕）。<b>具名店核证状态</b>：本地馆餐 Café Loki/Sægreifinn/Bæjarins Beztu〔B/C〕＋中餐厅候选 Fönix/Bambus/Tian/Mei Tian Wei/Jia Yao〔C·平台收录·预订前复核〕；<b>未核到任何餐厅春节年夜饭活动记录〔A 路·如实〕</b>——除夕押自炊。</p>
+      <p class="meal-note">图片口径：下列图片为品类示意（公开平台图），<strong>非实拍、非本店出品</strong>，出行后替换；站内没有对应图的餐位显示「实景图待补」占位（不以同一张图重复计数、不用无关图冒充）。</p>
+      <div class="meal-list">
+<details class="meal"><summary><span class="meal-slot">D1 晚餐</span><span class="meal-loc">雷市中心</span><span class="meal-stores">Café Loki（羊肉汤轻餐）／超市自炊备餐</span><span class="meal-n">1 具名＋自炊</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：抵达日轻晚餐立口味——<b>Café Loki 羊肉汤＋黑麦面包＋skyr 冰激凌</b>〔B/C〕；顺路 Bónus 首采明日早餐与极光夜宵〔D〕。人均 ISK 3,000~5,000（估〔D〕）。</p><div class="meal-grid"><div class="meal-card"><h4>Café Loki（具名·平台收录）</h4><p class="meal-addr">大教堂对面〔B/C〕；羊肉汤/黑麦面包冰激凌/skyr〔C〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/餐饮_langoustine_百度_bkimg.cdn.bcebos.com.jpg" alt="品类示意：汤品类（百度百科图；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/餐饮_langoustine_百度_bkimg.cdn.bcebos.com.jpg" alt="品类示意：汤品类（百度百科图；示意）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 店面图待补（1/3）〔AC12〕</div></div></div><p class="meal-note">品类图注：上图为汤品示意（公开平台图），<b>非 Loki 实拍</b>。</p></div><div class="meal-card"><h4>公寓自炊备餐（类型）</h4><p class="meal-addr">Bónus 黄猪标超市（Laugavegur 有店〔C〕）</p><div class="media-block"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.2rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 超市自炊图待补（0/3）〔AC12〕</div></div><p class="meal-note">早餐水电＋夜宵采买〔D〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D2 三餐</span><span class="meal-loc">南岸团程</span><span class="meal-stores">团程路餐／Vík 镇简餐</span><span class="meal-n">说明行＋1 卡</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：两日团含乡间晚餐〔A〕；午餐 Vík 镇简餐（加油站/咖啡简餐为南岸主线形态〔D·类型〕）——团程时间紧，餐随团走。</p><div class="meal-grid"><div class="meal-card"><h4>Vík 镇简餐（类型·聚集区）</h4><p class="meal-addr">Vík 一号公路沿线咖啡简餐聚集〔D·类型〕</p><div class="media-block"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.2rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 餐位图待补（0/3）〔AC12〕</div></div><p class="meal-note">说明行：Vík 具名餐厅未专项核到〔如实〕——按聚集区口径。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D3 年夜饭（除夕）</span><span class="meal-loc">雷市公寓</span><span class="meal-stores">自炊火锅主轴（A 案赶回夜·快版）</span><span class="meal-n">1 主卡</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：<b>除夕 19:30 赶回雷市→20:30 快版火锅年夜饭</b>（肥牛/羊肉片/丸饺/白菜萝卜宽粉＋自带底料）＋白灼虾＋米饭〔D〕；饭后 21:30 近郊追极光——<b>"年夜饭＋极光"双仪式同夜</b>〔D〕。B 案为从容版 4 锅＋烤三文鱼〔D〕。</p><div class="meal-grid"><div class="meal-card"><h4>公寓自炊年夜饭（主轴）</h4><p class="meal-addr">公寓厨房（灶具锅具标配〔C〕·230V 欧标〔D〕）＋Bónus 采买＋调料境内自带〔D〕</p><div class="media-block"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.2rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 年夜饭实拍图待补（0/3）——出行后补〔AC12〕</div></div><p class="meal-note">人均自炊成本约 ISK 2,500~4,000（估〔D〕）＝馆餐的 1/2~1/3。</p></div><div class="meal-card"><h4>外食兜底（类型候选）</h4><p class="meal-addr">中餐厅候选 Fönix/Bambus/Tian 等〔C·平台收录·预订前复核〕——团延误回城晚时启用〔D〕</p><div class="media-block"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.2rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 中餐厅图待补（0/3）〔AC12〕</div></div><p class="meal-note">冰岛餐厅无"年夜饭爆满"常态〔D〕——晚到仍可堂食的概率高〔D·推断〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D4 午餐＋晚餐</span><span class="meal-loc">黄金圈—雷市</span><span class="meal-stores">Friðheimar 温室午餐（具名）／Sea Baron 龙虾汤（晚）</span><span class="meal-n">2 具名候选</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：<b>午餐 Friðheimar 番茄温室</b>（番茄汤 3,740 ISK·≤5 免费/6-14 半价〔A〕——官网订位锁 11:30 首轮〔A/D〕）；<b>晚餐 Sægreifinn/Sea Baron 旧港龙虾汤</b>〔C·平台收录〕——极光船团（老港出发）前后的天然衔接〔D〕。</p><div class="meal-grid"><div class="meal-card"><h4>Friðheimar（具名·官网核到）</h4><p class="meal-addr">黄金圈沿线温室餐厅〔A〕；每天 11:30-16:00〔A〕</p><div class="media-block"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.2rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 温室实拍图待补（0/3）〔AC12〕</div></div><p class="meal-note">官网菜单价 2026 口径〔A〕；儿童档原文在案〔A〕。</p></div><div class="meal-card"><h4>Sægreifinn / Sea Baron（具名·平台收录）</h4><p class="meal-addr">旧港（Ægisgarður 一带〔C〕）；龙虾汤名店〔C〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/餐饮_Frozen_Langous_freshcatch.ae.jpg" alt="品类示意：海鳌虾（freshcatch；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/餐饮_Frozen_Langous_freshcatch.ae.jpg" alt="品类示意：海鳌虾（freshcatch；示意）" loading="lazy" decoding="async"><img src="餐饮/餐饮_langoustine_百度_bkimg.cdn.bcebos.com.jpg" alt="品类示意：龙虾汤（百度百科图；示意）" loading="lazy" decoding="async"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1rem .6rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 店面图待补（2/3）〔AC12〕</div></div></div><p class="meal-note">人均 ISK 3,500~6,000（估〔D〕）；冬季营业时间行前核〔D〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D5 三餐</span><span class="meal-loc">雷市—蓝湖</span><span class="meal-stores">酒店早／市区简餐（午）／收官正店（晚）</span><span class="meal-n">说明行＋类型卡</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：早餐公寓；午餐市区简餐（热狗 Bæjarins Beztu 轻餐〔C〕）；<b>晚餐收官正店＝中餐厅候选（Fönix 等〔C·预订前复核〕）或自炊余料火锅二吃</b>〔D〕。</p><div class="meal-grid"><div class="meal-card"><h4>Bæjarins Beztu Pylsur（具名·1926 老字号）</h4><p class="meal-addr">Tryggvagata〔C〕；"加一切"热狗〔C〕</p><div class="media-block"><div class="media-pending" style="border:1.5px dashed var(--accent-border); border-radius:10px; padding:1.2rem .8rem; text-align:center; color:var(--text-dim); font-size:.85rem;">📷 热狗摊实拍图待补（0/3）〔AC12〕</div></div><p class="meal-note">国民轻餐 ISK 1,000 级〔D〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D6 返程日</span><span class="meal-loc">公寓—机场</span><span class="meal-stores">早简餐＋机场</span><span class="meal-n">说明行</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：公寓早餐＋退房；机场登机前简餐——<b>初三全天无外排纪律〔D〕</b>。</p><div class="meal-grid"></div><p class="meal-note">说明行：手信已在 D4/D5 采买（羊毛/巧克力/海盐〔C〕）；机场免税与退税到柜咨询〔D〕。</p></div></details>
+      </div>
+      <details class="org"><summary>其他吃法与手信采买</summary><div class="org-body">
+        <p><b>其他吃法（类型口径）</b>：冰岛酸奶 skyr（超市全品类〔C〕）＋鱼薯/鱼汤（市区简餐线〔C·类型〕）＋Þorramatur 传统食（Þorri 食节季·温和选项先试〔A/C〕）。</p>
+        <p><b>手信</b>：冰岛羊毛 lopapeysa 毛衣/毯（Ístex 系〔C〕）＋OmNom/Nói Síríus 巧克力与甘草糖〔C〕＋Nordur 海盐〔C〕＋skyr 乳品（短期携带〔D〕）——雷市中心步行圈集齐；退税到店咨询〔D〕。</p>
+        <p><b>年夜饭与采购节奏</b>：除夕前一日（02-04）晚间或两日团出发前完成 Bónus 大采买（团出发日晨无时间〔D〕）；电火锅/汤锅确认公寓配备口径预订时询问〔D〕。</p>
+        <p><b>口碑风险提示</b>：中餐厅候选为平台收录口径——行前 Google Maps/点评实取营业与近评〔C/D〕；冰岛正餐价格高，儿童餐/半份口径到店问〔D〕。</p>
+      </div></details>
+    </div>
+  </details><details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      <span class="fd-t">气候与适老评估</span>
+      <span class="fd-hint">极夜短日照 · 风寒体感 · 弹性预案</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">2 月上旬雷克雅未克（A/B 路 2026-12-23 核证）：<b>均温 1℃（最高 3/最低 -2）·平均风速 41 km/h＝全年最冷且风最大月·降水 98mm</b>〔B·timeanddate 1992-2021〕；<b>日出 ~10:00/日落 ~17:30、白天仅 7.3~7.9h</b>〔A·timeanddate 2027-02 表〕；体感可低于 -10℃〔D·风寒〕。关键利好：<b>初一新月极光档＋雪景全程</b>；关键风险：<b>大风（吹翻车门/吹跑帽子是冰岛日常）＋路面结冰＋风暴日团取消</b>〔A·SafeTravel〕。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🌤 三档天气三套打法</h4>
+        <p><b>常规冬档（晴或有雪）</b>：户外团程照常——黄金观光段 10:30-16:30 排重头；<b>每天午休制度化</b>（回公寓/馆内回暖）。</p>
+        <p><b>大风预警日</b>：户外步道段压减（黑沙滩只观景台）；团程交由运营商判断〔A·条款〕；市区步行压短段。</p>
+        <p><b>风暴日</b>：全室内组合——Perlan→鲸鱼馆→FlyOver→蓝湖四选二＋自炊；团取消走官方改期/退款条款〔A〕。</p>
+      </div>
+      <div class="info-card"><h4>🧓 3 位老人的适老评估</h4>
+        <p>① 极寒风寒：长羽绒＋防风帽＋抓绒手套——"进出脱穿"纪律（室内/团车/温泉 20℃+〔D〕）；② 冰雪路面：防滑徒步鞋＋冰爪备选＋扶栏杆慢行〔D〕；③ <b>免票/半价红利</b>：塔楼 67+ 1,000 ISK〔A〕、0-6 岁船团免费、2-13 岁蓝湖免费〔A〕；④ 步行压减：全团程含接送＋市区全步行圈紧凑〔D〕；⑤ 医疗：申根保险 ≥3 万欧元强制〔A〕＋112＋Landspítali 主院〔C·常识〕。</p>
+      </div>
+      <div class="info-card"><h4>👦 2 个小孩的节奏保障</h4>
+        <p>① 作息：极夜读法——自然醒晚出发，午后回暖位固定；② 趣味：间歇泉等待＋冰河湖浮冰＋温室番茄＋鲸鱼模型四个爆点分散 D3~D6〔D〕；③ 安全：<b>黑沙滩全程牵手</b>（官方守则〔A〕）、悬崖海岸不越栏、地热区上风侧〔D〕；④ 年龄档联动：冰洞 6~8 岁档、船团救生衣 12 岁下强制〔A〕——行前按实龄核对档位〔D〕。</p>
+      </div>
+    </div>
+    <div class="tips-box"><div class="tips-box-title">风寒与风暴备案</div><ul>
+      <li>大风日车门"双手开门"纪律（风掀车门赔付险情·冰岛常识〔C/D〕）；帽子用带绳。</li>
+      <li><b>风暴日预案固化</b>：团取消→室内四件套/自炊；连续风暴切 B 案室内节奏〔D〕。</li>
+      <li>极夜情绪：全家白天出门"追光"（自然光 10:30-16:30），夜间维生素 D 备选补剂〔D〕。</li>
+      <li>干燥防护：暖气房＋温泉——润肤霜/唇膏/水杯常备〔D〕。</li>
+    </ul></div>
+    </div>
+  </details><details class="fold" id="budget">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 0 0 7H6"/></svg>
+      <span class="fd-t">费用估算</span>
+      <span class="fd-hint">三案对照 · 系列最贵档 · 知情决策</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>分项</th><th>方案 A（两日团）</th><th>方案 B（舒缓）</th><th>方案 C（压缩＋顺访）</th><th>口径</th></tr></thead>
+        <tbody>
+<tr><td>国际机票×7</td><td>¥6~10 万</td><td>¥6~10 万</td><td>¥6~10 万</td><td>春运峰值量级〔C·未实时询价〕</td></tr>
+<tr><td>住宿 4~5 晚×3 单元</td><td>¥2.2~3.2 万</td><td>¥2.2~3.2 万</td><td>¥2.2~3.2 万</td><td>€500~900/晚〔C·未询价〕</td></tr>
+<tr><td>团与活动</td><td>¥5.5~7 万</td><td>¥3~4 万</td><td>¥5~6.5 万</td><td>官网价换算〔A/D〕</td></tr>
+<tr><td>餐饮（自炊为主）</td><td>¥1.5~2 万</td><td>¥1.5~2 万</td><td>¥1.5~2 万</td><td>雷市正餐量级〔C〕＋自炊〔D〕</td></tr>
+<tr><td>签证＋保险</td><td>¥0.5~0.6 万</td><td>同左</td><td>同左</td><td>签证费 450 EUR〔A〕＋VFS＋保险〔C〕</td></tr>
+<tr><td>接驳＋杂项</td><td>¥0.5~0.8 万</td><td>同左</td><td>同左</td><td>Flybus 3,999 ISK〔A〕＋包车余量〔D〕</td></tr>
+<tr><td><b>合计</b></td><td><b>¥15.6~21.8 万</b></td><td><b>¥14~20 万</b></td><td><b>¥15~22 万</b></td><td>7 人全包〔D·估算〕</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-desc"><b>知情声明</b>：本线为单城系列<b>最贵档</b>（境内线 2.8~10 万〔D·系列口径〕的 2~4 倍）——费用是本次决策的第一变量（AUDIT-068 K10 知情项）；汇率浮动（1 CNY≈19~22 ISK 推算〔D〕·ISK 中行不挂牌〔A/B·2026-12-23〕）与机票动态价会移动总额 ±15%〔D〕。省费杠杆：机票早出票（最大单项）＋B 案＋自炊比例〔D〕。</p>
+    </div>
+  </details><details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span class="fd-t">实用贴士与装备</span>
+      <span class="fd-hint">支付通信 · 安全医疗 · 行前清单</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+    <div class="info-grid">
+      <div class="info-card"><h4>💳 支付与通信</h4>
+        <p>刷卡近乎全覆盖、现金几乎不需要〔C〕；Flybus 等支持支付宝/微信/银联〔A〕——双币信用卡＋每人一张借记卡兜底〔D〕；<b>ISK 中行不挂牌</b>（2026-12-23 核证〔A/B〕）——落地刷卡为主、无需换汇〔D〕。eSIM/游客卡 ISK 3,000~6,000 量级〔C〕；全家共用热点＋vedur.is 极光页高流量〔D〕。</p>
+      </div>
+      <div class="info-card"><h4>🚑 安全与医疗</h4>
+        <p>紧急电话 <b>112</b>；safetravel.is 注册行程计划（官方建议〔A/B〕）；黑沙滩守则全文执行〔A〕；地热区步道纪律〔D〕；<b>申根保险 ≥EUR 30,000 医疗保额</b>是签证硬要求〔A〕——保单覆盖 02-02~02-09；Landspítali 雷市主院〔C·常识〕；老人慢病药按 +7 天量携带〔D〕。</p>
+      </div>
+      <div class="info-card"><h4>✅ 行前清单（倒排）</h4>
+        <p><b>本周</b>：公证认证启动＋7 本护照检查＋VFS 约签〔D·§3.3〕；<b>12 月底~1 月初</b>：递交签证＋锁两日团可退席位＋盯灯光节/欢乐春节官宣〔D〕；<b>出签后</b>：出机票＋确认团/住宿/蓝湖时段〔D〕；<b>出发前一周</b>：蓝湖火山通告复查〔A/如实〕＋天气盯防＋装备终采。</p>
+      </div>
+    </div>
+    </div>
+  </details>
+  </section>
+  </div>
+
+<!-- ===== 页脚 ===== -->
+  <footer class="site-footer">
+    <p>冰岛春节家庭游 · 候选方案（20270202-0208）｜四季景点 · 系列首个海外候选｜编制 2026-12-23（SPEC-074）</p>
+    <p>行程未执行：本页为规划站（hasLog:false）——配图为图库与公开报道示意（部分住宿/餐饮为通用品类示意·SPEC-074 5.2 留痕），出行后补实拍；签证/票价/团价/开放时间等动态项以预订时与出行当日官方发布为准；极光为自然现象，本站给概率读法、不承诺可见。调研来源见《冰岛春节家庭游候选方案（20270202-0208）.md》（SPEC-074 交付稿）。</p>
+    <p><a href="../index.html">← 返回四季景点导航</a></p>
+  </footer>
+
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
+    })();
+    </script>
+</body>
+</html>
