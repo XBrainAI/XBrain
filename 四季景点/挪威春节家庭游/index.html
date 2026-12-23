@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ============================================================================
+  XBrain · 四季景点 子站 · 挪威春节家庭游 · 第 5 代版式
+  ----------------------------------------------------------------------------
+  版式：src/site-template.html 第 5 代（家人层 V1–V9＋攻略层「餐饮安排」V10 逐餐化）
+  派生：由冰岛春节家庭游站（第 5 代版式、SPEC-074 交付·最近同型海外交付；二阶源太原站 SPEC-073）
+        派生换肤「峡湾深青」与内容全量重写，二阶派生残留 grep 自证为零（派生说明与跨站复用留痕除外），
+        内容为 SPEC-076（挪威春节家庭游调研与子站）调研交付——A/B/C 三路调研＋主会话 Avinor 直飞清单互证
+        （签证官方原文/极光窗口/景点逐点/交通住宿餐饮），证据分级与来源见
+        待出行方案/挪威春节家庭游候选方案（20270202-0208）.md
+  纪律：h1 属地名前缀与门户 title 逐字一致（§14.16.1）；实体卡 ≥3 图（§14.16.2）；
+        「餐饮安排」逐餐化 V10（§14.16.6）；「吃什么与手信」在位（§14.16.5）；
+        未出行站图注一律「示意·非实拍，出行后替换」（§14.16.2）；
+        票务面：本站不设独立票务页——海外航线不在 SPEC-068 采集范围（K5 海外无监测口径），
+        #transport 为调研实采值；站内零票务链接惯例不破
+  ============================================================================
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>挪威·峡湾与极光七日候选 · XBrain</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== 主题令牌（换肤只需改这里）===== */
+    :root {
+      --xb-deep: #170f12;
+      --xb-mid: #211619;
+      --xb-light: #2e2024;
+      --accent: #2e6f9c;            /* 峡湾深青（挪威子站·峡湾深水与冬季暮色的蓝青系） */
+      --accent2: #bcd7e6;
+      --accent-glow: rgba(46, 111, 156, 0.16);
+      --accent-border: rgba(46, 111, 156, 0.26);
+      --hero-grad: radial-gradient(ellipse at 50% -10%, rgba(46, 111, 156, 0.22) 0%, transparent 60%),
+                   radial-gradient(circle at 80% 20%, rgba(228, 184, 174, 0.10) 0%, transparent 40%);
+      --text: #f2ece4;
+      --text-dim: rgba(226, 214, 200, 0.62);
+      --text-hint: rgba(226, 214, 200, 0.35);
+      --danger: #ff6b6b;
+      --warn: #ffd166;
+      --success: #5ee4a0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--xb-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== XBrain Logo（IP 规范，body 第一子元素）===== */
+    .xbrain-brand {
+      position: fixed; top: 16px; left: 16px; z-index: 100;
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, rgba(20, 15, 50, 0.94) 0%, rgba(40, 30, 80, 0.92) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(180, 210, 255, 0.55);
+      border-radius: 12px; padding: 6px 14px 6px 8px;
+      box-shadow: 0 0 12px rgba(255,255,255,.15), 0 0 40px rgba(80,140,255,.35), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+      text-decoration: none; transition: opacity .6s ease, box-shadow .6s ease, border-color .6s ease;
+    }
+    .xbrain-brand:hover { box-shadow: 0 0 24px rgba(80,140,255,.4), 0 4px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15); transform: translateY(-1px); border-color: rgba(180,210,255,.7); }
+    .xbrain-brand svg { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(100,180,255,.55)); }
+    .xbrain-brand .xb-ring { stroke-width: 4; opacity: .95; }
+    .xbrain-brand .xb-glow-bg { opacity: .40; }
+    .xbrain-brand .xb-center-ring { stroke-width: 3; opacity: .95; }
+    .xbrain-brand .xb-x-line { opacity: .9; stroke-width: 2.5; }
+    .xbrain-brand .xb-core { r: 12; opacity: 1; }
+    .xbrain-brand .xb-ttai { fill: #4a70c0; filter: drop-shadow(0 0 6px rgba(100,180,255,.45)); }
+    .xbrain-brand .xb-ttai-line1, .xbrain-brand .xb-ttai-line2 { opacity: 1; }
+    .xbrain-brand .xb-bar-group { opacity: .75; }
+    .xbrain-brand .xb-bar { fill: #5a90e0; }
+    .xbrain-brand .xb-bar-glow { opacity: .9; }
+    .xbrain-brand .xbrain-text { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; color: #e8ecf4; line-height: 1; text-shadow: 0 0 12px rgba(100,180,255,.55); }
+    .xbrain-brand .xbrain-text span { color: #64b4ff; text-shadow: 0 0 18px rgba(100,180,255,.9); }
+    .xbrain-brand.scrolled { background: rgba(15,10,40,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-color: rgba(100,180,255,.08); box-shadow: none; }
+
+    /* ===== TOP NAV（固定 + 移动汉堡）===== */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 52px;
+      background: rgba(6,18,31,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      display: flex; align-items: center; padding: 0 1.5rem; padding-left: 130px;
+    }
+    .nav-inner { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-hamburger { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--accent-border); border-radius: 8px; padding: 8px; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-hamburger svg { width: 22px; height: 22px; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    .nav-mobile-dropdown { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(6,18,31,.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--accent-border); flex-direction: column; padding: 8px 16px; gap: 4px; z-index: 98; transform: translateY(-120%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+    .nav-mobile-dropdown.open { transform: translateY(0); }
+    .top-nav a { position: relative; display: inline-flex; align-items: center; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-dim); text-decoration: none; border-radius: 8px; white-space: nowrap; transition: color .25s ease, background .25s ease; }
+    .top-nav a:hover { color: var(--text); background: rgba(100,180,255,.08); }
+    .top-nav a.active { color: var(--accent); background: rgba(100,180,255,.12); }
+    .top-nav a.active::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; background: var(--accent); border-radius: 1px; }
+    .top-nav a.back { color: var(--accent2); border: 1px solid var(--accent-border); }
+
+    /* ===== 宣传 HERO（全幅大图 · 水墨游踪画册）===== */
+    .fhero { position: relative; z-index: 1; min-height: 78vh; min-height: 78dvh; display: flex; align-items: flex-end; overflow: hidden; }
+    .fhero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .fhero-shade { position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,17,26,.30) 0%, rgba(6,17,26,.18) 30%, rgba(6,17,26,.62) 68%, rgba(6,17,26,.95) 100%),
+                  linear-gradient(90deg, rgba(6,17,26,.55) 0%, rgba(6,17,26,.12) 45%, rgba(6,17,26,0) 70%);
+    }
+    .fhero-content { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 7.5rem 1.5rem 6.5rem; }
+    .fh-kicker { display: inline-flex; align-items: center; gap: .5rem; padding: .32rem 1rem; border: 1px solid var(--accent2); color: var(--accent2); font-size: .74rem; letter-spacing: 3px; border-radius: 4px; margin-bottom: 1.1rem; background: rgba(6,17,26,.42); }
+    .fh-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; letter-spacing: 4px; line-height: 1.22; color: #ffffff; text-shadow: 0 2px 24px rgba(0,0,0,.65); margin-bottom: .7rem; }
+    .fh-title span { color: var(--accent2); }
+    .fh-slogan { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 600; letter-spacing: 2px; color: var(--text); margin-bottom: 1rem; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+    .fh-slogan em { font-style: normal; color: var(--accent); }
+    .fh-chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+    .fh-chip { background: rgba(6,17,26,.55); border: 1px solid var(--accent-border); border-radius: 20px; padding: .42rem 1rem; font-size: .84rem; color: var(--text); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-chip b { color: var(--accent2); font-weight: 700; }
+    .fh-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .fh-btn { display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 800; font-size: .98rem; text-decoration: none; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fh-btn.primary { background: linear-gradient(135deg, var(--accent2), #6fb9c4); color: #241a06; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 6px 24px rgba(127,179,198,.35); }
+    .fh-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(127,179,198,.45); }
+    .fh-btn.ghost { background: rgba(6,17,26,.5); color: var(--text); border: 1px solid var(--accent-border); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .fh-btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    /* 竖排宣传语（水墨立轴，桌面增强；窄屏隐藏） */
+    .fh-scroll { position: absolute; z-index: 2; right: 4.5%; top: 16%; display: flex; align-items: flex-start; gap: .7rem; }
+    .fh-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .3em; color: #241a06; background: linear-gradient(160deg, #e3c878, #c39a38); padding: .8rem .5rem; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .fh-vline { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: .95rem; letter-spacing: .5em; color: rgba(232,236,244,.85); border-right: 1px solid rgba(127,179,198,.55); padding-right: .55rem; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+
+    /* ===== 速览条（携程式概览，负 margin 叠 hero 底）===== */
+    .fstrip-wrap { position: relative; z-index: 5; max-width: 1080px; margin: -2.6rem auto 0; padding: 0 1.5rem; }
+    .fstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--accent-border); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fstrip .fs-item { background: var(--xb-mid); padding: .85rem 1rem; min-width: 0; }
+    .fstrip .fs-item small { display: block; font-size: .72rem; letter-spacing: 2px; color: var(--accent); margin-bottom: .22rem; }
+    .fstrip .fs-item b { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.45; display: block; }
+    .fstrip .fs-item span { font-size: .78rem; color: var(--text); display: block; margin-top: .1rem; }
+
+    /* ===== SECTIONS ===== */
+    .section { position: relative; z-index: 1; padding: 3rem 1.5rem; max-width: 960px; margin: 0 auto; }
+    .section-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; color: var(--text); }
+    .section-title .icon { width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; }
+    .section-desc { color: var(--text-dim); font-size: .9rem; margin-bottom: 1.5rem; }
+    section[id], .spot-card[id], .culture-card[id] { scroll-margin-top: 80px; }
+
+    /* ===== INFO GRID ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .info-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .info-card.visible { opacity: 1; transform: translateY(0); }
+    .info-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; color: var(--accent); }
+    .info-card p, .info-card li { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== SPOT CARDS（必玩 TOP4：加排名徽章与一句话亮点）===== */
+    .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .spot-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .spot-card.visible { opacity: 1; transform: translateY(0); }
+    .rank-badge { position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(6,17,26,.72); border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1.2rem; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: 0 3px 14px rgba(0,0,0,.5); }
+    .rank-hook { font-family: 'Noto Serif SC', serif; font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: var(--accent2); padding: .65rem 1.2rem 0; }
+    .spot-card-header { padding: .5rem 1.2rem 0; }
+    .spot-card-header h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .2rem; }
+    .spot-card-dist { font-size: .78rem; color: var(--text-dim); }
+    .spot-card-body { padding: .5rem 1.2rem; }
+    .spot-card-body p { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .spot-card-footer { padding: 0 1.2rem .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .spot-tag { display: inline-block; padding: .15rem .6rem; border-radius: 4px; font-size: .7rem; letter-spacing: .5px; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .spot-tag.recommended { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .spot-tag.free { border-color: var(--success); color: var(--success); }
+    .spot-tag.kid { border-color: #f0a500; color: #f0a500; }
+    .spot-tag.warn { border-color: var(--danger); color: var(--danger); }
+    .spot-hours { padding: .5rem 1.2rem 1rem; font-size: .78rem; color: var(--text-hint); border-top: 1px solid rgba(255,255,255,.04); }
+
+    /* ===== 媒体组件（主图 + 缩略图切换，骨架自 v1.5 页逐字复用）===== */
+    .media-block { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 14px; overflow: hidden; margin-bottom: 1rem; }
+    .media-cover { width: 100%; overflow: hidden; background: rgba(100,180,255,.05); border-bottom: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
+    .media-cover img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; display: block; }
+    .media-cover.img-portrait { display: flex; align-items: center; justify-content: center; }
+    .media-cover.img-portrait img { width: auto; height: auto; max-width: 100%; max-height: 82vh; object-fit: contain; }
+    .media-gallery { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 1.1rem; scrollbar-width: none; }
+    .media-gallery::-webkit-scrollbar { display: none; }
+    .media-gallery img { width: 84px; height: 63px; object-fit: cover; border-radius: 8px; border: 1px solid var(--accent-border); flex-shrink: 0; cursor: pointer; opacity: .78; transition: border-color .2s, opacity .2s, transform .15s; }
+    .media-gallery img:active { transform: scale(.94); }
+    .media-gallery img:hover, .media-gallery img.active { border-color: var(--accent); opacity: 1; }
+    .media-gallery img.is-cover { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+    .spot-card .media-cover, .culture-card .media-cover, .timeline-content .media-cover { margin: 0; border-radius: 0; }
+    .spot-card .media-gallery, .culture-card .media-gallery, .timeline-content .media-gallery { padding: 10px 1.1rem; }
+
+    /* ===== CULTURE CARDS ===== */
+    .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .info-grid > *, .spots-grid > *, .culture-grid > * { min-width: 0; }
+    .culture-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.2rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .culture-card.visible { opacity: 1; transform: translateY(0); }
+    .culture-card-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .culture-card-head .c-icon { font-size: 1.4rem; }
+    .culture-card-head h4 { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .culture-card p, .culture-card li { font-size: .85rem; color: var(--text-dim); line-height: 1.6; }
+    .culture-card ul { padding-left: 1.2rem; }
+
+    /* ===== PLAN SELECTOR ===== */
+    .plan-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+    .plan-btn { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .8rem 1rem; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 10px; color: var(--text-dim); cursor: pointer; text-align: left; font-family: inherit; font-size: .88rem; transition: all .3s ease; overflow: hidden; }
+    .plan-btn:hover { border-color: var(--accent2); background: var(--accent-glow); }
+    .plan-btn.active { border-color: var(--accent); background: rgba(100,180,255,.12); }
+    .plan-btn .plan-name { font-weight: 700; color: var(--accent); font-size: .95rem; }
+    .plan-btn .plan-desc { font-size: .78rem; color: var(--text-hint); }
+    .plan-content { display: none; }
+    .plan-content.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== PLAN SUMMARY TABLE ===== */
+    .plan-summary { margin-bottom: 1.2rem; }
+    .day-label { font-family: 'Noto Serif SC', serif; font-size: .9rem; font-weight: 700; color: var(--accent); margin: 1rem 0 .5rem; padding-left: 2px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plan-summary-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 520px; }
+    .plan-summary-table thead th { background: var(--xb-light); color: var(--accent); font-weight: 600; padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--accent-border); font-size: .78rem; }
+    .plan-summary-table tbody td { padding: .45rem .6rem; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--text-dim); }
+    .plan-summary-table tbody tr:hover td { background: var(--accent-glow); }
+
+    /* ===== TIMELINE ===== */
+    .day-divider { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0 1rem; }
+    .day-divider .line { flex: 1; height: 1px; background: var(--accent-border); }
+    .day-badge { background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .3rem .8rem; border-radius: 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+    .timeline-item { position: relative; padding-left: 28px; margin-bottom: 1rem; border-left: 2px solid var(--accent-border); }
+    .timeline-item:last-child { border-left-color: transparent; }
+    .timeline-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--xb-deep); }
+    .timeline-time { font-size: .78rem; color: var(--accent2); margin-bottom: .25rem; font-weight: 500; }
+    .timeline-content h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .25rem; }
+    .timeline-content p { font-size: .82rem; color: var(--text-dim); line-height: 1.55; }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+    .timeline-tag { display: inline-block; padding: .12rem .5rem; border-radius: 4px; font-size: .68rem; border: 1px solid var(--accent-border); color: var(--accent2); }
+    .timeline-tag.drive { border-color: #2aa198; color: #4fd6c8; }
+    .timeline-tag.food { border-color: #f0a500; color: #ffc24d; }
+    .timeline-tag.hotel { border-color: #8e7cc3; color: #ada0db; }
+    .timeline-tag.view { border-color: #4da6ff; color: #80bfff; }
+    .timeline-tag.kid { border-color: #66cc66; color: #80ff80; }
+    .timeline-tag.museum { border-color: var(--accent); color: var(--accent); }
+    .timeline-tag.free { border-color: var(--success); color: var(--success); }
+    .timeline-tag.warn { border-color: var(--danger); color: var(--danger); }
+
+    /* ===== TIPS BOX ===== */
+    .tips-box { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .tips-box-title { font-weight: 700; color: var(--accent); margin-bottom: .5rem; font-size: .9rem; }
+    .tips-box ul { padding-left: 1.2rem; }
+    .tips-box li { font-size: .82rem; color: var(--text-dim); line-height: 1.6; margin-bottom: .3rem; }
+
+    /* ====================================================================== */
+    /* === 本页新增 · SPEC-046 宣传层组件 === */
+    /* —— 一天怎么玩：时刻条（横向卡排，窄屏纵排；无表格）—— */
+    .fday { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .7rem; }
+    .fday-item { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .85rem .9rem; min-width: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-item.visible { opacity: 1; transform: translateY(0); }
+    .fday-item .fday-t { font-family: 'Noto Serif SC', serif; font-size: 1.18rem; font-weight: 800; color: var(--accent2); letter-spacing: .04em; }
+    .fday-item h4 { font-size: .92rem; font-weight: 700; color: var(--text); margin: .25rem 0 .3rem; }
+    .fday-item p { font-size: .8rem; color: var(--text-dim); line-height: 1.55; }
+    .fday-note { margin-top: .9rem; font-size: .84rem; color: var(--text); }
+    .fday-note a { color: var(--accent); }
+    /* —— 讲给孩子听：钩子卡 —— */
+    .fkid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .fkid-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.1rem .9rem; display: flex; flex-direction: column; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fkid-card.visible { opacity: 1; transform: translateY(0); }
+    .fkid-card .k-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .fkid-card h4 { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: .3rem; }
+    .fkid-card p { font-size: .85rem; color: var(--text); line-height: 1.6; flex: 1; }
+    .fkid-card a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; color: var(--accent2); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .fkid-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* —— 带什么：轻量条 —— */
+    .fbring { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .fbring span { display: inline-flex; align-items: center; gap: .4rem; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 999px; padding: .5rem 1.05rem; font-size: .86rem; color: var(--text); min-height: 44px; }
+    .fbring b { color: var(--accent2); font-weight: 700; }
+    /* —— 决策分界（紧凑条，非分区横幅装置）—— */
+    .decide-band { position: relative; z-index: 1; max-width: 960px; margin: 1.5rem auto 0; padding: 1.1rem 1.5rem; background: linear-gradient(90deg, rgba(127,179,198,.10), rgba(127,170,186,.06) 55%, transparent); border-top: 1px solid rgba(127,179,198,.35); border-bottom: 1px solid rgba(127,179,198,.22); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .decide-band .db-seal { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-weight: 800; font-size: 1rem; letter-spacing: .28em; color: var(--accent2); border: 1.5px solid var(--accent2); border-radius: 6px; padding: .6rem .38rem; flex-shrink: 0; }
+    .decide-band .db-text { flex: 1; min-width: 240px; }
+    .decide-band .db-text h2 { font-family: 'Noto Serif SC', serif; font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: 1px; }
+    .decide-band .db-text p { font-size: .86rem; color: var(--text); margin-top: .2rem; line-height: 1.6; }
+    .decide-band .db-top { color: var(--accent); font-size: .85rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+    /* —— 折叠块（原生 details；攻略层收纳）—— */
+    details.fold { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .9rem; overflow: hidden; }
+    details.fold > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: 1rem 1.2rem; cursor: pointer; min-height: 56px; transition: background .2s ease; }
+    details.fold > summary::-webkit-details-marker { display: none; }
+    details.fold > summary:hover { background: var(--accent-glow); }
+    details.fold > summary .fd-icon { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+    details.fold > summary .fd-t { font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    details.fold > summary .fd-hint { font-size: .78rem; color: var(--text); margin-left: auto; text-align: right; }
+    details.fold > summary .fd-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    details.fold[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,170,186,.06); }
+    details.fold[open] > summary .fd-arrow { transform: rotate(180deg); }
+    details.fold .fold-body { padding: 1.2rem; }
+    /* —— 三案对比卡（决策区顶部速览）—— */
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .cmp-card { position: relative; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .cmp-card.visible { opacity: 1; transform: translateY(0); }
+    .cmp-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border), 0 8px 30px rgba(127,170,186,.12); }
+    .cmp-card .cmp-flag { position: absolute; top: -.7rem; left: 1rem; background: var(--accent); color: #241a06; font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: .18rem .7rem; border-radius: 999px; }
+    .cmp-card h4 { font-size: 1rem; font-weight: 800; color: var(--accent); margin-bottom: .4rem; }
+    .cmp-card .cmp-line { font-size: .84rem; color: var(--text); line-height: 1.6; padding: .12rem 0; border-bottom: 1px dashed rgba(127,170,186,.16); }
+    .cmp-card .cmp-line:last-of-type { border-bottom: 0; }
+    .cmp-card .cmp-line b { color: var(--accent2); font-weight: 700; }
+    .cmp-card > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font-size: .86rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cmp-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== 美食图墙相关（原站 v2 口径平移）===== */
+    .food-cat { scroll-margin-top: 80px; font-size: 1.02rem; font-weight: 700; margin: 1.6rem 0 .7rem; padding-left: .6rem; border-left: 3px solid var(--accent); }
+    .market-title { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; padding: .45rem .7rem; border-radius: 8px; background: var(--accent-glow); border: 1px solid var(--accent-border); color: var(--accent); scroll-margin-top: 80px; }
+    .nb { white-space: nowrap; }
+    .dish-wall .media-cover { display: none; }
+    .media-gallery.dish-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 12px; }
+    .media-gallery.dish-grid figure { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .media-gallery.dish-grid figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 0; border-radius: 0; opacity: 1; box-shadow: none; flex-shrink: 1; }
+    .media-gallery.dish-grid figcaption { font-size: .78rem; line-height: 1.45; color: var(--text); padding: 7px 9px 8px; }
+    .media-gallery.dish-grid figcaption b { display: block; font-size: .88rem; color: var(--accent); }
+    .rest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .rest-grid > * { min-width: 0; }
+    .rest-grid .media-cover { aspect-ratio: 4 / 3; }
+    .rest-grid .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .rest-meta { list-style: none; padding-left: 0; margin: .3rem 0 .6rem; }
+    .rest-meta li { font-size: .85rem; line-height: 1.6; color: var(--text); padding: .12rem 0; }
+    .rest-meta li b { font-weight: 700; color: var(--accent); }
+    .rest-note { font-size: .9rem; color: var(--text); line-height: 1.7; margin: -.2rem 0 1rem; }
+    .rest-table td { vertical-align: top; }
+    .rest-remark { display: block; color: var(--accent); font-size: .78rem; }
+
+    /* ===== 全屏灯箱（骨架自 v1.5 页逐字复用）===== */
+    .media-cover img, .media-gallery img, .log-video { cursor: zoom-in; }
+    .lightbox-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; z-index: 300; background: rgba(5,5,15,.97); display: none; align-items: center; justify-content: center; touch-action: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+    .lightbox-mask.open { display: flex; }
+    .lightbox-mask .lb-media { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .lightbox-mask video.lb-media { width: 100%; max-height: 100%; background: #000; border-radius: 0; border: 0; margin: 0; cursor: default; }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; color: #e8e8e8; font-size: .88rem; line-height: 1.4; padding: 0 64px; text-shadow: 0 1px 4px #000; pointer-events: none; }
+    .lb-count { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); color: #b9b9b9; font-size: .8rem; letter-spacing: 1px; pointer-events: none; }
+    .lb-close, .lb-nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(18,18,28,.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; user-select: none; }
+    .lb-close { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); font-size: 20px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 24px; }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-close:active, .lb-nav:active { background: rgba(255,255,255,.18); }
+    .lb-hidden { display: none !important; }
+
+    /* ===== 文档内链接 / 返回顶部 / 页脚 ===== */
+    .in-doc-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .in-doc-link:hover { color: var(--accent2); }
+    .section-backtop { text-align: center; margin-top: 1.5rem; }
+    .section-backtop a { display: inline-block; padding: .4rem 1.2rem; border: 1px solid var(--accent-border); border-radius: 8px; color: var(--accent2); text-decoration: none; font-size: .82rem; transition: all .2s; }
+    .section-backtop a:hover { background: var(--accent-glow); border-color: var(--accent2); color: var(--accent); }
+    footer { position: relative; z-index: 1; text-align: center; padding: 3rem 2rem; color: var(--text-dim); font-size: .85rem; letter-spacing: 1px; }
+    footer .footer-line { width: 30px; height: 1px; background: var(--accent-border); margin: 0 auto 1rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer .footer-version { margin-top: .5rem; font-size: .7rem; color: var(--text-hint); font-family: 'Courier New', monospace; }
+
+    /* ===== 本页补充：触控目标不小于 44px（§6.9；照 SPEC-029 先例）===== */
+    .section-backtop a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .nav-mobile-dropdown a { min-height: 44px; padding-top: 12px; padding-bottom: 12px; }
+      .in-doc-link { padding: 13px 7px; margin: -13px -7px; }
+      footer a { padding: 13px 4px; margin: -13px -4px; }
+    }
+
+    /* ===== 本页补充：文字颜色改为不透明（src/README.md §7.2–§7.3）===== */
+    :root { --text: #ffffff; --text-dim: #f0f3f8; --text-hint: #c8d0dc; }
+    .section-desc, .info-card p, .info-card li, .tips-box li, .hero-quick span,
+    .spot-card-body p, .culture-card p, .culture-card li, .timeline-content p,
+    .plan-summary-table tbody td, .spot-card-dist, .food-cat { color: var(--text); }
+    .plan-summary-table thead th, .info-card h4, .spot-hours, .day-label { color: var(--text); }
+    footer, .footer-version { color: var(--text-hint); }
+    .fday-item p, .fh-chip, .fstrip .fs-item b, .fstrip .fs-item span, .fbring span,
+    .fkid-card p, .cmp-card .cmp-line, details.fold > summary .fd-hint,
+    .decide-band .db-text p, .rank-hook { color: var(--text); }
+    .spot-card-dist { color: var(--text); }
+
+    /* ===== 本页补充：锚点落点不被固定导航条盖住 ===== */
+    /* ===== 本页补充：缺图态占位（AC13·不以无关图冒充）===== */
+    .media-pending { border: 1px dashed var(--accent-border); border-radius: 10px; padding: 14px 16px; margin: 10px 0 2px;
+      font-size: .9rem; color: var(--text-hint); background: rgba(127,170,186,.06); }
+    [id] { scroll-margin-top: 80px; }
+    details.fold { scroll-margin-top: 80px; }
+
+    /* ===== 本页补充：窄屏表格横滑提示 ===== */
+    .table-scroll { position: relative; }
+    .table-scroll.is-scrollable::after { content: "← 左滑看更多 →"; position: sticky; left: 0; display: block; width: 100%; margin-top: 6px;
+      font-size: .78rem; text-align: center; color: var(--accent); opacity: .85; pointer-events: none; }
+    .table-scroll.is-scrollable::before { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: calc(100% - 30px);
+      background: linear-gradient(to right, transparent, var(--xb-deep)); pointer-events: none; }
+    @media (min-width: 641px) { .table-scroll.is-scrollable::before, .table-scroll.is-scrollable::after { display: none; } }
+
+
+    /* ===== R4（TD-022）：导航断点 ≤1024 收汉堡——平板不再横向滑动找链接 ===== */
+    @media (max-width: 1024px) {
+      .nav-inner { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-dropdown { display: flex; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .top-nav { padding-left: 104px; height: 48px; justify-content: flex-end; }
+      .section { padding: 2rem 1rem; }
+      .spots-grid, .info-grid, .culture-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr; }
+      .fhero { min-height: 72vh; min-height: 72dvh; }
+      .fhero-content { padding: 6rem 1.1rem 5rem; }
+      .fh-scroll { display: none; }
+      .fstrip-wrap { margin-top: -2rem; padding: 0 1rem; }
+      .fstrip { grid-template-columns: 1fr 1fr; }
+      .fday { grid-template-columns: 1fr; }
+      .fkid-grid { grid-template-columns: 1fr 1fr; }
+      .decide-band { margin-top: .8rem; }
+      .xbrain-brand { top: 8px; left: 8px; padding: 4px 10px 4px 6px; }
+      .xbrain-brand svg { width: 26px; height: 26px; }
+      .xbrain-brand .xbrain-text { font-size: 13px; }
+    }
+    @media (max-width: 420px) { .fkid-grid { grid-template-columns: 1fr; } }
+    /* ══════════ 第 4 代新增（SPEC-048 R2/R3，承 11 站诉求分析 D4 实录族）══════════ */
+    /* —— 已执行方案印章（完成页用；TD-033：has-stamp 加右侧留白防印章压文字）—— */
+    .plan-btn .plan-stamp { position: absolute; top: .5rem; right: .5rem; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid #e0322f; background: rgba(224,50,47,.05); color: #e0322f; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); line-height: 1.15; pointer-events: none; }
+    .plan-btn .plan-stamp::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(224,50,47,.5); border-radius: 50%; }
+    .plan-btn .plan-stamp .stamp-main { font-size: 13px; font-weight: 800; letter-spacing: 1px; position: relative; }
+    .plan-btn .plan-stamp .stamp-date { font-size: 8.5px; font-weight: 700; letter-spacing: .3px; position: relative; margin-top: 3px; padding-top: 3px; border-top: 1px solid rgba(224,50,47,.55); }
+    .plan-btn.has-stamp { padding-right: 88px; }
+    /* —— 游记实录（log-entry 系，惠东/余荫形态；规划页整章删除——TD-023 口径）—— */
+    .log-entry { position: relative; padding-left: 18px; margin-bottom: 2.1rem; min-width: 0; }
+    .log-entry::before { content: ''; position: absolute; left: -16px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .log-entry h4 { color: var(--accent); font-size: .95rem; margin: 0 0 .35rem; line-height: 1.5; }
+    .log-entry .log-summary, .log-entry p { font-size: .86rem; color: var(--text); line-height: 1.78; margin: 0 0 .55rem; }
+    .log-entry .media-block, .log-entry .log-video, .log-entry .log-video-cap { max-width: 660px; }
+    .log-video { width: 100%; max-width: 660px; border-radius: 10px; border: 1px solid var(--accent-border); background: #000; display: block; }
+    .log-video-cap { font-size: .8rem; color: var(--text); margin: .4rem 0 .8rem; }
+    /* —— 美食发现（完成页 food-card；规划页用图片墙 dish-grid＋饭店候选）—— */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .food-grid > * { min-width: 0; }
+    .food-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem; opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .food-card.visible { opacity: 1; transform: translateY(0); }
+    .food-card h4 { font-size: .98rem; font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+    .food-card p { font-size: .85rem; color: var(--text); line-height: 1.6; }
+    .food-card .price { font-size: .76rem; color: var(--accent2); margin-top: .25rem; }
+
+
+    /* ===== R1/R2 组件族补全（SPEC-048 · D3/D4 跨站复用件：酒店卡族/实录时间线/高亮标记——自惠东站抽取） ===== */
+    .log-day-label {font-family: 'Noto Serif SC', serif; font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.8rem 0 .9rem; padding-left: 2px; }
+    .log-timeline {position: relative; padding-left: 16px; margin-top: .6rem; }
+    .log-timeline::before {content: ''; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: var(--accent-border); border-radius: 2px; }
+    .log-time {display: inline-block; background: var(--xb-light); border: 1px solid var(--accent2); color: var(--accent); padding: .1rem .5rem; border-radius: 10px; font-size: .72rem; font-weight: 700; letter-spacing: .5px; margin-right: .4rem; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+    .hotel-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .hotel-grid > * { min-width: 0; }
+    .hotel-card {background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; }
+    .hotel-card h4 {font-size: .95rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: 0; }
+    .hotel-badge {font-size: .68rem; font-weight: 500; color: var(--accent2); border: 1px solid var(--accent-border); border-radius: 20px; padding: .08rem .55rem; white-space: nowrap; }
+    .hotel-badge.gold {color: var(--warn); border-color: rgba(255, 209, 102, .4); }
+    .hotel-card ul {padding-left: 1.1rem; }
+    .hotel-card li {font-size: .82rem; color: var(--text-dim); line-height: 1.65; }
+    .hotel-price {font-size: .83rem; color: var(--accent); font-weight: 700; }
+    .hotel-note {font-size: .76rem; color: var(--text-hint); line-height: 1.6; }
+    .hotel-note b {color: var(--warn); font-weight: 600; }
+    .hotel-photos {display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: .1rem 0 .15rem; }
+    .hotel-photos.two {grid-template-columns: repeat(2, 1fr); }
+    .hotel-photos a {display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--accent-border); }
+    .hotel-photos img {width: 100%; height: 92px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .hotel-photos a:hover img {transform: scale(1.06); }
+    .img-credit {font-size: .68rem; color: var(--text-hint); margin-top: .6rem; }
+    .hl {color: var(--accent); font-weight: 600; }
+    .ok {color: var(--success); font-weight: 600; }
+
+    /* ===== TD-021 清算件：移动端正文 ≥16px（模板级固化；置于样式表末尾以覆盖实录层 R2 基础字号） ===== */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .section-desc, .info-card p, .info-card li, .spot-card-body p, .spot-card-dist,
+      .culture-card p, .culture-card li, .timeline-content p, .tips-box li,
+      .log-entry .log-summary, .log-entry p, .log-video-cap, .food-card p,
+      .plan-summary-table tbody td, .plan-summary-table thead th, .spot-hours,
+      .hero-quick span { font-size: 1rem; }
+      .plan-summary-table { font-size: 1rem; }
+      .fstrip .fs-item b, .fstrip .fs-item span, .fstrip .fs-item small { font-size: 1rem; }
+      .fday-item .fday-t { font-size: 1.3rem; }
+      .fday-item h4, .fday-item p, .fday-note { font-size: 1rem; }
+      .fkid-card h4, .fkid-card p, .fkid-card a { font-size: 1rem; }
+      .fbring span { font-size: 1rem; }
+      .rank-hook, .rank-badge { font-size: 1rem; }
+      .cmp-card h4, .cmp-card .cmp-line, .cmp-card > a { font-size: 1rem; }
+      details.fold > summary .fd-t, details.fold > summary .fd-hint { font-size: 1rem; }
+      .decide-band .db-text h2, .decide-band .db-text p, .decide-band .db-top { font-size: 1rem; }
+      .fh-chip { font-size: 1rem; }
+      .fh-slogan { font-size: 1.05rem; }
+      .media-gallery.dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .media-gallery.dish-grid figcaption, .media-gallery.dish-grid figcaption b { font-size: 1rem; }
+      .rest-grid { grid-template-columns: 1fr; }
+      .rest-meta li, .rest-note, .rest-remark { font-size: 1rem; }
+      .rest-table { min-width: 640px; }
+      /* 平移内容内联小字号统一：逐字平移的内联样式不改写原值，移动端覆盖为 16px（TD-021 口径延伸） */
+      p[style*="font-size"] { font-size: 1rem !important; }
+    }
+
+    /* TD-030：折叠块内新窗文字链接 44px 热区（包图锚点除外） */
+    details.fold a[target="_blank"]:not(:has(img)) { display: inline-flex; align-items: center; min-height: 44px; }
+    
+    /* ===== 本页补充（SPEC-049 存量改造：旧站自有 CSS 小件逐字随迁）===== */
+
+
+    /* ══════════ 第 5 代【测试版·未切换】家人层组件（SPEC-054 · 2026-12-12）══════════ */
+    /* 置于样式表末尾：覆盖第 4 代家人层默认值，并为新组件重申移动端 16px／44px／不透明令牌口径。
+       只影响家人层；攻略层与游记层的选择器未被触及。 */
+
+    /* —— V1 页首减负：手机上文字块压在底部，大图露出上半屏，首屏底部露出速览条 —— */
+    @media (max-width: 640px) {
+      .fhero { min-height: 94vh; min-height: 94dvh; }
+      .fhero-content { padding: 14rem 1rem 1.1rem; }
+      .fh-kicker { font-size: .9rem; letter-spacing: 1px; padding: .28rem .7rem; margin-bottom: .6rem; }
+      .fh-title { font-size: 2.05rem; letter-spacing: 2px; margin-bottom: .4rem; }
+      .fh-slogan { font-size: 1.05rem; line-height: 1.5; margin-bottom: .8rem; }
+      .fh-chips { gap: .45rem; margin-bottom: .9rem; }
+      .fh-chip { font-size: 1rem; padding: .32rem .75rem; border-radius: 14px; }
+      .fh-cta { gap: .6rem; }
+      .fh-btn { min-height: 48px; padding: .75rem 1.2rem; font-size: 1rem; white-space: nowrap; }
+    }
+
+    /* —— V2 速览四格：固定 4 项（玩几天／怎么去／住哪里／花多少），手机 2×2、桌面一行，不再留空格 —— */
+    .fstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .fstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* —— V3 手机吸顶页签：≤1024 显示（与顶部导航收汉堡同档），随滚动高亮；装在 .fam 容器首位，
+           滚到组织者区（决策分界）即随容器滚走、不再吸顶 —— */
+    .ftabs { display: none; position: sticky; top: 52px; z-index: 97; gap: .4rem; padding: .35rem .75rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; background: rgba(6,18,31,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--accent-border); }
+    .ftabs::-webkit-scrollbar { display: none; }
+    .ftabs a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid transparent; color: var(--text); font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ftabs a.active { color: var(--accent2); border-color: var(--accent2); background: rgba(127,179,198,.10); }
+    .ftabs a.org { color: var(--accent); }
+    /* body 的 overflow-x:hidden 会让 body 成为滚动容器，页签（sticky）于是相对 body 吸顶、而页面滚动的是视口——实测吸不住。
+       ≤1024 改回 visible：横向溢出仍由 html 的 overflow-x:hidden（传播到视口）裁掉，版面不变；桌面端页签不显示，body 规则不动。 */
+    @media (max-width: 1024px) {
+      body { overflow-x: visible; }
+      .ftabs { display: flex; }
+      .fam > [id], .fam .rc { scroll-margin-top: 113px; }   /* ≈导航高 52＋页签高 61；脚本再按实际页签高校正 */
+    }
+    @media (max-width: 640px) {
+      .fam > [id], .fam .rc { scroll-margin-top: 109px; }   /* 手机导航高 48＋页签高 61 */
+    }
+    @media (max-width: 640px) { .ftabs { top: 48px; } .ftabs a { font-size: 1rem; } }
+
+    /* —— 顶部导航（桌面 1025–1366）：条目多的站（如挂了八个攻略折叠块）在 1280 宽会横向溢出——收窄条目左右留白，常用笔记本宽度下一行放得下 —— */
+    @media (min-width: 1025px) and (max-width: 1499px) { .nav-inner a { padding-left: .5rem; padding-right: .5rem; } }
+    @media (min-width: 1025px) and (max-width: 1300px) { .nav-inner a { padding-left: .4rem; padding-right: .4rem; } }
+
+    /* —— V8 细节：节标题换行后文字起点对齐（图标对首行）；节首导语 —— */
+    .section-title { align-items: flex-start; }
+    .section-title .icon { margin-top: .38rem; }
+    .lead { color: var(--text); font-size: .95rem; line-height: 1.6; margin: -.3rem 0 1rem; }
+
+    /* —— V4 必玩榜 · 图墙：每格＝名次徽章＋图＋名称＋一句理由 ——
+           图格复用 .media-block 灯箱接线：点封面即全屏翻看；缩略图条视觉隐藏（仅作全屏图源，≥3 张不同图片文件） */
+    .rwall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .rwall > * { min-width: 0; }
+    .rt { position: relative; margin: 0; border-radius: 12px; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .rt.visible { opacity: 1; transform: translateY(0); }
+    .rt .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }   /* 手机 3:2（见文末媒体查询） */
+    .rt .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .rt .media-gallery { display: none; }
+    .rt .rank-badge { width: 30px; height: 30px; font-size: .95rem; top: 8px; left: 8px; border-width: 1.5px; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+    .rt-text { display: block; padding: .45rem .7rem .55rem; color: var(--text); text-decoration: none; }
+    .rt-text b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .rt-text i { display: block; margin-top: .15rem; font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rt-text:hover b, .rt-text:focus-visible b { color: var(--accent2); }
+    /* 节内说明折叠：图片来源／核实日期／票价口径等声明，默认收起，不占家人阅读线 */
+    .fnote { margin: .8rem 0 0; }
+    .fnote > summary { list-style: none; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--text-hint); font-size: .86rem; cursor: pointer; }
+    .fnote > summary::-webkit-details-marker { display: none; }
+    .fnote > summary::before { content: '▸'; color: var(--accent2); }
+    .fnote[open] > summary::before { content: '▾'; }
+    .fnote-body { padding: .1rem 0 .4rem; font-size: .86rem; line-height: 1.65; color: var(--text); }
+    /* —— V4 必玩榜 · 「怎么玩」折叠卡：默认收起；展开＝标签＋图＋白话要点；组织者备注二级折叠 —— */
+    .rlist-title { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 1.2rem 0 .6rem; }
+    .rc { border: 1px solid var(--accent-border); border-radius: 12px; background: var(--xb-mid); margin-bottom: .6rem; overflow: hidden; scroll-margin-top: 80px; }
+    .rc > summary { list-style: none; display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem; min-height: 56px; cursor: pointer; transition: background .2s ease; }
+    .rc > summary::-webkit-details-marker { display: none; }
+    .rc > summary:hover { background: var(--accent-glow); }
+    .rc-rank { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--accent2); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 800; font-size: 1.05rem; }
+    .rc-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .rc-t b { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .rc-t i { font-style: normal; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .rc-arrow { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent2); transition: transform .25s ease; }
+    .rc[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,170,186,.06); }
+    .rc[open] > summary .rc-arrow { transform: rotate(180deg); }
+    .rc-body { padding: .9rem; }
+    .rc-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+    .rc-why { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+    .rc-why li { position: relative; padding-left: 1.15rem; font-size: .92rem; line-height: 1.65; color: var(--text); margin-bottom: .3rem; }
+    .rc-why li:last-child { margin-bottom: 0; }
+    .rc-why li::before { content: ''; position: absolute; left: .15rem; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+    /* 组织者备注（二级折叠，家人层通用）：票价·开放·预约·人流·待核口径原文；虚线框与家人内容区分 */
+    .org { border: 1px dashed var(--accent-border); border-radius: 10px; background: rgba(6,17,26,.35); margin-top: .3rem; }
+    .org > summary { list-style: none; display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; min-height: 44px; cursor: pointer; color: var(--text-hint); font-size: .86rem; }
+    .org > summary::-webkit-details-marker { display: none; }
+    .org > summary::before { content: '▸'; color: var(--accent2); }
+    .org[open] > summary::before { content: '▾'; }
+    .org[open] > summary { border-bottom: 1px dashed var(--accent-border); }
+    .org-body { padding: .6rem .8rem .75rem; font-size: .86rem; line-height: 1.7; color: var(--text); }
+    .org-body b { color: var(--accent); font-weight: 700; }
+    .org-body p { margin-bottom: .35rem; }
+    .org-body p:last-child { margin-bottom: 0; }
+
+    /* —— V5 七天一览：每天一张行卡（Day 徽章＋日期＋一句主题＋「时间 地点」胶囊＋吃什么）；到达日与返程日也各占一行 —— */
+    .fdays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    @media (min-width: 1025px) { .fdays { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fdays > * { min-width: 0; }
+    .fday-row { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .65rem .8rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .fday-row.visible { opacity: 1; transform: translateY(0); }
+    .fday-hd { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; margin-bottom: .4rem; }
+    .fd-badge { display: inline-block; background: var(--accent2); color: #241a06; border-radius: 999px; padding: .1rem .6rem; font-size: .74rem; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+    .fd-date { font-size: .8rem; color: var(--text-hint); white-space: nowrap; }
+    .fd-theme { flex-basis: 100%; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .fd-steps { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .fd-steps span { display: inline-block; background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: .18rem .5rem; font-size: .82rem; line-height: 1.45; color: var(--text); }
+    .fd-steps b { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .fd-eat { margin-top: .35rem; font-size: .86rem; line-height: 1.5; color: var(--text); }
+    .fd-eat b { color: var(--accent2); font-weight: 700; }
+
+    /* —— V6 必吃榜：图墙，每格＝图＋菜名＋一句话＋哪天或在哪里吃（点图全屏看）—— */
+    .ewall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .ewall > * { min-width: 0; }
+    .et { margin: 0; background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .et.visible { opacity: 1; transform: translateY(0); }
+    .et .media-block { margin: 0; border: 0; border-radius: 0; }
+    .et .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-light); }
+    .et .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .et .media-gallery { display: none; }   /* 同 .rt：一菜多图时缩略图条只作全屏图源（封面＝第一张） */
+    .et figcaption { padding: .55rem .75rem .7rem; }
+    .et figcaption b { display: block; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .et figcaption span { display: block; margin-top: .12rem; font-size: .88rem; line-height: 1.45; color: var(--text); }
+    .et figcaption i { display: block; margin-top: .2rem; font-style: normal; font-size: .8rem; line-height: 1.45; color: var(--accent2); }
+    @media (max-width: 640px) {
+      .rwall, .ewall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .rwall { gap: .5rem; }
+      .rt .media-cover { aspect-ratio: 16 / 10; }   /* 手机必玩榜图格 16:10：8 条在落位后 1.3 屏内看全（AC4）；不裁切，仅留边 */
+      .fam .lead { margin-bottom: .7rem; }
+      .fdays { grid-template-columns: 1fr; gap: .6rem; }
+    }
+
+    /* —— V7 住哪里：每段住宿一张紧凑卡（一句亮点＋关键条件标签）；预订细则折叠 —— */
+    .stay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .stay-grid > * { min-width: 0; }
+    .stay-card { background: var(--xb-mid); border: 1px solid var(--accent-border); border-radius: 12px; padding: .9rem 1rem; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .stay-card.visible { opacity: 1; transform: translateY(0); }
+    .stay-card h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .15rem; line-height: 1.4; }
+    .stay-nights { display: block; font-size: .82rem; font-weight: 700; color: var(--accent2); margin-bottom: .35rem; }
+    .stay-card > p { font-size: .92rem; line-height: 1.6; color: var(--text); margin: 0 0 .55rem; }
+    @media (max-width: 640px) { .stay-grid { grid-template-columns: 1fr; } }
+
+    /* —— 移动端口径重申：新组件的阅读文字 ≥16px、可点目标 ≥44px（承 TD-021 清算件；标签类辅助文字 ≥13px）—— */
+    @media (max-width: 640px) {
+      .lead, .rt-text i, .rc-t i, .rc-why li, .org-body, .fnote-body, .fday-note,
+      .fd-theme, .fd-eat, .fd-steps span, .et figcaption span, .stay-card > p { font-size: 1rem; }
+      .fd-date, .fd-badge, .et figcaption i, .stay-nights, .rt-text b, .rc-t b, .stay-card h4, .rlist-title, .fnote > summary, .org > summary { font-size: .95rem; }
+      .rt-text, .fnote > summary, .org > summary { min-height: 44px; }
+      /* 手机家人层留白收紧（只调家人层六节，攻略层不动）：节上下留白 2rem→1.6rem、返回顶部上距 1.5rem→1rem */
+      .fam .section { padding: 1.6rem 1rem; }
+      .fam .section-backtop { margin-top: 1rem; }
+      .rt-text { display: flex; flex-direction: column; justify-content: center; }
+      .rt .rank-badge { width: 34px; height: 34px; font-size: 1rem; }
+      .spot-tag { font-size: .82rem; padding: .2rem .6rem; }
+      /* 手机：每天的时刻胶囊改为一行文字流（「10:00 月湖晨景 · 11:30 …」）——胶囊逐个换行要占 4 行，文字流约 3 行 */
+      .fd-steps { display: block; line-height: 1.7; }
+      .fd-steps span { background: none; border: 0; border-radius: 0; padding: 0; }
+      .fd-steps span:not(:last-child)::after { content: '·'; color: var(--accent2); margin-left: .4rem; font-weight: 700; }
+    }
+
+    /* —— V10 餐饮安排（攻略层 #dining · SPEC-054 第 4 版）：逐餐候选一览＝骨架——每个有安排的餐位一行
+          （餐位＋地点＋候选店名＋N 家候选），按行程顺序、默认全部收起，点哪餐展开哪餐；
+          每家候选店是最小单位：一卡＝店名＋位置＋≥3 张不同图片文件实景图（复用 .media-block 灯箱）＋说明；
+          缺图态＝卡仍在、说明照写，虚线占位「实景图待补（n/3）」；
+          没有馆餐的餐位只有一行说明（.meal-none），不可展开（与 src/site-template-v5-test.html 同一段）—— */
+    .meal-note { font-size: .8rem; color: var(--text-dim); line-height: 1.6; margin-top: .5rem; }
+    .meal-list { margin-top: .9rem; }
+    details.meal { border: 1px solid var(--accent-border); border-radius: 10px; background: var(--xb-mid); margin-bottom: .55rem; overflow: hidden; }
+    details.meal > summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .6rem; padding: .75rem 1rem; cursor: pointer; min-height: 48px; transition: background .2s ease; }
+    details.meal > summary::-webkit-details-marker { display: none; }
+    details.meal > summary:hover { background: var(--accent-glow); }
+    .meal-slot { flex-shrink: 0; font-size: .8rem; font-weight: 700; color: var(--accent2); background: rgba(127,170,186,.1); border: 1px solid var(--accent-border); border-radius: 999px; padding: .15rem .6rem; white-space: nowrap; }
+    .meal-loc { font-size: .88rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .meal-stores { flex: 1 1 auto; min-width: 0; font-size: .8rem; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meal-n { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    details.meal > summary .meal-arrow { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent2); transition: transform .25s ease; }
+    details.meal[open] > summary { border-bottom: 1px solid var(--accent-border); background: rgba(127,170,186,.06); }
+    details.meal[open] > summary .meal-arrow { transform: rotate(180deg); }
+    .meal-body { padding: .9rem 1rem 1rem; }
+    .meal-how { font-size: .9rem; line-height: 1.65; color: var(--text); margin-bottom: .8rem; }
+    .meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .meal-grid > * { min-width: 0; }
+    .meal-card { background: var(--xb-light); border: 1px solid var(--accent-border); border-radius: 10px; overflow: hidden; }
+    .meal-card h4 { font-size: .98rem; font-weight: 700; color: var(--text); padding: .65rem .9rem 0; line-height: 1.4; }
+    .meal-addr { font-size: .8rem; color: var(--text-dim); padding: .1rem .9rem 0; line-height: 1.5; }
+    .meal-card .media-block { margin: .6rem .9rem 0; border-radius: 8px; }
+    .meal-card .media-cover { aspect-ratio: 4 / 3; border-bottom: 0; background: var(--xb-mid); }
+    .meal-card .media-cover img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .meal-missing { border: 1.5px dashed var(--accent-border); border-radius: 8px; color: var(--text-dim); font-size: .82rem; text-align: center; padding: 1.15rem .6rem; margin: .6rem .9rem 0; }
+    .meal-desc { font-size: .88rem; line-height: 1.65; color: var(--text); padding: .6rem .9rem .8rem; }
+    .meal-none { font-size: .88rem; color: var(--text); line-height: 1.65; padding: .5rem .2rem; }
+    .meal-none b { color: var(--accent2); }
+    @media (max-width: 640px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-stores { flex-basis: 100%; white-space: normal; line-height: 1.5; }
+      .meal-slot { font-size: .95rem; }
+      .meal-loc, .meal-n { font-size: .95rem; }
+      .meal-card h4, .meal-how, .meal-desc, .meal-none { font-size: 1rem; }
+      .meal-addr, .meal-note, .meal-missing { font-size: .9rem; }
+      details.meal > summary { min-height: 44px; padding: .65rem .85rem; }
+    }
+    </style>
+</head>
+  <!-- ===== XBrain Logo（IP 规范）===== -->
+<a class="xbrain-brand" href="../index.html" title="XBrain · 四季景点导航">
+    <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#64b4ff" stop-opacity="1" />
+          <stop offset="60%" stop-color="#3a7bd5" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#1a2a5e" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80c0ff" /><stop offset="50%" stop-color="#4a90e2" /><stop offset="100%" stop-color="#80c0ff" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <circle class="xb-glow-bg" cx="176" cy="180" r="170" fill="url(#coreGlow)" opacity="0.12" />
+      <circle class="xb-ring" cx="176" cy="180" r="168" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity="0.55" filter="url(#glow)" />
+      <g transform="matrix(0 -1 1 0 30 300)">
+        <rect class="xb-ttai" fill="#2a4080" width="240" height="36" rx="4" ry="4" />
+        <rect class="xb-ttai-line1" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="4" opacity="0.9" />
+        <rect class="xb-ttai-line2" fill="url(#ringGrad)" width="240" height="3" rx="1.5" y="29" opacity="0.6" />
+      </g>
+      <g class="xb-bar-group" transform="matrix(0 -1 1 0 66 200)" opacity="0.35">
+        <rect class="xb-bar" fill="#3a60a0" width="40" height="280" rx="3" ry="3" />
+        <rect class="xb-bar-glow" fill="#64b4ff" width="6" height="200" rx="3" x="17" y="20" opacity="0.5" />
+      </g>
+      <g transform="matrix(0 -1 1 0 30 230)">
+        <circle cx="50" cy="50" r="50" fill="#0d1636" />
+        <circle cx="50" cy="50" r="46" fill="#162850" opacity="0.8" />
+        <circle class="xb-center-ring" cx="50" cy="50" r="42" fill="none" stroke="#64b4ff" stroke-width="2" opacity="0.7" filter="url(#glow)" />
+        <circle cx="50" cy="50" r="34" fill="none" stroke="#4a90e2" stroke-width="1.2" opacity="0.45" />
+        <line class="xb-x-line" x1="22" y1="22" x2="78" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <line class="xb-x-line" x1="78" y1="22" x2="22" y2="78" stroke="#64b4ff" stroke-width="1.5" opacity="0.5" />
+        <circle class="xb-core" cx="50" cy="50" r="10" fill="#80c0ff" filter="url(#glow)" opacity="0.9" />
+        <circle cx="50" cy="50" r="4" fill="#ffffff" />
+      </g>
+      <g class="xb-decor-group" transform="matrix(0 -1 1 0 38 222)" opacity="0.4">
+        <circle cx="42" cy="42" r="40" fill="none" stroke="#4a90e2" stroke-width="1" />
+        <circle cx="42" cy="42" r="32" fill="none" stroke="#64b4ff" stroke-width="0.6" stroke-dasharray="4 4" />
+      </g>
+    </svg>
+    <div class="xbrain-text"><span>X</span>Brain</div>
+  </a>
+
+    
+
+
+  <nav class="top-nav" id="topNav">
+    <div class="nav-inner" id="navInner">
+      <a class="back" href="../index.html">← 返回</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">孩子</a>
+      <a href="#bring">带什么</a>
+      <a href="#decide">决策区</a>
+      <a href="#plans">行程方案</a>
+      <a href="#transport">签证交通</a>
+      <a href="#peak">错峰风暴</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">开放时间</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">气候适老</a>
+      <a href="#budget">费用估算</a>
+      <a href="#tips">贴士装备</a>
+    </div>
+    <button class="nav-hamburger" id="navToggle" aria-label="菜单">
+      <svg id="hamburgerIcon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-mobile-dropdown" id="navMobile">
+      <a class="back" href="../index.html">← 返回四季景点导航</a>
+      <a href="#top">首页</a>
+      <a href="#strip">速览</a>
+      <a href="#spots">必玩榜</a>
+      <a href="#day">怎么玩</a>
+      <a href="#eat">吃什么</a>
+      <a href="#stay">住哪里</a>
+      <a href="#kids">讲给孩子听</a>
+      <a href="#bring">带什么</a>
+      <a href="#decide">决策区（给组织者）</a>
+      <a href="#plans">行程方案</a>
+      <a href="#transport">签证与交通走廊</a>
+      <a href="#peak">错峰与风暴策略</a>
+      <a href="#culture">人文背景</a>
+      <a href="#hours">开放时间</a>
+      <a href="#dining">餐饮安排</a>
+      <a href="#weather">气候与适老评估</a>
+      <a href="#budget">费用估算</a>
+      <a href="#tips">实用贴士与装备</a>
+    </div>
+  </nav>
+
+
+    <!-- ===== 宣传 HERO（V1）===== -->
+
+    <section class="fhero" id="top">
+    <img class="fhero-bg" src="极光/极光_峡湾村舍上空极光倒影_lofotenseaweed.jpg" alt="图库示意：峡湾村舍上空极光倒影（lofotenseaweed；出行后替换实拍）" loading="eager" fetchpriority="high" decoding="async">
+    <div class="fhero-shade"></div>
+    <div class="fh-scroll" aria-hidden="true">
+      <span class="fh-seal">挪威</span>
+      <span class="fh-vline">峡湾 · 高山线 · 极光 · 萨米驯鹿</span>
+    </div>
+    <div class="fhero-content">
+      <span class="fh-kicker">名义 7 天（地面约 5.5~6 天）· 无直飞一程中转 · 全家 7 人 · 系列第二个海外候选</span>
+      <h1 class="fh-title">挪威·峡湾与极光七日候选<span>峡湾游船 × 弗洛姆铁路 × 公寓自炊年夜饭</span></h1>
+      <p class="fh-slogan">峡湾船与高山观光铁路冬季每日开行〔A·官网〕，除夕在峡湾木屋自炊年夜饭；想追极光就北上特罗姆瑟——极光带正下方，Kp 0~1 就够〔A〕</p>
+      <div class="fh-chips">
+        <span class="fh-chip">走廊①：南航 CAN→AMS＋荷航 AMS→OSL 一票直挂〔B·航线表〕凭申根签申根区转机无过境签〔A/D〕</span>
+        <span class="fh-chip">弗洛姆铁路 2 月每日 4 班〔A·官网〕· 纳柔依峡湾冬季每日 2 班〔A〕——火车＋船同日串联成立</span>
+        <span class="fh-chip">特罗姆瑟极光：位于极光椭圆带中心，地磁活动低时也可见〔A·Visit Tromsø 原文〕——云量才是首要门槛</span>
+        <span class="fh-chip">签证死线：最迟 01-08~12 递交〔D·倒排〕——儿童亲属公证＋Apostille 12 月内启动〔A/D〕</span>
+      </div>
+      <div class="fh-cta">
+        <a class="fh-btn primary" href="#spots">先看玩什么 ↓</a>
+        <a class="fh-btn ghost" href="#decide">我是组织者 →</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== 速览四格（V2）===== -->
+  <div class="fstrip-wrap" id="strip">
+    <div class="fstrip">
+      <div class="fs-item"><small>玩几天</small><b>名义 7 天 · 地面 5.5~6 天</b><span>02-02 启程 · 初三返航 · 02-09 到家〔时差 7h 增益〕</span></div>
+      <div class="fs-item"><small>怎么去</small><b>无直飞 · 一程中转</b><span>首选南航＋荷航 CAN→AMS→OSL〔B〕· 阿联酋 DXB 一票到底〔B〕</span></div>
+      <div class="fs-item"><small>住哪里</small><b>奥斯陆公寓 3 单元 · 带厨房</b><span>Frogner House 首选〔A·官网〕· 弗拉姆/卑尔根各 1 晚〔C〕</span></div>
+      <div class="fs-item"><small>花多少</small><b>约 ¥13万–19万</b><span>7 人全包估算〔D·欧洲最高物价档〕签证公证另计</span></div>
+    </div>
+    </div>
+
+<!-- ===== 家人层容器（.fam）：吸顶页签装在首位，滚到决策分界即随容器滚走 ===== -->
+  <div class="fam">
+  <nav class="ftabs" aria-label="栏目导航">
+    <a href="#spots">必玩</a>
+    <a href="#day">怎么玩</a>
+    <a href="#eat">吃什么</a>
+    <a href="#stay">住哪里</a>
+    <a href="#kids">讲给孩子</a>
+    <a href="#bring">带什么</a>
+    <a class="org" href="#decide">组织者区</a>
+  </nav>
+
+    <!-- ===== 必玩榜（V4：图墙＋点开细看）===== -->
+  <section class="section" id="spots">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>挪威必玩榜</span>
+    </h2>
+    <p class="lead">10 个地方，点图看大图，点名字看怎么玩；<b>图注均为图库/官网/公开报道示意（非实拍），出行后替换</b>；逐卡 ≥3 张不同图片，检索未得的如实占位（不以无关图冒充）</p>
+    <div class="rwall">
+      <div class="media-block rt">
+        <span class="rank-badge">1</span>
+        <div class="media-cover"><img src="极光/极光_峡湾村舍上空极光倒影_lofotenseaweed.jpg" alt="图库示意：峡湾村舍上空极光倒影（lofotenseaweed；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="极光/极光_峡湾村舍上空极光倒影_lofotenseaweed.jpg" alt="图库示意：峡湾村舍上空极光倒影（lofotenseaweed；示意）" loading="lazy" decoding="async"><img src="极光/极光_湖面极光倒影山影_astronomy.jpg" alt="图库示意：湖面极光倒影山影（astronomy；示意）" loading="lazy" decoding="async"><img src="极光/极光_星空极光湖畔剪影_northernlightsforecast.jpg" alt="图库示意：星空极光湖畔剪影（northernlightsforecast；示意）" loading="lazy" decoding="async"><img src="极光/极光_雪峰峡湾村灯极光_tromsonorwaytours.jpg" alt="图库示意：雪峰峡湾村灯极光（tromsonorwaytours；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-aurora"><b>极光追寻（特罗姆瑟·方案 B 核心资产）</b><i>极光椭圆带正下方·Kp 0~1 就够〔A〕· 云量是唯一真门槛〔D·读法〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">2</span>
+        <div class="media-cover"><img src="弗洛姆铁路/弗洛姆铁路_绿皮列车雪站_flamsbana.jpg" alt="图库示意：弗洛姆铁路绿皮列车雪站（flamsbana；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="弗洛姆铁路/弗洛姆铁路_绿皮列车雪站_flamsbana.jpg" alt="图库示意：弗洛姆铁路绿皮列车雪站（flamsbana；示意）" loading="lazy" decoding="async"><img src="弗洛姆铁路/弗洛姆铁路_红列车雪山河谷航拍_50dn.jpg" alt="图库示意：红列车雪山河谷航拍（50dn；示意）" loading="lazy" decoding="async"><img src="弗洛姆铁路/弗洛姆铁路_高原站台双轨雪峰_fjordtours.jpg" alt="图库示意：高原站台双轨雪峰（fjordtours；示意）" loading="lazy" decoding="async"><img src="弗洛姆铁路/弗拉姆村_峡湾村舍航拍雪景_fjordtours.jpg" alt="图库示意：弗拉姆村峡湾村舍航拍雪景（fjordtours；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-flam"><b>弗洛姆铁路（20km 爬 864m 的工程奇迹）</b><i>2 月每日 4 班〔A·官网〕· 成人 from 399 NOK/6~17 岁半价〔A·Vy〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">3</span>
+        <div class="media-cover"><img src="纳柔依峡湾/纳柔依峡湾_电力游船峡中航行_tripadvisor.jpg" alt="图库示意：纳柔依峡湾电力游船峡中航行（tripadvisor；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="纳柔依峡湾/纳柔依峡湾_电力游船峡中航行_tripadvisor.jpg" alt="图库示意：纳柔依峡湾电力游船峡中航行（tripadvisor；示意）" loading="lazy" decoding="async"><img src="纳柔依峡湾/纳柔依峡湾_雪峰夹岸红屋_fjords.jpg" alt="图库示意：纳柔依峡湾雪峰夹岸红屋（fjords；示意）" loading="lazy" decoding="async"><img src="纳柔依峡湾/纳柔依峡湾_村舍烟波倒影_travelwithme.jpg" alt="图库示意：纳柔依峡湾村舍烟波倒影（travelwithme；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-naeroy"><b>纳柔依峡湾冬季游船（UNESCO·静水大船）</b><i>每日 2 班（9:30/14:45）至 3/31〔A·官网〕——静水船身 1m 栏杆·轮椅友好〔A〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">4</span>
+        <div class="media-cover"><img src="卑尔根布吕根/布吕根_彩木屋雪后街景_picolo.jpg" alt="图库示意：布吕根彩木屋雪后街景（picolo；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="卑尔根布吕根/布吕根_彩木屋雪后街景_picolo.jpg" alt="图库示意：布吕根彩木屋雪后街景（picolo；示意）" loading="lazy" decoding="async"><img src="卑尔根布吕根/布吕根_高桅帆船暮色港_nordicvisitor.jpg" alt="图库示意：布吕根高桅帆船暮色港（nordicvisitor；示意）" loading="lazy" decoding="async"><img src="卑尔根布吕根/布吕根_华灯港湾夜色_fjordtours.jpg" alt="图库示意：布吕根华灯港湾夜色（fjordtours；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-bryggen"><b>布吕根（汉萨彩色木屋·世界遗产）</b><i>UNESCO 在册〔B·Visit Bergen〕· 街区免费——与鱼市/缆车下站同一滨水区</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">5</span>
+        <div class="media-cover"><img src="弗洛伊恩缆车/弗洛伊恩山顶_俯瞰卑尔根暮金_storyhunt.jpg" alt="图库示意：弗洛伊恩山顶俯瞰卑尔根暮金（storyhunt；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="弗洛伊恩缆车/弗洛伊恩山顶_俯瞰卑尔根暮金_storyhunt.jpg" alt="图库示意：弗洛伊恩山顶俯瞰卑尔根暮金（storyhunt；示意）" loading="lazy" decoding="async"><img src="弗洛伊恩缆车/弗洛伊恩缆车_岩壁轨行车厢_civitatis.jpg" alt="图库示意：弗洛伊恩缆车岩壁轨行车厢（civitatis；示意）" loading="lazy" decoding="async"><img src="弗洛伊恩缆车/弗洛伊恩缆车_绿坡下行车厢_lifeinnorway.jpg" alt="图库示意：弗洛伊恩缆车绿坡下行车厢（lifeinnorway；示意·非雪季）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-floibanen"><b>弗洛伊恩缆车（山顶平缓步道＋儿童游乐场）</b><i>全年每日〔A〕· 往返 150/75（4~15 岁）/100（长者）〔A·官网〕——4 岁以下免费</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">6</span>
+        <div class="media-cover"><img src="比格迪半岛博物馆/比格迪博物馆群_Fram馆黄色三角入口_frammuseum.jpg" alt="官网建筑示意：Fram 馆黄色三角入口（frammuseum；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="比格迪半岛博物馆/比格迪博物馆群_Fram馆黄色三角入口_frammuseum.jpg" alt="官网建筑示意：Fram 馆黄色三角入口（frammuseum；示意）" loading="lazy" decoding="async"></div>
+        <div class="media-pending">实景图待补（1/3）——极地船内景/康提基木筏图检索未得可靠件，不以无关图冒充，出行后替换</div>
+        <a class="rt-text" href="#spot-bygdoey"><b>比格迪半岛博物馆群（Fram＋Kon-Tiki 联票）</b><i>联票 325/125/250·家庭 720〔A·Kon-Tiki 官网〕——极地船可登船·适幼主打〔推断〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">7</span>
+        <div class="media-cover"><img src="萨米驯鹿/萨米驯鹿_牧人暮雪鹿群_tromsovillmarkssenter.jpg" alt="图库示意：萨米牧人暮雪鹿群（tromsovillmarkssenter；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="萨米驯鹿/萨米驯鹿_牧人暮雪鹿群_tromsovillmarkssenter.jpg" alt="图库示意：萨米牧人暮雪鹿群（tromsovillmarkssenter；示意）" loading="lazy" decoding="async"><img src="萨米驯鹿/萨米驯鹿_驯鹿拖雪橇_tromsonorwaytours.jpg" alt="图库示意：驯鹿拖雪橇（tromsonorwaytours；示意）" loading="lazy" decoding="async"><img src="萨米驯鹿/萨米驯鹿_牧装引鹿雪原_visittromso.jpg" alt="图库示意：萨米牧装引鹿雪原（visittromso；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-reindeer"><b>萨米驯鹿体验（原住民文化·全家友好）</b><i>"All ages welcome" 官网原文〔A〕——喂鹿团 from 1,690/儿童 745〔A〕· 初二恰逢萨米民族日〔A〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">8</span>
+        <div class="media-cover"><img src="奥斯陆歌剧院/奥斯陆歌剧院_屋顶白墙漫游_tripadvisor.jpg" alt="图库示意：奥斯陆歌剧院屋顶白墙漫游（tripadvisor；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="奥斯陆歌剧院/奥斯陆歌剧院_屋顶白墙漫游_tripadvisor.jpg" alt="图库示意：奥斯陆歌剧院屋顶白墙漫游（tripadvisor；示意）" loading="lazy" decoding="async"><img src="奥斯陆歌剧院/奥斯陆歌剧院_斜坡广场游客_nomado.jpg" alt="图库示意：奥斯陆歌剧院斜坡广场游客（nomado；示意）" loading="lazy" decoding="async"><img src="奥斯陆歌剧院/奥斯陆歌剧院_玻璃幕墙缓坡_audiala.jpg" alt="图库示意：奥斯陆歌剧院玻璃幕墙缓坡（audiala；示意）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-opera"><b>奥斯陆歌剧院屋顶（白色缓坡登临）</b><i>"世界上第一个可以走上屋顶的歌剧院"〔A·官网原文〕· 屋顶未标收费·导览 180 kr〔A〕</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">9</span>
+        <div class="media-cover"><img src="维格兰雕塑公园/维格兰雕塑公园_青铜生命之树雪景_mx.jpg" alt="图库示意：维格兰雕塑公园青铜生命之树雪景（mx；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="维格兰雕塑公园/维格兰雕塑公园_青铜生命之树雪景_mx.jpg" alt="图库示意：维格兰雕塑公园青铜生命之树雪景（mx；示意）" loading="lazy" decoding="async"><img src="维格兰雕塑公园/维格兰雕塑公园_花岗岩群雕石阶雪景_mx.jpg" alt="图库示意：维格兰雕塑公园花岗岩群雕石阶雪景（mx；示意）" loading="lazy" decoding="async"><img src="维格兰雕塑公园/维格兰雕塑公园_父子像秋色_visitloslo.jpg" alt="图库示意：维格兰父子像秋色（visitoslo；示意·非雪季）" loading="lazy" decoding="async"></div>
+        <a class="rt-text" href="#spot-vigeland"><b>维格兰雕塑公园（全年开放·免费）</b><i>"Always open / Free" 官网原文〔A〕——生命之柱＋ 600 余尊群雕的雪景散步线</i></a>
+      </div>
+      <div class="media-block rt">
+        <span class="rank-badge">10</span>
+        <div class="media-cover"><img src="霍尔门科伦/霍尔门科伦_跳台俯瞰雪城奥斯陆峡湾_oslospirit.jpg" alt="图库示意：霍尔门科伦跳台俯瞰雪城奥斯陆峡湾（oslospirit；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div>
+        <div class="media-gallery"><img src="霍尔门科伦/霍尔门科伦_跳台俯瞰雪城奥斯陆峡湾_oslospirit.jpg" alt="图库示意：霍尔门科伦跳台俯瞰雪城奥斯陆峡湾（oslospirit；示意）" loading="lazy" decoding="async"><img src="霍尔门科伦/霍尔门科伦_暮色跳台雪林_lumi.jpg" alt="图库示意：霍尔门科伦暮色跳台雪林（lumi；示意）" loading="lazy" decoding="async"></div>
+        <div class="media-pending">实景图待补（2/3）——滑雪博物馆内景图检索未得可靠件（官网票价页 403 同步未核到），不以无关图冒充，出行后替换</div>
+        <a class="rt-text" href="#spot-holmenkollen"><b>霍尔门科伦滑雪跳台（一票两体验）</b><i>10~4 月每日 10:00–16:00〔A·官网〕——世界最古老滑雪博物馆（1923）＋塔顶俯瞰奥斯陆</i></a>
+      </div>
+    </div>
+
+        <h3 class="rlist-title">逐个看怎么玩（点标题展开；逐卡 ≥3 张不同图片，检索未得的如实占位）</h3>
+    <div class="rlist">
+      <details class="rc" id="spot-aurora">
+        <summary><span class="rc-emoji">🌌</span><b>极光追寻（特罗姆瑟·方案 B 核心资产）</b><span class="rc-tag">极光带正下方 · 官方免费工具 · 方案 B 兑现</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="极光/极光_峡湾村舍上空极光倒影_lofotenseaweed.jpg" alt="图库示意：峡湾村舍上空极光倒影（lofotenseaweed；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="极光/极光_峡湾村舍上空极光倒影_lofotenseaweed.jpg" alt="图库示意：峡湾村舍上空极光倒影（lofotenseaweed；示意）" loading="lazy" decoding="async"><img src="极光/极光_湖面极光倒影山影_astronomy.jpg" alt="图库示意：湖面极光倒影山影（astronomy；示意）" loading="lazy" decoding="async"><img src="极光/极光_星空极光湖畔剪影_northernlightsforecast.jpg" alt="图库示意：星空极光湖畔剪影（northernlightsforecast；示意）" loading="lazy" decoding="async"><img src="极光/极光_雪峰峡湾村灯极光_tromsonorwaytours.jpg" alt="图库示意：雪峰峡湾村灯极光（tromsonorwaytours；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>窗口条件</b>：特罗姆瑟位于极光椭圆带中心/正下方——"地磁活动低时也可见"〔A·Visit Tromsø 原文〕；NOAA：60~75° 带内"一年过半的夜晚可见"，前提"晴朗无云"〔A〕。2 月初极夜已结束 3 周（官方口径极夜约 11-27~01-15〔A〕），全黑夜约 11 小时、17:00 后即深度暗夜〔B·timeanddate〕——比冰岛短日照更从容的"等光窗口"〔D·对比〕</li><li><b>Kp 管强度、云管看得见</b>：官方读法——特罗姆瑟 <b>Kp 0~1 就够</b>，追高 Kp 意义不大；成败首要变量是云量〔A 事实→D 读法〕。工具全免费〔A〕：挪威官方 NOSWE（site.uit.no/spaceweather·实况+1h+4h 极光图＋Kp 预报）、NOAA 3-Day 与 OVation 30 分钟图；白天用 yr.no（挪威气象局）挑云窗，官方峰值时段 23:00–02:00〔A·Visit Norway〕</li><li><b>追光团三家官网口径</b>：Wandering Owl from 1,900 NOK·<b>最低 6 岁</b>（原文）·上季命中"81% of evenings"〔A〕；Arctic Guide Service 1,295/儿童 700·未标最低年龄（如实）〔A〕；Tromsø Arctic Reindeer 极光夜 1,850~2,150·6 岁起·<b>不可轮椅</b>·8~9h 对老人偏长〔A/推断〕——选 5~7h 车型更稳〔D〕；各家均"不保证极光、不退团费"〔A·通例〕，Wandering Owl/ARC 24h 免费取消〔A〕</li><li><b>家庭策略</b>：连住 2 晚＝2~3 次独立碰云机会〔D〕；看不到的替代夜＝Fjellheisen 山顶夜景（无轮椅约束者）／Polaria 全景电影／kos 餐厅围炉〔D〕；极光是自然现象，本站不承诺可见</li>
+          </ul>
+          <details class="org"><summary>组织者备注（位置 · 玩法 · 风暴注意 · 时机）</summary><div class="org-body"><p><b>位置：</b>市区集合点多在 Scandic Ishavshotel 一带〔A·各家官网〕；团车出城 20~60 分钟找云洞〔D〕</p><p><b>玩法：</b>白天 yr.no 逐小时云图定方向→21:30 后 NOSWE/NOAA 30 分钟图行动；防寒服团方提供〔A〕</p><p><b>风暴注意：</b>云满夜果断休整——极光夜不赶路；老人 8~9h 夜程不排〔D〕</p><p><b>时机：</b>02-06 初二恰逢萨米民族日（特罗姆瑟萨米周固定档期〔A·2027 排期未发布如实〕）——白天萨米周、夜里追光的"一日双节"组合〔D〕</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-flam">
+        <summary><span class="rc-emoji">🚂</span><b>弗洛姆铁路 Flåmsbana（本线灵魂段）</b><span class="rc-tag">冬季每日 4 班 · 全座席无门槛 · 与高山线联订</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="弗洛姆铁路/弗洛姆铁路_绿皮列车雪站_flamsbana.jpg" alt="图库示意：弗洛姆铁路绿皮列车雪站（flamsbana；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="弗洛姆铁路/弗洛姆铁路_绿皮列车雪站_flamsbana.jpg" alt="图库示意：弗洛姆铁路绿皮列车雪站（flamsbana；示意）" loading="lazy" decoding="async"><img src="弗洛姆铁路/弗洛姆铁路_红列车雪山河谷航拍_50dn.jpg" alt="图库示意：红列车雪山河谷航拍（50dn；示意）" loading="lazy" decoding="async"><img src="弗洛姆铁路/弗洛姆铁路_高原站台双轨雪峰_fjordtours.jpg" alt="图库示意：高原站台双轨雪峰（fjordtours；示意）" loading="lazy" decoding="async"><img src="弗洛姆铁路/弗拉姆村_峡湾村舍航拍雪景_fjordtours.jpg" alt="图库示意：弗拉姆村峡湾村舍航拍雪景（fjordtours；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>2 月时刻在册（官网原文）</b>：区间 2026-11-01—2027-03-31 <b>每日 4 班</b>——Flåm 出发 9:00/11:45/14:30/16:50，Myrdal 对应 10:15/13:15/15:39/18:05；"times subject to change without guarantee"〔A·norwaysbest〕</li><li><b>票价</b>：成人单程 <b>from NOK 399</b>；<b>6~17 岁半价</b>〔A·Vy〕；车程 1 小时停 8 站、全年每日开行；与 Bergensbanen 在 vy.no 联订、售罄班次无补救票〔A〕</li><li><b>工程背景</b>：20km 爬升 864m、平均坡度 5.5%——高山线仅存支线且持续运营〔B·Wikipedia〕；瀑布/雪山/峡谷全程车窗景观〔C〕</li><li><b>适老适幼</b>：纯观光列车全座席、无年龄门槛〔A〕——全家核心体验；冬季车厢暖气足〔D〕</li><li><b>衔接风险</b>：母线 Bergensbanen 冬季"regularly closed"史实〔B·Wikipedia〕——衔接班次留弹性、行前一日 vy.no 复查〔D·预案见组织者区〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（时刻 · 购票 · 衔接 · 弹性）</summary><div class="org-body"><p><b>时刻：</b>2 月班次以 vy.no 旅程规划器实查为准（官网明示口径〔A〕）</p><p><b>购票：</b>vy.no 与高山线一张订单联订；旺季售罄无补救〔A〕——除夕前后班次尽早锁</p><p><b>衔接：</b>Oslo S→Myrdal 约 4.5~5h〔C〕；13:15 接 13:15 Myrdal→Flåm 班次＝午后 14:15 抵弗拉姆〔A 表推演〕</p><p><b>弹性：</b>高山线断线备选＝飞卑尔根＋卑尔根一日峡湾团变体（见组织者区·peak 折叠）</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-naeroy">
+        <summary><span class="rc-emoji">🛳</span><b>纳柔依峡湾冬季游船（UNESCO）</b><span class="rc-tag">每日 2 班 · 静水大船 · 冬季改道有官方预案</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="纳柔依峡湾/纳柔依峡湾_电力游船峡中航行_tripadvisor.jpg" alt="图库示意：纳柔依峡湾电力游船峡中航行（tripadvisor；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="纳柔依峡湾/纳柔依峡湾_电力游船峡中航行_tripadvisor.jpg" alt="图库示意：纳柔依峡湾电力游船峡中航行（tripadvisor；示意）" loading="lazy" decoding="async"><img src="纳柔依峡湾/纳柔依峡湾_雪峰夹岸红屋_fjords.jpg" alt="图库示意：纳柔依峡湾雪峰夹岸红屋（fjords；示意）" loading="lazy" decoding="async"><img src="纳柔依峡湾/纳柔依峡湾_村舍烟波倒影_travelwithme.jpg" alt="图库示意：纳柔依峡湾村舍烟波倒影（travelwithme；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>冬季班次在册</b>：区间 2026-10-16—2027-03-31 <b>每日 2 班</b>——Flåm 出发 9:30/14:45，Gudvangen 到 11:30/16:45；返程 12:00/17:15；单程约 2 小时〔A·官网〕</li><li><b>船况适老</b>：静水峡湾大船、"full universal layout"全流通布局、≥1m 栏杆——轮椅/老人友好（官网原文）〔A〕；2 月以室内全景舱为主〔D〕</li><li><b>冬季改道条款（安全原文）</b>："route changes may happen at short notice during the winter season"——临时改弗拉姆往返船＋Gudvangen–Flåm 接驳巴士〔A〕</li><li><b>票价</b>：产品页未标数字——<b>未核到</b>（如实）；冬季官方衔接＝挪威缩影链条 "Season: All year"、Fjord Tours 全程自 <b>NOK 2,698/人</b>〔A·fjordtours〕；自行分段订量级 700~1,200 NOK/人〔C〕</li><li><b>串联判定</b>：与弗洛姆铁路同日串联成立（官网组合页 All year·全程约 6h〔A〕）——9:30 船→11:30 Gudvangen→巴士→Voss→火车→午后卑尔根〔A/D〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注（班次 · 串联 · 天气 · 备选）</summary><div class="org-body"><p><b>班次：</b>9:30 首班为主用（抵卑尔根时间从容）；14:45 班为天气延误备份〔D〕</p><p><b>串联：</b>初一（02-06）早船出峡湾→巴士→Voss 火车→午后卑尔根——一天一个模块的"大模块日"〔D〕</p><p><b>天气：</b>大风预警日以室内甲板区为主、老人不上露天甲板久留〔D〕；改道条款为官方兜底〔A〕</p><p><b>备选：</b>船停航日＝弗拉姆村＋Stegastein 观光巴士（支路全年开放〔A〕）替代模块</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-bryggen">
+        <summary><span class="rc-emoji">🏘</span><b>布吕根 Bryggen（汉萨彩色木屋·世界遗产）</b><span class="rc-tag">免费街区 · 与鱼市缆车同滨水区 · 夜景彩灯</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="卑尔根布吕根/布吕根_彩木屋雪后街景_picolo.jpg" alt="图库示意：布吕根彩木屋雪后街景（picolo；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="卑尔根布吕根/布吕根_彩木屋雪后街景_picolo.jpg" alt="图库示意：布吕根彩木屋雪后街景（picolo；示意）" loading="lazy" decoding="async"><img src="卑尔根布吕根/布吕根_高桅帆船暮色港_nordicvisitor.jpg" alt="图库示意：布吕根高桅帆船暮色港（nordicvisitor；示意）" loading="lazy" decoding="async"><img src="卑尔根布吕根/布吕根_华灯港湾夜色_fjordtours.jpg" alt="图库示意：布吕根华灯港湾夜色（fjordtours；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>身份</b>：UNESCO 世界遗产在册〔B·Visit Bergen〕——汉萨同盟贸易栈彩色木屋群〔C〕；街区全天开放、免费〔B/街区性质〕</li><li><b>冬季读法</b>：16:00 前后天黑——彩灯初亮的布吕根是卑尔根夜景主场〔C/推断〕；2 月卑尔根"雨城"（月降水 ≈200mm〔B〕）——雨具与防水鞋刚需〔D〕</li><li><b>顺路组合</b>：与弗洛伊恩缆车下站、室内鱼市 Mathallen 同一滨水步行圈〔B/C〕——半天走完三件套</li><li><b>安全</b>：石板路冬季湿滑——防滑鞋＋扶墙慢行〔D〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注</summary><div class="org-body"><p><b>动线：</b>缆车下山→布吕根→Mathallen 室内鱼市热食休整——半天闭环〔D〕</p><p><b>餐饮：</b>China Palace（1988 老店·官网明示粤菜＋川菜＋家庭友好〔B〕）在步行圈内〔C〕</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-floibanen">
+        <summary><span class="rc-emoji">🚡</span><b>弗洛伊恩缆车 Fløibanen</b><span class="rc-tag">全年每日 · 山顶平缓步道 · 儿童游乐场</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="弗洛伊恩缆车/弗洛伊恩山顶_俯瞰卑尔根暮金_storyhunt.jpg" alt="图库示意：弗洛伊恩山顶俯瞰卑尔根暮金（storyhunt；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="弗洛伊恩缆车/弗洛伊恩山顶_俯瞰卑尔根暮金_storyhunt.jpg" alt="图库示意：弗洛伊恩山顶俯瞰卑尔根暮金（storyhunt；示意）" loading="lazy" decoding="async"><img src="弗洛伊恩缆车/弗洛伊恩缆车_岩壁轨行车厢_civitatis.jpg" alt="图库示意：弗洛伊恩缆车岩壁轨行车厢（civitatis；示意）" loading="lazy" decoding="async"><img src="弗洛伊恩缆车/弗洛伊恩缆车_绿坡下行车厢_lifeinnorway.jpg" alt="图库示意：弗洛伊恩缆车绿坡下行车厢（lifeinnorway；示意·非雪季）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>运行</b>：全年每日；平日 7:30–24:00／周末 8:00–24:00，每 10~15 分钟一班〔A·官网〕；车程 4~8 分钟〔A/推断〕</li><li><b>票价（1~3 月档）</b>：往返山顶 成人 <b>150</b>／儿童（4~15 岁）<b>75</b>／<b>长者 100</b>；4 岁以下免费；单程 85/45/50〔A·官网价目〕</li><li><b>无障碍</b>："All stations are easily accessible for prams/pushchairs and wheelchair users"（FAQ 原文〔A〕）——婴儿车/轮椅全程可</li><li><b>山顶</b>：大型儿童游乐场＋troll 森林＋山羊＋餐厅咖啡馆〔A·FAQ〕；山顶平缓步道网络——老人小孩都轻松〔A/推断〕；冬季步道防滑〔D〕</li><li><b>大风停运条款：官网未核到明文</b>（如实）——有轨地下缆索结构抗风性高于吊厢式索道〔推断〕；当日状态以官网顶栏/App 为准〔A〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注</summary><div class="org-body"><p><b>预订：</b>官网推荐 App/网页提前购（原文）；高峰排队 15~20 分钟〔A〕</p><p><b>动线：</b>上午登山（10:00 开门后）＋山顶 2h→下山接布吕根〔D〕</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-bygdoey">
+        <summary><span class="rc-emoji">🚢</span><b>比格迪半岛博物馆群（Fram＋Kon-Tiki）</b><span class="rc-tag">极地船＋实物木筏 · 家庭票 720 · 室内雨天兜底</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="比格迪半岛博物馆/比格迪博物馆群_Fram馆黄色三角入口_frammuseum.jpg" alt="官网建筑示意：Fram 馆黄色三角入口（frammuseum；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="比格迪半岛博物馆/比格迪博物馆群_Fram馆黄色三角入口_frammuseum.jpg" alt="官网建筑示意：Fram 馆黄色三角入口（frammuseum；示意）" loading="lazy" decoding="async"></div><div class="media-pending">实景图待补（1/3）——Fram 极地船内景与 Kon-Tiki 木筏图检索未得可靠件（全部被水印图库占坑），不以无关图冒充，出行后替换</div></div>
+          <ul class="rc-why">
+<li><b>Kon-Tiki 博物馆</b>：9~4 月每日 10:00–17:00〔A〕；票价 180／6~17 岁 70／67+ 140／家庭 400〔A·官网〕；有坡道无障碍（原文）〔A〕</li><li><b>联票（Kon-Tiki 官网代核）</b>：Fram＋Kon-Tiki 联票 <b>325/125/250</b>·家庭 <b>720</b>；三馆联票 485/380〔A〕</li><li><b>Fram 博物馆</b>：官网本次异常（疑似劫持）——票价与开放<b>未核到</b>（如实）〔A-异常〕；"极地船可登船探索"为推断〔D〕</li><li><b>适幼亮点</b>：Fram 极地船（1893~1911 三次极地远征功勋船〔C〕）＋Kon-Tiki 实物木筏（1947 横渡太平洋〔C〕）——孩子们的故事密度最高〔D〕</li><li><b>串联</b>：半岛各馆步行 5~10 分钟互达〔B/常识〕；室内为主——风暴日兜底位首选〔D〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注</summary><div class="org-body"><p><b>动线：</b>市政厅旁码头渡轮/公交上半岛〔C·常识〕——Fram→Kon-Tiki 半日，午后回市区接维格兰或歌剧院〔D〕</p><p><b>核证遗留：</b>Fram 官网恢复后行前复核票价（本稿联票数自 Kon-Tiki 官网〔A〕）</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-reindeer">
+        <summary><span class="rc-emoji">🦌</span><b>萨米驯鹿体验（特罗姆瑟·原住民文化）</b><span class="rc-tag">All ages welcome · 喂鹿团最稳 · 初二萨米民族日</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="萨米驯鹿/萨米驯鹿_牧人暮雪鹿群_tromsovillmarkssenter.jpg" alt="图库示意：萨米牧人暮雪鹿群（tromsovillmarkssenter；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="萨米驯鹿/萨米驯鹿_牧人暮雪鹿群_tromsovillmarkssenter.jpg" alt="图库示意：萨米牧人暮雪鹿群（tromsovillmarkssenter；示意）" loading="lazy" decoding="async"><img src="萨米驯鹿/萨米驯鹿_驯鹿拖雪橇_tromsonorwaytours.jpg" alt="图库示意：驯鹿拖雪橇（tromsonorwaytours；示意）" loading="lazy" decoding="async"><img src="萨米驯鹿/萨米驯鹿_牧装引鹿雪原_visittromso.jpg" alt="图库示意：萨米牧装引鹿雪原（visittromso；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>喂鹿团（全家最稳）</b>：Tromsø Arctic Reindeer — Reindeer Feeding（含萨米文化热午餐）：from <b>1,690</b>／儿童 <b>745</b>（3 岁下免费）；"<b>All ages welcome</b>"官网原文〔A〕——3 位老人与 2 名儿童零门槛的北极体验〔D〕</li><li><b>可选升级</b>：Short Reindeer Sledding 1,890~2,090/945（雪橇滑行 10~15 分钟·限重 120kg〔A〕）；Snowshoeing with Reindeer <b>8 岁起</b>——8~12 岁儿童恰好可参〔A〕</li><li><b>另一家比价</b>：Tromsø Lapland — Feeding & Sámi Culture (Short)：1,195/600·每日 3 班（10:15/14:00/18:15）〔A〕——预算档</li><li><b>注意</b>：sledding 系列"不可轮椅"〔A〕；营地"accessible toilet"在册但整体未声明无障碍〔A·FAQ〕；如厕条件一般需接受〔推断〕</li><li><b>文化时点</b>：02-06 初二＝萨米民族日——特罗姆瑟萨米周（主街驯鹿赛＋套索）固定档期〔A·Visit Tromsø；2027 排期未发布如实〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注</summary><div class="org-body"><p><b>排期：</b>初二白天萨米周/喂鹿团、夜里极光团——"一日双节"骨架〔D〕</p><p><b>保暖：</b>营地户外段 1~2h——防寒服团方提供口径逐家核〔A/D〕</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-opera">
+        <summary><span class="rc-emoji">🎭</span><b>奥斯陆歌剧院屋顶步道</b><span class="rc-tag">白墙缓坡登临 · 中央车站旁 · 顺路首选</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="奥斯陆歌剧院/奥斯陆歌剧院_屋顶白墙漫游_tripadvisor.jpg" alt="图库示意：奥斯陆歌剧院屋顶白墙漫游（tripadvisor；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="奥斯陆歌剧院/奥斯陆歌剧院_屋顶白墙漫游_tripadvisor.jpg" alt="图库示意：奥斯陆歌剧院屋顶白墙漫游（tripadvisor；示意）" loading="lazy" decoding="async"><img src="奥斯陆歌剧院/奥斯陆歌剧院_斜坡广场游客_nomado.jpg" alt="图库示意：奥斯陆歌剧院斜坡广场游客（nomado；示意）" loading="lazy" decoding="async"><img src="奥斯陆歌剧院/奥斯陆歌剧院_玻璃幕墙缓坡_audiala.jpg" alt="图库示意：奥斯陆歌剧院玻璃幕墙缓坡（audiala；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>身份</b>：Snøhetta 设计——官网自称"世界上第一个可以走上屋顶的歌剧院"、邀请游客在屋顶漫步〔A·operaen.no 原文〕</li><li><b>开放与费用</b>：屋顶公开可上、<b>无冬季封闭条款</b>（官网未列细则〔A·如实〕）；屋顶漫步未标收费；官方导览成人 180 kr〔A〕</li><li><b>冬季注意</b>：缓坡大理石面冰雪防滑——冰爪/扶栏慢行〔D〕；2 月白昼 08:28–16:33〔B〕——登顶排午前后</li><li><b>串联</b>：中央车站旁〔A·交通页口径〕——抵达日/返程日顺路首选；与 MUNCH（歌剧院旁·0–17 免费〔A〕）同区</li><li><b>图注</b>：本组图为非雪季景（示意）——冬季雪覆屋顶另有一番白景〔D〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注</summary><div class="org-body"><p><b>动线：</b>抵达日午后＝歌剧院屋顶＋市中心步行；MUNCH 首个周三晚（02-03）18–21 免费档可加场〔A〕</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-vigeland">
+        <summary><span class="rc-emoji">⛲</span><b>维格兰雕塑公园</b><span class="rc-tag">Always open · 免费 · 雪景散步线</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="维格兰雕塑公园/维格兰雕塑公园_青铜生命之树雪景_mx.jpg" alt="图库示意：维格兰雕塑公园青铜生命之树雪景（mx；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="维格兰雕塑公园/维格兰雕塑公园_青铜生命之树雪景_mx.jpg" alt="图库示意：维格兰雕塑公园青铜生命之树雪景（mx；示意）" loading="lazy" decoding="async"><img src="维格兰雕塑公园/维格兰雕塑公园_花岗岩群雕石阶雪景_mx.jpg" alt="图库示意：维格兰雕塑公园花岗岩群雕石阶雪景（mx；示意）" loading="lazy" decoding="async"><img src="维格兰雕塑公园/维格兰雕塑公园_父子像秋色_visitloslo.jpg" alt="图库示意：维格兰父子像秋色（visitoslo；示意·非雪季）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>开放与票价</b>：官网原文 "Park — Always open / Prices: <b>Free</b>"〔A〕——全年免费开放，2 月雪景人少〔B/C〕</li><li><b>看点</b>：花岗岩/青铜雕塑轴＋生命之柱（Monolith）——600 余尊人体系雕塑〔C〕；" Angry Boy"等名作孩子们能记住〔D〕</li><li><b>附选</b>：维格兰博物馆 9~5 月 12:00–16:00（周一闭）；成人 120／长者 100／<b>0–17 免费</b>〔A〕——风雨兜底位</li><li><b>适老适幼</b>：平地散步型无登高；冬季地面冰雪防滑〔D〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注</summary><div class="org-body"><p><b>动线：</b>公交直达（市区西缘〔C〕）——1.5~2h 雪中散步＋博物馆暖身组合〔D〕</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-holmenkollen">
+        <summary><span class="rc-emoji">⛷</span><b>霍尔门科伦滑雪跳台</b><span class="rc-tag">一票两体验 · 世界最古老滑雪博物馆</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="霍尔门科伦/霍尔门科伦_跳台俯瞰雪城奥斯陆峡湾_oslospirit.jpg" alt="图库示意：霍尔门科伦跳台俯瞰雪城奥斯陆峡湾（oslospirit；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="霍尔门科伦/霍尔门科伦_跳台俯瞰雪城奥斯陆峡湾_oslospirit.jpg" alt="图库示意：霍尔门科伦跳台俯瞰雪城奥斯陆峡湾（oslospirit；示意）" loading="lazy" decoding="async"><img src="霍尔门科伦/霍尔门科伦_暮色跳台雪林_lumi.jpg" alt="图库示意：霍尔门科伦暮色跳台雪林（lumi；示意）" loading="lazy" decoding="async"></div><div class="media-pending">实景图待补（2/3）——滑雪博物馆内景与塔顶平台图检索未得可靠件，不以无关图冒充，出行后替换</div></div>
+          <ul class="rc-why">
+<li><b>开放</b>：10~4 月每日 10:00–16:00（官网 FAQ 原文）〔A〕——2 月正常开放</li><li><b>票价</b>："One ticket - two experiences"（博物馆＋塔顶）〔A〕；<b>票价数字官网 403 未核到</b>（如实，不转引攻略代答）〔A-缺〕——购票走 ticket.skimuseet.no〔A〕</li><li><b>看点</b>：世界最古老滑雪博物馆（1923 创立·2023 翻新〔A/B〕）＋塔顶俯瞰奥斯陆与峡湾〔C〕</li><li><b>交通</b>：市区地铁 1 线可达〔B/C·常识〕——半日点；线上/现场均可购票〔A〕</li><li><b>彩蛋</b>：2027 雪车/钢架雪车世锦赛在利勒哈默尔（02-15~28·窗口后〔C〕）——跳台是"滑雪民族"的进门课〔D〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注</summary><div class="org-body"><p><b>动线：</b>维格兰＋霍尔门科伦同日半日圈（西侧）〔D〕；票价页恢复后行前补核</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-cathedral">
+        <summary><span class="rc-emoji">⛪</span><b>北极大教堂 Ishavskatedralen</b><span class="rc-tag">三角冰锋建筑 · 彩窗 · 与缆车同侧顺路</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="北极大教堂/北极大教堂_雪夜灯光彩窗_tromsoguide.jpg" alt="图库示意：北极大教堂雪夜灯光彩窗（tromsoguide；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="北极大教堂/北极大教堂_雪夜灯光彩窗_tromsoguide.jpg" alt="图库示意：北极大教堂雪夜灯光彩窗（tromsoguide；示意）" loading="lazy" decoding="async"><img src="北极大教堂/北极大教堂_港城上空极光_adelaidenow.jpg" alt="图库示意：北极大教堂港城上空极光（adelaidenow；示意）" loading="lazy" decoding="async"><img src="北极大教堂/北极大教堂_雪后晴日立面_tripadvisor.jpg" alt="图库示意：北极大教堂雪后晴日立面（tripadvisor；示意）" loading="lazy" decoding="async"><img src="北极大教堂/北极大教堂_木屋水岸雪景_tromsonorwaytours.jpg" alt="图库示意：特罗姆瑟木屋水岸雪山景（tromsonorwaytours；示意）" loading="lazy" decoding="async"></div></div>
+          <ul class="rc-why">
+<li><b>开放</b>：按周更表（官网"每周更新"原文）——2026 年度表 01-01~05-30 开 10–17（周三 13–14 关、周日 13–17 起）〔A〕——<b>行前复核当周表</b></li><li><b>票价</b>：成人 <b>90 NOK</b>／<b>12 岁以下免费</b>〔A·官网〕</li><li><b>看点</b>：三角冰锋造型＋蓝色彩窗——特罗姆瑟地标〔C〕；夜景亮灯与极光同框出片〔C/图库示意〕</li><li><b>串联</b>：Tromsdalen、跨桥即到，与 Fjellheisen 同侧——"先教堂后缆车"半日闭环〔A/B·官网交通口径〕；无人机禁飞（原文〔A〕）</li>
+          </ul>
+          <details class="org"><summary>组织者备注</summary><div class="org-body"><p><b>动线：</b>午后教堂（当日开放时段）→傍晚上 Fjellheisen 看夜景〔D〕；巴士 20/24/26/28 教堂旁停〔A〕</p></div></details>
+        </div>
+      </details>
+      <details class="rc" id="spot-fjellheisen">
+        <summary><span class="rc-emoji">🚠</span><b>Fjellheisen 缆车（Storsteinen 山顶夜景）</b><span class="rc-tag">每日 9~24 · 含接驳巴士 · 老人轮椅硬约束注意</span></summary>
+        <div class="rc-body">
+<div class="media-block"><div class="media-cover"><img src="特罗姆瑟缆车/特罗姆瑟缆车_山顶暮色俯瞰港城_tripadvisor.jpg" alt="图库示意：特罗姆瑟缆车山顶暮色俯瞰港城（tripadvisor；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="特罗姆瑟缆车/特罗姆瑟缆车_山顶暮色俯瞰港城_tripadvisor.jpg" alt="图库示意：特罗姆瑟缆车山顶暮色俯瞰港城（tripadvisor；示意）" loading="lazy" decoding="async"><img src="特罗姆瑟缆车/特罗姆瑟缆车_蓝色缆厢越城_tromsonorwaytours.jpg" alt="图库示意：特罗姆瑟缆车蓝色缆厢越城（tromsonorwaytours；示意）" loading="lazy" decoding="async"></div><div class="media-pending">实景图待补（2/3）——缆车站与山顶平台图检索未得可靠件（多数被水印图库占坑），不以无关图冒充，出行后替换</div></div>
+          <ul class="rc-why">
+<li><b>运行</b>：每日 09:00–24:00（末班回城班车 22:15〔A〕）——特罗姆瑟 2 月 14:30 天黑后夜景全程可赏〔B〕</li><li><b>票价</b>：往返 <b>645</b>／儿童（3~15 岁）<b>310</b>／家庭（2+2）1360；<b>无长者档</b>（页面未列〔A·如实〕）；票价含往返接驳巴士（Scandic Ishavshotel↔山下站，提前 ≥25 分钟乘车〔A〕）</li><li><b>硬约束（官网原文）</b>：施工期"无法接待轮椅/助行器访客"〔A〕——<b>68~71 岁行动不便老人是卡点</b>；无碍者山顶限 30 分钟＋防寒〔D〕</li><li><b>安全</b>：山顶"not stroller-friendly"（原文〔A〕）＋步道冰雪〔推断〕；大风停运<b>明文未核到</b>（如实）——当日以官网 webcam/现场公告为准〔A〕</li>
+          </ul>
+          <details class="org"><summary>组织者备注</summary><div class="org-body"><p><b>动线：</b>先北极大教堂（同侧）→ 16:30 后上山看华灯初上＋等极光（山上无遮蔽、老人保暖前提〔D〕）</p><p><b>替代：</b>轮椅/助行器老人改 Polaria（免费借轮椅〔A〕）＋市中心动线〔D〕</p></div></details>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="day">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      怎么玩（逐日骨架 · 以方案 A 为例）
+    </h2>
+    <p class="lead">挪威版"一天一个模块"：南部三地白天黄金观光段 <b>09:00~16:30</b>（日出 ~08:30/日落 ~16:40〔B·timeanddate〕），特罗姆瑟下午 14:30 即天黑〔B〕；行程弹性为风暴日与高山线断线保留（每案含室内兜底位）。三案差异见「行程方案」。</p>
+    <div class="table-scroll">
+    <table class="plan-summary-table">
+      <thead><tr><th>日期</th><th>白天</th><th>夜间</th><th>模块</th></tr></thead>
+      <tbody>
+<tr><td><b>02-02 腊月廿六</b></td><td>广州启程（走廊① 南航 CAN→AMS〔B〕；02-02~04 为工作日〔A·国办〕节前请假 3 天）</td><td>机上</td><td>大交通</td></tr>
+<tr><td><b>02-03 廿七</b></td><td>AMS 落地入境申根→OSL→Flytoget 进城（19min·276/138 NOK〔A〕）→公寓安顿→歌剧院屋顶＋市中心轻量步行</td><td>超市首采（Kiwi/Meny）＋早睡倒时差</td><td>抵达＋市区</td></tr>
+<tr><td><b>02-04 廿八</b></td><td><b>比格迪整天</b>：Fram＋Kon-Tiki 联票（325/125/250·家庭 720〔A〕）→午后维格兰雪中散步</td><td>公寓自炊或 Dinner/Shanghai 2K18 外食〔B〕</td><td>博物馆日</td></tr>
+<tr><td><b>02-05 除夕</b></td><td><b>早发 Oslo S→Myrdal</b>（高山线约 4.5~5h〔C〕）→ 13:15 Flåmsbana→14:15 抵弗拉姆→木屋入住→Stegastein 观光巴士（天气窗口·支路全年开放〔A〕）</td><td><b>峡湾木屋自炊年夜饭 20:00</b>＋守岁（kos：茶蜡/毯子/热可可〔C〕）</td><td>高山线＋年夜饭</td></tr>
+<tr><td><b>02-06 初一</b></td><td><b>09:30 纳柔依峡湾游船</b>（2h〔A〕）→11:30 Gudvangen→山谷巴士→Voss→火车→午后抵卑尔根→布吕根初逢</td><td>Mathallen 室内鱼市热食／China Palace〔B〕</td><td>峡湾船＋进卑尔根</td></tr>
+<tr><td><b>02-07 初二</b></td><td>上午弗洛伊恩缆车（150/75/100〔A〕）＋山顶游乐场→午后 Mathallen 鱼市→傍晚 <b>BGO→OSL 直飞 55min</b>〔A〕</td><td>奥斯陆住宿·收拾行李</td><td>卑尔根＋回奥斯陆</td></tr>
+<tr><td><b>02-08 初三</b></td><td>Flytoget→OSL 返航（全天无外排纪律〔D〕）</td><td>机上（时差增益）→ 02-09 到家</td><td>返程</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="tips-box"><div class="tips-box-title">逐日纪律（海外版 §11.10）</div><ul>
+      <li>一天只排一个"主菜"模块——高山线日与峡湾船日都是 6h+ 大模块，排两个必翻车〔D〕。</li>
+      <li>短日照读法：日出 08:30 后——全家从容早餐 09:30 出门，16:30 后只排室内/灯景〔D〕。</li>
+      <li>除夕火车日全程行李随身（弗拉姆过夜）——大件寄存奥斯陆公寓（续住行李房口径预订时确认〔D〕）。</li>
+      <li>风暴/断线弹性：任意一天受阻→切换室内兜底位（比格迪/国博/MUNCH/Mathallen）＋断线改飞变体〔D〕。</li>
+    </ul></div>
+  </section>
+
+  <!-- ===== 吃什么（与手信）V9 ===== -->
+  <section class="section" id="eat">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      吃什么（与手信）
+    </h2>
+    <p class="lead">境外春节的餐饮主轴＝<b>除夕自炊年夜饭＋具名/品类馆餐穿插</b>；挪威外食人均 NOK 220~450（≈150~310 CNY〔C·量级〕），自炊可把餐饮预算压到馆餐的 1/3〔D〕。具名中餐厅按平台收录口径（预订前复核·不编造）。</p>
+    <div class="food-grid">
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/挪威三文鱼_柠檬香草煎鱼排_kitchn.jpg" alt="品类示意：香草煎三文鱼排（kitchn；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/挪威三文鱼_柠檬香草煎鱼排_kitchn.jpg" alt="品类示意：香草煎三文鱼排（kitchn；示意）" loading="lazy" decoding="async"><img src="餐饮/挪威三文鱼_雪杉板蜜汁鱼排_epicurious.jpg" alt="品类示意：雪杉板蜜汁鱼排（epicurious；示意）" loading="lazy" decoding="async"><img src="餐饮/挪威海产_全海鲜拼盘_fjordtours.jpg" alt="品类示意：挪威海产全海鲜拼盘（fjordtours；示意）" loading="lazy" decoding="async"></div></div>
+        <h4>三文鱼与海产（挪威海产线）</h4>
+        <p>挪威＝三文鱼原产地——烟熏三文鱼/Gravlax（超市 100g 约 40~70 NOK〔B/C〕）、三文鱼汤（餐馆 180~250〔C〕）；<b>skrei 冬季洄游鳕 1~4 月正当季</b>（主菜 280~380〔C〕）——窗口恰逢季首〔B〕。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/挪威肉丸_奶油肉丸汁浇顶_easycookdiary.jpg" alt="品类示意：奶油肉丸汁浇顶（easycookdiary；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/挪威肉丸_奶油肉丸汁浇顶_easycookdiary.jpg" alt="品类示意：奶油肉丸汁浇顶（easycookdiary；示意）" loading="lazy" decoding="async"><img src="餐饮/挪威肉丸_肉丸浇汁特写_myriad.jpg" alt="品类示意：肉丸浇汁特写（myriad；示意）" loading="lazy" decoding="async"><img src="餐饮/棕色奶酪_褐酪切块刨酪刀_livingwithnorwegians.jpg" alt="品类示意：棕色奶酪切块与刨酪刀（livingwithnorwegians；示意）" loading="lazy" decoding="async"></div></div>
+        <h4>kjøttkaker 肉丸与 brunost 棕酪（家常味）</h4>
+        <p>挪威肉丸配土豆泥/越橘酱（餐馆 180~260〔B/C〕）——孩子们的主菜保险项〔D〕；<b>brunost 棕色山羊奶酪</b>（超市 40~90〔B/C〕）配心形华夫饼/面包——下午茶 kos 标配〔C〕。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/挪威热狗_培根卷热狗_lifeinnorway.jpg" alt="品类示意：培根卷热狗（lifeinnorway；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/挪威热狗_培根卷热狗_lifeinnorway.jpg" alt="品类示意：培根卷热狗（lifeinnorway；示意）" loading="lazy" decoding="async"><img src="餐饮/挪威热狗_腌瓜芥末酱热狗_truenorth.jpg" alt="品类示意：腌瓜芥末酱热狗（truenorth；示意）" loading="lazy" decoding="async"></div><div class="media-pending">品类图待补（2/3）——不以无关图冒充，出行后替换</div></div>
+        <h4>pølse 热狗（街头国民线）</h4>
+        <p>路边/便利店热狗 40~70 NOK〔B/C〕——"加一切"（脆洋葱/芥末/酱〔C〕）的雪中街头吃法；赶火车/缆车日的轻餐方案〔D〕。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/中餐点心_竹笼虾烧卖_pexels.jpg" alt="品类示意：竹笼虾烧卖（pexels；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/中餐点心_竹笼虾烧卖_pexels.jpg" alt="品类示意：竹笼虾烧卖（pexels；示意）" loading="lazy" decoding="async"><img src="餐饮/中餐点心_笼屉点心全席_pexels.jpg" alt="品类示意：笼屉点心全席（pexels；示意）" loading="lazy" decoding="async"><img src="餐饮/中餐宴席_满桌佳肴上菜_worldofchinese.jpg" alt="品类示意：中餐宴席满桌佳肴（worldofchinese；示意）" loading="lazy" decoding="async"></div></div>
+        <h4>中餐厅候选（具名·平台收录口径）</h4>
+        <p>奥斯陆：<b>Dinner Bar &amp; Restaurant</b>（"since 1989"·4.2/2,066 评〔B〕）、<b>Shanghai 2K18</b>（4.4/486 评〔B〕）、<b>Dim Sum Oslo</b>（粤式点心口径·4.2〔B〕）；卑尔根：<b>China Palace</b>（官网原文"since 1988…cantonese and sichuan dishes…family and children friendly"·3.2〔B〕）。<b>"纯正广东馆子"具名未核到</b>（如实）——存在性按平台收录、预订前地图/电话复核；未核到任何餐厅春节年夜饭活动记录〔如实〕——除夕押自炊。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><img src="餐饮/自炊年夜饭_家常炒饭木碗_cookingtherapy.jpg" alt="品类示意：家常炒饭（cookingtherapy；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/自炊年夜饭_家常炒饭木碗_cookingtherapy.jpg" alt="品类示意：家常炒饭木碗（cookingtherapy；示意）" loading="lazy" decoding="async"></div><div class="media-pending">品类图待补（1/3）——自炊年夜饭桌面图检索未得可靠件，不以无关图冒充，出行后替换</div></div>
+        <h4>除夕自炊年夜饭（境外年味主轴）</h4>
+        <p>带厨房公寓/木屋（Frogner House 全厨房〔A·官网〕；弗拉姆选带厨房房型〔D〕）＋<b>Meny/Kiwi 采买</b>（〔A·官网在册〕·进口水产更全选 Meny〔C〕）；菜单方向（粤味家庭口）：白灼虾＋清蒸鱼（豉油）＋香煎三文鱼腩＋蒜炒时蔬＋番茄牛腩汤＋米饭——7 人一桌约 700~1,200 NOK〔C〕；<b>蒸鱼豉油/老干妈境内托运小瓶装</b>（液体遵航司口径〔D〕）；守岁＝茶蜡＋毯子＋热可可——挪威 kos 文化与中国守岁的天然同构〔C·素材〕。亚洲食材：奥斯陆 Grønland 街区亚洲超市密集〔C·常识〕＋进口商 asianfood.no 李锦记品类在册〔B〕——具名超市未核到（如实），落地以地图 App 就近核对。</p>
+      </div>
+      <div class="food-card">
+        <div class="media-block"><div class="media-cover"><img src="手信/毛织品类_北欧提花毛衣_knotanotheryarn.jpg" alt="品类示意：北欧提花毛织（knotanotheryarn；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="手信/毛织品类_北欧提花毛衣_knotanotheryarn.jpg" alt="品类示意：北欧提花毛织（knotanotheryarn；示意）" loading="lazy" decoding="async"></div><div class="media-pending">品类图待补（1/3）——巧克力/毛织具名图检索未得可靠件，不以无关图冒充，出行后替换</div></div>
+        <h4>手信（信息卡·不计实体卡图数〔§14.16.5〕）</h4>
+        <p>羊毛织品（Marius 传统纹样毛衣/毯〔C·品类口径〕）＋Freia 巧克力/Kvikk Lunsj 鱼墙巧克力〔C·品类〕＋棕色奶酪伴手装〔C〕——奥斯陆市中心步行圈集齐；具名店与图证未核到的如实标"类型＋口径"；退税口径到店咨询〔D〕。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 住哪里（V7）===== -->
+  <section class="section" id="stay">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      住哪里（奥斯陆公寓 3 单元 · 弗拉姆/卑尔根各 1 晚）
+    </h2>
+    <p class="lead">3 间房口径＝奥斯陆<b>带厨房公寓 3 单元 4 晚</b>（1×2-bedroom＋2×1-bedroom 示例组合〔A·官网房型〕）＋弗拉姆/卑尔根各 1 晚；<b>带厨房是硬筛选条件</b>（除夕自炊依赖）；住宿图为<b>通用品类示意（跨站复用自太原/山西站·SPEC-076 5.2 留痕），非候选实拍</b>。</p>
+    <div class="stay-grid">
+      <div class="stay-card">
+        <div class="media-block"><div class="media-cover"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="品类示意：双床暖色客房（凯悦；示意·非实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="品类示意：双床暖色客房（凯悦；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="品类示意：双床城景客房（雅辰；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_大床商务_丽筠.jpg" alt="品类示意：大床商务客房（丽筠；示意）" loading="lazy" decoding="async"></div></div>
+        <h4>Frogner House Apartments（首选·具名官网核证）</h4>
+        <p>Frogner/Solli plass/Vika 三片区·<b>全厨房</b>·自助出入〔A·官网〕；房型：2-bedroom（4~6 人）＋1-bedroom（2 人可加床至 4）——<b>1×2-bedroom＋2×1-bedroom＝3 单元覆盖 7 人</b>〔A/推演〕；量级 NOK 1,800~3,000/单元/晚〔C·未询价〕。预订：官网直订＋免费取消档〔D·出签前纪律〕。</p>
+      </div>
+      <div class="stay-card">
+        <div class="media-block"><div class="media-cover"><img src="住宿示意/酒店客房_大床商务_丽筠.jpg" alt="品类示意：大床商务客房（丽筠；示意·非实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="住宿示意/酒店客房_大床商务_丽筠.jpg" alt="品类示意：大床商务客房（丽筠；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="品类示意：双床暖色客房（凯悦；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="品类示意：双床城景客房（雅辰；示意）" loading="lazy" decoding="async"></div></div>
+        <h4>Thon 系（奥斯陆＋卑尔根·连锁兜底）</h4>
+        <p>奥斯陆：Opera 1,137 起／Spectrum 969 起／Astoria 710 起（中央车站圈〔A·官网起价〕）；卑尔根：Rosenkrantz <b>995 起</b>／Orion 1,218 起〔A〕——3 双床＋加床组合口径成立〔D〕；Citybox 官网 JS 渲染<b>未静态核证</b>（如实）作备选。</p>
+      </div>
+      <div class="stay-card">
+        <div class="media-block"><div class="media-cover"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="品类示意：双床城景客房（雅辰；示意·非实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="住宿示意/酒店客房_双床城景_雅辰.jpg" alt="品类示意：双床城景客房（雅辰；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_大床商务_丽筠.jpg" alt="品类示意：大床商务客房（丽筠；示意）" loading="lazy" decoding="async"><img src="住宿示意/酒店客房_双床暖色_凯悦.jpg" alt="品类示意：双床暖色客房（凯悦；示意）" loading="lazy" decoding="async"></div></div>
+        <h4>特罗姆瑟（方案 B）与弗拉姆除夕夜</h4>
+        <p>特罗姆瑟：<b>First Hotel City</b>——"46 high standard rooms and apartments…All rooms have kitchen facilities"（原文〔B·TripAdvisor 4.3/873 评〕）＝3 间带厨房间型；注意前台仅周一至五 10:00–18:00·过夜自取钥匙制（老人到店流程预订时确认〔B/D〕）；<b>Thon Tromsø</b> 极光季 3,908 起（全服务·高位〔A〕）。弗拉姆除夕夜：带厨房房型（Flåmsbrygga/Heimly 类候选〔C·平台口径〕）——<b>未具名核证</b>（如实），以预订平台实际为准。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 讲给孩子听（V8）===== -->
+  <section class="section" id="kids">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      讲给孩子听（4 个挪威故事）
+    </h2>
+    <div class="kids-grid">
+      <div class="kid-card"><h4>🚂 爬上山崖的火车</h4><p>弗洛姆铁路只有 20 公里长，却要爬上 864 米高的山——差不多 200 层楼！它在悬崖上修了 18 条隧道，最陡的地方像滑梯一样斜。火车开进瀑布边时会停下来让大家拍照，冬天整条山谷都是雪，像开进童话里。它是高山铁路的一条"支线小火车"，一百多年了还在天天跑。</p></div>
+      <div class="kid-card"><h4>🌊 峡湾是巨人挖的吗</h4><p>不是巨人，是冰川。几万年前巨大的冰河顺着山谷慢慢往下磨，把石头山谷磨成深深的大"凹槽"；后来冰化了、海水灌进来，就成了峡湾——所以峡湾是"海淹了的山谷"。纳柔依峡湾窄的地方两岸山崖几乎要碰在一起，联合国把它列为世界遗产，和长城、故宫在同一张名单上。</p></div>
+      <div class="kid-card"><h4>🦌 萨米人和他们的驯鹿</h4><p>萨米人是欧洲北部的原住民，几千年来看着驯鹿群在雪原上迁徙，跟着鹿群搬家。每年 2 月 6 日是萨米民族日——特罗姆瑟的主街上会赛驯鹿、扔套索，就像我们春节逛庙会一样热闹。我们去挪威过年时，正好赶上他们的"新年"。</p></div>
+      <div class="kid-card"><h4>🌌 极光是怎么来的</h4><p>太阳吹出的带电粒子流（太阳风）撞上地球磁场，被引到两极高空，让空气发出绿色和红色的光——就像天空的霓虹灯。特罗姆瑟正好坐在极光带的"正下方"，科学家说那里连"安静的日子"都能看到极光；<b>真正难的是等一片没有云的天空</b>——所以我们连住两晚，夜夜留一个"追光窗口"。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 带什么（V9 附节）===== -->
+  <section class="section" id="bring">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3m0 0h18m-18 0 2 12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l2-12"/></svg>
+      带什么（严寒防风装备单）
+    </h2>
+    <div class="tips-box"><div class="tips-box-title">全家装备分层（奥斯陆 -1℃/卑尔根 +3℃ 但雨·特罗姆瑟 -3℃ 且全年最大风〔B·timeanddate〕——按"风寒体感低于 -10℃"配置〔D〕）</div><ul>
+      <li><b>外层</b>：防水防风硬壳（长款优先）——卑尔根 2 月以雨为主（月降水 ≈200mm〔B〕）防水是刚需；特罗姆瑟大风（均值 34 km/h〔B〕）防风帽带绳。</li>
+      <li><b>中间层</b>：抓绒/薄羽绒内胆——"进出脱穿"纪律（室内暖气 22℃+〔D〕）。</li>
+      <li><b>内层</b>：排汗速干——棉质出汗后失温风险〔D〕。</li>
+      <li><b>下半身</b>：防风加绒裤＋防滑防水徒步鞋＋<b>冰爪全员各一副</b>（压实雪人行道常态〔D·常识〕——歌剧院屋顶/缆车山顶/布吕根石板路全用得上）。</li>
+      <li><b>配件</b>：抓绒帽＋围脖＋防水手套×2 副/人＋暖宝宝 10 片/人〔D〕；雨具（卑尔根折叠伞＋防水外套）〔D〕。</li>
+      <li><b>药品</b>：晕船药（峡湾船日）＋感冒退烧＋肠胃＋创可贴——境外就医贵，申根保险 ≥3 万欧元是签证硬要求〔A〕。</li>
+      <li><b>年夜饭补给</b>：蒸鱼豉油/老干妈/火锅底料小瓶装境内托运〔D〕；欧标 C/F 转换插头×3＋插排〔D〕。</li>
+      <li><b>儿童专项</b>：联系卡（写酒店名与电话放口袋）＋防走失手环；雪地反光背心两件〔D〕。</li>
+      <li><b>证件袋</b>：7 本护照＋签证＋保险单打印件——纸质行程单在申根入境抽查时可用〔D〕。</li>
+    </ul></div>
+  </section>
+
+  <!-- ===== 决策分界 ===== -->
+  <div class="decide-band" id="decide">
+    <span class="db-seal">给组织者</span>
+    <div class="db-text">
+      <h2>到这里是给组织者的决策信息</h2>
+      <p>上方是给家人的宣传页；以下是完整攻略——三案对比、签证倒排、走廊核证、断线与风暴策略、费用量级、气候预案一样不少，细节默认折叠收纳，按需展开。</p>
+    </div>
+    <a class="db-top" href="#top">↑ 回到游玩视角</a>
+  </div>
+
+  <!-- ===== 行程方案（V5：三案切换）===== -->
+  <section class="section" id="plans">
+    <h2 class="section-title">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      行程方案（名义 7 天 · 三选一）
+    </h2>
+    <p class="section-desc">三案共享"广州⇌奥斯陆中转走廊"与"签证倒排纪律"（见共同骨架）；差异在<b>极光板块是否排入与基地选型</b>（A 峡湾舒缓·推荐／B 极光加线／C 奥斯陆基地最舒缓）。点选切换、地址栏可深链分享（#planA / #planB / #planC）；缺省展示推荐的方案 A。时间为骨架（航班以购票平台实显为准〔B〕），圈定后再细到逐小时。</p>
+
+    <div class="info-card" id="common-days">
+      <h4>共同骨架（三案一致）</h4>
+      <p><b>窗口</b>：02-02 启程→02-08（初三）返航、02-09 到家（时差 7h 增益）——名义七日、地面 5.5~6 天〔A/B 核证口径〕；官方假期 02-05~02-13〔A·国办〕，节前 3 个工作日需请假〔A〕。</p>
+      <p><b>签证</b>：申根·挪威受理——VFS 广州递签〔A〕、12-26~01-05 递交窗口〔D·倒排〕、儿童亲属公证＋Apostille 12 月内启动〔A/D〕（详见 transport 折叠）。</p>
+      <p><b>走廊</b>：①南航＋荷航 CAN→AMS→OSL（首推·17~20h）／③阿联酋 CAN→DXB→OSL（省心·21~25h）——单票号联运行李直挂；避开一切英线（DATV）〔B/D〕。</p>
+      <p><b>预算口径</b>：7 人全包 13~19 万估算区间〔D〕；出签前只订可退款舱位与免费取消房〔A·使馆"Do not pay before visa issued"纪律〕。</p>
+      <p><b>去过口径</b>：挪威"去过与否"属 §11.9 盲区（问询未获实答〔如实〕）——本站零"首访/重访"断言；中转城市一律按机场过境口径编制。</p>
+    </div>
+
+    <div class="plan-tabs">
+      <button class="plan-btn active" onclick="switchPlan('planA')">
+        <b>方案 A · 峡湾舒缓线</b><small>推荐 · 高山线＋峡湾船＋卑尔根 · 不追极光</small>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planB')">
+        <b>方案 B · 极光加线</b><small>＋特罗姆瑟 2 晚 · 极光团＋萨米驯鹿 · 体力代价如实</small>
+      </button>
+      <button class="plan-btn" onclick="switchPlan('planC')">
+        <b>方案 C · 奥斯陆基地</b><small>6 晚一住到底 · 适老最优 · 看点让渡体力</small>
+      </button>
+    </div>
+
+    <div class="plan-content active" id="planA">
+      <div class="day-label">DAY 1 · 2/2（腊月廿六 · 周二·工作日）· 广州→奥斯陆</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+          <tbody>
+<tr><td>午</td><td>傍晚</td><td>CAN→AMS（南航）——AMS 申根入境首查〔A/D〕</td><td>~13h</td></tr>
+<tr><td>晚</td><td>夜</td><td>AMS→OSL（荷航·约 2h05〔A·avinor 互证〕）——宿机上</td><td>~2h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 2 · 2/3（廿七）· 抵达＋奥斯陆市区</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>时段</th><th>项目</th><th>备注</th></tr></thead>
+          <tbody>
+<tr><td>晨</td><td>OSL 落地→Flytoget 进城（19min·276/138 NOK〔A〕）</td><td>Vy 区间车省 100+/人〔C〕</td></tr>
+<tr><td>午前</td><td>Frogner House 寄行李→歌剧院屋顶＋市中心步行</td><td>屋顶防滑〔D〕；MUNCH 顺路（02-03 恰逢首个周三晚免费档 18–21〔A〕——要不要等档期到晚上由 km 定）</td></tr>
+<tr><td>午后</td><td>公寓入住＋Grønland/Meny 首采</td><td>亚洲食材就近核对〔C〕</td></tr>
+<tr><td>晚</td><td>自炊简餐／Dinner 外食〔B〕</td><td>早睡倒时差</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 3 · 2/4（廿八）· 博物馆日（比格迪＋维格兰）</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>时段</th><th>项目</th><th>备注</th></tr></thead>
+          <tbody>
+<tr><td>09:30</td><td>渡轮/公交上比格迪→Fram＋Kon-Tiki 联票</td><td>325/125/250·家庭 720〔A〕；Fram 官网异常·联票价以 Kon-Tiki 官网为准〔A·如实〕</td></tr>
+<tr><td>午后</td><td>维格兰雕塑公园雪中散步（免费〔A〕）</td><td>风雨则改国家博物馆（周二三开到 20:00〔A〕）</td></tr>
+<tr><td>晚</td><td>公寓自炊／外食</td><td>明晨早发——行李整理</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 4 · 2/5（除夕）· 高山线→弗拉姆→自炊年夜饭</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>时段</th><th>项目</th><th>备注</th></tr></thead>
+          <tbody>
+<tr><td>08:30 前后</td><td>Oslo S→Myrdal（Bergensbanen）</td><td>低价日历 299~1,362 NOK〔A·Vy〕；六人包厢 7 人拆 4+3〔A〕；断线风险见 peak 折叠</td></tr>
+<tr><td>13:15</td><td>Myrdal→Flåm（Flåmsbana）→14:15 抵</td><td>每日 4 班在册〔A〕；与高山线联订〔A〕</td></tr>
+<tr><td>午后</td><td>弗拉姆木屋入住＋Stegastein 观光巴士（天气窗口·90 分钟往返〔A〕）</td><td>支路全年开放·坏天气临时封〔A〕</td></tr>
+<tr><td>20:00</td><td><b>除夕自炊年夜饭＋守岁</b></td><td>超市补采（弗拉姆小型超市口径〔C〕）；茶蜡/毯子/热可可 kos 守岁〔C〕</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 5 · 2/6（初一）· 峡湾船→卑尔根</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>时段</th><th>项目</th><th>备注</th></tr></thead>
+          <tbody>
+<tr><td>09:30</td><td>Flåm→Gudvangen 纳柔依游船（2h）</td><td>每日 2 班在册〔A〕；冬季改道条款兜底〔A〕</td></tr>
+<tr><td>11:30 起</td><td>山谷巴士→Voss→火车→卑尔根</td><td>缩影链条 All year·自 2,698 NOK〔A·Fjord Tours〕；自行分段订更省〔C〕</td></tr>
+<tr><td>午后</td><td>卑尔根住宿→布吕根初逢＋Mathallen 热食</td><td>Thon Rosenkrantz 995 起〔A〕</td></tr>
+<tr><td>晚</td><td>China Palace（家庭友好口径〔B〕）／自炊</td><td>初二萨米民族日不适用卑尔根（特罗姆瑟才有萨米周〔A〕）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 6 · 2/7（初二）· 卑尔根全天→晚飞奥斯陆</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>时段</th><th>项目</th><th>备注</th></tr></thead>
+          <tbody>
+<tr><td>上午</td><td>弗洛伊恩缆车登顶＋山顶游乐场</td><td>150/75/100·4 岁下免费〔A〕；开门即到错峰〔D〕</td></tr>
+<tr><td>午后</td><td>布吕根/鱼市深度＋手信采买</td><td>2 月鱼市仅室内 Mathallen〔B〕</td></tr>
+<tr><td>傍晚</td><td>BGO→OSL 直飞（55min〔A·avinor 互证〕）</td><td>SAS/Norwegian 每日多班〔B/C〕；300~800 NOK〔C〕</td></tr>
+<tr><td>夜</td><td>奥斯陆住宿·收拾行李</td><td>返程日无外排纪律〔D〕</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 7 · 2/8（初三）· 返航→02-09 到家</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>出发</th><th>到达</th><th>目的地或项目</th><th>耗时</th></tr></thead>
+          <tbody>
+<tr><td>按航班</td><td>02-09</td><td>OSL→AMS→CAN〔同去程反向〕</td><td>全天</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tips-box"><div class="tips-box-title">方案 A 费用与风险速览（7 人估算〔D〕）</div><ul>
+        <li>合计 <b>约 13~17 万</b>（国际机票 3.9~5.6 万＋境内交通 1.3~1.9 万＋住宿 3.1~4.2 万＋餐饮 1.2~1.8 万＋门票活动 0.6~1.2 万＋签证保险公证 0.7~1.05 万〔D·分项推演〕）。</li>
+        <li>主风险：高山线冬季断线〔B〕→改飞变体；峡湾船改道〔A〕→官方兜底条款；弗拉姆除夕住宿未具名核证〔如实〕。</li>
+        <li>不含极光——极光诉求请切方案 B；"挪威不看极光亏不亏"＝卑尔根/峡湾的冬季质感本身已是主菜〔D〕。</li>
+      </ul></div>
+    </div>
+
+    <div class="plan-content" id="planB">
+      <div class="day-label">DAY 1~4 · 2/2~2/5 · 同方案 A（但 D3 奥斯陆压缩为半日＋一馆）</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>日期</th><th>主模块</th><th>说明</th></tr></thead>
+          <tbody>
+<tr><td>02-02~03</td><td>启程＋抵达＋市区轻量</td><td>同 A</td></tr>
+<tr><td>02-04</td><td>博物馆半日（比格迪联票）</td><td>午后休整——为夜车/三段飞储蓄体力〔D〕</td></tr>
+<tr><td>02-05</td><td>高山线→弗拉姆＋除夕自炊</td><td>同 A</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 5 · 2/6（初一·萨米民族日）· 峡湾船→卑尔根→夜飞特罗姆瑟</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>时段</th><th>项目</th><th>备注</th></tr></thead>
+          <tbody>
+<tr><td>09:30</td><td>纳柔依游船→缩影链→午后卑尔根</td><td>同 A</td></tr>
+<tr><td>傍晚</td><td>BGO→OSL（55min）→OSL→TOS（2h〔A·avinor 互证〕）</td><td><b>当日三段交通——老人体力为最大变量〔如实〕</b>；两段均单票号联运〔D〕</td></tr>
+<tr><td>夜</td><td>特罗姆瑟住宿（First Hotel City 带厨房〔B〕）</td><td>自取钥匙流程预订时确认〔B/D〕</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 6 · 2/7（初二）· 特罗姆瑟全天（萨米周＋夜景＋极光）</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>时段</th><th>项目</th><th>备注</th></tr></thead>
+          <tbody>
+<tr><td>上午</td><td>Polaria（395/220/260·家庭 925〔A〕；海豹喂食 12:30〔A〕）</td><td>免费借轮椅〔A〕——老人友好兜底</td></tr>
+<tr><td>午后</td><td>北极大教堂（90/12 岁下免费〔A〕）→主街萨米周（驯鹿赛/套索·固定档期〔A·2027 排期未发布〕）</td><td>14:30 天黑〔B〕——白天活动压 10:00~14:00</td></tr>
+<tr><td>16:30</td><td>Fjellheisen 缆车夜景（645/310〔A〕）</td><td><b>轮椅/助行器老人不排（施工期硬约束〔A〕）</b>——改 Polaria/市中心动线</td></tr>
+<tr><td>18:30~01:00</td><td><b>极光追逐团</b>（Wandering Owl from 1,900·6 岁+〔A〕／AGS 1,295〔A〕）</td><td>选 5~7h 车型；不承诺可见·24h 免费取消档〔A〕</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 7 · 2/8（初三）· 特罗姆瑟→奥斯陆→返航（紧凑）／或 02-09 伸缩变体</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>时段</th><th>项目</th><th>备注</th></tr></thead>
+          <tbody>
+<tr><td>上午</td><td>驯鹿喂食团（All ages〔A〕）或市区舒缓</td><td>喂鹿团 1,690/745〔A〕——老人儿童最稳</td></tr>
+<tr><td>午后</td><td>TOS→OSL→国际段（单票号联运）</td><td><b>衔接风险如实</b>：OSL ≥3h 缓冲；紧则改<b>02-09（初四）自 TOS 返航、02-10 到家</b>伸缩变体〔D〕</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tips-box"><div class="tips-box-title">方案 B 费用与风险速览（7 人估算〔D〕）</div><ul>
+        <li>同 A 基础上 <b>+2~3.5 万</b> → <b>约 16~21 万</b>（OSL–TOS 往返 7 人＋特罗姆瑟极光季房价 3,908+×2~3 间〔A〕＋极光团/驯鹿团〔A〕）。</li>
+        <li>新增风险：当日三段交通体力／TOS 返程衔接紧／极光不承诺可见（团费不退〔A〕）／Fjellheisen 轮椅硬约束〔A〕——每一项都有替代路径（伸缩变体/喂鹿替代团/免费工具自行等待）〔D〕。</li>
+        <li>红利：初二萨米民族日恰好在场〔A〕＋特罗姆瑟"每天亮 10 分钟"的正向体感〔B〕。</li>
+      </ul></div>
+    </div>
+
+    <div class="plan-content" id="planC">
+      <div class="day-label">DAY 1~2 · 2/2~2/3 · 同方案 A</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>时段</th><th>项目</th><th>备注</th></tr></thead>
+          <tbody>
+<tr><td>—</td><td>启程＋抵达＋市区轻量</td><td>同 A；此后 6 晚奥斯陆一住到底不挪窝〔D〕</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 3~6 · 2/4~2/7 · 奥斯陆基地放射（一天一个模块）</div>
+      <div class="table-scroll">
+        <table class="plan-summary-table">
+          <thead><tr><th>日期</th><th>主模块</th><th>说明</th></tr></thead>
+          <tbody>
+<tr><td>02-04</td><td>博物馆日（比格迪＋维格兰）</td><td>同 A D3</td></tr>
+<tr><td>02-05 除夕</td><td>奥斯陆公寓自炊年夜饭</td><td>Frogner House 全厨房〔A〕；外食备选 Dinner/Shanghai 2K18〔B〕</td></tr>
+<tr><td>02-06 初一</td><td>高山线雪原段折返半日（Oslo→Finse 高原 1237m 往返约 7h〔C〕）</td><td>量力选段·不排全日；替代＝霍尔门科伦＋维格兰慢线</td></tr>
+<tr><td>02-07 初二</td><td>卑尔根当日飞机往返（55min×2〔A〕）</td><td>布吕根＋弗洛伊恩精华半日；体力不足则整日奥斯陆休整〔D〕</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="day-label">DAY 7 · 2/8（初三）· 返航（同 A）</div>
+      <div class="tips-box"><div class="tips-box-title">方案 C 费用与风险速览（7 人估算〔D〕）</div><ul>
+        <li>合计 <b>约 12~15 万</b>——省去弗拉姆/卑尔根过夜与高山线全程票〔D〕。</li>
+        <li>取舍如实：不宿弗拉姆/不坐全程高山线——<b>看点完整度让渡给体力安全</b>；峡湾船与除夕峡湾年味两项核心体验缺席〔D〕——适合"主打舒缓"的圈定。</li>
+      </ul></div>
+    </div>
+
+    <details class="fold" id="transport">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 16v-5a2 2 0 0 1 2-2h14l4 4v3a1 1 0 0 1-1 1h-1"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <span class="fd-t">签证与交通走廊</span>
+      <span class="fd-hint">成立性前提 · 无直飞中转 · OSL 接驳 · 境内交通</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc"><b>签证是成立性前提——先办签证再看行程。</b>申根签证（<b>挪威受理</b>——主目的地国〔A·Visa Code Art.34 口径〕）：北京使馆审理、<b>VFS 广州受理点＝海珠区琶洲大道 78 号 GAL Tower 7 层</b>（周一至五 09:00–16:00〔A·官网原文〕；全国 9 城在册〔A〕）。<b>费用</b>：签证费 EUR 90／6~12 岁 EUR 45／6 岁下免费〔A·UDI〕——7 人约 540~585 欧＋VFS 服务费（<b>未核到</b>·以预约时为准）＋快递费〔A〕。<b>审阅期</b>：本国使馆 15 天、转 UDI 最长 45 天、VFS↔使馆快递单程 1~5 天、官方不承诺时限〔A·UDI/使馆原文〕；官方建议<b>提前 ≥4 周</b>递交〔A〕；6 个月内可提前递交〔A〕。<b>倒排死线</b>：递交窗口 2026-12-26~2027-01-05（越早越好）、<b>最迟勿晚于 01-08~12</b>〔D·推演〕。<b>儿童卡点</b>：亲属关系公证书＋<b>Apostille 附加证明书</b>（2023-11 起中国为海牙公约成员〔A·审核表原文〕；仅一方父母随行需另一方出行同意公证＋Apostille〔A〕；原始文件附英文翻译〔A〕）——<b>12 月内与网申并行启动</b>〔D〕。保险 ≥EUR 30,000 全程全申根〔A〕；护照：离开申根后 3 个月有效＋签发 10 年内＋2 空白页〔A〕——<b>3 位老人逐一查"10 年线"</b>；满 12 岁儿童须录指纹〔A〕；<b>出签前不付任何不可退款预订</b>（使馆原文〔A〕）。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>✈️ 中转走廊对比（7 人口径·票价以预订时为准〔C〕）</h4>
+        <p><b>① 首推：南航 CAN→AMS＋荷航 AMS→OSL</b>——天合联运一票直挂；AMS 申根一次入境查验、区内段无二次查验〔A/D〕；17~20h；单人往返 5.5~8 千·7 人 3.85~5.6 万〔C〕（OSL–AMS 2h〔A·avinor 互证〕）。</p>
+        <p><b>③ 次推：阿联酋 CAN→DXB→OSL 一票到底</b>——对华互免签 30 天、长中转可出机场活动（老人友好）〔B〕；21~25h；7~9.5 千/人〔C〕。</p>
+        <p><b>②④ 备选</b>：南航＋法航经 CDG（转机留 2.5~3h）；南航＋土航经 IST（两航司无联盟——非同票号误接风险自担〔C〕）。</p>
+        <p><b>排除</b>：一切英线拼接——中国普通护照空侧经停英国也需 DATV〔B〕。<b>行李直挂总口径</b>：只买同一票号联程（单一 PNR）〔C〕。</p>
+      </div>
+      <div class="info-card"><h4>🚄 OSL 接驳与市内</h4>
+        <p><b>Flytoget 机场快线</b>：19 分钟/每 10 分钟一班——<b>成人 276／儿童·长者 138 NOK</b>〔A·官网〕；<b>Vy 区间车</b>约 110~150〔C〕；7 人单程 1,518 vs 约 700~1,000 NOK〔C〕。注：Vy Gardermoen 线 2027-01-09~24 施工（到达日不受影响）〔A·Vy 新闻〕。</p>
+        <p>市内：奥斯陆市中心步行圈＋地铁/公交——无市内包车需求〔D〕；卑尔根滨水区全步行〔C〕。</p>
+      </div>
+      <div class="info-card"><h4>🛤 境内大交通（自驾排除）</h4>
+        <p><b>Bergensbanen 高山线</b>（Oslo S→Myrdal/卑尔根）：低价日历 <b>299~1,362 NOK</b>〔A·Vy〕；<b>六人包厢</b>恰好 7 人拆 4+3＋Family 家庭票〔A〕；Oslo S→Myrdal 约 4.5~5h〔C〕。</p>
+        <p><b>卑尔根→奥斯陆</b>：直飞 55min〔A·avinor 互证〕·SAS/Norwegian〔B/C〕·300~800 NOK〔C〕；或火车返程约 6.5h〔C〕。</p>
+        <p><b>OSL→TOS 特罗姆瑟</b>（方案 B）：直飞 2h〔A·avinor 互证〕·每日多班〔B/C〕·400~1,200 NOK〔C〕。</p>
+        <p><b>自驾排除口径</b>：2 月冰雪路面＋3 老人 2 儿童＋陌生路况——主案一律火车/船/团程〔D〕；km 若要自驾变体另议。</p>
+      </div>
+    </div>
+    </div>
+  </details><details class="fold" id="peak">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/><line x1="3" y1="19" x2="21" y2="19"/></svg>
+      <span class="fd-t">错峰与风暴策略</span>
+      <span class="fd-hint">春节读法海外转译 · 高山线断线 · 官方兜底条款</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">春节人潮读法在挪威基本失效——挪威不过春节，<b>2 月的"人潮"来自欧洲滑雪季与冬季游客</b>，量级远低于国内顶流〔D〕；真正要对冲的是<b>天气</b>：卑尔根与特罗姆瑟 2 月均为各自<b>全年风最大月</b>（27/34 km/h〔B·timeanddate〕）、卑尔根月降水 ≈200mm 以雨为主〔B〕；<b>高山线冬季断线是历史常态</b>（"heavy snowfall and drifts regularly closed the entire line"〔B·Wikipedia；2007-02-21 撞雪堆脱轨实例〕）。<b>官方兜底条款</b>：峡湾船冬季改道机制——临时改弗拉姆往返＋接驳巴士〔A·原文〕；Stegastein 观光巴士"may change or be cancelled at short notice"〔A〕；极光团 Wandering Owl/ARC 24h 免费取消〔A〕；缆车大风停运明文未核到（如实）——当日以官网/现场为准〔A〕。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>📅 窗口内错峰日历</h4>
+        <p><b>02-03（抵达日）</b>：全天低峰；<b>02-04（节前工作日）</b>：博物馆日从容〔D〕；<b>02-06~07（初一初二）</b>：卑尔根周末客＋滑雪季周末——缆车开门即到、弗洛姆铁路班次早锁〔D〕。</p>
+        <p><b>萨米民族日 02-06</b>：特罗姆瑟萨米周固定档期〔A·2027 排期未发布〕——方案 B 的白天彩蛋；窗口内大型节庆未核到（如实）〔A/C〕。</p>
+      </div>
+      <div class="info-card"><h4>🌪 风暴与断线三套打法</h4>
+        <p><b>大风预警日</b>：户外段压减（缆车/观景台视当日公告）＋室内兜底位（比格迪/国博/MUNCH/Mathallen/Polaria）〔D〕；团程取消走官方条款〔A〕。</p>
+        <p><b>风暴/断线日</b>：<b>高山线断线预案</b>＝D4 改飞卑尔根（BGO 链不变）＋卑尔根一日峡湾团变体、弗拉姆过夜段降级为当日往返〔D〕；连续风暴切室内节奏〔D〕。</p>
+        <p><b>返程日（02-08）铁律</b>：全天无外排、机场 2 小时余量、联运延误由承运方担责〔C·联运惯例〕；方案 B 紧凑返程若告急→02-09 伸缩变体〔D〕。</p>
+      </div>
+    </div>
+    </div>
+  </details><details class="fold" id="culture">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+      <span class="fd-t">人文背景</span>
+      <span class="fd-hint">滑雪民族 · 汉萨遗产 · 萨米文化 · 在挪威过春节（小而真）</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc"><b>滑雪民族</b>：现代滑雪运动的重要发源地——霍尔门科伦滑雪博物馆 1923 年创立（世界最古老〔A/B〕）；挪威人的周日散步 søndagstur 与 friluftsliv（户外生活哲学）〔C〕。<b>汉萨遗产</b>：布吕根＝14 世纪起汉萨同盟贸易栈，UNESCO 世界遗产〔B〕。<b>萨米文化</b>：欧洲北部原住民·驯鹿放牧千年·2 月 6 日萨米民族日（1992 年第 15 届萨米大会决议设立〔B〕）——特罗姆瑟萨米周主街驯鹿赛〔A〕。<b>kos/koselig</b>：挪威式 cozy——茶蜡/羊毛衫/毯子/柴火炉，"风雨里走完一圈回到家会更 koselig"〔C〕——除夕守岁的天然同构〔D〕。<b>语言与货币</b>：挪威语（英语普及率高〔C〕）；挪威克朗 NOK——1 CNY≈1.4~1.5 NOK（推演〔D〕·以当日汇率为准）；<b>刷卡近乎全覆盖、现金几乎不需要</b>〔C〕；无小费惯例〔C〕；物价为欧洲最高之列（外食主菜 220~380 NOK〔C〕）。</p>
+<p class="section-desc"><b>在挪威过春节（如实）</b>：挪威春节公开庆祝活动<b>未核到</b>（含往年权威记录——检索通道受限盲区如实声明〔A 路〕）；华人社区规模小、无唐人街区级春节传统〔推断〕——<b>不按"唐人街过年"预期安排</b>。除夕的仪式感放自家餐桌：自炊年夜饭＋kos 守岁〔D〕；特罗姆瑟方案可借位萨米周为"他乡年味"〔A/D〕。紧急电话 <b>112</b>；挪威山屋守则与雪崩预警 varsom.no（Fjellheisen 官页提及〔A〕）。</p>
+    </div>
+  </details><details class="fold" id="hours">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span class="fd-t">开放时间与票价总表</span>
+      <span class="fd-hint">冬季时刻一览 · 官网原文口径 · 未核到如实留白</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>实体</th><th>冬季开放</th><th>票价（成人/儿童/老人）</th><th>预订</th></tr></thead>
+        <tbody>
+<tr><td>奥斯陆歌剧院屋顶</td><td>公开可上·无冬季封闭条款〔A〕</td><td>屋顶未标收费·导览 180 kr〔A〕</td><td>无需〔D〕</td></tr>
+<tr><td>霍尔门科伦</td><td>每日 10:00–16:00（10~4 月）〔A〕</td><td>一票两体验·<b>票价未核到（官网 403）</b>〔A-缺〕</td><td>线上/现场〔A〕</td></tr>
+<tr><td>维格兰公园</td><td>Always open〔A〕</td><td>免费〔A〕；博物馆 120/100/0-17 免费〔A〕</td><td>无需〔D〕</td></tr>
+<tr><td>比格迪 Kon-Tiki</td><td>每日 10:00–17:00（9~4 月）〔A〕</td><td>180/70（6~17）/140（67+）·家庭 400〔A〕</td><td>现场可〔C〕</td></tr>
+<tr><td>Fram＋Kon-Tiki 联票</td><td>同窗〔A〕</td><td>325/125/250·家庭 720〔A·Kon-Tiki 官网〕</td><td>现场可〔C〕</td></tr>
+<tr><td>国家博物馆</td><td>周一闭·周二三 10–20〔A〕</td><td>220/18 岁下免费〔A〕</td><td>在线购票〔A〕</td></tr>
+<tr><td>MUNCH</td><td>日~二 10–18·三~六 10–21〔A〕</td><td>220/0-17 免费·首个周三晚免费〔A〕</td><td>分时段票建议提前〔A〕</td></tr>
+<tr><td>Flåmsbana</td><td>2 月每日 4 班（9:00/11:45/14:30/16:50 自 Flåm）〔A〕</td><td>from 399 单程/6~17 半价〔A·Vy〕</td><td>vy.no 联订〔A〕</td></tr>
+<tr><td>纳柔依峡湾游船</td><td>每日 2 班（9:30/14:45）至 3/31〔A〕</td><td><b>未核到</b>〔A-缺〕</td><td>官网/缩影链条〔A〕</td></tr>
+<tr><td>Stegastein 巴士</td><td>All year·每日〔A〕</td><td><b>未核到</b>〔A-缺〕</td><td>官网〔A〕</td></tr>
+<tr><td>弗洛伊恩缆车</td><td>平日 7:30–24:00/周末 8:00–24:00〔A〕</td><td>往返 150/75（4~15）/100（长者）·4 岁下免费〔A〕</td><td>App 提前购推荐〔A〕</td></tr>
+<tr><td>布吕根/鱼市</td><td>街区全天〔B〕；鱼市 2 月仅室内 Mathallen〔B〕</td><td>免费〔B〕</td><td>无需〔D〕</td></tr>
+<tr><td>北极大教堂</td><td>按周更表·年度表 10–17（日 13–17 起）〔A〕</td><td>90/12 岁下免费〔A〕</td><td>现场〔C〕</td></tr>
+<tr><td>Polaria</td><td>每日 10:00–17:00〔A〕</td><td>395/220（3~15）/260（67+）·家庭 925〔A〕</td><td>现场/官网〔C〕</td></tr>
+<tr><td>Fjellheisen</td><td>每日 09:00–24:00（末班回城车 22:15）〔A〕</td><td>往返 645/310（3~15）/—无长者档·含接驳〔A〕</td><td>预订页〔A〕</td></tr>
+<tr><td>极光团（Wandering Owl/AGS/ARC）</td><td>9 月~4 月每日〔A〕</td><td>from 1,900·6 岁+〔A〕／1,295/700〔A〕／1,850~2,150·6 岁+·不可轮椅〔A〕</td><td>官网·24h 免费取消档〔A〕</td></tr>
+<tr><td>驯鹿体验（Tromsø Arctic Reindeer/Lapland）</td><td>全季每日〔A〕</td><td>1,690/745〔A〕；1,195/600〔A〕；雪鞋 8 岁+〔A〕；雪橇限重 120kg〔A〕</td><td>官网〔A〕</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-desc">注：挪威<b>不设春节假期</b>——02-05~08 为正常营业口径〔D〕，无"博物馆除夕初一闭馆"问题（§11.11 海外转译）；各馆节假日特例以官网当周表为准（北极大教堂明示"每周更新"〔A〕）。<b>观鲸 2 月无班期</b>（两家官网季节 11 月~1 月〔A〕）——已从本站全部方案剔除。</p>
+    </div>
+  </details><details class="fold" id="dining">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2M5 2v20M21 15V2a5 5 0 0 1-5 5 5 5 0 0 1-5 5 5 5 0 0 1-5 5h0V2"/></svg>
+      <span class="fd-t">餐饮安排</span>
+      <span class="fd-hint">6 个餐位 · 自炊主轴＋具名/品类候选</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">家庭口径：<b>自炊为主轴（除夕年夜饭）＋馆餐穿插</b>，兼顾广州家庭口味（海鲜/汤品线·微辣可调〔D〕）。<b>具名店核证状态</b>：奥斯陆 Dinner（1989）/Shanghai 2K18/Dim Sum Oslo＋卑尔根 China Palace（1988·粤菜＋川菜·家庭友好原文）〔B〕；<b>"纯正广东馆子"具名未核到</b>（如实）；<b>未核到任何餐厅春节年夜饭活动记录</b>（如实）——除夕押自炊。</p>
+      <p class="meal-note">图片口径：下列图片为品类示意（公开平台图），<strong>非实拍、非本店出品</strong>，出行后替换；站内没有对应图的餐位显示「实景图待补」占位（不以同一张图重复计数、不用无关图冒充）。</p>
+      <div class="meal-list">
+<details class="meal"><summary><span class="meal-slot">D1 晚餐</span><span class="meal-loc">奥斯陆</span><span class="meal-stores">公寓自炊简餐／Dinner 外食</span><span class="meal-n">1 具名＋自炊</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：抵达日轻晚餐——倒时差为主；<b>Dinner Bar &amp; Restaurant</b>（1989 老店·脆皮鸭/点心〔B〕）或公寓超市简餐〔D〕。人均 NOK 300~450（估〔C〕）。</p><div class="meal-grid"><div class="meal-card"><h4>Dinner Bar &amp; Restaurant（具名·平台核到）</h4><p class="meal-addr">Nationaltheatret 旁〔B〕；1989 年开业·周末建议订位〔B·店方描述〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/中餐宴席_满桌佳肴上菜_worldofchinese.jpg" alt="品类示意：中餐宴席（worldofchinese；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/中餐宴席_满桌佳肴上菜_worldofchinese.jpg" alt="品类示意：中餐宴席（worldofchinese；示意）" loading="lazy" decoding="async"><img src="餐饮/中餐点心_竹笼虾烧卖_pexels.jpg" alt="品类示意：竹笼点心（pexels；示意）" loading="lazy" decoding="async"><img src="餐饮/中餐点心_笼屉点心全席_pexels.jpg" alt="品类示意：笼屉点心（pexels；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">品类图注：上图为中餐品类示意，<b>非 Dinner 实拍</b>（具名店实拍图检索未得·如实）。</p></div><div class="meal-card"><h4>公寓自炊备餐（类型）</h4><p class="meal-addr">Kiwi/Rema 1000 平价档·Meny 中高端〔A/C〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/自炊年夜饭_家常炒饭木碗_cookingtherapy.jpg" alt="品类示意：家常炒饭（cookingtherapy；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/自炊年夜饭_家常炒饭木碗_cookingtherapy.jpg" alt="品类示意：家常炒饭（cookingtherapy；示意）" loading="lazy" decoding="async"></div><div class="media-pending">品类图待补（1/3）·不以无关图冒充</div></div><p class="meal-note">首采＝明日早餐＋除夕大采清单试水〔D〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D2 三餐</span><span class="meal-loc">奥斯陆博物馆日</span><span class="meal-stores">公寓早／比格迪馆区简餐（午）／自炊（晚）</span><span class="meal-n">说明行＋类型卡</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：博物馆日餐随行程走——半岛馆区咖啡简餐（类型〔D〕）；晚餐公寓自炊（明早出发前收整）。</p><div class="meal-grid"><div class="meal-card"><h4>热狗轻餐（类型·街头线）</h4><p class="meal-addr">便利店/路边摊 40~70 NOK〔B/C〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/挪威热狗_培根卷热狗_lifeinnorway.jpg" alt="品类示意：培根卷热狗（lifeinnorway；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/挪威热狗_培根卷热狗_lifeinnorway.jpg" alt="品类示意：培根卷热狗（lifeinnorway；示意）" loading="lazy" decoding="async"><img src="餐饮/挪威热狗_腌瓜芥末酱热狗_truenorth.jpg" alt="品类示意：腌瓜芥末酱热狗（truenorth；示意）" loading="lazy" decoding="async"></div><div class="media-pending">品类图待补（2/3）·不以无关图冒充</div></div><p class="meal-note">孩子们的街头能量补给〔D〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D3 年夜饭（除夕）</span><span class="meal-loc">弗拉姆木屋（A/B 案）／奥斯陆公寓（C 案）</span><span class="meal-stores">自炊年夜饭主轴（粤味家庭口）</span><span class="meal-n">1 主卡</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：<b>20:00 开饭</b>——白灼虾＋清蒸鱼（豉油）＋香煎三文鱼腩＋蒜炒时蔬＋番茄牛腩汤＋米饭〔D·菜单方向〕；7 人一桌约 700~1,200 NOK〔C〕；守岁＝茶蜡/毯子/热可可（kos〔C〕）。采买：除夕前夜或当日晨 Meny/Kiwi 完成（弗拉姆小型超市口径〔C〕）；关键调味境内托运〔D〕。</p><div class="meal-grid"><div class="meal-card"><h4>公寓/木屋自炊年夜饭（主轴）</h4><p class="meal-addr">Frogner House 全厨房〔A〕／弗拉姆带厨房房型〔D·未具名核证〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/挪威三文鱼_雪杉板蜜汁鱼排_epicurious.jpg" alt="品类示意：三文鱼排（epicurious；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/挪威三文鱼_雪杉板蜜汁鱼排_epicurious.jpg" alt="品类示意：三文鱼排（epicurious；示意）" loading="lazy" decoding="async"><img src="餐饮/挪威海产_全海鲜拼盘_fjordtours.jpg" alt="品类示意：海产拼盘（fjordtours；示意）" loading="lazy" decoding="async"><img src="餐饮/自炊年夜饭_家常炒饭木碗_cookingtherapy.jpg" alt="品类示意：家常炒饭（cookingtherapy；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">人均自炊成本约 NOK 100~180〔C〕＝馆餐的 1/2~1/3〔D〕。</p></div><div class="meal-card"><h4>外食兜底（类型候选）</h4><p class="meal-addr">奥斯陆 Dinner/Shanghai 2K18〔B〕·卑尔根 China Palace〔B〕——C 案除夕在奥斯陆时启用</p><div class="media-block"><div class="media-cover"><img src="餐饮/中餐点心_笼屉点心全席_pexels.jpg" alt="品类示意：点心全席（pexels；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/中餐点心_笼屉点心全席_pexels.jpg" alt="品类示意：点心全席（pexels；示意）" loading="lazy" decoding="async"><img src="餐饮/中餐宴席_满桌佳肴上菜_worldofchinese.jpg" alt="品类示意：中餐宴席（worldofchinese；示意）" loading="lazy" decoding="async"><img src="餐饮/中餐点心_竹笼虾烧卖_pexels.jpg" alt="品类示意：竹笼点心（pexels；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">挪威餐厅无"年夜饭爆满"常态〔D〕——晚到仍可堂食概率高〔D·推断〕；预订前复核营业〔B/D〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D4 午餐＋晚餐</span><span class="meal-loc">峡湾船—卑尔根</span><span class="meal-stores">船餐/简餐（午）／China Palace 或自炊（晚）</span><span class="meal-n">1 具名候选</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：船上咖啡简餐/弗拉姆打包〔D〕；晚餐卑尔根 <b>China Palace</b>（"cantonese and sichuan dishes…family and children friendly"官网原文〔B〕）或公寓自炊。</p><div class="meal-grid"><div class="meal-card"><h4>China Palace（具名·官网描述核到）</h4><p class="meal-addr">卑尔根市中心〔B〕；1988 年老店·3.2/403 评〔B〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/中餐宴席_满桌佳肴上菜_worldofchinese.jpg" alt="品类示意：中餐宴席（worldofchinese；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/中餐宴席_满桌佳肴上菜_worldofchinese.jpg" alt="品类示意：中餐宴席（worldofchinese；示意）" loading="lazy" decoding="async"><img src="餐饮/中餐点心_竹笼虾烧卖_pexels.jpg" alt="品类示意：竹笼点心（pexels；示意）" loading="lazy" decoding="async"><img src="餐饮/挪威肉丸_肉丸浇汁特写_myriad.jpg" alt="品类示意：肉丸浇汁（myriad；示意·非中餐）" loading="lazy" decoding="async"></div></div><p class="meal-note">品类图注：上图分别为中餐/挪餐品类示意，<b>非 China Palace 实拍</b>；人均 NOK 250~400〔C〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D5 三餐</span><span class="meal-loc">卑尔根—奥斯陆</span><span class="meal-stores">公寓早／Mathallen 室内鱼市（午）／奥斯陆简餐（晚）</span><span class="meal-n">说明行＋类型卡</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：早餐公寓；<b>午餐 Mathallen 室内鱼市</b>（"Year-round, the indoor Mathallen offers everything from Bergen fish soup and persetorsk…"原文〔B〕——鱼汤/腌鳕鱼热食避风）；晚餐奥斯陆机场前简餐。</p><div class="meal-grid"><div class="meal-card"><h4>Mathallen 室内鱼市（类型·全年）</h4><p class="meal-addr">卑尔根港边〔B〕；2 月室外市集不营业〔B〕</p><div class="media-block"><div class="media-cover"><img src="餐饮/挪威海产_全海鲜拼盘_fjordtours.jpg" alt="品类示意：挪威海产（fjordtours；非本店实拍，出行后替换）" loading="lazy" decoding="async"></div><div class="media-gallery"><img src="餐饮/挪威海产_全海鲜拼盘_fjordtours.jpg" alt="品类示意：挪威海产（fjordtours；示意）" loading="lazy" decoding="async"><img src="餐饮/挪威三文鱼_柠檬香草煎鱼排_kitchn.jpg" alt="品类示意：三文鱼排（kitchn；示意）" loading="lazy" decoding="async"><img src="餐饮/棕色奶酪_褐酪切块刨酪刀_livingwithnorwegians.jpg" alt="品类示意：棕酪（livingwithnorwegians；示意）" loading="lazy" decoding="async"></div></div><p class="meal-note">鱼汤/persetorsk 即食口径〔B〕；人均 NOK 150~300〔C〕。</p></div></div></div></details>
+<details class="meal"><summary><span class="meal-slot">D6 返程日</span><span class="meal-loc">公寓—机场</span><span class="meal-stores">早简餐＋机场</span><span class="meal-n">说明行</span><svg class="meal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="meal-body"><p class="meal-how">怎么选：公寓早餐＋退房；机场登机前简餐——<b>初三全天无外排纪律〔D〕</b>。</p><div class="meal-grid"></div><p class="meal-note">说明行：手信已在 D5 采买（毛织/巧克力/棕酪〔C〕）；机场免税与退税到柜咨询〔D〕。</p></div></details>
+      </div>
+      <details class="org"><summary>其他吃法与手信采买</summary><div class="org-body">
+        <p><b>其他吃法（类型口径）</b>：心形华夫饼＋咖啡（咖啡店 60~90＋45~60 NOK〔B/C〕）＋fiskeboller 鱼丸（超市 40~60〔C〕）＋skrei 当季主菜（280~380〔C〕）。</p>
+        <p><b>手信</b>：羊毛织品（Marius 纹样〔C·品类〕）＋Freia/Kvikk Lunsj 巧克力〔C·品类〕＋棕酪伴手装〔C〕——具名店未核到的如实标"类型＋口径"；退税到店咨询〔D〕。</p>
+        <p><b>年夜饭与采购节奏</b>：除夕前一日完成大采买（弗拉姆超市小·当日晨补采〔C/D〕）；厨房锅具口径预订时确认〔D〕。</p>
+        <p><b>口碑风险提示</b>：中餐厅候选为平台收录口径——行前地图/点评实取营业与近评〔B/D〕；儿童餐/半份口径到店问〔D〕。</p>
+      </div></details>
+    </div>
+  </details><details class="fold" id="weather">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3 3 0 0 0 6 19z"/></svg>
+      <span class="fd-t">气候与适老评估</span>
+      <span class="fd-hint">短日照读法 · 卑尔根雨城 · 弹性预案</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+<p class="section-desc">2 月上旬（A/B 路 2026-12-23 核证）：<b>奥斯陆 -1℃·降水 52mm·风 18 km/h；卑尔根 +3.3℃（雨为主）·降水 ≈200mm·风 27 km/h＝全年最大；特罗姆瑟 -3.3℃（雪）·95mm·风 34 km/h＝全年最大</b>〔B·timeanddate（CustomWeather 观测统计）〕；<b>白昼：奥斯陆 8h04m（08:28–16:33）/弗拉姆 7h54m/卑尔根 7h59m；特罗姆瑟 5h17m 且每天 +10 分钟</b>〔B·timeanddate 2027-02 表〕；特罗姆瑟 17:00 后即深度暗夜（极夜 1/15 已结束〔A〕）——等极光暗夜约 11h〔B〕。关键利好：白昼比冰岛长 1~2h、特罗姆瑟"一天比一天亮"；关键风险：<b>卑尔根雨具刚需＋大风（全年最大风月×2 城）＋高山线断线史实</b>〔B〕。</p>
+    <div class="info-grid">
+      <div class="info-card"><h4>🌤 三档天气三套打法</h4>
+        <p><b>常规冬档（晴/雪）</b>：户外照常——09:30~16:30 排重头；<b>每天午休制度化</b>（馆内/咖啡馆回暖）〔D〕。</p>
+        <p><b>风雨预警日（卑尔根常态）</b>：户外段压短＋防水装备上岗；缆车/船以当日公告为准〔A/D〕；室内兜底位顶上〔D〕。</p>
+        <p><b>风暴/断线日</b>：全室内组合（比格迪/国博/MUNCH/Mathallen/Polaria）＋高山线断线改飞变体〔D〕；团程取消走官方条款〔A〕。</p>
+      </div>
+      <div class="info-card"><h4>🧓 3 位老人的适老评估</h4>
+        <p>① 严寒大风：长羽绒＋防风帽（带绳）＋"进出脱穿"纪律〔D〕；② 冰雪路面：<b>冰爪全员</b>＋扶栏慢行〔D〕；③ 票价红利：弗洛伊恩长者票 100〔A〕、Kon-Tiki 67+ 140〔A〕、Polaria 67+ 260〔A〕——<b>Fjellheisen/国博/MUNCH 无长者档</b>（如实〔A〕）；④ 硬约束：<b>Fjellheisen 施工期不收轮椅/助行器（原文）</b>〔A〕——行动不便老人改 Polaria（免费借轮椅〔A〕）动线；⑤ 医疗：申根保险 ≥3 万欧强制〔A〕＋112。</p>
+      </div>
+      <div class="info-card"><h4>👦 2 个小孩的节奏保障</h4>
+        <p>① 作息：白昼读法——从容早餐 09:30 出门、午后回暖位固定〔D〕；② 趣味：弗洛姆火车＋峡湾船＋驯鹿喂食＋弗洛伊恩山顶游乐场四爆点分散〔D〕；③ 安全：<b>游船风浪以室内甲板为主</b>（1m 栏杆〔A〕）、冰雪步道牵手、山顶限 30 分钟〔D〕；④ 年龄档：<b>8~12 岁满足全部已核门槛</b>（极光团 6 岁+/雪鞋 8 岁/喂鹿 All ages〔A〕）——仅 Polaria"冰上邂逅"10+（5~10 岁须陪同〔A〕）按实龄核对〔D〕。</p>
+      </div>
+    </div>
+    <div class="tips-box"><div class="tips-box-title">雨雪与大风备案</div><ul>
+      <li>卑尔根"雨城"：折叠伞＋防水外套＋防水鞋——2 月降水 ≈200mm〔B〕是装备问题不是行程问题〔D〕。</li>
+      <li><b>极光不承诺可见</b>：自然现象——给概率读法（云量首要/Kp 0~1 够〔A→D〕）＋连住 2 晚策略＋替代夜活动〔D〕。</li>
+      <li>高山线情绪管理：雪原火车本身就是"移动观景台"——断线改飞不等于失望〔D〕。</li>
+      <li>干燥防护：暖气房＋户外冷热交替——润肤霜/唇膏/水杯常备〔D〕。</li>
+    </ul></div>
+    </div>
+  </details><details class="fold" id="budget">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 0 0 7H6"/></svg>
+      <span class="fd-t">费用估算</span>
+      <span class="fd-hint">三案对照 · 系列最高物价档 · 知情决策</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+    <div class="table-scroll">
+      <table class="plan-summary-table">
+        <thead><tr><th>分项</th><th>方案 A（峡湾舒缓·推荐）</th><th>方案 B（极光加线）</th><th>方案 C（奥斯陆基地）</th><th>口径</th></tr></thead>
+        <tbody>
+<tr><td>国际机票×7</td><td>¥3.9~5.6 万</td><td>同左</td><td>同左</td><td>走廊①量级〔C·未实时询价〕；③阿联酋上探 6.65 万</td></tr>
+<tr><td>境内交通</td><td>¥1.3~1.9 万</td><td>¥1.8~3.2 万（＋OSL–TOS 往返）</td><td>¥0.9~1.5 万</td><td>机场线＋高山线＋船＋BGO 航段〔A/C〕</td></tr>
+<tr><td>住宿（3 房口径）</td><td>¥3.1~4.2 万</td><td>¥3.8~5.4 万（特罗姆瑟 3,908+×3〔A〕）</td><td>¥2.6~3.6 万</td><td>公寓/酒店量级〔A/C〕</td></tr>
+<tr><td>餐饮（自炊为主）</td><td>¥1.2~1.8 万</td><td>¥1.3~1.9 万</td><td>¥1.1~1.7 万</td><td>自炊 100~180 NOK/人餐〔C〕＋外食穿插〔D〕</td></tr>
+<tr><td>门票/活动</td><td>¥0.6~1.2 万</td><td>¥1.6~2.6 万（极光团＋驯鹿团＋缆车〔A〕）</td><td>¥0.4~0.9 万</td><td>官网价换算〔A/D〕</td></tr>
+<tr><td>签证＋保险＋公证</td><td>¥0.7~1.05 万</td><td>同左</td><td>同左</td><td>签证费 540~585 欧〔A〕＋VFS 未核到〔A-缺〕＋保险＋公证 Apostille〔C〕</td></tr>
+<tr><td><b>合计</b></td><td><b>¥13~17 万</b></td><td><b>¥16~21 万</b></td><td><b>¥12~15 万</b></td><td>7 人全包〔D·估算〕；人均 1.7~3.0 万</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-desc"><b>知情声明</b>：挪威物价为欧洲最高之列——本线与冰岛线同为单城系列<b>最高费用档</b>（境内线 2.8~10 万〔D·系列口径〕；冰岛 14~21.8 万〔SPEC-074〕）——费用是本次决策的第一变量（AUDIT-069 K10 知情项）；汇率浮动与机票动态价会移动总额 ±15%〔D〕。省费杠杆：机票早出票（最大单项）＋C 案＋自炊比例＋Vy 替代 Flytoget〔D〕。</p>
+    </div>
+  </details><details class="fold" id="tips">
+    <summary>
+      <svg class="fd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span class="fd-t">实用贴士与装备</span>
+      <span class="fd-hint">支付通信 · 安全医疗 · 行前清单</span>
+      <svg class="fd-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+        <div class="fold-body">
+    <div class="info-grid">
+      <div class="info-card"><h4>💳 支付与通信</h4>
+        <p>刷卡近乎全覆盖、现金几乎不需要〔C〕；<b>NOK 现金不必换汇</b>——落地刷卡为主〔D〕；双币信用卡＋每人一张借记卡兜底〔D〕。eSIM/游客卡量级 NOK 100~200/周〔C·推演〕；全家共用热点＋yr.no/NOSWE 高流量〔D〕。</p>
+      </div>
+      <div class="info-card"><h4>🚑 安全与医疗</h4>
+        <p>紧急电话 <b>112</b>；雪崩/山野预警 varsom.no（特罗姆瑟 Sherpatrappa 区域〔A·官页提及〕）；<b>申根保险 ≥EUR 30,000 医疗保额</b>是签证硬要求〔A〕——保单覆盖 02-02~02-09；冰爪全员＋游船室内甲板纪律＋老人 30 分钟山顶限〔D〕；慢病药按 +7 天量携带〔D〕。</p>
+      </div>
+      <div class="info-card"><h4>✅ 行前清单（倒排）</h4>
+        <p><b>本周（12 月内）</b>：儿童亲属公证＋Apostille 启动〔A/D〕＋7 本护照"10 年线/3 个月/2 空白页"逐一检查〔A〕＋UDI 网申；<b>12-26~01-05</b>：VFS 广州递交（7 人同约）〔A/D〕；<b>出签后</b>：出机票＋锁弗洛姆铁路班次与可免费取消房〔D〕；<b>出发前一周</b>：vy.no 时刻复查＋官方日历春节活动复查〔A 路〕＋装备终采（冰爪/雨具）〔D〕。</p>
+      </div>
+    </div>
+    </div>
+  </details>
+  </section>
+  </div>
+
+<!-- ===== 页脚 ===== -->
+  <footer class="site-footer">
+    <p>挪威春节家庭游 · 候选方案（20270202-0208）｜四季景点 · 系列第二个海外候选｜编制 2026-12-23（SPEC-076）</p>
+    <p>行程未执行：本页为规划站（hasLog:false）——配图为图库与公开报道示意（住宿示意跨站复用自太原/山西站·SPEC-076 5.2 留痕；缺图态占位不以无关图冒充），出行后补实拍；签证/票价/班次/开放时间等动态项以预订时与出行当日官方发布为准；极光为自然现象，本站给概率读法、不承诺可见。第 5 代版面骨架派生自冰岛站（最近同型交付·SPEC-076 5.2 留痕）。调研来源见《挪威春节家庭游候选方案（20270202-0208）.md》（SPEC-076 交付稿）。</p>
+    <p><a href="../index.html">← 返回四季景点导航</a></p>
+  </footer>
+
+<div class="lightbox-mask" id="lightboxMask" role="dialog" aria-label="媒体全屏查看">
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img class="lb-media" id="lbImg" alt="">
+    <video class="lb-media lb-hidden" id="lbVid" controls playsinline preload="metadata"></video>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    (function () {
+      // ===== 折叠块锚点支持（SPEC-046 新增）：导航/页内锚点指向折叠块内目标时，先展开祖先 details 再跳转 =====
+      function openFoldsFor(el) {
+        var n = el, opened = false;
+        while (n && n !== document.body) {
+          if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+          n = n.parentElement;
+        }
+        return opened;
+      }
+      // capture：先展开折叠块，再交给既有的平滑滚动与锚点校正器
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (!hash || hash.length < 2) return;
+        var el = document.getElementById(hash.slice(1));
+        if (el) openFoldsFor(el);
+      }, true);
+      window.addEventListener('hashchange', function () {
+        var el = document.getElementById(window.location.hash.slice(1));
+        if (el) openFoldsFor(el);
+      });
+
+      // ===== 方案切换（源自古埃及展）=====
+      var PLAN_IDS = ['planA', 'planB', 'planC'];
+      window.switchPlan = function (planId, skipScroll) {
+        document.querySelectorAll('.plan-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.plan-content').forEach(function (c) { c.classList.remove('active'); });
+        var target = document.getElementById(planId);
+        if (target) target.classList.add('active');
+        var buttons = document.querySelectorAll('.plan-btn');
+        var matched = false;
+        buttons.forEach(function (btn) {
+          var m = btn.getAttribute('onclick') ? btn.getAttribute('onclick').match(/switchPlan\('([^']+)'\)/) : null;
+          if (m && m[1] === planId) { btn.classList.add('active'); matched = true; }
+        });
+        if (!matched && buttons.length > 0) {
+          for (var i = 0; i < PLAN_IDS.length; i++) { if (PLAN_IDS[i] === planId && buttons[i]) { buttons[i].classList.add('active'); break; } }
+        }
+        if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + planId);
+        if (!skipScroll) { var s = document.getElementById('plans'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      };
+
+      if (window.location.hash && PLAN_IDS.indexOf(window.location.hash.substring(1)) !== -1) {
+        window.addEventListener('load', function () { setTimeout(function () { switchPlan(window.location.hash.substring(1), false); }, 400); });
+      }
+
+      // ===== 媒体画廊：首图自动解析（优先 index.*，缺失则回退第一张）=====
+      function baseNameOf(src) {
+        var m = /[\\/]([^\\/]+)$/.exec(src || '');
+        var f = m ? m[1] : (src || '');
+        return f.replace(/\.[^.]+$/, '').toLowerCase();
+      }
+      function isIndexImg(img) { return baseNameOf(img.getAttribute('src')) === 'index'; }
+      document.querySelectorAll('.media-cover').forEach(function (cover) {
+        var coverImg = cover.querySelector('img'); if (!coverImg) return;
+        var host = cover.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+        if (!host) host = cover.parentElement;
+        var gallery = host && host.querySelector('.media-gallery');
+        if (!gallery) return;
+        var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('img'));
+        if (!thumbs.length) return;
+
+        var coverThumb = thumbs.filter(isIndexImg)[0] || thumbs[0];
+
+        function applyCover(thumb) {
+          coverImg.src = thumb.src;
+          if (thumb.alt) coverImg.alt = thumb.alt;
+          var visible = 0;
+          thumbs.forEach(function (t) {
+            var isCov = (t === thumb);
+            t.classList.toggle('is-cover', isCov);
+            t.classList.toggle('active', isCov);
+            if (!isCov) visible++;
+          });
+          gallery.style.display = visible ? '' : 'none';
+        }
+        applyCover(coverThumb);
+
+        gallery.addEventListener('click', function (e) {
+          var thumb = e.target.closest('img');
+          if (!thumb || !gallery.contains(thumb)) return;
+          applyCover(thumb);
+        });
+      });
+
+      // ===== 全屏灯箱（§14.13）：点封面/缩略图/视频放大；箭头、键盘或左右滑动切换；不锁 body 滚动 =====
+      (function () {
+        var mask = document.getElementById('lightboxMask');
+        if (!mask) return;
+        var lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid');
+        var lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+        var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
+        var items = [], idx = 0, startX = 0, startY = 0, swiping = false;
+        function srcOf(el) { try { return el.src; } catch (e) { return el.getAttribute('src'); } }
+
+        function collect(host) {
+          var list = [], seen = {};
+          function push(src, alt, video, cap) {
+            if (!src || seen[src]) return;
+            seen[src] = 1;
+            list.push({ src: src, alt: alt || cap || '', video: !!video });
+          }
+          host.querySelectorAll('.media-gallery img').forEach(function (t) { push(srcOf(t), t.getAttribute('alt')); });
+          var coverImg = host.querySelector('.media-cover img');
+          if (coverImg) push(srcOf(coverImg), coverImg.getAttribute('alt'));
+          host.querySelectorAll('.log-video').forEach(function (v) {
+            var s = v.querySelector('source');
+            var cap = (v.previousElementSibling && v.previousElementSibling.classList.contains('log-video-cap')) ? v.previousElementSibling.textContent.replace('▶ ', '') : '';
+            push(srcOf(s || v), '', true, cap);
+          });
+          return list;
+        }
+        function render() {
+          var it = items[idx];
+          if (it.video) {
+            lbImg.classList.add('lb-hidden');
+            lbVid.classList.remove('lb-hidden');
+            if (lbVid.getAttribute('src') !== it.src) lbVid.setAttribute('src', it.src);
+            var p = lbVid.play(); if (p && p.catch) p.catch(function () {});
+          } else {
+            lbVid.classList.add('lb-hidden'); lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+            lbImg.classList.remove('lb-hidden');
+            lbImg.src = it.src; lbImg.alt = it.alt;
+          }
+          lbCap.textContent = it.alt || '';
+          lbCount.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+          var one = items.length < 2;
+          lbPrev.classList.toggle('lb-hidden', one);
+          lbNext.classList.toggle('lb-hidden', one);
+        }
+        function open(host, matchSrc) {
+          items = collect(host);
+          if (!items.length) return;
+          idx = 0;
+          items.forEach(function (it, i) { if (matchSrc && it.src === matchSrc) idx = i; });
+          render();
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          mask.classList.add('open');
+        }
+        function close() {
+          mask.classList.remove('open');
+          lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load();
+        }
+        function step(d) { if (items.length) { idx = (idx + d + items.length) % items.length; render(); } }
+
+        lbClose.addEventListener('click', close);
+        lbPrev.addEventListener('click', function () { step(-1); });
+        lbNext.addEventListener('click', function () { step(1); });
+        mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!mask.classList.contains('open')) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowLeft') step(-1);
+          else if (e.key === 'ArrowRight') step(1);
+        });
+        mask.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; swiping = false; }, { passive: true });
+        mask.addEventListener('touchmove', function (e) {
+          if (swiping) return;
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiping = true; step(dx < 0 ? 1 : -1); }
+        }, { passive: true });
+
+        var hosts = new Set();
+        document.querySelectorAll('.media-cover').forEach(function (c) {
+          var h = c.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card') || c.parentElement;
+          if (!h || hosts.has(h)) return;
+          hosts.add(h);
+          var ci = h.querySelector('.media-cover img');
+          if (ci) ci.addEventListener('click', function () { open(h, srcOf(ci)); });
+          var gal = h.querySelector('.media-gallery');
+          if (gal) gal.addEventListener('click', function (e) {
+            var t = e.target.closest('img');
+            if (!t || !gal.contains(t)) return;
+            open(h, srcOf(t));
+          });
+          h.querySelectorAll('.log-video').forEach(function (v) {
+            v.addEventListener('click', function (e) {
+              e.preventDefault();
+              open(h, srcOf(v.querySelector('source') || v));
+            });
+          });
+        });
+              // R5 补全（SPEC-048）：无 media-cover 的纯文＋视频实录主机（如去程条目）也接线灯箱
+        document.querySelectorAll('.log-video').forEach(function (v) {
+          var h2 = v.closest('.media-block, .culture-card, .timeline-content, .log-chapter, .log-entry, .food-card');
+          if (!h2 || hosts.has(h2)) return;
+          hosts.add(h2);
+          v.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(h2, srcOf(v.querySelector('source') || v));
+          });
+        });
+      })();
+
+      // ===== 窄屏表格横滑提示（本页补充）=====
+      (function () {
+        function syncHints() {
+          document.querySelectorAll('.table-scroll').forEach(function (ts) {
+            var tb = ts.querySelector('table'); if (!tb || !ts.clientWidth) return;
+            var overflow = tb.scrollWidth > ts.clientWidth + 1 && window.innerWidth <= 640;
+            var atEnd = ts.scrollLeft >= tb.scrollWidth - ts.clientWidth - 24;
+            ts.classList.toggle('is-scrollable', overflow && !atEnd);
+          });
+        }
+        document.querySelectorAll('.table-scroll').forEach(function (ts) { ts.addEventListener('scroll', syncHints, { passive: true }); });
+        window.addEventListener('resize', syncHints); window.addEventListener('load', syncHints);
+        setTimeout(syncHints, 600); setTimeout(syncHints, 2000);
+        var sp = window.switchPlan;
+        if (typeof sp === 'function') { window.switchPlan = function () { var r = sp.apply(this, arguments); setTimeout(syncHints, 50); return r; }; }
+        // 内容高度变化（lazy 图加载撑开版面、折叠块开合）后复核——attributeFilter 含 open（SPEC-046）
+        if ('MutationObserver' in window) { new MutationObserver(function () { setTimeout(syncHints, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'open'] }); }
+      })();
+
+      // ===== 锚点落点校正（写法移植自延吉子站并按余荫山房 v2 加固定稿，TD-030 增补；骨架自 v1.5 页逐字复用）=====
+      (function () {
+        var target = null, until = 0, gen = 0;
+        var yNow = function () { return window.pageYOffset || document.documentElement.scrollTop; };
+        var rendered = function (el) { return !!(el && el.getClientRects().length); };
+        function stop() { gen++; target = null; }
+        function expired() { if (performance.now() <= until) return false; target = null; return true; }
+        // V3（SPEC-054）：家人层内的目标在宽 ≤1024 时落在「导航高＋吸顶页签高」之下（紧贴页签下沿）；其余情况（宽 >1024 或家人层以外）仍让 80
+        function anchorOff(el) {
+          var tb = document.querySelector('.ftabs');
+          if (!tb || !tb.offsetHeight || !el.closest || !el.closest('.fam')) return 80;
+          return (window.innerWidth <= 640 ? 48 : 52) + tb.offsetHeight;
+        }
+        function wantY() { return Math.max(0, target.getBoundingClientRect().top + yNow() - anchorOff(target)); }
+        function jump(y) {
+          var de = document.documentElement, prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, y);
+          de.style.scrollBehavior = prev;
+        }
+        function whenSettled(my) {
+          var last = null, still = 0;
+          (function poll() {
+            if (my !== gen || !target || expired()) return;
+            var y = yNow();
+            if (last !== null && Math.abs(y - last) < 2) still++; else still = 0;
+            last = y;
+            if (still >= 4) { realign.lastSet = y; realign(my); } else setTimeout(poll, 100);
+          })();
+        }
+        function realign(my) {
+          if (my !== gen || !target || expired()) return;
+          if (!rendered(target)) { stop(); return; }
+          var y = yNow(), want = wantY();
+          if (Math.abs(want - y) < 3) { realign.lastSet = y; setTimeout(realign, 250, my); return; }
+          if (realign.lastSet !== undefined && Math.abs(y - realign.lastSet) > 3) { stop(); return; }
+          if (want < y - 3 && !realign.fromAbove) { stop(); return; }
+          jump(y > 0 ? y - 1 : y + 1);
+          var n = 0;
+          (function frame() {
+            if (my !== gen || !target || expired()) return;
+            if (++n < 3) { requestAnimationFrame(frame); return; }
+            if (!rendered(target)) { stop(); return; }
+            var w = wantY();
+            jump(w); realign.lastSet = w;
+            setTimeout(realign, 250, my);
+          })();
+        }
+        function arm(el) {
+          gen++; target = el; until = performance.now() + 5000;
+          realign.lastSet = undefined;
+          var r = rendered(el) ? el.getBoundingClientRect() : null;
+          realign.fromAbove = !!(r && r.top > -77);
+          whenSettled(gen);
+        }
+        window.__armAnchor = arm;
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          var hash = a && a.getAttribute('href');
+          var el = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+          if (el) arm(el); else stop();
+        }, true);
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, stop, { passive: true, capture: true }); });
+        // 冷启动深链（如 …/index.html#route）：浏览器原生片段滚动发生在 lazy 图加载之前——先展开折叠块，页面 load 后同样盯一轮
+        var h0 = window.location.hash;
+        if (h0 && h0.length > 1 && (typeof PLAN_IDS === 'undefined' || PLAN_IDS.indexOf(h0.substring(1)) === -1)) {
+          var el0 = document.getElementById(h0.substring(1));
+          if (el0) {
+            var start = function () { setTimeout(function () { openFoldsFor(el0); arm(el0); }, 300); };
+            if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+          }
+        }
+      })();
+
+      // ===== 顶部导航滚动高亮 + 汉堡菜单 =====
+      var navLinks = document.querySelectorAll('#navInner a');
+      var mobileLinks = document.querySelectorAll('#navMobile a');
+      var sections = [];
+      navLinks.forEach(function (a) {
+        var id = a.getAttribute('href').substring(1);
+        var el = document.getElementById(id);
+        if (el) sections.push({ el: el, id: id });
+      });
+      function setActiveNav() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var current = '';
+        sections.forEach(function (s) { if (scrollY >= s.el.offsetTop - 100) current = s.id; });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+        mobileLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+      }
+      var navTicking = false;
+      window.addEventListener('scroll', function () { if (!navTicking) { window.requestAnimationFrame(function () { setActiveNav(); navTicking = false; }); navTicking = true; } }, { passive: true });
+      setActiveNav();
+      var navToggle = document.getElementById('navToggle'), navMobile = document.getElementById('navMobile'), hamburgerIcon = document.getElementById('hamburgerIcon'), menuOpen = false;
+      function closeMenu() { if (!menuOpen) return; menuOpen = false; navMobile.classList.remove('open'); hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'; }
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation(); menuOpen = !menuOpen; navMobile.classList.toggle('open', menuOpen);
+        if (menuOpen) hamburgerIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+        else hamburgerIcon.innerHTML = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+      });
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href'); if (!hash || hash.length < 2) return;
+          var id = hash.substring(1); var target = document.getElementById(id); if (!target) return;
+          e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+          closeMenu();
+        });
+      });
+      document.addEventListener('click', function (e) { if (menuOpen && !navMobile.contains(e.target) && e.target !== navToggle) closeMenu(); });
+
+      // ===== XBrain Logo 滚动淡出（IP 规范）=====
+      var logo = document.querySelector('.xbrain-brand'), lTicking = false;
+      function updateLogo() {
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var ratio = Math.min(scrollY / vh, 1);
+        if (logo) { logo.style.opacity = 1 - ratio * 0.7; logo.classList.toggle('scrolled', scrollY > vh * 0.3); }
+      }
+      window.addEventListener('scroll', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      window.addEventListener('touchmove', function () { if (!lTicking) { window.requestAnimationFrame(function () { updateLogo(); lTicking = false; }); lTicking = true; } }, { passive: true });
+      updateLogo();
+
+      // ===== 入场动画（SPEC-046 新增组件入名单）=====
+      var revealEls = document.querySelectorAll('.spot-card, .culture-card, .info-card, .log-chapter, .log-entry, .food-card, .fday-item, .fkid-card, .cmp-card, .rt, .et, .fday-row, .stay-card');
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { observer.observe(el); });
+
+      // ===== V3 手机吸顶页签：随滚动高亮当前栏目（第 5 代测试版 · SPEC-054；宽 >1024 页签不显示，本段自然空转）=====
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.ftabs a[href^="#"]'));
+        if (!tabs.length) return;
+        var targets = tabs.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(function (el) { return !!el; });
+        var tTicking = false;
+        function syncTabs() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || 0, cur = '', line = 170;
+          // 页签可见时以「页签底边＋20」为切线（＝锚点落点附近）；页签不显示（宽 >1024）或已滚远时退回 170
+          var bar = document.querySelector('.ftabs');
+          var bb = bar && bar.getBoundingClientRect ? bar.getBoundingClientRect().bottom : 0;
+          if (bb > 60) line = bb + 20;
+          targets.forEach(function (el) { if (y >= el.getBoundingClientRect().top + y - line) cur = el.id; });
+          tabs.forEach(function (a) { a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur); });
+          tTicking = false;
+        }
+        window.addEventListener('scroll', function () { if (!tTicking) { window.requestAnimationFrame(syncTabs); tTicking = true; } }, { passive: true });
+        window.addEventListener('load', syncTabs);
+        syncTabs();
+      })();
+    })();
+    </script>
+</body>
+</html>
