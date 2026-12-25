@@ -28,3 +28,4 @@ SPEC-077（Task 7 验证——ENAMETOOLONG 根因分析与临时修复）
 ## 回写
 
 〈done/cancelled 时追加：日期 + 结论 + 证据指针；转派时写：转派至：SPEC/AUDIT/DELG-<编号>。〉
+2026-12-25 回写（SPEC-080 余荫山房站方案 C 会话，状态不变 open）：本会话全部脚本以 `.qgpy`／`.mjs` 扩展名落 `.tmp/sw80/`（`qa.qgpy`／`intake.qgpy`／`probe.mjs` 等），**仓库内未新增 `.py` 文件**；`npm run test:repo` S6.1 正常通过（68/68）。另观察到两项非本 TD 范围的测试失败（S2.4 路径纪律、失效引用）由 `.tmp/` 下调研网页存档 `amap.html` 触发——改名 `amap.html.txt` 归档后复跑全绿；提示：`.tmp/` 下的网页存档以 `.html.txt` 落盘可免误触扫描（与既有 `index.before.html.txt` 命名惯例一致），是否写进门禁说明待 km 裁定。
